@@ -341,14 +341,123 @@ registerExams({
         answer:'a) x ≤ −6, najveće −6;  b) x ∈ {−5, 5}.'
       }
     ]
+  },
+
+  'g6-test-trougao':{
+    title:'Završni test — Trougao (6. razred)',
+    subtitle:'Pravi školski pismeni test: vrste trouglova, unutrašnji i spoljašnji uglovi, transverzala, nejednakost trougla, podudarnost, značajne tačke i konstrukcije.',
+    durationMin:45,
+    tools:'Sveska, olovka, lenjir i šestar (bez digitrona i uglomera)',
+    advice:'Kod zadataka sa uglovima obavezno proveri zbir 180° / 360°, a kod podudarnosti jasno napiši stav (SSS, SUS, USU, SSU) i redosled temena!',
+    tasks:[
+      {
+        level:'basic',points:12,topic:'Obim i vrste jednakokrakog trougla',
+        prompt:'Krak jednakokrakog trougla je za 5 cm duži od osnovice, a obim trougla je 49 cm. Izračunaj dužine svih stranica trougla.',
+        hint:'Obeleži osnovicu sa a, a krak sa a + 5; tada je a + 2(a + 5) = 49.',
+        steps:['a + 2(a + 5) = 49 ⇒ 3a + 10 = 49 ⇒ 3a = 39 ⇒ a = 13 cm.','b = c = 13 + 5 = 18 cm. Provera: 13 + 18 + 18 = 49 cm ✓.'],
+        rubric:'4p jednačina + 4p osnovica + 4p kraci.',
+        answer:'Osnovica a = 13 cm, kraci b = c = 18 cm.'
+      },
+      {
+        level:'basic',points:14,topic:'Unutrašnji i spoljašnji uglovi trougla',
+        prompt:'U trouglu ABC je α = 47° 35′, a spoljašnji ugao kod temena B iznosi β₁ = 118° 20′. Izračunaj unutrašnje uglove β i γ, kao i spoljašnji ugao γ₁.',
+        hint:'β = 180° − β₁, a γ = β₁ − α (iz β₁ = α + γ)!',
+        steps:['β = 179° 60′ − 118° 20′ = 61° 40′.','γ = 118° 20′ − 47° 35′ = 117° 80′ − 47° 35′ = 70° 45′.','γ₁ = 179° 60′ − 70° 45′ = 109° 15′. Provera: 47°35′ + 61°40′ + 70°45′ = 180° ✓.'],
+        rubric:'5p za β + 5p za γ + 4p za γ₁.',
+        answer:'β = 61° 40′,  γ = 70° 45′,  γ₁ = 109° 15′.'
+      },
+      {
+        level:'medium',points:16,topic:'Uglovi na transverzali i paralelne prave',
+        prompt:'Paralelne prave p ∥ q presečene su transverzalom t. Dva unutrašnja suprotna ugla odnose se kao 4 : 5. Izračunaj sve uglove na transverzali.',
+        hint:'Suprotni unutrašnji uglovi su suplementni: 4k + 5k = 180°.',
+        steps:['4k + 5k = 180° ⇒ 9k = 180° ⇒ k = 20°.','Uglovi su 4 · 20° = 80° i 5 · 20° = 100°.','Četiri ugla iznose po 80°, a druga četiri po 100°.'],
+        rubric:'6p jednačina + 6p vrednosti uglova + 4p raspored svih 8 uglova.',
+        answer:'Četiri ugla po 80° i četiri ugla po 100°.'
+      },
+      {
+        level:'medium',points:18,topic:'Nejednakost trougla i odnos stranica',
+        prompt:'a) Dve stranice trougla su 7 cm i 12 cm. Odredi najmanju i najveću celobrojnu dužinu treće stranice c i ukupan broj takvih vrednosti.<br>b) U trouglu ABC je α = 63°, β = 59°. Poređaj stranice od najkraće do najduže.',
+        hint:'a) |12 − 7| < c < 12 + 7;  b) izračunaj prvo γ = 180° − 122°.',
+        steps:['a) 5 < c < 19 ⇒ najmanja 6 cm, najveća 18 cm; ukupno 18 − 6 + 1 = 13 celobrojnih vrednosti.','b) γ = 180° − (63° + 59°) = 58°. Pošto je γ (58°) < β (59°) < α (63°), sledi c < b < a.'],
+        rubric:'10p za a) + 8p za b).',
+        answer:'a) min 6 cm, max 18 cm (13 vrednosti);  b) c < b < a.'
+      },
+      {
+        level:'advanced',points:20,topic:'Podudarnost trouglova (dokaz)',
+        prompt:'Duži AB i CD seku se u tački O tako da je AO = BO i CO = DO. Dokaži da je △AOC ≅ △BOD, da je AC = BD i da je AC ∥ BD.',
+        hint:'Potraži unakrsne uglove u tački O i primeni stav SUS!',
+        steps:['U △AOC i △BOD: AO = BO (dato), CO = DO (dato), ∠AOC = ∠BOD (unakrsni uglovi).','Po stavu SUS sledi △AOC ≅ △BOD.','Iz podudarnosti sledi AC = BD i ∠OAC = ∠OBD (naizmenični uglovi jednaki ⇒ AC ∥ BD ✓).'],
+        rubric:'8p tri elementa i stav SUS + 6p AC = BD + 6p dokaz AC ∥ BD.',
+        answer:'△AOC ≅ △BOD (SUS) ⇒ AC = BD i AC ∥ BD.'
+      },
+      {
+        level:'advanced',points:20,topic:'Značajne tačke i konstrukcija',
+        prompt:'a) U pravouglom trouglu ABC (∠C = 90°) hipotenuza AB iznosi 18 cm. Odredi poluprečnik opisane kružnice R i rastojanje CT od temena C do težišta T.<br>b) Opiši konstrukciju trougla ABC (SSS) za c = 6 cm, b = 5 cm, a = 4 cm i napiši diskusiju.',
+        hint:'a) R = c/2 = t_c, a CT = (2/3) · t_c;  b) proveri 4 + 5 > 6.',
+        steps:['a) R = AB : 2 = 18 : 2 = 9 cm; težišna duž na hipotenuzu je t_c = R = 9 cm ⇒ CT = (2/3) · 9 = 6 cm.','b) Nanesemo AB = 6 cm, opišemo k₁(A, 5 cm) i k₂(B, 4 cm), presek je C. Diskusija: 4 + 5 = 9 > 6 ⇒ jedinstveno rešenje.'],
+        rubric:'10p za a) (5p R + 5p CT) + 10p za b) (6p konstrukcija + 4p diskusija).',
+        answer:'a) R = 9 cm, CT = 6 cm;  b) SSS konstrukcija, jedinstveno rešenje (4 + 5 > 6).'
+      }
+    ],
+    tasksB:[
+      {
+        level:'basic',points:12,topic:'Obim i vrste jednakokrakog trougla',
+        prompt:'Krak jednakokrakog trougla je za 4 cm duži od osnovice, a obim trougla je 50 cm. Izračunaj dužine svih stranica trougla.',
+        hint:'a + 2(a + 4) = 50 ⇒ 3a + 8 = 50.',
+        steps:['3a + 8 = 50 ⇒ 3a = 42 ⇒ a = 14 cm.','b = c = 14 + 4 = 18 cm. Provera: 14 + 18 + 18 = 50 cm ✓.'],
+        rubric:'4p jednačina + 4p osnovica + 4p kraci.',
+        answer:'Osnovica a = 14 cm, kraci b = c = 18 cm.'
+      },
+      {
+        level:'basic',points:14,topic:'Unutrašnji i spoljašnji uglovi trougla',
+        prompt:'U trouglu ABC je β = 54° 40′, a spoljašnji ugao kod temena A iznosi α₁ = 126° 15′. Izračunaj unutrašnje uglove α i γ, kao i spoljašnji ugao γ₁.',
+        hint:'α = 180° − α₁, a γ = α₁ − β!',
+        steps:['α = 179° 60′ − 126° 15′ = 53° 45′.','γ = 126° 15′ − 54° 40′ = 125° 75′ − 54° 40′ = 71° 35′.','γ₁ = 179° 60′ − 71° 35′ = 108° 25′. Provera: 53°45′ + 54°40′ + 71°35′ = 180° ✓.'],
+        rubric:'5p za α + 5p za γ + 4p za γ₁.',
+        answer:'α = 53° 45′,  γ = 71° 35′,  γ₁ = 108° 25′.'
+      },
+      {
+        level:'medium',points:16,topic:'Uglovi na transverzali i paralelne prave',
+        prompt:'Paralelne prave p ∥ q presečene su transverzalom t. Dva unutrašnja suprotna ugla odnose se kao 2 : 7. Izračunaj sve uglove na transverzali.',
+        hint:'2k + 7k = 180°.',
+        steps:['9k = 180° ⇒ k = 20°.','Uglovi su 40° i 140° (četiri po 40° i četiri po 140°).'],
+        rubric:'6p jednačina + 6p uglovi + 4p svih 8 uglova.',
+        answer:'Četiri ugla po 40° i četiri ugla po 140°.'
+      },
+      {
+        level:'medium',points:18,topic:'Nejednakost trougla i odnos stranica',
+        prompt:'a) Dve stranice trougla su 6 cm i 13 cm. Odredi najmanju i najveću celobrojnu dužinu treće stranice c i ukupan broj celobrojnih vrednosti.<br>b) U trouglu ABC je α = 57°, γ = 64°. Poređaj stranice od najkraće do najduže.',
+        hint:'a) 7 < c < 19;  b) izračunaj prvo β = 180° − 121°.',
+        steps:['a) 7 < c < 19 ⇒ najmanja 8 cm, najveća 18 cm; ukupno 18 − 8 + 1 = 11 vrednosti.','b) β = 180° − 121° = 59°. Pošto je α (57°) < β (59°) < γ (64°), sledi a < b < c.'],
+        rubric:'10p za a) + 8p za b).',
+        answer:'a) min 8 cm, max 18 cm (11 vrednosti);  b) a < b < c.'
+      },
+      {
+        level:'advanced',points:20,topic:'Podudarnost trouglova (dokaz)',
+        prompt:'Na kracima AC i BC jednakokrakog trougla ABC (AC = BC) odabrane su tačke M i N tako da je CM = CN. Dokaži da je △ACN ≅ △BCM i da je AN = BM.',
+        hint:'Ugao ∠C je zajednički ugao oba trougla — primeni stav SUS!',
+        steps:['U △ACN i △BCM: AC = BC (kraci), CN = CM (dato), ∠C = ∠C (zajednički ugao).','Po stavu SUS važi △ACN ≅ △BCM.','Iz podudarnosti odmah sledi AN = BM ✓.'],
+        rubric:'12p tri elementa i stav SUS + 8p zaključak AN = BM.',
+        answer:'△ACN ≅ △BCM (SUS) ⇒ AN = BM.'
+      },
+      {
+        level:'advanced',points:20,topic:'Značajne tačke i konstrukcija',
+        prompt:'a) U pravouglom trouglu ABC (∠C = 90°) hipotenuza AB iznosi 24 cm. Odredi poluprečnik opisane kružnice R i rastojanje CT od temena C do težišta T.<br>b) Opiši konstrukciju trougla ABC (SUS) za c = 6 cm, b = 5 cm, α = 60° (šestarom!) i napiši diskusiju.',
+        hint:'a) R = c/2 = 12 cm, CT = (2/3) · 12;  b) 60° konstruišeš šestarom.',
+        steps:['a) R = 24 : 2 = 12 cm; t_c = 12 cm ⇒ CT = (2/3) · 12 = 8 cm.','b) Nanesemo AB = 6 cm, kod A šestarom konstruišemo 60°, na kraku nanesemo AC = 5 cm i spojimo BC. Diskusija: 0° < 60° < 180° ⇒ jedinstveno rešenje.'],
+        rubric:'10p za a) + 10p za b).',
+        answer:'a) R = 12 cm, CT = 8 cm;  b) SUS konstrukcija sa 60°, jedinstveno rešenje.'
+      }
+    ]
   }
 });
 
-/* Registracija oblasti Testovi za 6. razred (Faza 1 testovi aktivni!) */
+/* Registracija oblasti Testovi za 6. razred (Faza 1 + Faza 2 testovi aktivni!) */
 const testItems=[
   ['g6-inicijalni-test',null,L('Inicijalni test — 6. razred (obnova 5. razreda)','Иницијални тест — 6. разред (обнова 5. разреда)'),'test'],
   ['g6-priprema-pismeni-1',null,L('Priprema za 1. pismeni zadatak (Celi brojevi)','Припрема за 1. писмени задатак (Цели бројеви)'),'practice'],
-  ['g6-test-celi',null,L('Završni test — Celi brojevi (Grupa A i B)','Завршни тест — Цели бројеви (Група А и Б)'),'test']
+  ['g6-test-celi',null,L('Završni test — Celi brojevi (Grupa A i B)','Завршни тест — Цели бројеви (Група А и Б)'),'test'],
+  ['g6-test-trougao',null,L('Završni test — Trougao (Grupa A i B)','Завршни тест — Троугао (Група А и Б)'),'test']
 ];
 const testLessons={};
 testItems.forEach(([id,,title,kind])=>{
