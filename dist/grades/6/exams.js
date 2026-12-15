@@ -1,0 +1,362 @@
+(function(){
+const H=window.MatematikONWorkbookHelpers;
+const G6=window.MatematikONG6Catalog;
+if(!H||!G6)return;
+const {pair,pairs,register}=H;
+const L=(lat,cyrl)=>[lat,cyrl];
+
+function mapTasks(list){
+  return (list||[]).map(t=>({
+    level:t.level,
+    points:t.points,
+    topic:pair(t.topic),
+    prompt:pair(t.prompt),
+    hint:pair(t.hint),
+    steps:pairs(t.steps),
+    rubric:pair(t.rubric),
+    answer:pair(t.answer)
+  }));
+}
+
+function registerExams(map){
+  const store=window.MatematikONWrittenExams||(window.MatematikONWrittenExams={});
+  for(const [id,raw] of Object.entries(map)){
+    const tasksA=mapTasks(raw.tasks);
+    const tasksB=mapTasks(raw.tasksB);
+    store[id]={
+      title:pair(raw.title),
+      subtitle:pair(raw.subtitle),
+      durationMin:raw.durationMin||45,
+      tools:pair(raw.tools),
+      advice:pair(raw.advice),
+      tasks:tasksA,
+      tasksB:tasksB,
+      groups:{A:tasksA,B:tasksB}
+    };
+  }
+}
+
+/* 1. Priprema za 1. pismeni zadatak (9-slajdna prezentacija + 3 primera + 6 zadataka za svesku) */
+register({
+  'g6-priprema-pismeni-1':{
+    richMode:true,
+    summary:'Kompletna priprema za 1. školski pismeni zadatak iz matematike u 6. razredu — sve ključne vrste zadataka iz oblasti Celi brojevi na jednom mestu.',
+    realLife:'Dobra priprema za pismeni štedi tremu i vreme: kada unapred znaš 6 tipičnih zadataka i gde se najčešće gube poeni, 45 minuta je više nego dovoljno za peticu!',
+    goals:[
+      'Da ponoviš sve 4 računske operacije, apsolutne vrednosti, stepene i oslobađanje zagrada u Z',
+      'Da uvežbaš rešavanje jednačina i nejednačina (posebno okretanje znaka pri deljenju negativnim brojem!)',
+      'Da naučiš kako da rasporediš 45 minuta i uradiš brzu proveru pre predaje rada'
+    ],
+    keyIdea:'Na 1. pismenom zadatku 90% grešaka nastaje zbog znaka (sabiranje vs množenje, minus ispred zagrade, (−a)² vs −a² i okretanje znaka nejednačine).',
+    formula:'a − (−b) = a + b  ·  −(a − b) = −a + b  ·  −ax < b ⇒ x > −b : a',
+    keyFacts:[
+      'Raspored vremena za 45 min: 1–2. zadatak ~10 min, 3–4. zadatak ~15 min, 5–6. zadatak ~15 min, provera znaka ~5 min.',
+      'Kod složenih izraza uvek piši red po red — svaki tačan međukorak donosi bodove!',
+      'Kod jednačine uradi proveru zamenom na margini.',
+      'Kod nejednačine ubaci bar jedan broj iz skupa rešenja u početnu nejednačinu.'
+    ],
+    visualTitle:'Mapa 6 tipičnih zadataka na 1. pismenom',
+    visualLead:'Evo šta te najčešće čeka od osnovnog do naprednog nivoa:',
+    cases:[
+      {label:'Zadatak 1 (Osnovni)',rule:'Brojevna prava, upoređivanje i apsolutna vrednost.',example:'|−14| − |−9| + (−3) = 2'},
+      {label:'Zadatak 2 (Osnovni)',rule:'Sabiranje, oduzimanje i oslobađanje zagrada.',example:'18 − (25 − 11) + (−6) = −2'},
+      {label:'Zadatak 3–4 (Srednji)',rule:'Složeni brojevni izraz sa stepenima, množenjem i deljenjem.',example:'(−3)² − 4 · (5 − 9) = 25'},
+      {label:'Zadatak 5–6 (Napredni)',rule:'Jednačina, nejednačina u Z i tekstualni problem.',example:'−3x + 7 ≤ 19 ⇒ x ≥ −4'}
+    ],
+    strategy:[
+      'Prvo pročitaj svih 6 zadataka i kreni od onih koji su ti najsigurniji.',
+      'Kod svakog izraza podvuci zagrade, apsolutne vrednosti i stepene pre množenja.',
+      'Kad deliš nejednačinu negativnim brojem, krupno zaokruži znak koji okrećeš!',
+      'Poslednjih 5 minuta proveri SAMO znakove (+ / −) i prepiši čitko konačne odgovore.'
+    ],
+    checkTip:'Tri brze provere pre predaje: 1) Da li je |…| nenegativno? 2) Da li si kod −(…) promenio SVE znake? 3) Da li si kod −ax < b okrenuo znak?',
+    pitfall:'Najviše bodova gubi se kad se u brzini spoje dva pravila: npr. (−5) + (−4) = +9 (pogrešno!) ili −3² = +9 (pogrešno!).',
+    wrongRight:[
+      {wrong:'−4² = +16',right:'−4² = −16,  a  (−4)² = +16',why:'Bez zagrade minus stoji ispred kvadrata!'},
+      {wrong:'−5x ≤ 20 ⇒ x ≤ −4',right:'−5x ≤ 20 ⇒ x ≥ −4',why:'Deljenje sa −5 okreće znak ≤ u ≥.'}
+    ],
+    quickChecks:[
+      {q:'Koliko je −2² + (−2)³ − |−5|?',a:'−17 (jer je −4 + (−8) − 5 = −17).'},
+      {q:'Koji je najmanji ceo broj rešenje nejednačine −3x < 15?',a:'−4 (delimo sa −3 ⇒ x > −5, pa je najmanji ceo broj −4).'}
+    ],
+    remember:'Uredan postupak red po red + 5 minuta za proveru svih znakova = sigurna petica na 1. pismenom!',
+    examples:[
+      {
+        title:'Tipičan pismeni izraz sa zagradama i stepenima',
+        statement:'Izračunaj: (−4)² − 3 · [12 − (−2)³] + (−45) : (−9).',
+        steps:[
+          'Stepeni: (−4)² = 16 i (−2)³ = −8.',
+          'Uglasta zagrada: 12 − (−8) = 12 + 8 = 20.',
+          'Množenje i deljenje: 3 · 20 = 60  i  (−45) : (−9) = +5.',
+          'Zbir: 16 − 60 + 5 = −44 + 5 = −39.'
+        ],
+        answer:'−39.'
+      },
+      {
+        title:'Jednačina sa zagradama i proverom',
+        statement:'Reši u skupu Z: 3 · (2 · x + 5) − 4 · (x − 2) = 13.',
+        steps:[
+          'Oslobodimo se zagrada: 6 · x + 15 − 4 · x + 8 = 13.',
+          'Sredimo levu stranu: 2 · x + 23 = 13.',
+          '2 · x = 13 − 23 = −10 ⇒ x = −5.',
+          'Provera: 3 · (−10 + 5) − 4 · (−5 − 2) = 3 · (−5) − 4 · (−7) = −15 + 28 = 13 ✓.'
+        ],
+        answer:'x = −5.'
+      },
+      {
+        title:'Nejednačina i zbir rešenja u intervalu',
+        statement:'Odredi sve cele brojeve x za koje važi −2 · x + 3 ≤ 9 i istovremeno x < 1, pa izračunaj njihov zbir.',
+        steps:[
+          'Rešimo prvu nejednačinu: −2 · x ≤ 6 ⇒ delimo sa −2 i okrećemo znak ⇒ x ≥ −3.',
+          'Zajedno sa x < 1 dobijamo −3 ≤ x < 1, tj. S = {−3, −2, −1, 0}.',
+          'Zbir svih rešenja: (−3) + (−2) + (−1) + 0 = −6.'
+        ],
+        answer:'S = {−3, −2, −1, 0};  zbir je −6.'
+      }
+    ],
+    tasks:[
+      {level:'basic',prompt:'Poređaj u rastući poredak: −|−8|, 0, −(−5), −11, |−3|, −4.',hint:'Prvo izračunaj −|−8| = −8, −(−5) = 5 i |−3| = 3.',steps:['Vrednosti su −8, 0, 5, −11, 3, −4.','Rastući niz: −11 < −|−8| < −4 < 0 < |−3| < −(−5).'],answer:'−11 < −|−8| < −4 < 0 < |−3| < −(−5).'},
+      {level:'basic',prompt:'Izračunaj rastojanje tačaka A(−9) i B(6), a zatim odredi koordinatu središta duži AB (ako postoji u Z).',hint:'d(A, B) = |6 − (−9)| = 15; za središte u Z rastojanje mora biti paran broj!',steps:['d(A, B) = |6 − (−9)| = 15.','Pošto je 15 neparan broj, središte leži na −1,5 — nije ceo broj (ne postoji u Z).'],answer:'d(A, B) = 15; središte nije u skupu Z.'},
+      {level:'medium',prompt:'Izračunaj: −3² + (−3)² − 4 · (6 − 11) + (−56) : 8.',hint:'Pazi: −3² = −9, a (−3)² = +9 — oni se odmah poništavaju!',steps:['−9 + 9 = 0.','4 · (6 − 11) = 4 · (−5) = −20;  (−56) : 8 = −7.','0 − (−20) + (−7) = 20 − 7 = 13.'],answer:'13.'},
+      {level:'medium',prompt:'Primenom distributivnosti izračunaj: (−34) · 73 + (−34) · 27 − (−34) · 100.',hint:'Izvuci (−34) ispred zagrade i pažljivo saberi brojeve u zagradi!',steps:['(−34) · (73 + 27 − 100) = (−34) · (100 − 100) = (−34) · 0 = 0.'],answer:'0.'},
+      {level:'advanced',prompt:'Reši u skupu Z jednačinu: 5 · (x − 3) − 2 · (3 · x + 1) = −9.',hint:'Oslobodi se zagrada i sredi 5x − 6x = −x.',steps:['5x − 15 − 6x − 2 = −9 ⇒ −x − 17 = −9.','−x = −9 + 17 = 8 ⇒ x = −8.','Provera: 5·(−11) − 2·(−23) = −55 + 46 = −9 ✓.'],answer:'x = −8.'},
+      {level:'advanced',prompt:'Odredi najveće celobrojno rešenje nejednačine: 11 − 3 · (x − 2) ≥ 29.',hint:'Oslobodi zagradu: 11 − 3x + 6 ≥ 29, pa pazi na okretanje znaka pri deljenju sa −3!',steps:['17 − 3x ≥ 29 ⇒ −3x ≥ 12.','Delimo sa −3 i okrećemo znak: x ≤ −4.','Najveće celobrojno rešenje je −4.'],answer:'x ≤ −4; najveće rešenje je −4.'}
+    ]
+  }
+});
+
+/* 2. Pravi školski pismeni testovi (Grupa A i Grupa B · 100 poena · A4 štampa) */
+registerExams({
+  'g6-inicijalni-test':{
+    title:'Inicijalni test — 6. razred (obnova 5. razreda)',
+    subtitle:'Provera ključnog predznanja iz 5. razreda: prirodni brojevi, deljivost (NZD/NZS), skupovi, razlomci, decimalni brojevi i uglovi.',
+    durationMin:45,
+    tools:'Sveska u kvadratiće, olovka i pribor za crtanje (bez digitrona)',
+    advice:'Ovaj test služi da vidiš koje oblasti iz 5. razreda već sigurno znaš, a šta vredi kratko obnoviti pre novog gradiva.',
+    tasks:[
+      {
+        level:'basic',points:12,topic:'Prirodni brojevi i redosled operacija',
+        prompt:'a) Izračunaj: 320 − 8 · (42 − 96 : 6) + 14.<br>b) Podeli sa ostatkom 149 : 13 i zapiši proveru u obliku a = b · q + r.',
+        hint:'U a) prvo deljenje u zagradi; u b) proveri da je 0 ≤ r < 13.',
+        steps:['a) 96 : 6 = 16;  42 − 16 = 26;  8 · 26 = 208.','a) 320 − 208 + 14 = 112 + 14 = 126.','b) 13 · 11 = 143;  149 − 143 = 6 ⇒ 149 = 13 · 11 + 6 (q = 11, r = 6).'],
+        rubric:'6 poena tačan izraz u a) + 6 poena tačan količnik, ostatak i provera u b).',
+        answer:'a) 126;  b) q = 11, r = 6 (149 = 13 · 11 + 6).'
+      },
+      {
+        level:'basic',points:14,topic:'Deljivost, NZD i NZS',
+        prompt:'Rastavi brojeve 72 i 108 na proste činioce, a zatim odredi NZD(72, 108) i NZS(72, 108).',
+        hint:'Za NZD uzmi zajedničke proste činioce sa manjim izložiocem, za NZS sve sa većim.',
+        steps:['72 = 2³ · 3²;  108 = 2² · 3³.','NZD(72, 108) = 2² · 3² = 4 · 9 = 36.','NZS(72, 108) = 2³ · 3³ = 8 · 27 = 216.'],
+        rubric:'4p rastavljanje + 5p tačan NZD + 5p tačan NZS.',
+        answer:'NZD = 36,  NZS = 216.'
+      },
+      {
+        level:'medium',points:16,topic:'Skupovi i Venov dijagram',
+        prompt:'Dati su skupovi A = {1, 2, 3, 5, 7, 9} i B = {2, 4, 5, 6, 9}. Odredi: a) A ∪ B;  b) A ∩ B;  c) A ∖ B;  d) B ∖ A.',
+        hint:'Unija sadrži sve elemente, presek samo zajedničke, a razlika A ∖ B elemente iz A koji nisu u B.',
+        steps:['a) A ∪ B = {1, 2, 3, 4, 5, 6, 7, 9}.','b) A ∩ B = {2, 5, 9}.','c) A ∖ B = {1, 3, 7}.','d) B ∖ A = {4, 6}.'],
+        rubric:'Po 4 poena za svaki tačno određen skup.',
+        answer:'A∪B={1,2,3,4,5,6,7,9}; A∩B={2,5,9}; A∖B={1,3,7}; B∖A={4,6}.'
+      },
+      {
+        level:'medium',points:18,topic:'Operacije sa razlomcima i decimalnim brojevima',
+        prompt:'Izračunaj i rezultat skrati do neskrativog razlomka: (5/6 − 1/4) · 2 2/5 + 0,6.',
+        hint:'Pretvori 2 2/5 = 12/5 i 0,6 = 3/5.',
+        steps:['5/6 − 1/4 = 10/12 − 3/12 = 7/12.','7/12 · 12/5 = 7/5 (12 i 12 se skrate!).','7/5 + 3/5 = 10/5 = 2.'],
+        rubric:'6p zagrada + 6p množenje i skraćivanje + 6p konačan rezultat.',
+        answer:'2.'
+      },
+      {
+        level:'advanced',points:20,topic:'Jednačina sa decimalnim brojevima',
+        prompt:'Reši jednačinu i proveri rešenje: 2,4 · (x − 1,5) + 3,6 = 12.',
+        hint:'Prvo odvoji ceo proizvod 2,4 · (x − 1,5) = 12 − 3,6.',
+        steps:['2,4 · (x − 1,5) = 12 − 3,6 = 8,4.','x − 1,5 = 8,4 : 2,4 = 84 : 24 = 3,5.','x = 3,5 + 1,5 = 5.','Provera: 2,4 · 3,5 + 3,6 = 8,4 + 3,6 = 12 ✓.'],
+        rubric:'6p prvi korak + 6p deljenje + 4p x + 4p provera.',
+        answer:'x = 5.'
+      },
+      {
+        level:'advanced',points:20,topic:'Uglovi i geometrija 5. razreda',
+        prompt:'Dva uporedna ugla α i β zadovoljavaju uslov da je α za 36° veći od β. Odredi mere oba ugla, a zatim izračunaj koliko iznosi ugao između njihovih simetrala.',
+        hint:'Uporedni uglovi imaju zbir 180° (α + β = 180°).',
+        steps:['α + β = 180° i α = β + 36° ⇒ 2β + 36° = 180° ⇒ 2β = 144° ⇒ β = 72°.','α = 72° + 36° = 108°.','Ugao između simetrala uporednih uglova je uvek α/2 + β/2 = (α + β)/2 = 90°!'],
+        rubric:'8p za β = 72° + 6p za α = 108° + 6p za ugao između simetrala 90°.',
+        answer:'α = 108°,  β = 72°;  ugao između simetrala je 90°.'
+      }
+    ],
+    tasksB:[
+      {
+        level:'basic',points:12,topic:'Prirodni brojevi i redosled operacija',
+        prompt:'a) Izračunaj: 280 − 7 · (38 − 84 : 7) + 18.<br>b) Podeli sa ostatkom 173 : 14 i zapiši proveru u obliku a = b · q + r.',
+        hint:'U a) prvo 84 : 7; u b) proveri da je 0 ≤ r < 14.',
+        steps:['a) 84 : 7 = 12;  38 − 12 = 26;  7 · 26 = 182.','a) 280 − 182 + 18 = 98 + 18 = 116.','b) 14 · 12 = 168;  173 − 168 = 5 ⇒ 173 = 14 · 12 + 5 (q = 12, r = 5).'],
+        rubric:'6 poena za a) + 6 poena za b).',
+        answer:'a) 116;  b) q = 12, r = 5 (173 = 14 · 12 + 5).'
+      },
+      {
+        level:'basic',points:14,topic:'Deljivost, NZD i NZS',
+        prompt:'Rastavi brojeve 60 i 90 na proste činioce, a zatim odredi NZD(60, 90) i NZS(60, 90).',
+        hint:'60 = 2² · 3 · 5, a 90 = 2 · 3² · 5.',
+        steps:['60 = 2² · 3 · 5;  90 = 2 · 3² · 5.','NZD(60, 90) = 2 · 3 · 5 = 30.','NZS(60, 90) = 2² · 3² · 5 = 180.'],
+        rubric:'4p rastavljanje + 5p NZD + 5p NZS.',
+        answer:'NZD = 30,  NZS = 180.'
+      },
+      {
+        level:'medium',points:16,topic:'Skupovi i skupovne operacije',
+        prompt:'Dati su skupovi A = {2, 3, 5, 6, 8} i B = {1, 3, 6, 7, 9}. Odredi: a) A ∪ B;  b) A ∩ B;  c) A ∖ B;  d) B ∖ A.',
+        hint:'Pazi da se u uniji elementi ne ponavljaju.',
+        steps:['a) A ∪ B = {1, 2, 3, 5, 6, 7, 8, 9}.','b) A ∩ B = {3, 6}.','c) A ∖ B = {2, 5, 8}.','d) B ∖ A = {1, 7, 9}.'],
+        rubric:'Po 4 poena za svaki skup.',
+        answer:'A∪B={1,2,3,5,6,7,8,9}; A∩B={3,6}; A∖B={2,5,8}; B∖A={1,7,9}.'
+      },
+      {
+        level:'medium',points:18,topic:'Operacije sa razlomcima i decimalnim brojevima',
+        prompt:'Izračunaj: (7/8 − 1/4) · 1 3/5 + 0,5.',
+        hint:'Pretvori 1 3/5 = 8/5 i 0,5 = 1/2.',
+        steps:['7/8 − 2/8 = 5/8.','5/8 · 8/5 = 1 (potpuno se skrate!).','1 + 0,5 = 1,5 (ili 3/2).'],
+        rubric:'6p zagrada + 6p proizvod + 6p konačan rezultat.',
+        answer:'1,5 (ili 3/2).'
+      },
+      {
+        level:'advanced',points:20,topic:'Jednačina sa decimalnim brojevima',
+        prompt:'Reši jednačinu i proveri rešenje: 1,5 · (x + 2,4) − 2,1 = 6,9.',
+        hint:'Prvo prebaci −2,1 na desnu stranu: 6,9 + 2,1 = 9.',
+        steps:['1,5 · (x + 2,4) = 9.','x + 2,4 = 9 : 1,5 = 90 : 15 = 6.','x = 6 − 2,4 = 3,6.','Provera: 1,5 · 6 − 2,1 = 9 − 2,1 = 6,9 ✓.'],
+        rubric:'6p prvi korak + 6p deljenje + 4p x + 4p provera.',
+        answer:'x = 3,6.'
+      },
+      {
+        level:'advanced',points:20,topic:'Uglovi i geometrija 5. razreda',
+        prompt:'Dva komplementna ugla α i β (zbir im je 90°) zadovoljavaju uslov da je α = 2 · β + 12°. Odredi mere oba ugla.',
+        hint:'Uvrsti α = 2β + 12° u α + β = 90°.',
+        steps:['(2β + 12°) + β = 90° ⇒ 3β = 78° ⇒ β = 26°.','α = 2 · 26° + 12° = 64°.','Provera: 64° + 26° = 90° ✓.'],
+        rubric:'10p postavka i β = 26° + 6p za α = 64° + 4p provera.',
+        answer:'α = 64°,  β = 26°.'
+      }
+    ]
+  },
+
+  'g6-test-celi':{
+    title:'Završni pismeni test — Celi brojevi (6. razred)',
+    subtitle:'Pravi školski pismeni zadatak (Grupa A i Grupa B · 100 poena · ocena 1–5): skup Z, apsolutna vrednost, sve operacije, zagrade, stepeni, jednačine i nejednačine.',
+    durationMin:45,
+    tools:'Sveska u kvadratiće i olovka (bez digitrona)',
+    advice:'Piši postupak red po red! Poslednjih 5 minuta proveri sve znake (+ / −), posebno kod stepena i deljenja nejednačine negativnim brojem.',
+    tasks:[
+      {
+        level:'basic',points:12,topic:'Upoređivanje, apsolutna vrednost i brojevna prava',
+        prompt:'a) Poređaj u rastući poredak: −|−7|, 0, −(−4), −12, |−2|, −5.<br>b) Izračunaj rastojanje tačaka A(−8) i B(11) na brojevnoj pravoj.',
+        hint:'U a) prvo izračunaj vrednosti sa apsolutnim zagradama i dvostrukim minusom; u b) d(A, B) = |a − b|.',
+        steps:['a) −|−7| = −7, −(−4) = 4, |−2| = 2.','a) Rastući poredak: −12 < −|−7| < −5 < 0 < |−2| < −(−4).','b) d(A, B) = |11 − (−8)| = |11 + 8| = 19.'],
+        rubric:'6p tačan poredak u a) + 6p tačno rastojanje u b).',
+        answer:'a) −12 < −|−7| < −5 < 0 < |−2| < −(−4);  b) 19.'
+      },
+      {
+        level:'basic',points:14,topic:'Sabiranje, oduzimanje i oslobađanje zagrada',
+        prompt:'Izračunaj oslobađanjem zagrada: (218 − 94) − (118 + 6) − [−15 + (7 − 19)].',
+        hint:'Pazi na minus ispred druge zagrade i unutrašnju zagradu (7 − 19) = −12.',
+        steps:['Prvi deo: 218 − 94 − 118 − 6 = (218 − 118) − (94 + 6) = 100 − 100 = 0.','Uglasta zagrada: −15 + (−12) = −27.','Konačno: 0 − (−27) = +27.'],
+        rubric:'6p prvi deo + 4p uglasta zagrada + 4p konačan rezultat.',
+        answer:'27.'
+      },
+      {
+        level:'medium',points:16,topic:'Množenje, deljenje i distributivnost',
+        prompt:'a) Izračunaj primenom distributivnosti: (−27) · 68 + (−27) · 32.<br>b) Izračunaj sleva nadesno: (−144) : (−12) : (−3) · (−5).',
+        hint:'U a) izvuci (−27) ispred zagrade; u b) radi strogo sleva nadesno!',
+        steps:['a) (−27) · (68 + 32) = (−27) · 100 = −2.700.','b) (−144) : (−12) = 12;  12 : (−3) = −4;  (−4) · (−5) = 20.'],
+        rubric:'8p za a) + 8p za b).',
+        answer:'a) −2.700;  b) 20.'
+      },
+      {
+        level:'medium',points:18,topic:'Složeni brojevni izraz sa stepenima i | |',
+        prompt:'Izračunaj vrednost izraza: (−4)² − 4² − 3 · [9 − |5 − 14| · 2] + (−36) : (−4).',
+        hint:'(−4)² = 16, ali −4² = −16! Prvo izračunaj |5 − 14| = 9.',
+        steps:['(−4)² − 4² = 16 − 16 = 0.','|5 − 14| = 9 ⇒ u uglastoj zagradi: 9 − 9 · 2 = 9 − 18 = −9.','−3 · (−9) = +27  i  (−36) : (−4) = +9.','Ukupno: 0 + 27 + 9 = 36.'],
+        rubric:'4p stepeni + 6p uglasta zagrada + 4p množenje/deljenje + 4p zbir.',
+        answer:'36.'
+      },
+      {
+        level:'advanced',points:20,topic:'Jednačina sa zagradama u Z',
+        prompt:'Reši jednačinu u skupu Z i uradi proveru: 4 · (2 · x − 3) − 3 · (3 · x − 5) = 10.',
+        hint:'Pažljivo oslobodi drugu zagradu: −3 · (−5) = +15!',
+        steps:['8x − 12 − 9x + 15 = 10.','Sredimo levu stranu: −x + 3 = 10.','−x = 7 ⇒ x = −7.','Provera: 4 · (−14 − 3) − 3 · (−21 − 5) = 4 · (−17) − 3 · (−26) = −68 + 78 = 10 ✓.'],
+        rubric:'6p oslobađanje zagrada + 6p sređivanje + 4p x = −7 + 4p provera.',
+        answer:'x = −7.'
+      },
+      {
+        level:'advanced',points:20,topic:'Nejednačina i jednačina sa |x| u Z',
+        prompt:'a) Reši nejednačinu u skupu Z i odredi najmanje rešenje: −4 · x + 7 < 27.<br>b) Odredi sve cele brojeve x za koje važi 2 · |x| − 5 = 9.',
+        hint:'U a) deliš sa −4 pa OBAVEZNO okreni znak < u >; u b) ne zaboravi oba rešenja za |x|!',
+        steps:['a) −4x < 27 − 7 ⇒ −4x < 20 ⇒ delimo sa −4 i okrećemo znak ⇒ x > −5.','a) S = {−4, −3, −2, …}; najmanje celobrojno rešenje je −4.','b) 2 · |x| = 14 ⇒ |x| = 7 ⇒ x ∈ {−7, 7}.'],
+        rubric:'10p za a) (okretanje znaka i najmanje rešenje) + 10p za b) (oba rešenja).',
+        answer:'a) x > −5, najmanje −4;  b) x ∈ {−7, 7}.'
+      }
+    ],
+    tasksB:[
+      {
+        level:'basic',points:12,topic:'Upoređivanje, apsolutna vrednost i brojevna prava',
+        prompt:'a) Poređaj u rastući poredak: −|−9|, 0, −(−6), −14, |−3|, −4.<br>b) Izračunaj rastojanje tačaka A(−11) i B(7) na brojevnoj pravoj.',
+        hint:'Prvo izračunaj −|−9| = −9, −(−6) = 6 i |−3| = 3.',
+        steps:['a) Vrednosti su −9, 0, 6, −14, 3, −4.','a) −14 < −|−9| < −4 < 0 < |−3| < −(−6).','b) d(A, B) = |7 − (−11)| = |7 + 11| = 18.'],
+        rubric:'6p poredak + 6p rastojanje.',
+        answer:'a) −14 < −|−9| < −4 < 0 < |−3| < −(−6);  b) 18.'
+      },
+      {
+        level:'basic',points:14,topic:'Sabiranje, oduzimanje i oslobađanje zagrada',
+        prompt:'Izračunaj oslobađanjem zagrada: (345 − 82) − (245 + 18) − [−12 + (5 − 17)].',
+        hint:'Grupiši 345 − 245 i −82 − 18.',
+        steps:['Prvi deo: 345 − 82 − 245 − 18 = 100 − 100 = 0.','Uglasta zagrada: −12 + (−12) = −24.','0 − (−24) = 24.'],
+        rubric:'6p prvi deo + 4p uglasta zagrada + 4p rezultat.',
+        answer:'24.'
+      },
+      {
+        level:'medium',points:16,topic:'Množenje, deljenje i distributivnost',
+        prompt:'a) Izračunaj primenom distributivnosti: (−19) · 54 + (−19) · 46.<br>b) Izračunaj sleva nadesno: (−120) : (−10) : (−4) · (−6).',
+        hint:'U a) izvuci (−19); u b) sleva nadesno.',
+        steps:['a) (−19) · (54 + 46) = (−19) · 100 = −1.900.','b) (−120) : (−10) = 12;  12 : (−4) = −3;  (−3) · (−6) = 18.'],
+        rubric:'8p za a) + 8p za b).',
+        answer:'a) −1.900;  b) 18.'
+      },
+      {
+        level:'medium',points:18,topic:'Složeni brojevni izraz sa stepenima i | |',
+        prompt:'Izračunaj vrednost izraza: (−5)² − 5² − 2 · [7 − |3 − 11| · 2] + (−42) : (−7).',
+        hint:'(−5)² − 5² = 25 − 25 = 0; izračunaj |3 − 11| = 8.',
+        steps:['25 − 25 = 0.','Uglasta zagrada: 7 − 8 · 2 = 7 − 16 = −9.','−2 · (−9) = +18  i  (−42) : (−7) = +6.','Ukupno: 0 + 18 + 6 = 24.'],
+        rubric:'4p stepeni + 6p uglasta zagrada + 4p množenje/deljenje + 4p zbir.',
+        answer:'24.'
+      },
+      {
+        level:'advanced',points:20,topic:'Jednačina sa zagradama u Z',
+        prompt:'Reši jednačinu u skupu Z i uradi proveru: 5 · (2 · x − 1) − 3 · (3 · x − 4) = 1.',
+        hint:'Oslobodi se zagrada: −3 · (−4) = +12.',
+        steps:['10x − 5 − 9x + 12 = 1.','x + 7 = 1 ⇒ x = 1 − 7 = −6.','Provera: 5 · (−13) − 3 · (−22) = −65 + 66 = 1 ✓.'],
+        rubric:'6p oslobađanje + 6p sređivanje + 4p x = −6 + 4p provera.',
+        answer:'x = −6.'
+      },
+      {
+        level:'advanced',points:20,topic:'Nejednačina i jednačina sa |x| u Z',
+        prompt:'a) Reši nejednačinu u skupu Z i odredi najveće rešenje: −3 · x − 5 ≥ 13.<br>b) Odredi sve cele brojeve x za koje važi 3 · |x| − 4 = 11.',
+        hint:'U a) deliš sa −3 pa okreni ≥ u ≤; u b) |x| = 5 ima dva rešenja.',
+        steps:['a) −3x ≥ 18 ⇒ delimo sa −3 i okrećemo znak ⇒ x ≤ −6.','a) S = {…, −8, −7, −6}; najveće celobrojno rešenje je −6.','b) 3 · |x| = 15 ⇒ |x| = 5 ⇒ x ∈ {−5, 5}.'],
+        rubric:'10p za a) + 10p za b).',
+        answer:'a) x ≤ −6, najveće −6;  b) x ∈ {−5, 5}.'
+      }
+    ]
+  }
+});
+
+/* Registracija oblasti Testovi za 6. razred (Faza 1 testovi aktivni!) */
+const testItems=[
+  ['g6-inicijalni-test',null,L('Inicijalni test — 6. razred (obnova 5. razreda)','Иницијални тест — 6. разред (обнова 5. разреда)'),'test'],
+  ['g6-priprema-pismeni-1',null,L('Priprema za 1. pismeni zadatak (Celi brojevi)','Припрема за 1. писмени задатак (Цели бројеви)'),'practice'],
+  ['g6-test-celi',null,L('Završni test — Celi brojevi (Grupa A i B)','Завршни тест — Цели бројеви (Група А и Б)'),'test']
+];
+const testLessons={};
+testItems.forEach(([id,,title,kind])=>{
+  testLessons[id]={
+    tagline:kind==='test'
+      ? L('Pravi školski pismeni test u dve grupe (Grupa A i Grupa B · 100 poena · ocena 1–5 · A4 štampa).','Прави школски писмени тест у две групе (Група А и Група Б · 100 поена · оцена 1–5 · А4 штампа).')
+      : L('Opširna priprema za 1. pismeni zadatak: 9 slajdova strategije, 3 rešena primera i 6 zadataka za svesku.','Опширна припрема за 1. писмени задатак: 9 слајдова стратегије, 3 решена примера и 6 задатака за свеску.')
+  };
+});
+G6.registerAreaModule('testovi',{items:testItems,lessons:testLessons});
+})();

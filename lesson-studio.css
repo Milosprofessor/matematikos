@@ -3217,3 +3217,199 @@ html[data-theme="dark"] .nb-print-opt input {
     display: none !important;
   }
 }
+
+/* Kompaktan zaglavni baner modularnih lekcija (6–8. razred — prezentacija odmah u prvom planu) */
+.modular-lesson-head {
+  padding: 26px 0 8px !important;
+  background: transparent !important;
+  color: var(--ink) !important;
+}
+.modular-lesson-head .eyebrow {
+  color: var(--purple) !important;
+}
+.modular-lesson-head h1 {
+  margin: 6px 0 8px;
+  font-size: clamp(30px, 4.2vw, 46px);
+  line-height: 1.08;
+  letter-spacing: -1.6px;
+  color: var(--ink) !important;
+}
+.modular-lesson-head .lead {
+  margin: 0;
+  max-width: 780px;
+  font-size: 16px;
+  color: var(--muted) !important;
+}
+
+/* Opširni 9-slajdni prikazi (Motivacija, Slučajevi, Pogrešno vs Tačno, Brza samoprovera) */
+.ppt-reallife-box {
+  margin: 12px 0 14px;
+  padding: 12px 15px;
+  border-left: 4px solid #0ea5e9;
+  border-radius: 0 13px 13px 0;
+  background: #f0f9ff;
+  color: #16324f;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.ppt-reallife-box strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #0369a1;
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.ppt-reallife-box p { margin: 0; }
+
+.ppt-cases-list {
+  display: grid;
+  gap: 10px;
+}
+.ppt-case-card {
+  padding: 12px 14px;
+  border: 1px solid #dfd7f5;
+  border-radius: 13px;
+  background: #fff;
+}
+.ppt-case-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 5px;
+}
+.ppt-case-head span {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  border-radius: 8px;
+  background: #eee8ff;
+  color: #5528c9;
+  font-size: 11px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.ppt-case-head strong {
+  font-size: 14.5px;
+  color: #1d163b;
+}
+.ppt-case-rule {
+  margin: 0 0 6px;
+  font-size: 13.5px;
+  color: #4f486a;
+  line-height: 1.45;
+}
+.ppt-case-ex {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #f4f0ff;
+  color: #3f1fa0;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.ppt-wr-list {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.ppt-wr-card {
+  padding: 12px 14px;
+  border: 1px solid #f0cfd8;
+  border-radius: 13px;
+  background: #fff8fa;
+}
+.ppt-wr-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.ppt-wr-bad {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #ffe4ea;
+  color: #9b1c3a;
+  font-weight: 800;
+  font-size: 13.5px;
+}
+.ppt-wr-good {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #e3f9dc;
+  color: #166534;
+  font-weight: 800;
+  font-size: 13.5px;
+}
+.ppt-wr-card p {
+  margin: 0;
+  font-size: 13.5px;
+  color: #4b3e52;
+  line-height: 1.45;
+}
+
+.ppt-qc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+  background: #f5f1ff;
+}
+.ppt-qc-head strong {
+  display: block;
+  font-size: 15px;
+  color: #2b1866;
+}
+.ppt-qc-head small {
+  color: #5b5375;
+  font-size: 12.5px;
+}
+.ppt-qc-list {
+  display: grid;
+  gap: 10px;
+}
+.ppt-qc-item {
+  padding: 11px 13px;
+  border: 1px solid #dbd2f5;
+  border-radius: 12px;
+  background: #fff;
+}
+.ppt-qc-item p {
+  margin: 0 0 8px;
+  font-size: 13.5px;
+  color: #1f193c;
+  line-height: 1.45;
+}
+.ppt-qc-btn {
+  padding: 6px 12px;
+  border: 1px solid #c5b6f0;
+  border-radius: 9px;
+  background: #f3eeff;
+  color: #4b23b3;
+  font: 800 12px Manrope, sans-serif;
+  cursor: pointer;
+}
+.ppt-qc-btn:hover {
+  background: #e7ddff;
+}
+.ppt-qc-ans {
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: #e7f9e1;
+  color: #165e2d;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.ppt-dots {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+@media (max-width: 760px) {
+  .ppt-dot span {
+    display: none;
+  }
+}

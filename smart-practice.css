@@ -64,3 +64,47 @@ html[data-theme="dark"] .pismeni-go{color:#c7ff55}
   .pismeni-prep-section{padding:18px}
   .pismeni-prep-grid{grid-template-columns:1fr}
 }
+
+/* Dugme za predznak minus (bez spojlera — na svim numeričkim zadacima 6+ razreda) */
+.practice-answer-form > div:has(.practice-minus-btn) {
+  grid-template-columns: 52px minmax(0, 1fr) auto auto;
+}
+.practice-answer-form button.practice-minus-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 52px;
+  min-width: 52px;
+  height: 54px;
+  min-height: 54px;
+  padding: 0;
+  border: 2px solid #cec3eb;
+  border-radius: 13px;
+  background: #f2edff;
+  color: var(--purple);
+  font: 900 24px/1 Manrope, sans-serif;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.practice-answer-form button.practice-minus-btn:hover:not(:disabled) {
+  background: #e5dcff;
+  border-color: var(--purple);
+}
+html[data-theme="dark"] .practice-answer-form button.practice-minus-btn {
+  background: #262e52;
+  border-color: rgba(177, 151, 255, 0.45);
+  color: #e9e3ff;
+}
+html[data-theme="dark"] .practice-answer-form button.practice-minus-btn:hover:not(:disabled) {
+  background: #333e6e;
+  border-color: #c4b0ff;
+}
+@media(max-width:760px){
+  .practice-answer-form > div:has(.practice-minus-btn) {
+    grid-template-columns: 50px minmax(0, 1fr) auto;
+  }
+  .practice-answer-form button.practice-minus-btn {
+    grid-column: auto;
+    width: 50px;
+    min-width: 50px;
+  }
+}

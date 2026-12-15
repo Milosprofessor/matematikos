@@ -802,12 +802,170 @@ console.log('OK:' + tests.length);
         ok(f"Multi-Grade registar, G6 katalog i 6. razred parser ({res.stdout.strip()}) 100% prosli")
 
 
+def check_grade6_phase1() -> None:
+    node_code = r"""
+const fs = require('fs');
+const vm = require('vm');
+const path = require('path');
+const root = process.argv[1];
+const storage = new Map();
+const sandbox = {
+  window: {},
+  document: {
+    body: { dataset: { page: 'lesson' } },
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    createElement: () => ({}),
+    getElementById: () => null,
+    documentElement: { setAttribute() {}, lang: 'sr-Cyrl' }
+  },
+  location: { search: '?razred=6', href: 'http://localhost/lekcija.html?razred=6', pathname: '/lekcija.html', hash: '' },
+  localStorage: {
+    getItem: k => (storage.has(k) ? storage.get(k) : null),
+    setItem: (k, v) => storage.set(k, String(v)),
+    removeItem: k => storage.delete(k)
+  },
+  URLSearchParams,
+  console
+};
+sandbox.window = sandbox;
+sandbox.getSiteScript = () => 'cyrl';
+vm.createContext(sandbox);
+for (const rel of [
+  'grades-registry.js',
+  'grades/6/catalog.js',
+  'workbook-helpers.js',
+  'lesson-visuals.js',
+  'lesson-studio.js',
+  'smart-practice-core.js',
+  'grades/6/area-celi-brojevi.js',
+  'grades/6/practice-celi-brojevi.js',
+  'grades/6/labs.js',
+  'grades/6/exams.js'
+]) {
+  vm.runInContext(fs.readFileSync(path.join(root, rel), 'utf8'), sandbox, { filename: rel });
+}
+
+const errs = [];
+const wbs = sandbox.MatematikONWorkbooks || {};
+const exams = sandbox.MatematikONWrittenExams || {};
+const pa = sandbox.MatematikONPracticeAreas?.['celi-brojevi'];
+const studio = sandbox.MatematikONLessonStudio;
+const sp = sandbox.MatematikONSmartPractice;
+const labs = sandbox.MatematikONGradeLabs;
+
+const expectedLessons = [
+  'g6-skup-celih','g6-suprotni-apsolutna','g6-uporedjivanje-celih','g6-sabiranje-celih',
+  'g6-oduzimanje-celih','g6-zagrade-celi','g6-mnozenje-celih','g6-deljenje-celih',
+  'g6-izrazi-celi','g6-jednacine-celi','g6-priprema-pismeni-1'
+];
+let totalSlides = 0, totalExamples = 0, totalNbTasks = 0;
+const svgs = [];
+for (const id of expectedLessons) {
+  const wb = wbs[id];
+  if (!wb) { errs.push('Nedostaje workbook: ' + id); continue; }
+  if (!wb.richMode) errs.push(id + ': nema richMode');
+  const slides = studio.buildSlidesData(wb, id, 'Celi brojevi');
+  if (slides.length !== 9) errs.push(`${id}: ocekivano 9 slajdova, dobijeno ${slides.length}`);
+  totalSlides += slides.length;
+  if ((wb.examples || []).length < 3) errs.push(`${id}: manje od 3 resena primera`);
+  if ((wb.tasks || []).length !== 6) errs.push(`${id}: ocekivano 6 zadataka za svesku`);
+  totalExamples += wb.examples.length;
+  totalNbTasks += wb.tasks.length;
+  for (const t of wb.tasks) {
+    if (!t.steps || t.steps.length < 1) errs.push(`${id}: zadatak bez postupka`);
+  }
+  if (wb.svg) {
+    for (const sc of ['cyrl', 'latn']) {
+      svgs.push({ id: id + ':' + sc, xml: typeof wb.svg === 'function' ? wb.svg(sc) : wb.svg });
+    }
+  }
+}
+
+// Written exams check (Group A + Group B, each 6 tasks, 100 points)
+for (const eid of ['g6-inicijalni-test', 'g6-test-celi']) {
+  const ex = exams[eid];
+  if (!ex) { errs.push('Nedostaje pismeni test: ' + eid); continue; }
+  for (const grp of ['A', 'B']) {
+    const list = ex.groups?.[grp] || [];
+    if (list.length !== 6) errs.push(`${eid} grupa ${grp}: ocekivano 6 zadataka, dobijeno ${list.length}`);
+    const pts = list.reduce((s, t) => s + (Number(t.points) || 0), 0);
+    if (pts !== 100) errs.push(`${eid} grupa ${grp}: zbir poena ${pts} != 100`);
+  }
+}
+
+// Practice area check: 10 topics x 3 levels = 30 templates x 5 = 150 variants
+let variantCount = 0;
+if (!pa) {
+  errs.push('Nedostaje Pametno vezbanje za celi-brojevi');
+} else {
+  const topicKeys = Object.keys(pa.topics);
+  if (topicKeys.length !== 10) errs.push('Celi brojevi practice: ocekivano 10 tema, dobijeno ' + topicKeys.length);
+  for (const tk of topicKeys) {
+    for (const lvl of ['basic', 'medium', 'advanced']) {
+      if (!pa.templates.some(t => t.topic === tk && t.level === lvl)) {
+        errs.push(`Celi brojevi practice: temi ${tk} fali nivo ${lvl}`);
+      }
+    }
+  }
+  for (const tpl of pa.templates) {
+    for (let i = 0; i < tpl.variants.length; i++) {
+      const q = pa.build(tpl, i);
+      if (!pa.validate(q)) errs.push(`Nevalidan zadatak: ${tpl.id}:${i}`);
+      if (!sp.answerIsCorrect(q, String(q.answer))) errs.push(`Parser odbija sopstveni odgovor za ${tpl.id}:${i} (${q.answer})`);
+      variantCount++;
+    }
+  }
+}
+
+if (!labs || !labs.hasLab('g6-sabiranje-celih')) errs.push('Nedostaje laboratorija Brojevna prava za g6-sabiranje-celih');
+
+// Test 9-slide PPTX export
+const pptBytes = studio.buildPptxBytes(wbs['g6-sabiranje-celih'], 'Sabiranje celih brojeva', 'Celi brojevi', { area: 'celi-brojevi' });
+const pptB64 = Buffer.from(pptBytes).toString('base64');
+
+if (errs.length) { console.error(errs.join('\n')); process.exit(1); }
+console.log(JSON.stringify({ lessons: expectedLessons.length, totalSlides, totalExamples, totalNbTasks, variantCount, svgs, pptB64 }));
+"""
+    res = subprocess.run(["node", "-e", node_code, str(ROOT)], capture_output=True, text=True)
+    if res.returncode != 0:
+        fail(f"Grade 6 Faza 1 QA pao: {res.stderr.strip() or res.stdout.strip()}")
+        return
+    import json
+    data = json.loads(res.stdout)
+    # Validate all Grade 6 SVGs as strict XML
+    for item in data["svgs"]:
+        try:
+            ET.fromstring(item["xml"])
+        except Exception as exc:
+            fail(f"Neispravan SVG XML u {item['id']}: {exc}")
+    # Validate 9-slide PPTX ZIP & XML
+    raw = base64.b64decode(data["pptB64"])
+    with zipfile.ZipFile(io.BytesIO(raw), "r") as zf:
+        if zf.testzip() is not None:
+            fail("Neispravan CRC u 9-slajdnom PPTX za 6. razred")
+        names = set(zf.namelist())
+        for i in range(1, 10):
+            s_name = f"ppt/slides/slide{i}.xml"
+            if s_name not in names:
+                fail(f"6. razred PPTX: nedostaje {s_name}")
+            else:
+                ET.fromstring(zf.read(s_name))
+    ok(
+        f"6. RAZRED FAZA 1 OK: {data['lessons']} jedinica sa {data['totalSlides']} bogatih slajdova (9/lekciji), "
+        f"{data['totalExamples']} rešenih primera, {data['totalNbTasks']} zadataka za svesku, "
+        f"2 pismena testa (A+B · 100p), {data['variantCount']} varijanti Pametnog vežbanja, "
+        f"{len(data['svgs'])} SVG dijagrama i 9-slajdni PPTX 100% validni"
+    )
+
+
 def main() -> None:
     print("=== MatematikON — QA Verifikacija (5–8. razred) ===")
     check_js_syntax()
     check_dist_sync()
     check_html_and_css_standards()
     check_multigrade_and_g6_parser()
+    check_grade6_phase1()
     check_math_and_studio_runtime()
     check_build_pages()
     if errors:

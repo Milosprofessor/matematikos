@@ -224,8 +224,104 @@ function buildSlidesData(data,lessonTitle,areaTitle){
   const steps=(data.strategy||[]).map(tr);
   const ex1=data.examples[0];
   const ex2=data.examples[1]||data.examples[0];
+  if(data.richMode){
+    const ex3=data.examples[2]||ex2;
+    const g=G?G.getActiveGrade():6;
+    return [
+      {
+        kind:'hero',
+        kicker:tx(`MATEMATIKON · ${g}. RAZRED · PREZENTACIJA`,`MATEMATIKON · ${g}. РАЗРЕД · ПРЕЗЕНТАЦИЈА`),
+        title:lessonTitle,
+        subtitle:areaTitle,
+        lead:tr(data.summary),
+        realLife:data.realLife?tr(data.realLife):'',
+        bullets:goals,
+        bulletsHeading:tx('Ciljevi lekcije — šta ćeš savladati:','Циљеви лекције — шта ћеш савладати:'),
+        badge:tx('CILJEVI','ЦИЉЕВИ')
+      },
+      {
+        kind:'theory',
+        kicker:tx('DEFINICIJA, NOTACIJA I FORMULA','ДЕФИНИЦИЈА, НОТАЦИЈА И ФОРМУЛА'),
+        title:tx('Pojam, zapis i glavna formula','Појам, запис и главна формула'),
+        formula:tr(data.formula),
+        lead:tr(data.keyIdea),
+        bullets:(data.keyFacts||[]).map(tr),
+        bulletsHeading:tx('Ključne osobine koje uvek važe:','Кључне особине које увек важе:'),
+        badge:tx('TEORIJA','ТЕОРИЈА')
+      },
+      {
+        kind:'visual',
+        kicker:tx('VIZUELNI MODEL I SLUČAJEVI','ВИЗУЕЛНИ МОДЕЛ И СЛУЧАЈЕВИ'),
+        title:data.visualTitle?tr(data.visualTitle):tx('Svi slučajevi na jednom mestu','Сви случајеви на једном месту'),
+        lead:data.visualLead?tr(data.visualLead):'',
+        cases:(data.cases||[]).map(c=>({label:tr(c.label),rule:tr(c.rule),example:tr(c.example)})),
+        badge:tx('MODEL','МОДЕЛ')
+      },
+      {
+        kind:'method',
+        kicker:tx('METOD RADA U SVESCI','МЕТОД РАДА У СВЕСЦИ'),
+        title:tx('Algoritam rešavanja korak po korak','Алгоритам решавања корак по корак'),
+        bullets:steps,
+        note:data.checkTip?tr(data.checkTip):tr(data.pitfall),
+        noteHeading:data.checkTip?tx('Kako brzo proveriti rezultat','Како брзо проверити резултат'):tx('Česta greška na koju treba paziti','Честа грешка на коју треба пазити'),
+        badge:tx('POSTUPAK','ПОСТУПАК')
+      },
+      {
+        kind:'example',
+        isAdv:false,
+        kicker:tx('VOĐENI PRIMER 1 · OSNOVNI NIVO','ВОЂЕНИ ПРИМЕР 1 · ОСНОВНИ НИВО'),
+        title:tr(ex1.title),
+        lead:tr(ex1.statement),
+        bullets:(ex1.steps||[]).map(tr),
+        answer:tr(ex1.answer),
+        badge:tx('PRIMER 1','ПРИМЕР 1')
+      },
+      {
+        kind:'example',
+        isAdv:false,
+        kicker:tx('VOĐENI PRIMER 2 · SREDNJI NIVO','ВОЂЕНИ ПРИМЕР 2 · СРЕДЊИ НИВО'),
+        title:tr(ex2.title),
+        lead:tr(ex2.statement),
+        bullets:(ex2.steps||[]).map(tr),
+        answer:tr(ex2.answer),
+        badge:tx('PRIMER 2','ПРИМЕР 2')
+      },
+      {
+        kind:'example',
+        isAdv:true,
+        kicker:tx('VOĐENI PRIMER 3 · NAPREDNI / PRIMENA','ВОЂЕНИ ПРИМЕР 3 · НАПРЕДНИ / ПРИМЕНА'),
+        title:tr(ex3.title),
+        lead:tr(ex3.statement),
+        bullets:(ex3.steps||[]).map(tr),
+        answer:tr(ex3.answer),
+        badge:tx('PRIMER 3','ПРИМЕР 3')
+      },
+      {
+        kind:'pitfall',
+        kicker:tx('PAZI NA ZAMKU + BRZA PROVERA','ПАЗИ НА ЗАМКУ + БРЗА ПРОВЕРА'),
+        title:tx('Najčešće greške i mini-provera','Најчешће грешке и мини-провера'),
+        note:tr(data.pitfall),
+        wrongRight:(data.wrongRight||[]).map(w=>({wrong:tr(w.wrong),right:tr(w.right),why:tr(w.why)})),
+        quickChecks:(data.quickChecks||[]).map(q=>({q:tr(q.q),a:tr(q.a)})),
+        badge:tx('ZAMKE','ЗАМКЕ')
+      },
+      {
+        kind:'summary',
+        kicker:tx('SAŽETAK ZA SVESKU I VEŽBANJE','САЖЕТАК ЗА СВЕСКУ И ВЕЖБАЊЕ'),
+        title:tx('Zlatno pravilo pred samostalan rad','Златно правило пред самосталан рад'),
+        formula:tr(data.formula),
+        bullets:[
+          tr(data.remember),
+          tx('Otvori svesku i uradi najmanje po jedan zadatak iz svakog nivoa ispod prezentacije.','Отвори свеску и уради најмање по један задатак из сваког нивоа испод презентације.'),
+          tx('Zatim pokreni Pametno vežbanje baš za ovu lekciju i proveri brzinu i tačnost.','Затим покрени Паметно вежбање баш за ову лекцију и провери брзину и тачност.')
+        ],
+        badge:tx('SAŽETAK','САЖЕТАК')
+      }
+    ];
+  }
   return [
     {
+      kind:'hero',
       kicker:tx('MATEMATIKON 5 · PREZENTACIJA LEKCIJE','MATEMATIKON 5 · ПРЕЗЕНТАЦИЈА ЛЕКЦИЈЕ'),
       title:lessonTitle,
       subtitle:areaTitle,
@@ -235,6 +331,7 @@ function buildSlidesData(data,lessonTitle,areaTitle){
       badge:tx('UVOD','УВОД')
     },
     {
+      kind:'theory',
       kicker:tx('KLJUČNA IDEJA I PRAVILO','КЉУЧНА ИДЕЈА И ПРАВИЛО'),
       title:tx('Definicija i glavna formula','Дефиниција и главна формула'),
       formula:tr(data.formula),
@@ -244,6 +341,7 @@ function buildSlidesData(data,lessonTitle,areaTitle){
       badge:tx('TEORIJA','ТЕОРИЈА')
     },
     {
+      kind:'method',
       kicker:tx('METOD RADA U SVESCI','МЕТОД РАДА У СВЕСЦИ'),
       title:tx('Kako rešavamo zadatke korak po korak','Како решавамо задатке корак по корак'),
       bullets:steps,
@@ -252,6 +350,8 @@ function buildSlidesData(data,lessonTitle,areaTitle){
       badge:tx('POSTUPAK','ПОСТУПАК')
     },
     {
+      kind:'example',
+      isAdv:false,
       kicker:tx('VOĐENI PRIMER 1 (OSNOVNI / SREDNJI)','ВОЂЕНИ ПРИМЕР 1 (ОСНОВНИ / СРЕДЊИ)'),
       title:tr(ex1.title),
       lead:tr(ex1.statement),
@@ -260,6 +360,8 @@ function buildSlidesData(data,lessonTitle,areaTitle){
       badge:tx('PRIMER 1','ПРИМЕР 1')
     },
     {
+      kind:'example',
+      isAdv:true,
       kicker:tx('VOĐENI PRIMER 2 (SLOŽENIJI ZADATAK)','ВОЂЕНИ ПРИМЕР 2 (СЛОЖЕНИЈИ ЗАДАТАК)'),
       title:tr(ex2.title),
       lead:tr(ex2.statement),
@@ -268,6 +370,7 @@ function buildSlidesData(data,lessonTitle,areaTitle){
       badge:tx('PRIMER 2','ПРИМЕР 2')
     },
     {
+      kind:'summary',
       kicker:tx('SAŽETAK ZA SVESKU I VEŽBANJE','САЖЕТАК ЗА СВЕСКУ И ВЕЖБАЊЕ'),
       title:tx('Podsetnik pred samostalan rad','Подсетник пред самосталан рад'),
       formula:tr(data.formula),
@@ -287,6 +390,12 @@ const AREA_PPT_COLORS={
   skupovi:{main:'7C3AED',accent:'EC4899',soft:'F5F0FF'},
   razlomci:{main:'5B32D6',accent:'F59E0B',soft:'F4F0FF'},
   geometrija:{main:'2563EB',accent:'14B8A6',soft:'EFF6FF'},
+  'celi-brojevi':{main:'2563EB',accent:'0EA5E9',soft:'EFF6FF'},
+  trougao:{main:'0D9488',accent:'10B981',soft:'ECFEFF'},
+  'racionalni-brojevi':{main:'5B32D6',accent:'F59E0B',soft:'F4F0FF'},
+  cetvorougao:{main:'0284C7',accent:'6366F1',soft:'F0F9FF'},
+  povrsina:{main:'B45309',accent:'F59E0B',soft:'FFFBEB'},
+  proporcionalnost:{main:'4F46E5',accent:'84CC16',soft:'EEF2FF'},
   testovi:{main:'6D28D9',accent:'EAB308',soft:'F5F0FF'}
 };
 
@@ -328,9 +437,10 @@ function slideXml(slide,idx,total,meta={}){
   ],{fill:'D7FF64',anchor:'ctr',padX:80000,padY:40000}));
 
   const imgRid=meta.imgRid||null;
+  const kind=slide.kind||(['hero','theory','method','example','example','summary'][idx]||'summary');
 
-  /* SLAJD 1: UVOD — levo uvod + 3 kartice ciljeva, desno ilustracija + motivacija */
-  if(idx===0){
+  /* SLAJD HERO: UVOD — levo uvod + 3 kartice ciljeva, desno ilustracija + motivacija */
+  if(kind==='hero'){
     if(slide.subtitle)add(pptBox(sid,'AreaChip',480000,1560000,3400000,400000,[pptPara('✨ '+slide.subtitle,{sz:1300,bold:true,color:pal.main,spcAft:0})],{fill:pal.soft,stroke:pal.main,strokeW:12700,anchor:'ctr',padY:40000}));
     if(slide.lead)add(pptBox(sid,'Lead',480000,2060000,6650000,980000,[pptPara(slide.lead,{sz:1650,color:'252042',spcAft:0})],{padX:40000,padY:40000}));
     add(pptBox(sid,'GoalsHead',480000,3100000,6650000,380000,[pptPara('🎯 '+(slide.bulletsHeading||''),{sz:1450,bold:true,color:pal.main,spcAft:0})],{padX:40000,padY:20000}));
@@ -350,8 +460,8 @@ function slideXml(slide,idx,total,meta={}){
       pptPara(tx('Kreni korak po korak — sve postaje jasno uz primere i rad u svesci!','Крени корак по корак — све постаје јасно уз примере и рад у свесци!'),{sz:1350,color:'554F72',spcAft:0})
     ],{fill:'FFFFFF',stroke:'DFD8F5',strokeW:12700,anchor:'ctr'}));
   }
-  /* SLAJD 2: TEORIJA — Hero formula gore, dole levo ideja + osobine, dole desno PNG dijagram */
-  else if(idx===1){
+  /* SLAJD TEORIJA */
+  else if(kind==='theory'){
     if(slide.formula){
       add(pptBox(sid,'FormulaHero',480000,1540000,11230000,1040000,[
         pptPara(slide.formula,{sz:1850,bold:true,color:'271563',align:'ctr',spcAft:0})
@@ -375,8 +485,29 @@ function slideXml(slide,idx,total,meta={}){
       pptPara('📐 '+tx('Vizuelni podsetnik za pamćenje','Визуелни подсетник за памћење'),{sz:1300,bold:true,color:'211942',align:'ctr',spcAft:0})
     ],{fill:'FFFFFF',stroke:'DFD8F5',strokeW:12700,anchor:'ctr',padY:40000}));
   }
-  /* SLAJD 3: POSTUPAK — levo 3 koraka u karticama, desno štit + česta greška */
-  else if(idx===2){
+  /* SLAJD VISUAL: VIZUELNI MODEL I SLUČAJEVI */
+  else if(kind==='visual'){
+    if(slide.lead){
+      add(pptBox(sid,'VisLead',480000,1520000,11230000,720000,[pptPara(slide.lead,{sz:1500,color:'252042',spcAft:0})],{fill:'FFFFFF',stroke:'DCD5F2',strokeW:12700,anchor:'ctr'}));
+    }
+    const cases=(slide.cases||[]).slice(0,4);
+    cases.forEach((c,i)=>{
+      const y=2400000+i*1020000;
+      add(pptBox(sid,`Case${i}`,480000,y,6650000,900000,[
+        pptPara(`${c.label}: ${c.rule}`,{sz:1380,bold:true,color:'1F1B3A',spcAft:35000}),
+        pptPara(c.example,{sz:1350,color:pal.main,spcAft:0})
+      ],{fill:'FFFFFF',stroke:'DCD5F2',strokeW:12700,anchor:'ctr'}));
+    });
+    add(pptBox(sid,'VisualCardV',7420000,2400000,4290000,4080000,[],{fill:'F2EEFF',stroke:'D5CBF5',strokeW:15875}));
+    if(imgRid){
+      add(pptPic(sid,'ModelVisual',imgRid,7640000,2620000,3850000,2530000));
+    }
+    add(pptBox(sid,'VisualCapV',7640000,5320000,3850000,960000,[
+      pptPara('📐 '+tx('Vizuelni model pomaže da odmah vidiš pravilo!','Визуелни модел помаже да одмах видиш правило!'),{sz:1300,bold:true,color:'211942',align:'ctr',spcAft:0})
+    ],{fill:'FFFFFF',stroke:'DFD8F5',strokeW:12700,anchor:'ctr'}));
+  }
+  /* SLAJD POSTUPAK */
+  else if(kind==='method'){
     const stepColors=[pal.main,pal.accent,'10B981'];
     (slide.bullets||[]).slice(0,4).forEach((b,i)=>{
       const h=1420000,y=1620000+i*1600000;
@@ -397,9 +528,9 @@ function slideXml(slide,idx,total,meta={}){
       ],{fill:'FFFFFF',stroke:'F0D379',strokeW:12700,anchor:'ctr'}));
     }
   }
-  /* SLAJD 4 i 5: VOĐENI PRIMERI — gore baner postavke, dole levo koraci + odgovor, dole desno Tabla primera */
-  else if(idx===3||idx===4){
-    const isAdv=idx===4;
+  /* SLAJD VOĐENI PRIMERI */
+  else if(kind==='example'){
+    const isAdv=Boolean(slide.isAdv);
     add(pptBox(sid,'ExBanner',480000,1520000,11230000,1120000,[
       pptPara((isAdv?'🚀 ':'✍️ ')+(slide.lead||''),{sz:1600,bold:true,color:'1F1B3A',spcAft:0})
     ],{fill:isAdv?'FDF2F8':'F2EEFF',stroke:isAdv?'EC4899':pal.main,strokeW:19050,anchor:'ctr'}));
@@ -422,7 +553,31 @@ function slideXml(slide,idx,total,meta={}){
       pptPara(isAdv?tx('Ovakve složenije zadatke često viđaš na pismenom!','Овакве сложеније задатке често виђаш на писменом!'):tx('Prepiši postupak korak po korak u svesku.','Препиши поступак корак по корак у свеску.'),{sz:1280,color:'554F72',spcAft:0})
     ],{fill:'FFFFFF',stroke:'DCD5F2',strokeW:12700,anchor:'ctr'}));
   }
-  /* SLAJD 6: SAŽETAK — levo formula + zlatno pravilo + podsetnik, desno sveska PNG + motivacija */
+  /* SLAJD ZAMKE + BRZA PROVERA */
+  else if(kind==='pitfall'){
+    const wr=(slide.wrongRight||[]).slice(0,2);
+    wr.forEach((w,i)=>{
+      const y=1560000+i*1600000;
+      add(pptBox(sid,`WR${i}`,480000,y,6650000,1440000,[
+        pptPara(`✕ ${w.wrong}   →   ✓ ${w.right}`,{sz:1450,bold:true,color:'7A1D2E',spcAft:45000}),
+        pptPara(w.why,{sz:1350,color:'3A3457',spcAft:0})
+      ],{fill:'FFF5F7',stroke:'F2B6C2',strokeW:15875,anchor:'ctr'}));
+    });
+    if(slide.note){
+      add(pptBox(sid,'PitfallNote',480000,4860000,6650000,1580000,[
+        pptPara('⚠️ '+tx('Zlatno upozorenje','Златно упозорење'),{sz:1350,bold:true,color:'785206',spcAft:45000}),
+        pptPara(slide.note,{sz:1380,color:'533B05',spcAft:0})
+      ],{fill:'FFFBEB',stroke:'F3CD69',strokeW:15875,anchor:'ctr'}));
+    }
+    const qcs=(slide.quickChecks||[]).slice(0,2);
+    const qcParas=[pptPara('⚡ '+tx('Brza samoprovera','Брза самопровера'),{sz:1450,bold:true,color:pal.main,spcAft:80000})];
+    qcs.forEach((q,i)=>{
+      qcParas.push(pptPara(`${i+1}) ${q.q}`,{sz:1380,bold:true,color:'1F1B3A',spcAft:35000}));
+      qcParas.push(pptPara(`→ ${q.a}`,{sz:1320,color:'14522D',spcAft:90000}));
+    });
+    add(pptBox(sid,'QuickChecks',7420000,1560000,4290000,4880000,qcParas,{fill:'F2EEFF',stroke:'D5CBF5',strokeW:15875}));
+  }
+  /* SLAJD SAŽETAK */
   else{
     if(slide.formula){
       add(pptBox(sid,'SumFormula',480000,1560000,6650000,1120000,[
@@ -516,10 +671,10 @@ function buildPptxBytes(data,lessonTitle,areaTitle,opts={}){
     name:'ppt/theme/theme1.xml',
     data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="MatematikON"><a:themeElements><a:clrScheme name="MatematikON"><a:dk1><a:srgbClr val="17142E"/></a:dk1><a:lt1><a:srgbClr val="FFFFFF"/></a:lt1><a:dk2><a:srgbClr val="241D43"/></a:dk2><a:lt2><a:srgbClr val="F8F7FC"/></a:lt2><a:accent1><a:srgbClr val="5B32D6"/></a:accent1><a:accent2><a:srgbClr val="D7FF64"/></a:accent2><a:accent3><a:srgbClr val="7C4DFF"/></a:accent3><a:accent4><a:srgbClr val="2C9B50"/></a:accent4><a:accent5><a:srgbClr val="E65D8F"/></a:accent5><a:accent6><a:srgbClr val="6D6980"/></a:accent6><a:hlink><a:srgbClr val="5B32D6"/></a:hlink><a:folHlink><a:srgbClr val="7C4DFF"/></a:folHlink></a:clrScheme><a:fontScheme name="MatematikON"><a:majorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:majorFont><a:minorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:minorFont></a:fontScheme><a:fmtScheme name="MatematikON"><a:fillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:fillStyleLst><a:lnStyleLst><a:ln w="9525"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln><a:ln w="19050"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln><a:ln w="25400"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln></a:lnStyleLst><a:effectStyleLst><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle></a:effectStyleLst><a:bgFillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:bgFillStyleLst></a:fmtScheme></a:themeElements></a:theme>`
   });
-  const slideImgKey=[ 'topic', 'topic', 'pitfall', null, null, 'summary' ];
+  const kindImgMap={hero:'topic',theory:'topic',visual:'topic',method:'pitfall',pitfall:'pitfall',summary:'summary'};
   const lessonFormula=pick(data.formula);
   slides.forEach((sl,i)=>{
-    const k=slideImgKey[i];
+    const k=kindImgMap[sl.kind]||null;
     const mediaFile=k?mediaMap[k]:null;
     const imgRid=mediaFile?'rId2':null;
     files.push({name:`ppt/slides/slide${i+1}.xml`,data:slideXml(sl,i,slides.length,{area:opts.area||'razlomci',imgRid,formula:lessonFormula})});
@@ -575,7 +730,8 @@ async function downloadPptx(id,data,lessonTitle,areaTitle,area,btn){
     const url=URL.createObjectURL(blob);
     const a=document.createElement('a');
     a.href=url;
-    a.download=`MatematikON-5-${id}.pptx`;
+    const g=G?G.getActiveGrade():5;
+    a.download=`MatematikON-${g}-${id}.pptx`;
     document.body.appendChild(a);
     a.click();
     setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},500);
@@ -594,6 +750,10 @@ function levelInfo(lvl){
 }
 
 function lessonSvg(id){
+  const wb=window.MatematikONWorkbooks?.[id];
+  if(wb&&wb.svg){
+    return typeof wb.svg==='function'?wb.svg(script()):wb.svg;
+  }
   return window.MatematikONLessonVisuals?window.MatematikONLessonVisuals.forLesson(id):'';
 }
 function roleSvg(key){
@@ -601,6 +761,7 @@ function roleSvg(key){
 }
 
 function renderSlideHtml(slide,idx,total,ctx){
+  const kind=slide.kind||(['hero','theory','method','example','example','summary'][idx]||'summary');
   const head=`
     <div class="ppt-slide-head">
       <span class="ppt-slide-kicker">${formatMath(slide.kicker)}</span>
@@ -608,8 +769,8 @@ function renderSlideHtml(slide,idx,total,ctx){
     </div>
   `;
 
-  /* Slajd 1: UVOD — 2 kolone (naslov + ciljevi kartice | ilustracija lekcije + motivacija) */
-  if(idx===0){
+  /* Slajd HERO — 2 kolone (naslov + motivacija + ciljevi | ilustracija lekcije) */
+  if(kind==='hero'){
     return `
       ${head}
       <div class="ppt-grid ppt-grid-hero">
@@ -617,6 +778,7 @@ function renderSlideHtml(slide,idx,total,ctx){
           <div class="ppt-area-chip">✨ ${formatMath(slide.subtitle||'')}</div>
           <h3 class="ppt-slide-title ppt-title-xl">${formatMath(slide.title)}</h3>
           ${slide.lead?`<p class="ppt-slide-lead">${formatMath(slide.lead)}</p>`:''}
+          ${slide.realLife?`<div class="ppt-reallife-box"><strong>🌍 ${tx('Gde ovo srećemo u životu?','Где ово срећемо у животу?')}</strong><p>${formatMath(slide.realLife)}</p></div>`:''}
           ${slide.bullets&&slide.bullets.length?`
             <div class="ppt-goals-wrap">
               <p class="ppt-slide-list-head">🎯 ${formatMath(slide.bulletsHeading||'')}</p>
@@ -637,8 +799,8 @@ function renderSlideHtml(slide,idx,total,ctx){
     `;
   }
 
-  /* Slajd 2: TEORIJA — Hero formula gore + 2 kolone (Ključna ideja & osobine | Matematički dijagram lekcije) */
-  if(idx===1){
+  /* Slajd TEORIJA */
+  if(kind==='theory'){
     return `
       ${head}
       <h3 class="ppt-slide-title">${formatMath(slide.title)}</h3>
@@ -662,8 +824,37 @@ function renderSlideHtml(slide,idx,total,ctx){
     `;
   }
 
-  /* Slajd 3: POSTUPAK — Levo koraci u karticama, desno Detektiv za greške sa ilustracijom */
-  if(idx===2){
+  /* Slajd VISUAL: VIZUELNI MODEL I SLUČAJEVI */
+  if(kind==='visual'){
+    return `
+      ${head}
+      <h3 class="ppt-slide-title">${formatMath(slide.title)}</h3>
+      ${slide.lead?`<p class="ppt-slide-lead">${formatMath(slide.lead)}</p>`:''}
+      <div class="ppt-grid ppt-grid-theory">
+        <div class="ppt-col-main">
+          <div class="ppt-cases-list">
+            ${(slide.cases||[]).map((c,i)=>`
+              <div class="ppt-case-card">
+                <div class="ppt-case-head"><span>0${i+1}</span><strong>${formatMath(c.label)}</strong></div>
+                <p class="ppt-case-rule">${formatMath(c.rule)}</p>
+                <div class="ppt-case-ex">${formatMath(c.example,true)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+        <aside class="ppt-visual-card compact">
+          ${lessonSvg(ctx.id)}
+          <div class="ppt-visual-caption">
+            <strong>🔍 ${tx('Pogledaj sliku i uporedi slučajeve','Погледај слику и упореди случајеве')}</strong>
+            <span>${tx('Kada prepoznaš slučaj, pravilo odmah daje tačan znak i rezultat.','Када препознаш случај, правило одмах даје тачан знак и резултат.')}</span>
+          </div>
+        </aside>
+      </div>
+    `;
+  }
+
+  /* Slajd POSTUPAK */
+  if(kind==='method'){
     return `
       ${head}
       <h3 class="ppt-slide-title">${formatMath(slide.title)}</h3>
@@ -686,9 +877,9 @@ function renderSlideHtml(slide,idx,total,ctx){
     `;
   }
 
-  /* Slajd 4 i 5: VOĐENI PRIMERI — Postavka + koraci levo, desno Tabla ovog konkretnog primera (primenjeno pravilo + šema rešenja) */
-  if(idx===3||idx===4){
-    const isAdv=idx===4;
+  /* Slajd VOĐENI PRIMERI */
+  if(kind==='example'){
+    const isAdv=Boolean(slide.isAdv);
     const stepCount=(slide.bullets||[]).length;
     return `
       ${head}
@@ -732,7 +923,43 @@ function renderSlideHtml(slide,idx,total,ctx){
     `;
   }
 
-  /* Slajd 6: SAŽETAK I MOTIVACIJA — Zlatno pravilo + formula + motivaciona kartica sa napretkom u svesci */
+  /* Slajd ZAMKE + BRZA SAMOPROVERA */
+  if(kind==='pitfall'){
+    return `
+      ${head}
+      <h3 class="ppt-slide-title">${formatMath(slide.title)}</h3>
+      <div class="ppt-grid ppt-grid-steps">
+        <div class="ppt-col-main">
+          <div class="ppt-wr-list">
+            ${(slide.wrongRight||[]).map(w=>`
+              <div class="ppt-wr-card">
+                <div class="ppt-wr-row">
+                  <span class="ppt-wr-bad">✕ ${formatMath(w.wrong)}</span>
+                  <span class="ppt-wr-good">✓ ${formatMath(w.right)}</span>
+                </div>
+                <p>${formatMath(w.why)}</p>
+              </div>
+            `).join('')}
+          </div>
+          ${slide.note?`<div class="ppt-slide-note"><strong>⚠️ ${tx('Zapamti upozorenje:','Запамти упозорење:')}</strong><p>${formatMath(slide.note)}</p></div>`:''}
+        </div>
+        <aside class="ppt-visual-card ppt-qc-card">
+          <div class="ppt-qc-head"><strong>⚡ ${tx('Brza samoprovera (pre sveske)','Брза самопровера (пре свеске)')}</strong><small>${tx('Razmisli, pa klikni da proveriš odgovor.','Размисли, па кликни да провериш одговор.')}</small></div>
+          <div class="ppt-qc-list">
+            ${(slide.quickChecks||[]).map((q,i)=>`
+              <div class="ppt-qc-item">
+                <p><b>${i+1}.</b> ${formatMath(q.q)}</p>
+                <button type="button" class="ppt-qc-btn" data-ppt-reveal="${i}" aria-expanded="false">${tx('Prikaži odgovor','Прикажи одговор')}</button>
+                <div class="ppt-qc-ans" data-ppt-reveal-ans="${i}" hidden>✓ ${formatMath(q.a)}</div>
+              </div>
+            `).join('')}
+          </div>
+        </aside>
+      </div>
+    `;
+  }
+
+  /* Slajd SAŽETAK I MOTIVACIJA */
   return `
     ${head}
     <h3 class="ppt-slide-title">${formatMath(slide.title)}</h3>
@@ -796,11 +1023,15 @@ function renderWrittenExam(id,exam,container){
   }
 
   const sum=calcSummary();
+  const lessonEl=activeStage?.querySelector(`#${CSS.escape(id)}`);
+  const isModularExamHead=Boolean(lessonEl&&lessonEl.classList.contains('modular-lesson-head'));
+  if(isModularExamHead)lessonEl.hidden=true;
+  const activeGrade=window.MatematikONGrades?.getActiveGrade?.()||5;
   const jumpBar=activeStage?.querySelector('#lesson-jump-bar');
   if(jumpBar){
     jumpBar.innerHTML=`
       <a href="#test-pismeni-sveska" class="jump-pill exam-pill">📝 ${tx('Pismeni test za svesku (45 min · 100p)','Писмени тест за свеску (45 мин · 100п)')}</a>
-      <a href="#${id}" class="jump-pill">✓ ${tx('Brza provera (kviz)','Брза провера (квиз)')}</a>
+      ${isModularExamHead?'':`<a href="#${id}" class="jump-pill">✓ ${tx('Brza provera (kviz)','Брза провера (квиз)')}</a>`}
     `;
   }
 
@@ -844,7 +1075,7 @@ function renderWrittenExam(id,exam,container){
     <section id="test-pismeni-sveska" class="studio-section exam-studio-section" aria-label="${tx('Pismeni test za rad u svesci','Писмени тест за рад у свесци')}">
       <div class="wrap">
         <div class="exam-print-sheet-head">
-          <strong>MatematikON 5 — ${pick(exam.title)} · ${groupLabel}</strong>
+          <strong>MatematikON (${activeGrade}.) — ${pick(exam.title)} · ${groupLabel}</strong>
           <div><span>${tx('Ime i prezime: ________________________','Име и презиме: ________________________')}</span><span>${tx('Odeljenje: ______','Одељење: ______')}</span><span>${tx('Datum: ____________','Датум: ____________')}</span><span>${tx('Poeni: ____ / 100','Поени: ____ / 100')}</span></div>
         </div>
         <div class="studio-head exam-head">
@@ -1084,9 +1315,11 @@ function render(){
   const data=window.MatematikONWorkbooks?.[id];
   if(!data)return;
 
+  const grade=G?G.getActiveGrade():5;
+  const activeCat=grade===5?window.MatematikONCatalog:G?.getCatalogFor(grade);
   const lessonTitle=pick(activeEntry.item[2]);
-  const areaObj=activeEntry.area&&window.MatematikONCatalog?.areas?.[activeEntry.area];
-  const areaTitle=areaObj?pick(areaObj.title):tx('Matematika za 5. razred','Математика за 5. разред');
+  const areaObj=activeEntry.area&&activeCat?.areas?.[activeEntry.area];
+  const areaTitle=areaObj?pick(areaObj.title):tx(`Matematika za ${grade}. razred`,`Математика за ${grade}. разред`);
   const slides=buildSlidesData(data,lessonTitle,areaTitle);
   if(currentSlide>=slides.length)currentSlide=0;
 
@@ -1096,12 +1329,13 @@ function render(){
   const pct=tasks.length?Math.round(doneCount/tasks.length*100):0;
 
   const quizEl=activeEntry.item[1]?activeStage.querySelector(`#${CSS.escape(activeEntry.item[1])}`):null;
-  const hasLab=Boolean(window.MatematikONLabs?.labTypeFor?.(id));
+  const hasLab=Boolean(window.MatematikONLabs?.labTypeFor?.(id)||window.MatematikONGradeLabs?.hasLab?.(id));
+  const isRichMinimal=Boolean(data.richMode);
   const jumpBar=activeStage.querySelector('#lesson-jump-bar');
   if(jumpBar){
     jumpBar.innerHTML=`
-      <a href="#${id}" class="jump-pill">📖 ${tx('Teorija','Теорија')}</a>
-      <a href="#lekcija-prezentacija" class="jump-pill">📊 ${tx('Prezentacija (PPT)','Презентација (PPT)')}</a>
+      ${isRichMinimal?'':`<a href="#${id}" class="jump-pill">📖 ${tx('Teorija','Теорија')}</a>`}
+      <a href="#lekcija-prezentacija" class="jump-pill">📊 ${tx(`Prezentacija (${slides.length} slajdova)`,`Презентација (${slides.length} слајдова)`)}</a>
       ${hasLab?`<a href="#lekcija-lab" class="jump-pill">🧪 ${tx('Laboratorija','Лабораторија')}</a>`:''}
       <a href="#lekcija-sveska" class="jump-pill">📓 ${tx('Rad u svesci','Рад у свесци')} <small>${doneCount}/${tasks.length}</small></a>
       ${quizEl?`<a href="#${activeEntry.item[1]}" class="jump-pill">✓ ${tx('Brzi kviz','Брзи квиз')}</a>`:''}
@@ -1134,7 +1368,7 @@ function render(){
         <div class="ppt-window" data-area="${activeEntry.area||'prirodni'}" tabindex="0" aria-label="${tx('Prozor prezentacije — koristi strelice levo i desno za slajdove','Прозор презентације — користи стрелице лево и десно за слајдове')}">
           <div class="ppt-chrome">
             <div class="ppt-chrome-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-            <span class="ppt-chrome-title">${lessonTitle} — MatematikON 5.pptx</span>
+            <span class="ppt-chrome-title">${lessonTitle} — MatematikON (${grade}.).pptx</span>
             <div class="ppt-chrome-right">
               <span class="ppt-chrome-counter">${tx('Slajd','Слајд')} <b>${currentSlide+1}</b> / ${slides.length}</span>
               <button type="button" class="ppt-fs-exit-btn" data-ppt-fs-exit ${document.fullscreenElement||pseudoFullscreen?'':'hidden'}>✕ ${tx('Izađi','Изађи')}</button>
@@ -1198,7 +1432,7 @@ function render(){
 
         <div class="notebook-tasks-block">
           <div class="worksheet-print-head">
-            <strong>MatematikON 5 — ${tx('Radni list za rad u svesci','Радни лист за рад у свесци')}</strong>
+            <strong>MatematikON (${grade}. ${tx('razred','разред')}) — ${tx('Radni list za rad u svesci','Радни лист за рад у свесци')}</strong>
             <div class="worksheet-print-sub">${lessonTitle} · ${areaTitle}</div>
             <div class="worksheet-print-fields">
               <span>${tx('Ime i prezime: ________________________','Име и презиме: ________________________')}</span>
@@ -1272,7 +1506,7 @@ function render(){
                 <h3>${tx('Proveri znanje iz lekcije','Провери знање из лекције')} „${lessonTitle}“</h3>
                 <p>${tx('Pokreni ciljanu sesiju zadataka isključivo iz ove teme — na osnovnom, srednjem ili naprednom nivou.','Покрени циљану сесију задатака искључиво из ове теме — на основном, средњем или напредном нивоу.')}</p>
               </div>
-              <a class="lesson-practice-btn" href="/pametno-vezbanje.html?oblast=${encodeURIComponent(activeEntry.area)}&tema=${encodeURIComponent(id)}">🎯 ${tx('Vežbaj baš ovu lekciju','Вежбај баш ову лекцију')} →</a>
+              <a class="lesson-practice-btn" href="${G?G.practiceUrl(activeEntry.area,{tema:id},grade):`/pametno-vezbanje.html?oblast=${encodeURIComponent(activeEntry.area)}&tema=${encodeURIComponent(id)}`}">🎯 ${tx('Vežbaj baš ovu lekciju','Вежбај баш ову лекцију')} →</a>
             </div>
           `:''}
         </div>
@@ -1281,8 +1515,24 @@ function render(){
   `;
 
   if(hasLab){
-    window.MatematikONLabs?.mount(id,container.querySelector('#lesson-lab-slot'));
+    const slot=container.querySelector('#lesson-lab-slot');
+    if(window.MatematikONGradeLabs?.hasLab?.(id))window.MatematikONGradeLabs.mount(id,slot);
+    else window.MatematikONLabs?.mount(id,slot);
   }
+  function bindSlideInteractive(){
+    container.querySelectorAll('[data-ppt-reveal]').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const i=btn.dataset.pptReveal;
+        const ans=container.querySelector(`[data-ppt-reveal-ans="${i}"]`);
+        if(!ans)return;
+        const next=ans.hidden;
+        ans.hidden=!next;
+        btn.setAttribute('aria-expanded',String(next));
+        btn.textContent=next?tx('Sakrij odgovor','Сакриј одговор'):tx('Prikaži odgovor','Прикажи одговор');
+      });
+    });
+  }
+  bindSlideInteractive();
 
   /* Ažuriranje slajda NA MESTU (bez uništavanja .ppt-window — čuva Ceo ekran!) */
   const pptWin=container.querySelector('.ppt-window');
@@ -1303,6 +1553,7 @@ function render(){
     slideEl.className=`ppt-slide ppt-slide-type-${currentSlide}`;
     slideEl.dataset.slideIndex=String(currentSlide);
     slideEl.innerHTML=renderSlideHtml(slides[currentSlide],currentSlide,slides.length,{id,area:activeEntry.area||'prirodni',doneCount,totalTasks:tasks.length,formula:pick(data.formula)});
+    bindSlideInteractive();
     const counter=container.querySelector('.ppt-chrome-counter');
     if(counter)counter.innerHTML=`${tx('Slajd','Слајд')} <b>${currentSlide+1}</b> / ${slides.length}`;
     const bar=container.querySelector('.ppt-progress-strip i');

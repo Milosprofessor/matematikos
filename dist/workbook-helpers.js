@@ -97,7 +97,7 @@ function pairs(arr){return arr.map(x=>Array.isArray(x)?x:pair(x))}
 function register(entries){
   const store=window.MatematikONWorkbooks||(window.MatematikONWorkbooks={});
   for(const [id,raw] of Object.entries(entries)){
-    store[id]={
+    const entry={
       summary:pair(raw.summary),
       goals:pairs(raw.goals),
       keyIdea:pair(raw.keyIdea),
@@ -120,6 +120,16 @@ function register(entries){
         answer:pair(t.answer)
       }))
     };
+    if(raw.richMode)entry.richMode=true;
+    if(raw.realLife)entry.realLife=pair(raw.realLife);
+    if(raw.visualTitle)entry.visualTitle=pair(raw.visualTitle);
+    if(raw.visualLead)entry.visualLead=pair(raw.visualLead);
+    if(raw.checkTip)entry.checkTip=pair(raw.checkTip);
+    if(raw.svg)entry.svg=raw.svg;
+    if(Array.isArray(raw.cases))entry.cases=raw.cases.map(c=>({label:pair(c.label),rule:pair(c.rule),example:pair(c.example)}));
+    if(Array.isArray(raw.wrongRight))entry.wrongRight=raw.wrongRight.map(w=>({wrong:pair(w.wrong),right:pair(w.right),why:pair(w.why)}));
+    if(Array.isArray(raw.quickChecks))entry.quickChecks=raw.quickChecks.map(q=>({q:pair(q.q),a:pair(q.a)}));
+    store[id]=entry;
   }
 }
 

@@ -42,8 +42,14 @@ async function ensureGradeAreaLoaded(g,areaKey){
   if(g===5||!G)return null;
   const cat=G.getCatalogFor(g);
   const areaObj=cat?.areas?.[areaKey];
-  if(areaObj?.script&&areaObj.status!=='ready'){
+  if(areaObj?.script&&!areaObj.loaded){
+    if(window.MatematikONWorkbookHelpers===undefined){
+      try{await G.loadModuleScript('/workbook-helpers.js?v=20261214d')}catch(e){}
+    }
     await G.loadModuleScript(areaObj.script);
+  }
+  if(areaObj?.practiceScript&&!window.MatematikONPracticeAreas?.[areaKey]){
+    try{await G.loadModuleScript(areaObj.practiceScript)}catch(e){}
   }
   return cat;
 }
@@ -112,31 +118,36 @@ function navMarkup(entry,catalogObj=areas,g=grade){
 }
 
 function renderModularLessonMarkup(entry,lessonData,script){
-  const fmt=str=>window.MatematikONLessonStudio?.formatMath?window.MatematikONLessonStudio.formatMath(str,false):String(str||'');
-  const fmtF=str=>window.MatematikONLessonStudio?.formatMath?window.MatematikONLessonStudio.formatMath(str,true):String(str||'');
-  const pick=p=>t(p,script);
-  const rules=(lessonData.rules||[]).map(r=>`<li>${fmt(pick(r))}</li>`).join('');
-  const formulas=(lessonData.formulas||[]).map(f=>`<div class="mod-formula-chip">${fmtF(pick(f))}</div>`).join('');
-  const examples=(lessonData.examples||[]).map(ex=>`<div class="mod-example-card"><strong>${fmt(pick(ex.title||ex[0]))}</strong><p>${fmt(pick(ex.body||ex[1]))}</p></div>`).join('');
-  const caution=lessonData.caution?`<div class="mod-caution"><strong>⚠ ${tx('Česta zamka','Честа замка',script)}:</strong> ${fmt(pick(lessonData.caution))}</div>`:'';
-  const diagram=lessonData.svg?`<figure class="mod-diagram">${lessonData.svg}${lessonData.svgCaption?`<figcaption>${fmt(pick(lessonData.svgCaption))}</figcaption>`:''}</figure>`:'';
-  return `<section class="lesson modular-lesson" id="${entry.item[0]}"><div class="wrap"><p class="eyebrow">${tx(`${grade}. RAZRED · LEKCIJA`,`${grade}. РАЗРЕД · ЛЕКЦИЈА`,script)}</p><h1>${pick(entry.item[2])}</h1><p class="lead">${fmt(pick(lessonData.intro||''))}</p><div class="mod-lesson-grid"><article class="mod-card"><h2>${tx('Ključna pravila','Кључна правила',script)}</h2><ul>${rules}</ul>${formulas?`<div class="mod-formulas">${formulas}</div>`:''}${caution}</article>${diagram||examples?`<article class="mod-card">${diagram}${examples?`<h2>${tx('Brzi primeri','Брзи примери',script)}</h2><div class="mod-examples">${examples}</div>`:''}</article>`:''}</div></div></section>`;
+  const isTest=entry.item[3]==='test';
+  const cat=G?.getCatalogFor(grade);
+  const areaObj=cat?.areas?.[entry.area];
+  const areaLbl=areaObj?t(areaObj.title,script):'';
+  const sub=lessonData?.tagline?t(lessonData.tagline,script):(isTest?tx('Pravi školski pismeni test u dve grupe (Grupa A i Grupa B · 100 poena · A4 štampa).','Прави школски писмени тест у две групе (Група А и Група Б · 100 поена · А4 штампа).'):tx('Prođi kroz opširnu prezentaciju korak po korak, istraži laboratoriju i provežbaj u svesci.','Прођи кроз опширну презентацију корак по корак, истражи лабораторију и провежбај у свесци.'));
+  return `<section class="lesson modular-lesson-head" id="${entry.item[0]}"><div class="wrap"><p class="eyebrow">${tx(`${grade}. RAZRED · ${areaLbl.toUpperCase()}`,`${grade}. РАЗРЕД · ${areaLbl.toUpperCase()}`,script)}</p><h1>${t(entry.item[2],script)}</h1><p class="lead">${sub}</p></div></section>`;
 }
 
 async function renderModularLesson(id){
   const cat=G?.getCatalogFor(grade);
   if(!cat){location.replace(homeUrl(grade));return}
-  // Load all area scripts that have scripts declared until entry is found
+  if(cat.labsScript&&!window.MatematikONGradeLabs){
+    try{await G.loadModuleScript(cat.labsScript)}catch(e){}
+  }
+  if(cat.examsScript&&!window.MatematikONWrittenExams?.[id]){
+    try{await G.loadModuleScript(cat.examsScript)}catch(e){}
+  }
   let entry=cat.allEntries.find(x=>x.item[0]===id);
   if(!entry){
     for(const key of Object.keys(cat.areas)){
-      if(cat.areas[key].script&&cat.areas[key].status!=='ready'){
+      if(cat.areas[key].script&&!cat.areas[key].loaded){
         try{await G.loadModuleScript(cat.areas[key].script)}catch(e){}
       }
     }
     entry=cat.allEntries.find(x=>x.item[0]===id);
   }
   if(!entry){location.replace(homeUrl(grade));return}
+  if(entry.area&&cat.areas[entry.area]?.script&&!cat.areas[entry.area].loaded){
+    try{await G.loadModuleScript(cat.areas[entry.area].script)}catch(e){}
+  }
   activeHeader(entry.area);
   main.innerHTML='<div id="source-stage" class="source-stage"></div>';
   const stage=document.querySelector('#source-stage');
@@ -144,7 +155,7 @@ async function renderModularLesson(id){
   const nav=navMarkup(entry,cat.areas,grade);
 
   function paint(script){
-    stage.innerHTML=nav+(lessonData?renderModularLessonMarkup(entry,lessonData,script):`<section class="lesson" id="${id}"><div class="wrap"><h1>${t(entry.item[2],script)}</h1></div></section>`)+nav;
+    stage.innerHTML=nav+renderModularLessonMarkup(entry,lessonData,script)+nav;
     document.querySelectorAll('.lesson-nav').forEach(el=>el.setAttribute('aria-label',tx('Navigacija kroz lekcije','Навигација кроз лекције',script)));
     document.querySelectorAll('[data-ln="prev"]').forEach(el=>el.textContent=tx('← Prethodna lekcija','← Претходна лекција',script));
     document.querySelectorAll('[data-ln="next"]').forEach(el=>el.textContent=tx('Sledeća lekcija →','Следећа лекција →',script));

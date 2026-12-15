@@ -695,7 +695,7 @@ html[data-theme="dark"] .level-card strong {
 }
 
 html[data-theme="dark"] .weak-start button,
-html[data-theme="dark"] .practice-answer-form button,
+html[data-theme="dark"] .practice-answer-form button:not(.practice-minus-btn),
 html[data-theme="dark"] .next-practice,
 html[data-theme="dark"] .result-actions button {
   background: #7c4dff;
@@ -1682,4 +1682,101 @@ html[data-theme="dark"] .mod-caution {
 html[data-theme="dark"] .site-menu {
   background: #171c33;
   border-color: rgba(186, 198, 240, 0.22);
+}
+
+/* Opširne 9-slajdne prezentacije u Tamnoj temi */
+html[data-theme="dark"] .ppt-reallife-box {
+  background: rgba(14, 165, 233, 0.14);
+  border-left-color: #38bdf8;
+  color: #e0f2fe;
+}
+html[data-theme="dark"] .ppt-reallife-box strong {
+  color: #7dd3fc;
+}
+html[data-theme="dark"] .ppt-case-card,
+html[data-theme="dark"] .ppt-qc-item {
+  background: #1d2340;
+  border-color: rgba(186, 198, 240, 0.2);
+}
+html[data-theme="dark"] .ppt-case-head span {
+  background: rgba(177, 151, 255, 0.22);
+  color: #e2d8ff;
+}
+html[data-theme="dark"] .ppt-case-head strong,
+html[data-theme="dark"] .ppt-qc-item p {
+  color: #f1f4ff;
+}
+html[data-theme="dark"] .ppt-case-rule {
+  color: #c5cde6;
+}
+html[data-theme="dark"] .ppt-case-ex {
+  background: #283058;
+  color: #d7ff64;
+}
+html[data-theme="dark"] .ppt-wr-card {
+  background: rgba(244, 63, 94, 0.12);
+  border-color: rgba(251, 113, 133, 0.34);
+}
+html[data-theme="dark"] .ppt-wr-bad {
+  background: rgba(244, 63, 94, 0.26);
+  color: #fecdd3;
+}
+html[data-theme="dark"] .ppt-wr-good {
+  background: rgba(34, 197, 94, 0.22);
+  color: #bbf7d0;
+}
+html[data-theme="dark"] .ppt-wr-card p {
+  color: #e6dce4;
+}
+html[data-theme="dark"] .ppt-qc-card {
+  background: #181e38;
+}
+html[data-theme="dark"] .ppt-qc-head strong {
+  color: #e2d8ff;
+}
+html[data-theme="dark"] .ppt-qc-head small {
+  color: #b7c0dd;
+}
+html[data-theme="dark"] .ppt-qc-btn {
+  background: #283058;
+  border-color: rgba(177, 151, 255, 0.45);
+  color: #e9e3ff;
+}
+html[data-theme="dark"] .ppt-qc-ans {
+  background: rgba(34, 197, 94, 0.2);
+  color: #bbf7d0;
+}
+html[data-theme="dark"] .modular-lesson-head .eyebrow {
+  color: #c7ff55 !important;
+}
+html[data-theme="dark"] .modular-lesson-head,
+html[data-theme="dark"] .modular-lesson-head h1 {
+  color: #eef1ff !important;
+}
+html[data-theme="dark"] .modular-lesson-head .lead {
+  color: #b8c2e0 !important;
+}
+html[data-theme="dark"] .practice-answer-form button.practice-minus-btn {
+  background: #262e52;
+  border-color: rgba(177, 151, 255, 0.45);
+  color: #e9e3ff;
+}
+html[data-theme="dark"] .g6-lab-card {
+  background: #171c33;
+  border-color: rgba(186, 198, 240, 0.22);
+  color: #eef1ff;
+}
+html[data-theme="dark"] .g6-lab-svg {
+  background: #11162a;
+  border-color: rgba(186, 198, 240, 0.22);
+}
+html[data-theme="dark"] .g6-lab-btn {
+  background: #232b4d;
+  border-color: rgba(186, 198, 240, 0.28);
+  color: #eef1ff;
+}
+html[data-theme="dark"] .g6-lab-btn.active {
+  background: #c7ff55;
+  border-color: #c7ff55;
+  color: #141226;
 }

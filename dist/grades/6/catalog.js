@@ -5,9 +5,10 @@ const areas={
   'celi-brojevi':{
     code:'01',
     accent:'natural',
-    status:'soon',
+    status:'ready',
     phase:1,
-    script:null,
+    script:'/grades/6/area-celi-brojevi.js?v=20261215a',
+    practiceScript:'/grades/6/practice-celi-brojevi.js?v=20261215a',
     title:L('Celi brojevi','Цели бројеви'),
     intro:L('Skup Z, brojevna prava, apsolutna vrednost, sve četiri operacije, izrazi, jednačine i nejednačine.','Скуп Z, бројевна права, апсолутна вредност, све четири операције, изрази, једначине и неједначине.'),
     short:L('Brojevna prava, apsolutna vrednost, operacije, izrazi i jednačine u Z.','Бројевна права, апсолутна вредност, операције, изрази и једначине у Z.'),
@@ -131,9 +132,9 @@ const areas={
   'testovi':{
     code:'★',
     accent:'initial',
-    status:'soon',
+    status:'ready',
     phase:1,
-    script:null,
+    script:'/grades/6/exams.js?v=20261215a',
     title:L('Vežbanje i testovi (6. razred)','Вежбање и тестови (6. разред)'),
     intro:L('Inicijalni test, pripreme za 1.–4. pismeni zadatak i završni testovi oblasti sa Grupom A i Grupom B (100 poena · A4 štampa).','Иницијални тест, припреме за 1.–4. писмени задатак и завршни тестови области са Групом А и Групом Б (100 поена · А4 штампа).'),
     short:L('Inicijalni test, 4 pismena zadatka i završni testovi oblasti (Grupa A i B).','Иницијални тест, 4 писмена задатка и завршни тестови области (Група А и Б).'),
@@ -153,6 +154,10 @@ const areaOrder=['celi-brojevi','trougao','racionalni-brojevi','cetvorougao','po
 const catalog={
   grade:6,
   status:'building',
+  heroCta:L('Započni 1. oblast: Celi brojevi <span>→</span>','Започни 1. област: Цели бројеви <span>→</span>'),
+  heroCtaHref:'/oblast.html?razred=6&oblast=celi-brojevi',
+  labsScript:'/grades/6/labs.js?v=20261215a',
+  examsScript:'/grades/6/exams.js?v=20261215a',
   areaOrder,
   areas,
   lessonsData:{},
@@ -164,6 +169,7 @@ const catalog={
     const target=this.areas[areaKey];
     if(!target||!payload)return;
     target.status='ready';
+    target.loaded=true;
     if(payload.items)target.items=payload.items;
     if(payload.lessons){
       Object.assign(this.lessonsData,payload.lessons);

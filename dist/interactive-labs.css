@@ -798,3 +798,104 @@ html[data-theme="dark"] .dec-cell.on.alt-col {
     grid-template-columns: 1fr;
   }
 }
+
+/* 6. razred — Interaktivna laboratorija Brojevna prava celih brojeva */
+.g6-lab-card {
+  padding: 24px;
+  border: 1px solid var(--line, #dedbe7);
+  border-radius: 22px;
+  background: #fff;
+}
+.g6-lab-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.g6-lab-head h2 {
+  margin: 4px 0 0;
+  font-size: 24px;
+}
+.g6-lab-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.g6-lab-btn {
+  padding: 8px 13px;
+  border: 1px solid #d5cbf2;
+  border-radius: 10px;
+  background: #f5f2ff;
+  color: #3d2296;
+  font: 800 13px Manrope, sans-serif;
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+.g6-lab-btn.active {
+  background: #5528c9;
+  border-color: #5528c9;
+  color: #fff;
+}
+.g6-lab-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #e2dcf4;
+  border-radius: 16px;
+  background: #faf9fe;
+}
+.g6-lab-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.g6-lab-controls label {
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.g6-lab-controls input[type="range"] {
+  width: 100%;
+  accent-color: #5528c9;
+}
+.g6-lab-readout {
+  margin: 14px 0 0;
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: rgba(85, 40, 201, 0.08);
+  font-size: 14.5px;
+  line-height: 1.5;
+}
+.g6-lab-ch-q {
+  margin: 4px 0 12px;
+  font-size: 17px;
+}
+.g6-lab-ch-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.g6-lab-ch-form input {
+  min-width: 170px;
+  height: 42px;
+  padding: 0 12px;
+  border: 1.5px solid #cfc5ee;
+  border-radius: 10px;
+  background: #fff;
+  color: #17142e;
+  font: 700 15px Manrope, sans-serif;
+}
+html[data-theme="dark"] .g6-lab-readout {
+  background: rgba(177, 151, 255, 0.14);
+  color: #eef1ff;
+}
+html[data-theme="dark"] .g6-lab-ch-form input {
+  background: #11162a;
+  border-color: rgba(186, 198, 240, 0.3);
+  color: #eef1ff;
+}
