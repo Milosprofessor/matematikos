@@ -28,4 +28,5 @@ Napomena o kredibilitetu: sva imena su interne radne uloge AI tima i nikada se n
 - **Bez spojlera u zadacima:** Taster za minus (`−`) nikada ne sme zavisiti od znaka tačnog odgovora.
 - Svaka tema u Pametnom vežbanju mora imati sva tri nivoa težine (`basic`, `medium`, `advanced`) sa jasnom postavkom, savetom (`hint`), postupkom (`steps`) i nezavisno proverenim rešenjem.
 - Pre svakog commit-a pokrenuti `python3 scripts/build-pages.py --sync` i `python3 scripts/qa_verify_all.py`.
+- **Obavezna objava i live provera posle svake faze (Đorđe, Tara & Stefan):** Po završetku svake faze uvek uraditi `git push origin main`, sačekati da GitHub Actions workflow (`Publish MatematikOS on GitHub Pages`) završi sa `success`, a zatim izvršiti vizuelnu i funkcionalnu proveru u pravom pregledaču direktno na live GitHub Pages sajtu (`https://milosprofessor.github.io/matematikos/`) na `1280px` i `390px`, u Tamnoj i Svetloj temi i oba pisma (Ћир i Lat).
 - Nikad ne stavljati tokene, `.env`, lozinke ili podatke učenika u Git.
