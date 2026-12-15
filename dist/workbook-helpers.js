@@ -15,7 +15,7 @@ const HTML_TAG_RE=/(<\/?(?:span|b|strong|i|em|sup|sub|br|code|small)\b[^>]*>)/gi
 /* Srpske reči koje se ponekad pišu VELIKIM SLOVIMA radi isticanja — uvek idu u ćirilicu.
    PAŽNJA: dvoslovne kombinacije koje su geometrijske duži/vektori (OD, PA, DA, DO, PO, SA, KO...)
    NAMERNO nisu ovde kako bi |OD|, |PA|, DA, PO itd. uvek ostali na latinici! */
-const SERBIAN_ALL_CAPS=/^(?:NE|NI|NA|SVIH|MORA|NIJE|NISU|SAMO|NEMA|UVEK|OBIM|TEME|SMER|KRAJ|KOJU|KOJA|ISTI|ISTE|ISTU|KROZ|PRVI|PRVU|DVE|OBE|OBA|SVA|PRE|BEZ|TEK|DOK|JESU|ILI|OKO|SVE|OVO|ONA|ONI|STO|DVA|TRI|PET|BROJ|SKUP|UGAO|KRUG|NULA|PAZI|UVOD|RAD|DOM|SEČE|MOŽE|VIŠE|ISTO|PRVO|ČAK|IPAK|KADA|AKO|ONDA|ZATO|VEĆ)$/;
+const SERBIAN_ALL_CAPS=/^(?:NE|NI|NA|SVIH|MORA|NIJE|NISU|SAMO|NEMA|UVEK|OBIM|TEME|SMER|KRAJ|KOJU|KOJA|ISTI|ISTE|ISTU|ISTA|BILO|ROMB|SAME|SATU|ZBIR|NOVU|KOG|KROZ|PRVI|PRVU|DVE|OBE|OBA|SVA|PRE|BEZ|TEK|DOK|JESU|ILI|OKO|SVE|OVO|ONA|ONI|STO|DVA|TRI|PET|BROJ|SKUP|UGAO|KRUG|NULA|PAZI|UVOD|RAD|DOM|SEČE|MOŽE|VIŠE|ISTO|PRVO|ČAK|IPAK|KADA|AKO|ONDA|ZATO|VEĆ)$/;
 
 /* Jedinice mere, nazivi i česte matematičke oznake koje ostaju na latinici */
 const KEEP_TOKEN=/^(?:mm|cm|dm|km|m|kg|g|l|dl|ml|min|sec|din|rsd|cm²|m²|dm²|mm²|PowerPoint|MatematikOS|MatematikON|pptx|PDF|vx|vy|vz|ax|ay|bx|by|x|y|z|n|k|a|b|c|d|e|f|g|h|p|q|r|s|t|v|w|A|B|C|D|E|F|G|H|K|L|M|N|O|P|Q|R|S|T|V|X|Y|Z|N₀|OTp|ABCDE|ABCDEF)$/;
@@ -97,14 +97,20 @@ function pairs(arr){return arr.map(x=>Array.isArray(x)?x:pair(x))}
 function register(entries){
   const store=window.MatematikONWorkbooks||(window.MatematikONWorkbooks={});
   for(const [id,raw] of Object.entries(entries)){
+    const rawGoals=raw.goals||(Array.isArray(raw.cases)?raw.cases.slice(0,3).map(c=>`${c.label}: ${c.rule}`):[]);
+    const rawFacts=raw.keyFacts||raw.keyPoints||[];
+    const rawStrategy=raw.strategy||raw.tricks||[];
+    const rawWrongRight=raw.wrongRight||raw.pitfalls;
+    const rawQuick=raw.quickChecks||(raw.quickCheck?[raw.quickCheck]:null);
+    const rawPitfall=raw.pitfall||(Array.isArray(rawWrongRight)&&rawWrongRight[0]?rawWrongRight[0].why:'');
     const entry={
       summary:pair(raw.summary),
-      goals:pairs(raw.goals),
-      keyIdea:pair(raw.keyIdea),
+      goals:pairs(rawGoals),
+      keyIdea:pair(raw.keyIdea||raw.summary),
       formula:pair(raw.formula),
-      keyFacts:pairs(raw.keyFacts),
-      strategy:pairs(raw.strategy),
-      pitfall:pair(raw.pitfall),
+      keyFacts:pairs(rawFacts),
+      strategy:pairs(rawStrategy),
+      pitfall:pair(rawPitfall),
       remember:pair(raw.remember),
       examples:(raw.examples||[]).map(ex=>({
         title:pair(ex.title),
@@ -121,14 +127,14 @@ function register(entries){
       }))
     };
     if(raw.richMode)entry.richMode=true;
-    if(raw.realLife)entry.realLife=pair(raw.realLife);
-    if(raw.visualTitle)entry.visualTitle=pair(raw.visualTitle);
-    if(raw.visualLead)entry.visualLead=pair(raw.visualLead);
-    if(raw.checkTip)entry.checkTip=pair(raw.checkTip);
-    if(raw.svg)entry.svg=raw.svg;
+    if(raw.realLife||raw.analogy)entry.realLife=pair(raw.realLife||raw.analogy);
+    if(raw.visualTitle||raw.title)entry.visualTitle=pair(raw.visualTitle||raw.title);
+    if(raw.visualLead||raw.summary)entry.visualLead=pair(raw.visualLead||raw.summary);
+    if(raw.checkTip||raw.remember)entry.checkTip=pair(raw.checkTip||raw.remember);
+    if(raw.svg||window.MatematikONLessonVisuals?.[id])entry.svg=raw.svg||window.MatematikONLessonVisuals[id];
     if(Array.isArray(raw.cases))entry.cases=raw.cases.map(c=>({label:pair(c.label),rule:pair(c.rule),example:pair(c.example)}));
-    if(Array.isArray(raw.wrongRight))entry.wrongRight=raw.wrongRight.map(w=>({wrong:pair(w.wrong),right:pair(w.right),why:pair(w.why)}));
-    if(Array.isArray(raw.quickChecks))entry.quickChecks=raw.quickChecks.map(q=>({q:pair(q.q),a:pair(q.a)}));
+    if(Array.isArray(rawWrongRight))entry.wrongRight=rawWrongRight.map(w=>({wrong:pair(w.wrong),right:pair(w.right),why:pair(w.why)}));
+    if(Array.isArray(rawQuick))entry.quickChecks=rawQuick.map(q=>({q:pair(q.q),a:pair(q.a)}));
     store[id]=entry;
   }
 }

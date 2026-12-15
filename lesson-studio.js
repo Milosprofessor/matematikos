@@ -230,7 +230,7 @@ function buildSlidesData(data,lessonTitle,areaTitle){
     return [
       {
         kind:'hero',
-        kicker:tx(`MATEMATIKON · ${g}. RAZRED · PREZENTACIJA`,`MATEMATIKON · ${g}. РАЗРЕД · ПРЕЗЕНТАЦИЈА`),
+        kicker:tx(`MATEMATIKOS · ${g}. RAZRED · PREZENTACIJA`,`МАТЕМАТИКОШ · ${g}. РАЗРЕД · ПРЕЗЕНТАЦИЈА`),
         title:lessonTitle,
         subtitle:areaTitle,
         lead:tr(data.summary),

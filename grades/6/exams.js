@@ -833,10 +833,301 @@ registerExams({
         answer:'a) Simetrala AC = 6 cm + OB = OD = 3 cm;  b) NE postoji (3 + 4 = 7 ≯ 7).'
       }
     ]
+  },
+
+  /* ==================== 8. ZAVRŠNI TEST — POVRŠINA TROUGLA I ČETVOROUGLOVA ==================== */
+  'g6-test-povrsina':{
+    area:'Površina trougla i četvorouglova',
+    title:'Završni test — Površina trougla i četvorouglova',
+    duration:45,
+    advice:'Pre formule SVE dužine pretvori u istu jedinicu! Kod trougla, trapeza, romba i deltoida NIKAD ne zaboravi „/ 2“, a u obrnutom zadatku uvek prvo izračunaj 2P!',
+    tasks:[
+      {
+        level:'basic',points:12,topic:'Pretvaranje jedinica površine',
+        prompt:'Pretvori i izračunaj u kvadratnim metrima (m²):<br>a) 2,4 a + 350 dm²;<br>b) 0,65 ha − 12 a.',
+        hint:'1 a = 100 m², 1 ha = 10 000 m², 1 m² = 100 dm².',
+        steps:['a) 240 m² + 3,5 m² = 243,5 m².','b) 6 500 m² − 1 200 m² = 5 300 m².'],
+        rubric:'6p za a) + 6p za b).',
+        answer:'a) 243,5 m²;  b) 5 300 m².'
+      },
+      {
+        level:'basic',points:14,topic:'Površina paralelograma i dve visine',
+        prompt:'Stranice paralelograma su a = 15 cm i b = 10 cm, a visina na dužu stranicu iznosi hₐ = 6 cm. Izračunaj površinu P i drugu visinu h_b.',
+        hint:'P = a · hₐ = b · h_b.',
+        steps:['P = 15 · 6 = 90 cm².','h_b = 90 : 10 = 9 cm.'],
+        rubric:'7p za površinu + 7p za h_b.',
+        answer:'P = 90 cm²,  h_b = 9 cm.'
+      },
+      {
+        level:'medium',points:16,topic:'Pravougli trougao i visina na hipotenuzu',
+        prompt:'Katete pravouglog trougla su a = 9 cm i b = 12 cm, a hipotenuza je c = 15 cm. Izračunaj:<br>a) površinu trougla;<br>b) visinu h_c na hipotenuzu.',
+        hint:'P = (a · b) / 2;  h_c = (a · b) / c.',
+        steps:['a) P = (9 · 12) / 2 = 54 cm².','b) h_c = (9 · 12) / 15 = 108 / 15 = 7,2 cm.'],
+        rubric:'8p za a) + 8p za b).',
+        answer:'a) P = 54 cm²;  b) h_c = 7,2 cm.'
+      },
+      {
+        level:'medium',points:18,topic:'Površina trapeza i nepoznata osnovica',
+        prompt:'Površina trapeza je 105 cm², visina h = 7 cm, a osnovice se odnose kao a : b = 3 : 2. Odredi srednju liniju m i dužine obe osnovice.',
+        hint:'m = P : h;  a + b = 2m = 5k.',
+        steps:['m = 105 : 7 = 15 cm ⇒ a + b = 30 cm.','3k + 2k = 30 ⇒ 5k = 30 ⇒ k = 6 ⇒ a = 18 cm, b = 12 cm.'],
+        rubric:'6p za m + 12p za obe osnovice.',
+        answer:'m = 15 cm,  a = 18 cm,  b = 12 cm.'
+      },
+      {
+        level:'advanced',points:20,topic:'Romb i deltoid (dve formule)',
+        prompt:'a) Obim romba je 40 cm, a njegove dijagonale su d₁ = 16 cm i d₂ = 12 cm. Izračunaj površinu i visinu h tog romba.<br>b) Kvadrat ima dijagonalu d = 14 cm. Izračunaj njegovu površinu.',
+        hint:'a) a = O : 4, P = (d₁·d₂)/2, h = P : a;  b) P = d² / 2.',
+        steps:['a) a = 10 cm, P = (16 · 12) / 2 = 96 cm², h = 96 : 10 = 9,6 cm.','b) P = 14² / 2 = 196 / 2 = 98 cm².'],
+        rubric:'12p za a) + 8p za b).',
+        answer:'a) P = 96 cm², h = 9,6 cm;  b) P = 98 cm².'
+      },
+      {
+        level:'advanced',points:20,topic:'Površina složene figure i uokvirivanje',
+        prompt:'a) Oko pravougaone bašte 16 m × 10 m postavljena je staza širine 2 m sa sve četiri strane. Kolika je površina SAME staze?<br>b) Izračunaj površinu △ABC sa temenima A(0, 0), B(6, 2), C(2, 5) metodom uokvirivanja.',
+        hint:'a) Spoljašnje dimenzije su (16 + 4) × (10 + 4);  b) okvir 6 × 5 = 30 minus 3 pravougla trougla.',
+        steps:['a) P_spolj = 20 · 14 = 280 m², P_bašta = 160 m² ⇒ P_staza = 120 m².','b) P = 30 − (6·2/2 + 4·3/2 + 2·5/2) = 30 − (6 + 6 + 5) = 13.'],
+        rubric:'10p za a) + 10p za b).',
+        answer:'a) 120 m²;  b) P = 13.'
+      }
+    ],
+    tasksB:[
+      {
+        level:'basic',points:12,topic:'Pretvaranje jedinica površine',
+        prompt:'Pretvori i izračunaj u kvadratnim metrima (m²):<br>a) 3,6 a + 450 dm²;<br>b) 0,48 ha − 15 a.',
+        hint:'1 a = 100 m², 1 ha = 10 000 m², 1 m² = 100 dm².',
+        steps:['a) 360 m² + 4,5 m² = 364,5 m².','b) 4 800 m² − 1 500 m² = 3 300 m².'],
+        rubric:'6p za a) + 6p za b).',
+        answer:'a) 364,5 m²;  b) 3 300 m².'
+      },
+      {
+        level:'basic',points:14,topic:'Površina paralelograma i dve visine',
+        prompt:'Stranice paralelograma su a = 16 cm i b = 12 cm, a visina na dužu stranicu iznosi hₐ = 6 cm. Izračunaj površinu P i drugu visinu h_b.',
+        hint:'P = a · hₐ = b · h_b.',
+        steps:['P = 16 · 6 = 96 cm².','h_b = 96 : 12 = 8 cm.'],
+        rubric:'7p za površinu + 7p za h_b.',
+        answer:'P = 96 cm²,  h_b = 8 cm.'
+      },
+      {
+        level:'medium',points:16,topic:'Pravougli trougao i visina na hipotenuzu',
+        prompt:'Katete pravouglog trougla su a = 6 cm i b = 8 cm, a hipotenuza je c = 10 cm. Izračunaj:<br>a) površinu trougla;<br>b) visinu h_c na hipotenuzu.',
+        hint:'P = (a · b) / 2;  h_c = (a · b) / c.',
+        steps:['a) P = (6 · 8) / 2 = 24 cm².','b) h_c = (6 · 8) / 10 = 4,8 cm.'],
+        rubric:'8p za a) + 8p za b).',
+        answer:'a) P = 24 cm²;  b) h_c = 4,8 cm.'
+      },
+      {
+        level:'medium',points:18,topic:'Površina trapeza i nepoznata osnovica',
+        prompt:'Površina trapeza je 96 cm², visina h = 6 cm, a osnovice se odnose kao a : b = 5 : 3. Odredi srednju liniju m i dužine obe osnovice.',
+        hint:'m = P : h;  a + b = 2m = 8k.',
+        steps:['m = 96 : 6 = 16 cm ⇒ a + b = 32 cm.','5k + 3k = 32 ⇒ 8k = 32 ⇒ k = 4 ⇒ a = 20 cm, b = 12 cm.'],
+        rubric:'6p za m + 12p za obe osnovice.',
+        answer:'m = 16 cm,  a = 20 cm,  b = 12 cm.'
+      },
+      {
+        level:'advanced',points:20,topic:'Romb i deltoid (dve formule)',
+        prompt:'a) Obim romba je 20 cm, a njegove dijagonale su d₁ = 8 cm i d₂ = 6 cm. Izračunaj površinu i visinu h tog romba.<br>b) Kvadrat ima dijagonalu d = 12 cm. Izračunaj njegovu površinu.',
+        hint:'a) a = O : 4, P = (d₁·d₂)/2, h = P : a;  b) P = d² / 2.',
+        steps:['a) a = 5 cm, P = (8 · 6) / 2 = 24 cm², h = 24 : 5 = 4,8 cm.','b) P = 12² / 2 = 144 / 2 = 72 cm².'],
+        rubric:'12p za a) + 8p za b).',
+        answer:'a) P = 24 cm², h = 4,8 cm;  b) P = 72 cm².'
+      },
+      {
+        level:'advanced',points:20,topic:'Površina složene figure i uokvirivanje',
+        prompt:'a) Oko pravougaone bašte 18 m × 12 m postavljena je staza širine 2 m sa sve četiri strane. Kolika je površina SAME staze?<br>b) Izračunaj površinu △ABC sa temenima A(1, 1), B(7, 3), C(3, 6) metodom uokvirivanja.',
+        hint:'a) Spoljašnje dimenzije su 22 m × 16 m;  b) okvir 6 × 5 = 30 minus 3 pravougla trougla.',
+        steps:['a) P_spolj = 22 · 16 = 352 m², P_bašta = 216 m² ⇒ P_staza = 136 m².','b) P = 30 − (6 + 6 + 5) = 13.'],
+        rubric:'10p za a) + 10p za b).',
+        answer:'a) 136 m²;  b) P = 13.'
+      }
+    ]
+  },
+
+  /* ==================== 9. ZAVRŠNI TEST — KOORDINATE, PROPORCIONALNOST I PROCENTI ==================== */
+  'g6-test-proporcionalnost':{
+    area:'Koordinate, proporcionalnost i procenti',
+    title:'Završni test — Koordinate, proporcionalnost i procenti',
+    duration:45,
+    advice:'Kod svakog tekstualnog zadatka prvo proveri da li je proporcionalnost direktna (↑↑) ili obrnuta (↑↓), a kod procenata pazi na šta se popust odnosi!',
+    tasks:[
+      {
+        level:'basic',points:12,topic:'Koordinatni sistem (4 kvadranta)',
+        prompt:'Data su tri temena pravougaonika ABCD čije su stranice paralelne osama: A(−3, −1), B(4, −1), C(4, 3). Odredi:<br>a) koordinate temena D i njegov kvadrant;<br>b) obim i površinu pravougaonika.',
+        hint:'x_D = x_A, y_D = y_C; a = |4 − (−3)| = 7, b = |3 − (−1)| = 4.',
+        steps:['a) D(−3, 3) — leži u II kvadrantu.','b) a = 7, b = 4 ⇒ O = 22, P = 28.'],
+        rubric:'6p za a) + 6p za b).',
+        answer:'a) D(−3, 3), II kvadrant;  b) O = 22, P = 28.'
+      },
+      {
+        level:'basic',points:14,topic:'Proporcija i podela u razmeri',
+        prompt:'a) Reši proporciju: (x + 2) : 6 = 5 : 3.<br>b) Podeli broj 180 u razmeri 2 : 3 : 4.',
+        hint:'a) 3(x + 2) = 30;  b) 9k = 180.',
+        steps:['a) x + 2 = 10 ⇒ x = 8.','b) k = 20 ⇒ delovi su 40, 60 i 80.'],
+        rubric:'7p za a) + 7p za b).',
+        answer:'a) x = 8;  b) 40, 60 i 80.'
+      },
+      {
+        level:'medium',points:16,topic:'Direktna proporcionalnost i karta',
+        prompt:'a) Automobil troši 6,4 l goriva na 100 km. Koliko litara goriva će potrošiti na putu od 375 km?<br>b) Na karti razmere 1 : 250 000 dva grada su udaljena 6 cm. Koliko je stvarno rastojanje u km?',
+        hint:'a) 100 : 375 = 6,4 : x;  b) skini 5 nula ⇒ 1 cm = 2,5 km.',
+        steps:['a) x = (375 · 6,4) / 100 = 24 l.','b) 6 · 2,5 = 15 km.'],
+        rubric:'8p za a) + 8p za b).',
+        answer:'a) 24 l;  b) 15 km.'
+      },
+      {
+        level:'medium',points:18,topic:'Obrnuta proporcionalnost',
+        prompt:'Zalihe hrane u planinarskom domu dovoljne su za 18 planinara na 14 dana. Posle 4 dana otišlo je 3 planinara. Koliko dana će preostala hrana trajati preostalim planinarima?',
+        hint:'Preostali posao za 18 planinara je 10 dana; ostalo je 15 planinara ⇒ 18 · 10 = 15 · x!',
+        steps:['Preostali dani za 18 planinara: 14 − 4 = 10 dana.','Novi broj planinara: 18 − 3 = 15 ⇒ 18 · 10 = 15 · x ⇒ x = 12 dana.'],
+        rubric:'6p za preostale dane + 12p za obrnutu proporciju i rezultat.',
+        answer:'12 dana.'
+      },
+      {
+        level:'advanced',points:20,topic:'Procenti — stara cena i dve promene',
+        prompt:'a) Posle popusta od 15%, bicikl košta 25 500 dinara. Kolika je bila cena pre popusta?<br>b) Jakna od 8 000 din prvo poskupi 20%, a zatim pojeftini 25%. Kolika je konačna cena?',
+        hint:'a) 85% = 25 500 din;  b) 8 000 · 1,20 · 0,75.',
+        steps:['a) 1% = 25 500 : 85 = 300 ⇒ 100% = 30 000 din.','b) 8 000 · 1,20 = 9 600 ⇒ 9 600 · 0,75 = 7 200 din.'],
+        rubric:'10p za a) + 10p za b).',
+        answer:'a) 30 000 din;  b) 7 200 din.'
+      },
+      {
+        level:'advanced',points:20,topic:'Kružni dijagram i prosek',
+        prompt:'a) Na kružnom dijagramu isečak ima centralni ugao 108°. Koliki je to procenat, i koliko učenika čini ako je anketirano 200 učenika?<br>b) Prosek 5 brojeva je 18. Kada se doda šesti broj, prosek postaje 20. Koji broj je dodat?',
+        hint:'a) 1% = 3,6°;  b) 6 · 20 − 5 · 18.',
+        steps:['a) 108° : 3,6° = 30% ⇒ 0,30 · 200 = 60 učenika.','b) 120 − 90 = 30.'],
+        rubric:'10p za a) + 10p za b).',
+        answer:'a) 30% (60 učenika);  b) 30.'
+      }
+    ],
+    tasksB:[
+      {
+        level:'basic',points:12,topic:'Koordinatni sistem (4 kvadranta)',
+        prompt:'Data su tri temena pravougaonika ABCD čije su stranice paralelne osama: A(−4, 2), B(3, 2), C(3, −3). Odredi:<br>a) koordinate temena D i njegov kvadrant;<br>b) obim i površinu pravougaonika.',
+        hint:'x_D = x_A, y_D = y_C; a = 7, b = 5.',
+        steps:['a) D(−4, −3) — leži u III kvadrantu.','b) a = 7, b = 5 ⇒ O = 24, P = 35.'],
+        rubric:'6p za a) + 6p za b).',
+        answer:'a) D(−4, −3), III kvadrant;  b) O = 24, P = 35.'
+      },
+      {
+        level:'basic',points:14,topic:'Proporcija i podela u razmeri',
+        prompt:'a) Reši proporciju: (x − 1) : 4 = 9 : 6.<br>b) Podeli broj 240 u razmeri 2 : 3 : 5.',
+        hint:'a) 6(x − 1) = 36;  b) 10k = 240.',
+        steps:['a) x − 1 = 6 ⇒ x = 7.','b) k = 24 ⇒ delovi su 48, 72 i 120.'],
+        rubric:'7p za a) + 7p za b).',
+        answer:'a) x = 7;  b) 48, 72 i 120.'
+      },
+      {
+        level:'medium',points:16,topic:'Direktna proporcionalnost i karta',
+        prompt:'a) Automobil troši 7,2 l goriva na 100 km. Koliko litara goriva će potrošiti na putu od 250 km?<br>b) Na karti razmere 1 : 500 000 dva grada su udaljena 4,4 cm. Koliko je stvarno rastojanje u km?',
+        hint:'a) 100 : 250 = 7,2 : x;  b) 1 cm = 5 km.',
+        steps:['a) x = (250 · 7,2) / 100 = 18 l.','b) 4,4 · 5 = 22 km.'],
+        rubric:'8p za a) + 8p za b).',
+        answer:'a) 18 l;  b) 22 km.'
+      },
+      {
+        level:'medium',points:18,topic:'Obrnuta proporcionalnost',
+        prompt:'Dvanaest radnika trebalo je da završi posao za 20 dana. Posle 5 dana pridružila su im se još 3 radnika. Za koliko dana su završili ostatak posla?',
+        hint:'Za preostali posao 12 radnika bi radilo 15 dana; sada ih je 15 ⇒ 12 · 15 = 15 · x!',
+        steps:['Preostali dani za 12 radnika: 20 − 5 = 15 dana.','Novi broj radnika: 12 + 3 = 15 ⇒ 12 · 15 = 15 · x ⇒ x = 12 dana.'],
+        rubric:'6p za preostale dane + 12p za obrnutu proporciju i rezultat.',
+        answer:'12 dana.'
+      },
+      {
+        level:'advanced',points:20,topic:'Procenti — stara cena i dve promene',
+        prompt:'a) Posle popusta od 25%, ranac košta 3 600 dinara. Kolika je bila cena pre popusta?<br>b) Telefon od 40 000 din prvo je snižen 10%, a zatim je nova cena snižena još 10%. Kolika je konačna cena?',
+        hint:'a) 75% = 3 600 din;  b) 40 000 · 0,90 · 0,90.',
+        steps:['a) 1% = 3 600 : 75 = 48 ⇒ 100% = 4 800 din.','b) 40 000 · 0,90 = 36 000 ⇒ 36 000 · 0,90 = 32 400 din.'],
+        rubric:'10p za a) + 10p za b).',
+        answer:'a) 4 800 din;  b) 32 400 din.'
+      },
+      {
+        level:'advanced',points:20,topic:'Kružni dijagram i prosek',
+        prompt:'a) Na kružnom dijagramu isečak ima centralni ugao 144°. Koliki je to procenat, i koliko učenika čini ako je anketirano 150 učenika?<br>b) Prosek 4 brojeva je 15. Kada se doda peti broj, prosek postaje 18. Koji broj je dodat?',
+        hint:'a) 144° : 3,6° = 40%;  b) 5 · 18 − 4 · 15.',
+        steps:['a) 144° : 3,6° = 40% ⇒ 0,40 · 150 = 60 učenika.','b) 90 − 60 = 30.'],
+        rubric:'10p za a) + 10p za b).',
+        answer:'a) 40% (60 učenika);  b) 30.'
+      }
+    ]
   }
 });
 
-/* Registracija oblasti Testovi za 6. razred (Faze 1–4 testovi aktivni!) */
+/* ==================== PRIPREMA ZA 4. PISMENI ZADATAK (9 BOGATIH SLAJDOVA) ==================== */
+H.register({
+  'g6-priprema-pismeni-4':{
+    richMode:true,
+    area:'Vežbanje i testovi (6. razred)',
+    title:'Priprema za 4. pismeni zadatak',
+    summary:'Kompletna priprema za četvrti školski pismeni zadatak: površina trougla i četvorouglova, koordinatni sistem, direktna/obrnuta proporcionalnost, procenti i dijagrami!',
+    analogy:'Četvrti pismeni je „veliko finale“ 6. razreda — spaja geometriju površine sa matematikom svakodnevnog života (karte, popusti, brzine, recepti i dijagrami)!',
+    formula:'P_tr = a·h/2 · P_trap = m·h · P_romb = d₁·d₂/2 · Direktna: y/x = k · Obrnuta: x·y = k · 1% = 1/100 = 3,6°',
+    keyPoints:[
+      'Zadatak 1 (Površina): paralelogram (dve visine a·hₐ = b·h_b), pravougli trougao (h_c = a·b/c), trapez (P = m·h) ili romb (P = a·h = d₁·d₂/2).',
+      'Zadatak 2 (Složena figura / Koordinate): staza oko pravougaonika (+2d na obe dimenzije!) ili površina trougla u koordinatama.',
+      'Zadatak 3 (Proporcija i proporcionalnost): razlikuj direktnu (↑↑, y/x = k) i obrnutu (↑↓, x₁·y₁ = x₂·y₂) — uvek proveri logiku odgovora!',
+      'Zadatak 4 (Procenti i podaci): vraćanje stare cene posle popusta (deli sa (100−p)%), dve uzastopne promene cene, kružni dijagram (1% = 3,6°) i prosek!'
+    ],
+    cases:[
+      {label:'Formule površine',rule:'Paralelogram a·h; Trougao a·h/2; Trapez ((a+b)·h)/2 = m·h; Romb/Deltoid d₁·d₂/2.',example:'Obrnuti zadatak: uvek prvo 2P!'},
+      {label:'Direktna vs Obrnuta',rule:'Direktna: količnik y/x = const; Obrnuta: proizvod x·y = const.',example:'Više radnika ⇒ MANJE dana ⇒ x₁·y₁ = x₂·y₂'},
+      {label:'Procenti (3 tipa)',rule:'p% od A; (B/A)·100%; stara cena = nova : (1 − p/100).',example:'−20% pa 4 000 din ⇒ 4 000 : 0,80 = 5 000 din'},
+      {label:'Dijagram i prosek',rule:'Kružni: α = p · 3,6°; Prosek: zbir = x̄ · n.',example:'30% = 108°; dodati broj = novi zbir − stari zbir'}
+    ],
+    tricks:[
+      'Na vrhu lista napiši 4 kratke formule za površinu i 2 za proporcionalnost (y/x = k vs x·y = k) — uštedeće ti pola vremena!',
+      'Kod zadatka sa radnicima ili zalihama hrane koji se menjaju „posle 4 dana“: prvo ODUZMI 4 dana od prvobitnog roka!',
+      'Kod uzastopnih popusta/poskupljenja: nikada NE sabiraj procente! Množi faktore (npr. +20% i −20% ⇒ 1,20 · 0,80 = 0,96 ⇒ −4%)!'
+    ],
+    pitfalls:[
+      {wrong:'Zaboravio sam „/ 2“ kod površine trougla ili trapeza.',right:'Pre nego što upišeš konačan odgovor za P, pitaj se: „Da li ova formula ima / 2?“ (Trougao, trapez, romb/deltoid DA; pravougaonik i paralelogram NE!)',why:'Jedna zaboravljena dvojka prepolovi ili udvostruči ceo rezultat.'},
+      {wrong:'Radnike i dane sam rešio kao direktnu proporciju pa je više radnika radilo DUŽE.',right:'Uvek proveri logičnost rezultata! Više radnika MORA dati MANJE dana!',why:'Brza provera smisla hvata 100% grešaka kod pravila trojnog.'}
+    ],
+    quickCheck:{
+      q:'Šta daje veću konačnu cenu na 1 000 din: prvo +20% pa −20%, ili prvo −20% pa +20%?',
+      a:'POTPUNO ISTO! Oba daju 1 000 · 1,2 · 0,8 = 1 000 · 0,8 · 1,2 = 960 din (4% manje od 1 000)!'
+    },
+    remember:'Površina (pazi na jedinice i / 2) + Proporcionalnost (direktna y/x=k vs obrnuta x·y=k) + Procenti (nova osnova!) = 5 na 4. pismenom!',
+    examples:[
+      {
+        title:'Tipičan 1. zadatak — Površina trapeza i romba (Osnovni)',
+        statement:'a) Površina trapeza je 90 cm², visina h = 6 cm, a manja osnovica b = 11 cm. Nađi veću osnovicu a.  b) Izračunaj visinu romba sa obimom 40 cm i dijagonalama 16 cm i 12 cm.',
+        steps:[
+          'a) a + b = 2P : h = 180 : 6 = 30 ⇒ a = 30 − 11 = 19 cm.',
+          'b) a = 10 cm, P = (16 · 12)/2 = 96 cm² ⇒ h = 96 : 10 = 9,6 cm.'
+        ],
+        answer:'a) a = 19 cm;  b) h = 9,6 cm.'
+      },
+      {
+        title:'Tipičan 2. zadatak — Obrnuta proporcionalnost (Srednji)',
+        statement:'Petnaest radnika može da završi objekat za 16 dana. Posle 4 dana otišlo je 3 radnika. Koliko dana će trajati ostatak posla?',
+        steps:[
+          'Za preostali posao 15 radnika bi radilo 16 − 4 = 12 dana.',
+          'Ostalo je 15 − 3 = 12 radnika ⇒ 15 · 12 = 12 · x ⇒ x = 15 dana.'
+        ],
+        answer:'15 dana.'
+      },
+      {
+        title:'Tipičan 3. zadatak — Procenti i kružni dijagram (Napredni)',
+        statement:'a) Posle popusta od 20% patike koštaju 6 400 din; kolika je bila stara cena?  b) Na kružnom dijagramu 45 učenika od ukupno 180 čini koliko procenata i koliki ugao?',
+        steps:[
+          'a) 80% = 6 400 ⇒ 1% = 80 ⇒ 100% = 8 000 din.',
+          'b) 45 / 180 = 1/4 = 25% ⇒ ugao = 25 · 3,6° = 90°.'
+        ],
+        answer:'a) 8 000 din;  b) 25% (90°).'
+      }
+    ],
+    tasks:[
+      {level:'basic',prompt:'Izračunaj u m²: 1,4 ha − 35 a + 500 dm².',hint:'14 000 − 3 500 + 5.',steps:['14 000 − 3 500 + 5 = 10 505 m².'],answer:'10 505 m².'},
+      {level:'basic',prompt:'Pravougli trougao ima katete 9 cm i 12 cm i hipotenuzu 15 cm. Izračunaj površinu i visinu h_c.',hint:'P = 54 cm², h_c = 108 / 15.',steps:['P = 54 cm², h_c = 7,2 cm.'],answer:'P = 54 cm²,  h_c = 7,2 cm.'},
+      {level:'medium',prompt:'Na karti razmere 1 : 400 000 dva grada su udaljena 7,5 cm. Koliko kilometara ih deli u prirodi?',hint:'1 cm = 4 km.',steps:['7,5 · 4 = 30 km.'],answer:'30 km.'},
+      {level:'medium',prompt:'Šest jednakih pumpi isprazni rezervoar za 10 sati. Za koliko sati bi ga ispraznilo 8 takvih pumpi?',hint:'6 · 10 = 8 · t.',steps:['t = 60 : 8 = 7,5 sati (7 h 30 min).'],answer:'7,5 sati.'},
+      {level:'advanced',prompt:'Cena kaputa je 12 000 din. Prvo je poskupeo 15%, a zatim na akciji pojeftinio 20%. Kolika je konačna cena?',hint:'12 000 · 1,15 · 0,80 = 12 000 · 0,92.',steps:['12 000 · 1,15 = 13 800; 13 800 · 0,80 = 11 040 din.'],answer:'11 040 dinara.'},
+      {level:'advanced',prompt:'Izračunaj površinu △ABC sa temenima A(−2, 1), B(6, 1), C(3, −4) i odredi kvadrant tačke C.',hint:'AB = 8, h = 5; C(+, −) ∈ IV kvadrant.',steps:['P = (8 · 5) / 2 = 20; C leži u IV kvadrantu.'],answer:'P = 20; C ∈ IV kvadrant.'}
+    ]
+  }
+});
+
+/* Registracija oblasti Testovi za 6. razred (Faze 1–5 — svi pismeni i završni testovi aktivni!) */
 const testItems=[
   ['g6-inicijalni-test',null,L('Inicijalni test — 6. razred (obnova 5. razreda)','Иницијални тест — 6. разред (обнова 5. разреда)'),'test'],
   ['g6-priprema-pismeni-1',null,L('Priprema za 1. pismeni zadatak (Celi brojevi)','Припрема за 1. писмени задатак (Цели бројеви)'),'practice'],
@@ -845,14 +1136,17 @@ const testItems=[
   ['g6-priprema-pismeni-2',null,L('Priprema za 2. pismeni zadatak (Trougao i Racionalni)','Припрема за 2. писмени задатак (Троугао и Рационални)'),'practice'],
   ['g6-test-racionalni',null,L('Završni test — Racionalni brojevi (Grupa A i B)','Завршни тест — Рационални бројеви (Група А и Б)'),'test'],
   ['g6-priprema-pismeni-3',null,L('Priprema za 3. pismeni zadatak (Četvorougao i preslikavanja)','Припрема за 3. писмени задатак (Четвороугао и пресликавања)'),'practice'],
-  ['g6-test-cetvorougao',null,L('Završni test — Četvorougao i preslikavanja (Grupa A i B)','Завршни тест — Четвороугао и пресликавања (Група А и Б)'),'test']
+  ['g6-test-cetvorougao',null,L('Završni test — Četvorougao i preslikavanja (Grupa A i B)','Завршни тест — Четвороугао и пресликавања (Група А и Б)'),'test'],
+  ['g6-test-povrsina',null,L('Završni test — Površina trougla i četvorouglova (Grupa A i B)','Завршни тест — Површина троугла и четвороуглова (Група А и Б)'),'test'],
+  ['g6-priprema-pismeni-4',null,L('Priprema za 4. pismeni zadatak (Površina, proporcionalnost i procenti)','Припрема за 4. писмени задатак (Површина, пропорционалност и проценти)'),'practice'],
+  ['g6-test-proporcionalnost',null,L('Završni test — Koordinate, proporcionalnost i procenti (Grupa A i B)','Завршни тест — Координате, пропорционалност и проценти (Група А и Б)'),'test']
 ];
 const testLessons={};
 testItems.forEach(([id,,title,kind])=>{
   testLessons[id]={
     tagline:kind==='test'
       ? L('Pravi školski pismeni test u dve grupe (Grupa A i Grupa B · 100 poena · ocena 1–5 · A4 štampa).','Прави школски писмени тест у две групе (Група А и Група Б · 100 поена · оцена 1–5 · А4 штампа).')
-      : L('Opširna priprema za 1. pismeni zadatak: 9 slajdova strategije, 3 rešena primera i 6 zadataka za svesku.','Опширна припрема за 1. писмени задатак: 9 слајдова стратегије, 3 решена примера и 6 задатака за свеску.')
+      : L('Opširna priprema za pismeni zadatak: 9 slajdova strategije, 3 rešena primera i 6 zadataka za svesku.','Опширна припрема за писмени задатак: 9 слајдова стратегије, 3 решена примера и 6 задатака за свеску.')
   };
 });
 G6.registerAreaModule('testovi',{items:testItems,lessons:testLessons});

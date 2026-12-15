@@ -1416,6 +1416,145 @@ console.log(JSON.stringify({ lessons: expectedLessons.length, totalSlides, total
     )
 
 
+def check_grade6_phase5() -> None:
+    node_code = r"""
+const fs = require('fs'), vm = require('vm'), path = require('path');
+const root = process.argv[1];
+const storage = new Map();
+const sandbox = {
+  console, Math, Date, JSON, RegExp, Object, Array, String, Number, Boolean, Set, Map, Uint8Array, Uint16Array, Uint32Array, DataView, ArrayBuffer, Buffer, TextEncoder,
+  window: null,
+  localStorage: { getItem: k => storage.has(k) ? storage.get(k) : null, setItem: (k, v) => storage.set(k, String(v)) },
+  document: { documentElement: { dataset: {} }, body: { dataset: {} }, querySelector: () => null, querySelectorAll: () => [], addEventListener: () => {} },
+  location: { search: '?razred=6', pathname: '/lekcija.html' },
+  getSiteScript: () => 'cyrl',
+  addEventListener: () => {}
+};
+sandbox.window = sandbox;
+vm.createContext(sandbox);
+for (const f of [
+  'grades-registry.js',
+  'workbook-helpers.js',
+  'grades/6/catalog.js',
+  'grades/6/area-povrsina.js',
+  'grades/6/practice-povrsina.js',
+  'grades/6/area-proporcionalnost.js',
+  'grades/6/practice-proporcionalnost.js',
+  'grades/6/exams.js',
+  'grades/6/labs.js',
+  'smart-practice-core.js',
+  'lesson-studio.js'
+]) {
+  vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), sandbox, { filename: f });
+}
+
+const errs = [];
+const cat = sandbox.MatematikONG6Catalog;
+if (!cat || cat.areas['povrsina'].status !== 'ready') errs.push('povrsina nije ready');
+if (!cat || cat.areas['proporcionalnost'].status !== 'ready') errs.push('proporcionalnost nije ready');
+
+const expectedLessons = [
+  'g6-merenje-povrsine-jedinice','g6-povrsina-pravougaonika-paralelograma','g6-povrsina-trougla',
+  'g6-povrsina-trapeza','g6-povrsina-romba-deltoida','g6-povrsina-slozenih-figura',
+  'g6-koordinatni-sistem','g6-razmera-proporcija','g6-direktna-proporcionalnost',
+  'g6-obrnuta-proporcionalnost','g6-procenti-primena','g6-tabele-dijagrami-podaci',
+  'g6-priprema-pismeni-4'
+];
+const studio = sandbox.MatematikONLessonStudio;
+let totalSlides = 0, totalExamples = 0, totalNbTasks = 0;
+for (const id of expectedLessons) {
+  const wb = sandbox.MatematikONWorkbooks?.[id];
+  if (!wb) { errs.push('Nedostaje workbook: ' + id); continue; }
+  if (!wb.richMode) errs.push(id + ': nije richMode');
+  const slides = studio.buildSlidesData(wb, id, 'Faza 5');
+  if (slides.length !== 9) errs.push(`${id}: ima ${slides.length} slajdova umesto 9`);
+  totalSlides += slides.length;
+  if ((wb.examples || []).length < 3) errs.push(`${id}: manje od 3 primera`);
+  if ((wb.tasks || []).length < 6) errs.push(`${id}: manje od 6 zadataka za svesku`);
+  totalExamples += (wb.examples || []).length;
+  totalNbTasks += (wb.tasks || []).length;
+}
+
+for (const tid of ['g6-test-povrsina', 'g6-test-proporcionalnost']) {
+  const ex = sandbox.MatematikONWrittenExams?.[tid];
+  if (!ex) { errs.push('Nedostaje ' + tid); continue; }
+  for (const grp of ['A', 'B']) {
+    const list = ex.groups?.[grp] || [];
+    if (list.length !== 6) errs.push(`${tid} grupa ${grp}: ocekivano 6 zadataka, dobijeno ${list.length}`);
+    const pts = list.reduce((s, t) => s + (Number(t.points) || 0), 0);
+    if (pts !== 100) errs.push(`${tid} grupa ${grp}: zbir poena ${pts} != 100`);
+  }
+}
+
+let variantCount = 0;
+for (const areaKey of ['povrsina', 'proporcionalnost']) {
+  const spErrs = sandbox.MatematikONSmartPractice.validateAll(areaKey);
+  if (spErrs.length) errs.push(areaKey + ' practice errors: ' + spErrs.join(', '));
+  const area = sandbox.MatematikONPracticeAreas?.[areaKey];
+  if (!area) { errs.push('Nedostaje practice area: ' + areaKey); continue; }
+  for (const t of area.templates) {
+    for (let i = 0; i < t.variants.length; i++) {
+      const q = area.build(t, i);
+      variantCount++;
+      let ansStr;
+      if (q.kind === 'coords') ansStr = `(${q.answer[0]}, ${q.answer[1]})`;
+      else if (q.kind === 'number') ansStr = String(q.answer).replace('.', ',');
+      else ansStr = String(q.answer);
+      if (!sandbox.MatematikONSmartPractice.answerIsCorrect(q, ansStr)) {
+        errs.push(`Parser odbio odgovor u ${areaKey}/${t.id}:${i} -> ${ansStr}`);
+      }
+    }
+  }
+}
+
+for (const id of expectedLessons.slice(0, 12)) {
+  if (!sandbox.MatematikONGradeLabs.hasLab(id)) errs.push('Nedostaje laboratorija za ' + id);
+}
+
+const svgs = [];
+for (const id of expectedLessons.slice(0, 12)) {
+  const fn = sandbox.MatematikONLessonVisuals?.[id];
+  if (typeof fn !== 'function') { errs.push('Nedostaje SVG: ' + id); continue; }
+  svgs.push({ id: id + ':cyrl', xml: fn('cyrl') });
+  svgs.push({ id: id + ':latn', xml: fn('latn') });
+}
+
+const pptBytes = studio.buildPptxBytes(sandbox.MatematikONWorkbooks['g6-povrsina-trapeza'], 'Površina trapeza', 'Površina trougla i četvorouglova', { area: 'povrsina' });
+const pptB64 = Buffer.from(pptBytes).toString('base64');
+
+if (errs.length) { console.error(errs.join('\n')); process.exit(1); }
+console.log(JSON.stringify({ lessons: expectedLessons.length, totalSlides, totalExamples, totalNbTasks, variantCount, svgs, pptB64 }));
+"""
+    res = subprocess.run(["node", "-e", node_code, str(ROOT)], capture_output=True, text=True)
+    if res.returncode != 0:
+        fail(f"Grade 6 Faza 5 QA pao: {res.stderr.strip() or res.stdout.strip()}")
+        return
+    import json
+    data = json.loads(res.stdout)
+    for item in data["svgs"]:
+        try:
+            ET.fromstring(item["xml"])
+        except Exception as exc:
+            fail(f"Neispravan SVG XML u {item['id']}: {exc}")
+    raw = base64.b64decode(data["pptB64"])
+    with zipfile.ZipFile(io.BytesIO(raw), "r") as zf:
+        if zf.testzip() is not None:
+            fail("Neispravan CRC u 9-slajdnom PPTX za Fazu 5 (6. razred)")
+        names = set(zf.namelist())
+        for i in range(1, 10):
+            s_name = f"ppt/slides/slide{i}.xml"
+            if s_name not in names:
+                fail(f"Faza 5 PPTX: nedostaje {s_name}")
+            else:
+                ET.fromstring(zf.read(s_name))
+    ok(
+        f"6. RAZRED FAZA 5 (POVRSINA + PROPORCIONALNOST) OK: {data['lessons']} jedinica sa {data['totalSlides']} bogatih slajdova (9/lekciji), "
+        f"{data['totalExamples']} rešenih primera, {data['totalNbTasks']} zadataka za svesku, "
+        f"2 završna testa (A+B · 100p), {data['variantCount']} varijanti Pametnog vežbanja, "
+        f"{len(data['svgs'])} SVG dijagrama i 9-slajdni PPTX 100% validni"
+    )
+
+
 def main() -> None:
     print("=== MatematikOS (МатематикОШ) — QA Verifikacija (5–8. razred) ===")
     check_js_syntax()
@@ -1426,6 +1565,7 @@ def main() -> None:
     check_grade6_phase2()
     check_grade6_phase3()
     check_grade6_phase4()
+    check_grade6_phase5()
     check_math_and_studio_runtime()
     check_build_pages()
     if errors:

@@ -35,6 +35,24 @@ const QUAD_LAB_LESSONS=new Set([
   'g6-vektori-translacija'
 ]);
 
+const AREA_LAB_LESSONS=new Set([
+  'g6-merenje-povrsine-jedinice',
+  'g6-povrsina-pravougaonika-paralelograma',
+  'g6-povrsina-trougla',
+  'g6-povrsina-trapeza',
+  'g6-povrsina-romba-deltoida',
+  'g6-povrsina-slozenih-figura'
+]);
+
+const PROP_LAB_LESSONS=new Set([
+  'g6-koordinatni-sistem',
+  'g6-razmera-proporcija',
+  'g6-direktna-proporcionalnost',
+  'g6-obrnuta-proporcionalnost',
+  'g6-procenti-primena',
+  'g6-tabele-dijagrami-podaci'
+]);
+
 function sc(){return window.getSiteScript?.()==='latn'?'latn':'cyrl'}
 function tx(l,c){return sc()==='latn'?l:c}
 function fmt(n){return n<0?'−'+Math.abs(n):String(n)}
@@ -706,13 +724,297 @@ function mountQuadTransformLab(lessonId,slot){
   paint();
 }
 
+function mountAreaRearrangeLab(lessonId,slot){
+  if(!slot)return;
+  let mode=lessonId==='g6-povrsina-trougla'?'triangle':(lessonId==='g6-povrsina-trapeza'?'trapezoid':'parallelogram');
+  let baseA=10,baseB=6,heightH=5,slidePct=50,showDouble=true;
+  let ch=null,streak=0,chFeedback='';
+
+  function nextAreaCh(){
+    const pool=[
+      {qLat:'Paralelogram ima a = 14 cm i visinu hₐ = 6 cm. Kolika je njegova površina (u cm²)?',qCyrl:'Паралелограм има a = 14 cm и висину hₐ = 6 cm. Колика је његова површина (у cm²)?',ans:84},
+      {qLat:'Trougao ima osnovicu a = 16 cm i visinu hₐ = 7 cm. Kolika je njegova površina (u cm²)?',qCyrl:'Троугао има основицу a = 16 cm и висину hₐ = 7 cm. Колика је његова површина (у cm²)?',ans:56},
+      {qLat:'Trapez ima osnovice a = 13 cm i b = 7 cm i visinu h = 8 cm. Kolika je njegova površina (u cm²)?',qCyrl:'Трапез има основице a = 13 cm и b = 7 cm и висину h = 8 cm. Колика је његова површина (у cm²)?',ans:80},
+      {qLat:'Romb ima dijagonale d₁ = 14 cm i d₂ = 9 cm. Kolika je njegova površina (u cm²)?',qCyrl:'Ромб има дијагонале d₁ = 14 cm и d₂ = 9 cm. Колика је његова површина (у cm²)?',ans:63},
+      {qLat:'Kvadrat ima dijagonalu d = 12 cm. Kolika je njegova površina (u cm²)?',qCyrl:'Квадрат има дијагоналу d = 12 cm. Колика је његова површина (у cm²)?',ans:72}
+    ];
+    ch=pool[Math.floor(Math.random()*pool.length)];
+    chFeedback='';
+  }
+  nextAreaCh();
+
+  function fmtDec(n){return String(Math.round(n*10)/10).replace('.',',')}
+
+  function buildAreaSvg(){
+    const scale=22;
+    if(mode==='parallelogram'){
+      const w=baseA*scale,h=heightH*scale,skew=46;
+      const x0=165,yBot=186,yTop=yBot-h;
+      const shift=(slidePct/100)*w;
+      const body=`<polygon points="${x0+skew},${yBot} ${x0+w},${yBot} ${x0+w+skew},${yTop} ${x0+skew},${yTop}" fill="rgba(13,110,122,0.18)" stroke="#0d6e7a" stroke-width="2.5"/>`;
+      const cutTri=`<polygon points="${x0+shift},${yBot} ${x0+skew+shift},${yBot} ${x0+skew+shift},${yTop}" fill="rgba(225,29,72,0.28)" stroke="#e11d48" stroke-width="2.4"/>`;
+      const cutLine=`<line x1="${x0+skew}" y1="${yTop}" x2="${x0+skew}" y2="${yBot}" stroke="#5528c9" stroke-width="2" stroke-dasharray="5 4"/>`;
+      const labels=`<text x="${x0+skew+w/2-20}" y="${yBot+20}" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">a = ${baseA} cm</text>
+        <text x="${x0+skew-8}" y="${(yTop+yBot)/2+4}" text-anchor="end" font-size="13" font-weight="800" fill="#5528c9">h = ${heightH}</text>
+        <text x="320" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="#0d6e7a">${slidePct===100?tx('Presloženo u pravougaonik a × h!','Пресложено у правоугаоник a × h!'):tx('Pomeraj klizač da presložiš trougao na desnu stranu →','Померај клизач да пресложиш троугао на десну страну →')}</text>`;
+      return `<svg class="g6-lab-svg" viewBox="0 0 640 215" role="img" aria-label="${tx('Preslaganje paralelograma u pravougaonik','Преслагање паралелограма у правоугаоник')}">${body}${cutTri}${cutLine}${labels}</svg>`;
+    }
+    if(mode==='triangle'){
+      const w=baseA*scale,h=heightH*scale,x0=170,yBot=186,yTop=yBot-h,apex=x0+w*0.62;
+      const tri1=`<polygon points="${x0},${yBot} ${x0+w},${yBot} ${apex},${yTop}" fill="rgba(13,110,122,0.22)" stroke="#0d6e7a" stroke-width="2.6"/>`;
+      const tri2=showDouble?`<polygon points="${x0+w},${yBot} ${x0+w+(apex-x0)},${yTop} ${apex},${yTop}" fill="rgba(85,40,201,0.14)" stroke="#5528c9" stroke-width="2.2" stroke-dasharray="6 4"/>`:'';
+      const hLine=`<line x1="${apex}" y1="${yTop}" x2="${apex}" y2="${yBot}" stroke="#e11d48" stroke-width="2.3" stroke-dasharray="5 3"/>`;
+      const labels=`<text x="${x0+w/2}" y="${yBot+20}" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">a = ${baseA} cm</text>
+        <text x="${apex+10}" y="${(yTop+yBot)/2+4}" font-size="13" font-weight="800" fill="#e11d48">h = ${heightH} cm</text>
+        <text x="320" y="24" text-anchor="middle" font-size="13" font-weight="800" fill="#5528c9">${showDouble?tx('2 podudarna trougla = paralelogram (a · h), pa je 1 trougao POLOVINA!','2 подударна троугла = паралелограм (a · h), па је 1 троугао ПОЛОВИНА!'):tx('Uključi ×2 da vidiš ceo paralelogram','Укључи ×2 да видиш цео паралелограм')}</text>`;
+      return `<svg class="g6-lab-svg" viewBox="0 0 640 215" role="img" aria-label="${tx('Površina trougla','Површина троугла')}">${tri2}${tri1}${hLine}${labels}</svg>`;
+    }
+    const wA=baseA*scale,wB=baseB*scale,h=heightH*scale,cx=320,yBot=186,yTop=yBot-h;
+    const xA1=cx-wA/2,xA2=cx+wA/2,xB1=cx-wB/2,xB2=cx+wB/2;
+    const mX1=(xA1+xB1)/2,mX2=(xA2+xB2)/2,mY=(yTop+yBot)/2;
+    const poly=`<polygon points="${xA1},${yBot} ${xA2},${yBot} ${xB2},${yTop} ${xB1},${yTop}" fill="rgba(5,150,105,0.18)" stroke="#059669" stroke-width="2.6"/>`;
+    const mid=`<line x1="${mX1}" y1="${mY}" x2="${mX2}" y2="${mY}" stroke="#5528c9" stroke-width="2.6" stroke-dasharray="7 4"/>`;
+    const hLine=`<line x1="${xB1}" y1="${yTop}" x2="${xB1}" y2="${yBot}" stroke="#e11d48" stroke-width="2.2" stroke-dasharray="5 3"/>`;
+    const labels=`<text x="${cx}" y="${yBot+20}" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">a = ${baseA} cm</text>
+      <text x="${cx}" y="${yTop-10}" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">b = ${baseB} cm</text>
+      <text x="${cx}" y="${mY-8}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5528c9">m = ${fmtDec((baseA+baseB)/2)} cm</text>
+      <text x="${xB1+8}" y="${yBot-16}" font-size="12.5" font-weight="800" fill="#e11d48">h = ${heightH}</text>`;
+    return `<svg class="g6-lab-svg" viewBox="0 0 640 215" role="img" aria-label="${tx('Površina trapeza','Површина трапеза')}">${poly}${mid}${hLine}${labels}</svg>`;
+  }
+
+  function paint(){
+    const isCh=mode==='challenge';
+    const readout=mode==='parallelogram'
+      ? `P = a · h = ${baseA} · ${heightH} = <strong>${baseA*heightH} cm²</strong> (${tx('preslaganjem se površina ne menja','преслагањем се површина не мења')}).`
+      : mode==='triangle'
+        ? `P = (a · h) / 2 = (${baseA} · ${heightH}) / 2 = <strong>${fmtDec((baseA*heightH)/2)} cm²</strong>.`
+        : `m = (${baseA} + ${baseB}) / 2 = ${fmtDec((baseA+baseB)/2)} cm  ⇒  P = m · h = <strong>${fmtDec(((baseA+baseB)*heightH)/2)} cm²</strong>.`;
+    slot.innerHTML=`
+      <section id="lekcija-lab" class="studio-section" aria-label="${tx('Interaktivna laboratorija: Preslaganje površina','Интерактивна лабораторија: Преслагање површина')}">
+        <div class="wrap">
+          <div class="g6-lab-card">
+            <div class="g6-lab-head">
+              <div>
+                <p class="eyebrow">📐 ${tx('INTERAKTIVNA LABORATORIJA · 6. RAZRED','ИНТЕРАКТИВНА ЛАБОРАТОРИЈА · 6. РАЗРЕД')}</p>
+                <h2>${tx('Preslaganje površina','Преслагање површина')}</h2>
+              </div>
+              <div class="g6-lab-tabs" role="tablist">
+                <button type="button" class="g6-lab-btn ${mode==='parallelogram'?'active':''}" data-alab-mode="parallelogram">${tx('Paralelogram','Паралелограм')}</button>
+                <button type="button" class="g6-lab-btn ${mode==='triangle'?'active':''}" data-alab-mode="triangle">${tx('Trougao','Троугао')}</button>
+                <button type="button" class="g6-lab-btn ${mode==='trapezoid'?'active':''}" data-alab-mode="trapezoid">${tx('Trapez','Трапез')}</button>
+                <button type="button" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-alab-mode="challenge">🎯 ${tx('Mini-izazov','Мини-изазов')}</button>
+              </div>
+            </div>
+            ${!isCh?`
+              ${buildAreaSvg()}
+              <div class="g6-lab-controls">
+                <label><span>a = <b>${baseA} cm</b></span><input type="range" min="6" max="14" value="${baseA}" data-alab-a></label>
+                ${mode==='trapezoid'?`<label><span>b = <b>${baseB} cm</b></span><input type="range" min="3" max="10" value="${baseB}" data-alab-b></label>`:''}
+                <label><span>h = <b>${heightH} cm</b></span><input type="range" min="3" max="6" value="${heightH}" data-alab-h></label>
+                ${mode==='parallelogram'?`<label><span>${tx('Presloži','Пресложи')}: <b>${slidePct}%</b></span><input type="range" min="0" max="100" step="10" value="${slidePct}" data-alab-slide></label>`:''}
+                ${mode==='triangle'?`<button type="button" class="g6-lab-btn ${showDouble?'active':''}" data-alab-dbl>${showDouble?tx('Sakrij kopiju (×2)','Сакриј копију (×2)'):tx('Dupliraj u paralelogram (×2)','Дуплирај у паралелограм (×2)')}</button>`:''}
+              </div>
+              <p class="g6-lab-readout">${readout}</p>
+            `:`
+              <div class="g6-lab-challenge">
+                <p class="g6-lab-ch-q">${tx(ch.qLat,ch.qCyrl)}</p>
+                <form class="g6-lab-ch-form" data-alab-ch-form>
+                  <input type="text" inputmode="numeric" autocomplete="off" placeholder="${tx('Upiši broj…','Упиши број…')}" data-alab-ch-input>
+                  <button type="submit" class="g6-lab-btn active">${tx('Proveri','Провери')}</button>
+                  <button type="button" class="g6-lab-btn" data-alab-ch-next>↻ ${tx('Novi zadatak','Нови задатак')}</button>
+                </form>
+                <p class="g6-lab-readout">${chFeedback||tx(`Niz tačnih pogodaka: ${streak}`,`Низ тачних погодака: ${streak}`)}</p>
+              </div>
+            `}
+          </div>
+        </div>
+      </section>
+    `;
+    slot.querySelectorAll('[data-alab-mode]').forEach(btn=>btn.addEventListener('click',()=>{mode=btn.dataset.alabMode;paint()}));
+    slot.querySelector('[data-alab-a]')?.addEventListener('input',e=>{baseA=Number(e.target.value);paint()});
+    slot.querySelector('[data-alab-b]')?.addEventListener('input',e=>{baseB=Number(e.target.value);paint()});
+    slot.querySelector('[data-alab-h]')?.addEventListener('input',e=>{heightH=Number(e.target.value);paint()});
+    slot.querySelector('[data-alab-slide]')?.addEventListener('input',e=>{slidePct=Number(e.target.value);paint()});
+    slot.querySelector('[data-alab-dbl]')?.addEventListener('click',()=>{showDouble=!showDouble;paint()});
+    slot.querySelector('[data-alab-ch-next]')?.addEventListener('click',()=>{nextAreaCh();paint()});
+    slot.querySelector('[data-alab-ch-form]')?.addEventListener('submit',e=>{
+      e.preventDefault();
+      const raw=(slot.querySelector('[data-alab-ch-input]')?.value||'').trim().replace(',','.');
+      const num=Number(raw);
+      if(!Number.isFinite(num)||raw===''){
+        chFeedback=tx('Unesi broj (npr. 84).','Унеси број (нпр. 84).');
+      }else if(Math.abs(num-ch.ans)<1e-6){
+        streak++;
+        chFeedback=tx(`✅ Tačno! Odgovor je ${ch.ans} cm² · Niz: ${streak}`,`✅ Тачно! Одговор је ${ch.ans} cm² · Низ: ${streak}`);
+        nextAreaCh();
+      }else{
+        streak=0;
+        chFeedback=tx('❌ Pokušaj ponovo! Proveri formulu i deljenje sa 2 gde treba.','❌ Покушај поново! Провери формулу и дељење са 2 где треба.');
+      }
+      paint();
+    });
+  }
+  paint();
+}
+
+function mountPropPercentLab(lessonId,slot){
+  if(!slot)return;
+  let mode=lessonId==='g6-direktna-proporcionalnost'?'direct':(lessonId==='g6-obrnuta-proporcionalnost'?'inverse':'percent');
+  let basePrice=4000,pctDelta=-20;
+  let kDir=3,kInv=24;
+  let ch=null,streak=0,chFeedback='';
+
+  function nextPropCh(){
+    const pool=[
+      {qLat:'Reši proporciju: 6 : x = 9 : 15. Koliko je x?',qCyrl:'Реши пропорцију: 6 : x = 9 : 15. Колико је x?',ans:10},
+      {qLat:'Ako 4 kg jabuka košta 520 din, koliko dinara košta 7 kg?',qCyrl:'Ако 4 kg јабука кошта 520 din, колико динара кошта 7 kg?',ans:910},
+      {qLat:'6 radnika završi posao za 12 dana. Za koliko dana će završiti 9 radnika?',qCyrl:'6 радника заврши посао за 12 дана. За колико дана ће завршити 9 радника?',ans:8},
+      {qLat:'Posle popusta od 25%, ranac košta 3 600 din. Kolika je bila stara cena (u dinarima)?',qCyrl:'После попуста од 25%, ранац кошта 3 600 din. Колика је била стара цена (у динарима)?',ans:4800},
+      {qLat:'Koliki je centralni ugao u kružnom dijagramu za isečak od 35% (u stepenima)?',qCyrl:'Колики је централни угао у кружном дијаграму за исечак од 35% (у степенима)?',ans:126}
+    ];
+    ch=pool[Math.floor(Math.random()*pool.length)];
+    chFeedback='';
+  }
+  nextPropCh();
+
+  function buildPropSvg(){
+    if(mode==='percent'){
+      const newPrice=Math.round(basePrice*(1+pctDelta/100));
+      const ratio=Math.max(0.15,Math.min(1.5,1+pctDelta/100));
+      const baseW=300,newW=Math.round(baseW*ratio);
+      const col=pctDelta>=0?'#059669':'#e11d48';
+      const trapPrice=Math.round(basePrice*1.2*0.8);
+      return `<svg class="g6-lab-svg" viewBox="0 0 640 215" role="img" aria-label="${tx('Skala procenata i popusta','Скала процената и попуста')}">
+        <text x="48" y="42" font-size="12.5" font-weight="800" fill="currentColor" opacity=".8">${tx('Početna cena (100%):','Почетна цена (100%):')} ${basePrice} din</text>
+        <rect x="48" y="52" width="${baseW}" height="32" rx="8" fill="rgba(13,110,122,0.22)" stroke="#0d6e7a" stroke-width="2"/>
+        <text x="${48+baseW/2}" y="73" text-anchor="middle" font-size="13" font-weight="800" fill="#0d6e7a">100% = ${basePrice} din</text>
+        <text x="48" y="114" font-size="12.5" font-weight="800" fill="${col}">${tx('Posle promene','После промене')} (${pctDelta>=0?'+':''}${pctDelta}% ⇒ ${100+pctDelta}%): ${newPrice} din</text>
+        <rect x="48" y="124" width="${newW}" height="32" rx="8" fill="${pctDelta>=0?'rgba(5,150,105,0.24)':'rgba(225,29,72,0.24)'}" stroke="${col}" stroke-width="2"/>
+        <text x="${48+Math.min(newW,baseW*1.45)/2}" y="145" text-anchor="middle" font-size="13" font-weight="800" fill="${col}">${100+pctDelta}% = ${newPrice} din</text>
+        <text x="48" y="192" font-size="12.5" font-weight="800" fill="#5528c9">💡 ${tx('Zamka: +20% pa −20% na','Замка: +20% па −20% на')} ${basePrice} din = ${trapPrice} din (96%, ${tx('ne','не')} 100%!)</text>
+      </svg>`;
+    }
+    if(mode==='direct'){
+      const ox=86,oy=184,sx=85,sy=7.5;
+      const pts=[1,2,3,4,5].map(x=>({x,y:kDir*x}));
+      const dots=pts.map(p=>`<circle cx="${ox+p.x*sx}" cy="${oy-p.y*sy}" r="5.5" fill="#059669" stroke="#fff" stroke-width="1.8"/><text x="${ox+p.x*sx+8}" y="${oy-p.y*sy-6}" font-size="11.5" font-weight="800" fill="#059669">(${p.x}, ${p.y})</text>`).join('');
+      const last=pts[pts.length-1];
+      return `<svg class="g6-lab-svg" viewBox="0 0 640 215" role="img" aria-label="${tx('Grafik direktne proporcionalnosti','График директне пропорционалности')}">
+        <line x1="60" y1="${oy}" x2="584" y2="${oy}" stroke="currentColor" stroke-width="2" opacity=".75"/>
+        <line x1="${ox}" y1="22" x2="${ox}" y2="198" stroke="currentColor" stroke-width="2" opacity=".75"/>
+        <line x1="${ox}" y1="${oy}" x2="${ox+last.x*sx}" y2="${oy-last.y*sy}" stroke="#059669" stroke-width="3"/>
+        <circle cx="${ox}" cy="${oy}" r="5" fill="#e11d48"/>
+        ${dots}
+        <text x="${ox+12}" y="34" font-size="12.5" font-weight="800" fill="#059669">y = ${kDir} · x   (y / x = ${kDir} = const)</text>
+      </svg>`;
+    }
+    const ox=86,oy=184,sx=38,sy=5.2;
+    const xs=[1,2,3,4,6,8,12].filter(x=>kInv%x===0||x<=8);
+    const curvePts=[];
+    for(let x=1;x<=12;x+=0.5){
+      const y=kInv/x;
+      if(y<=28)curvePts.push(`${ox+x*sx},${oy-y*sy}`);
+    }
+    const dots=xs.filter(x=>kInv/x<=26).map(x=>{
+      const y=Math.round((kInv/x)*10)/10;
+      return `<circle cx="${ox+x*sx}" cy="${oy-y*sy}" r="5.5" fill="#e11d48" stroke="#fff" stroke-width="1.8"/><text x="${ox+x*sx+6}" y="${oy-y*sy-7}" font-size="11" font-weight="800" fill="#e11d48">(${x}, ${String(y).replace('.',',')})</text>`;
+    }).join('');
+    return `<svg class="g6-lab-svg" viewBox="0 0 640 215" role="img" aria-label="${tx('Grafik obrnute proporcionalnosti','График обрнуте пропорционалности')}">
+      <line x1="60" y1="${oy}" x2="584" y2="${oy}" stroke="currentColor" stroke-width="2" opacity=".75"/>
+      <line x1="${ox}" y1="22" x2="${ox}" y2="198" stroke="currentColor" stroke-width="2" opacity=".75"/>
+      <polyline fill="none" stroke="#e11d48" stroke-width="3" points="${curvePts.join(' ')}"/>
+      ${dots}
+      <text x="340" y="40" font-size="13" font-weight="800" fill="#e11d48">x · y = ${kInv} = const   (y = ${kInv} / x)</text>
+    </svg>`;
+  }
+
+  function paint(){
+    const isCh=mode==='challenge';
+    const newPrice=Math.round(basePrice*(1+pctDelta/100));
+    const readout=mode==='percent'
+      ? `${basePrice} din ${pctDelta>=0?'+':'−'} ${Math.abs(pctDelta)}% = <strong>${newPrice} din</strong> (${tx('faktor','фактор')} ${String((1+pctDelta/100).toFixed(2)).replace('.',',')}).`
+      : mode==='direct'
+        ? `${tx('Direktna proporcionalnost','Директна пропорционалност')}: <strong>y = ${kDir} · x</strong> — ${tx('svaki par ima isti količnik','сваки пар има исти количник')} y / x = ${kDir}, ${tx('prava uvek prolazi kroz O(0, 0)','права увек пролази кроз O(0, 0)')}!`
+        : `${tx('Obrnuta proporcionalnost','Обрнута пропорционалност')}: <strong>x · y = ${kInv}</strong> — ${tx('npr.','нпр.')} 2 · ${kInv/2} = 4 · ${kInv/4} = 6 · ${kInv/6} = ${kInv} (${tx('hiperbola nikad ne seče ose','хипербола никад не сече осе')})!`;
+    slot.innerHTML=`
+      <section id="lekcija-lab" class="studio-section" aria-label="${tx('Interaktivna laboratorija: Proporcija i procenti u praksi','Интерактивна лабораторија: Пропорција и проценти у пракси')}">
+        <div class="wrap">
+          <div class="g6-lab-card">
+            <div class="g6-lab-head">
+              <div>
+                <p class="eyebrow">📊 ${tx('INTERAKTIVNA LABORATORIJA · 6. RAZRED','ИНТЕРАКТИВНА ЛАБОРАТОРИЈА · 6. РАЗРЕД')}</p>
+                <h2>${tx('Proporcija i procenti u praksi','Пропорција и проценти у пракси')}</h2>
+              </div>
+              <div class="g6-lab-tabs" role="tablist">
+                <button type="button" class="g6-lab-btn ${mode==='percent'?'active':''}" data-plab-mode="percent">${tx('Procenti (%)','Проценти (%)')}</button>
+                <button type="button" class="g6-lab-btn ${mode==='direct'?'active':''}" data-plab-mode="direct">${tx('Direktna (y=kx)','Директна (y=kx)')}</button>
+                <button type="button" class="g6-lab-btn ${mode==='inverse'?'active':''}" data-plab-mode="inverse">${tx('Obrnuta (xy=k)','Обрнута (xy=k)')}</button>
+                <button type="button" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-plab-mode="challenge">🎯 ${tx('Mini-izazov','Мини-изазов')}</button>
+              </div>
+            </div>
+            ${!isCh?`
+              ${buildPropSvg()}
+              <div class="g6-lab-controls">
+                ${mode==='percent'?`
+                  <label><span>${tx('Cena','Цена')} = <b>${basePrice} din</b></span><input type="range" min="1000" max="10000" step="500" value="${basePrice}" data-plab-price></label>
+                  <label><span>${tx('Promena','Промена')} = <b>${pctDelta>=0?'+':''}${pctDelta}%</b></span><input type="range" min="-50" max="50" step="5" value="${pctDelta}" data-plab-pct></label>
+                `:mode==='direct'?`
+                  <label><span>k = <b>${kDir}</b></span><input type="range" min="1" max="4" step="1" value="${kDir}" data-plab-kdir></label>
+                `:`
+                  <label><span>k = x · y = <b>${kInv}</b></span><input type="range" min="12" max="48" step="12" value="${kInv}" data-plab-kinv></label>
+                `}
+              </div>
+              <p class="g6-lab-readout">${readout}</p>
+            `:`
+              <div class="g6-lab-challenge">
+                <p class="g6-lab-ch-q">${tx(ch.qLat,ch.qCyrl)}</p>
+                <form class="g6-lab-ch-form" data-plab-ch-form>
+                  <input type="text" inputmode="numeric" autocomplete="off" placeholder="${tx('Upiši broj…','Упиши број…')}" data-plab-ch-input>
+                  <button type="submit" class="g6-lab-btn active">${tx('Proveri','Провери')}</button>
+                  <button type="button" class="g6-lab-btn" data-plab-ch-next>↻ ${tx('Novi zadatak','Нови задатак')}</button>
+                </form>
+                <p class="g6-lab-readout">${chFeedback||tx(`Niz tačnih pogodaka: ${streak}`,`Низ тачних погодака: ${streak}`)}</p>
+              </div>
+            `}
+          </div>
+        </div>
+      </section>
+    `;
+    slot.querySelectorAll('[data-plab-mode]').forEach(btn=>btn.addEventListener('click',()=>{mode=btn.dataset.plabMode;paint()}));
+    slot.querySelector('[data-plab-price]')?.addEventListener('input',e=>{basePrice=Number(e.target.value);paint()});
+    slot.querySelector('[data-plab-pct]')?.addEventListener('input',e=>{pctDelta=Number(e.target.value);paint()});
+    slot.querySelector('[data-plab-kdir]')?.addEventListener('input',e=>{kDir=Number(e.target.value);paint()});
+    slot.querySelector('[data-plab-kinv]')?.addEventListener('input',e=>{kInv=Number(e.target.value);paint()});
+    slot.querySelector('[data-plab-ch-next]')?.addEventListener('click',()=>{nextPropCh();paint()});
+    slot.querySelector('[data-plab-ch-form]')?.addEventListener('submit',e=>{
+      e.preventDefault();
+      const raw=(slot.querySelector('[data-plab-ch-input]')?.value||'').trim().replace(/[°%]/g,'').replace(',','.');
+      const num=Number(raw);
+      if(!Number.isFinite(num)||raw===''){
+        chFeedback=tx('Unesi broj (npr. 10).','Унеси број (нпр. 10).');
+      }else if(Math.abs(num-ch.ans)<1e-6){
+        streak++;
+        chFeedback=tx(`✅ Tačno! Odgovor je ${ch.ans} · Niz: ${streak}`,`✅ Тачно! Одговор је ${ch.ans} · Низ: ${streak}`);
+        nextPropCh();
+      }else{
+        streak=0;
+        chFeedback=tx('❌ Pokušaj ponovo! Proveri da li je zavisnost direktna ili obrnuta.','❌ Покушај поново! Провери да ли је зависност директна или обрнута.');
+      }
+      paint();
+    });
+  }
+  paint();
+}
+
 window.MatematikONGradeLabs={
-  hasLab(id){return INTEGER_LAB_LESSONS.has(id)||TRIANGLE_LAB_LESSONS.has(id)||RATIONAL_LAB_LESSONS.has(id)||QUAD_LAB_LESSONS.has(id)},
+  hasLab(id){return INTEGER_LAB_LESSONS.has(id)||TRIANGLE_LAB_LESSONS.has(id)||RATIONAL_LAB_LESSONS.has(id)||QUAD_LAB_LESSONS.has(id)||AREA_LAB_LESSONS.has(id)||PROP_LAB_LESSONS.has(id)},
   mount(id,slot){
     if(INTEGER_LAB_LESSONS.has(id))mountIntegerLineLab(id,slot);
     else if(TRIANGLE_LAB_LESSONS.has(id))mountTriangleLab(id,slot);
     else if(RATIONAL_LAB_LESSONS.has(id))mountRationalLab(id,slot);
     else if(QUAD_LAB_LESSONS.has(id))mountQuadTransformLab(id,slot);
+    else if(AREA_LAB_LESSONS.has(id))mountAreaRearrangeLab(id,slot);
+    else if(PROP_LAB_LESSONS.has(id))mountPropPercentLab(id,slot);
   }
 };
 })();
