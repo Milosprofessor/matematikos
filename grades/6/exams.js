@@ -122,6 +122,92 @@ register({
       {level:'advanced',prompt:'Reši u skupu Z jednačinu: 5 · (x − 3) − 2 · (3 · x + 1) = −9.',hint:'Oslobodi se zagrada i sredi 5x − 6x = −x.',steps:['5x − 15 − 6x − 2 = −9 ⇒ −x − 17 = −9.','−x = −9 + 17 = 8 ⇒ x = −8.','Provera: 5·(−11) − 2·(−23) = −55 + 46 = −9 ✓.'],answer:'x = −8.'},
       {level:'advanced',prompt:'Odredi najveće celobrojno rešenje nejednačine: 11 − 3 · (x − 2) ≥ 29.',hint:'Oslobodi zagradu: 11 − 3x + 6 ≥ 29, pa pazi na okretanje znaka pri deljenju sa −3!',steps:['17 − 3x ≥ 29 ⇒ −3x ≥ 12.','Delimo sa −3 i okrećemo znak: x ≤ −4.','Najveće celobrojno rešenje je −4.'],answer:'x ≤ −4; najveće rešenje je −4.'}
     ]
+  },
+
+  'g6-priprema-pismeni-2':{
+    richMode:true,
+    summary:'Kompletna priprema za 2. školski pismeni zadatak u 6. razredu: Trougao (uglovi, transverzala, nejednakost, podudarnost) i Racionalni brojevi (Q, operacije, izrazi, jednačine i nejednačine).',
+    realLife:'Drugi pismeni spaja dve velike celine polugodišta — geometriju trougla i računanje u skupu Q. Ko savlada ovih 6 reprezentativnih tipova zadataka, na kontrolni izlazi bez treme!',
+    goals:[
+      'Da povežeš geometriju trougla (180°, spoljašnji ugao, podudarnost) sa računom u skupu Q',
+      'Da bez greške rešavaš složene izraze sa razlomcima, decimalnim brojevima i kvadratima',
+      'Da primeniš množenje sa NZS kod jednačina i okretanje znaka kod nejednačina u Q'
+    ],
+    keyIdea:'Šest tipova koji nose 100 poena na 2. pismenom: (1) uglovi trougla i transverzala, (2) podudarnost/nejednakost trougla, (3) upoređivanje i sabiranje/oduzimanje u Q, (4) složeni izraz u Q, (5) jednačina u Q sa NZS, (6) nejednačina u Q sa negativnim koeficijentom!',
+    formula:'α + β + γ = 180° · β₁ = α + γ · (a/b):(c/d) = (a·d)/(b·c) · a<0: ax<b ⇒ x>b/a',
+    keyFacts:[
+      'U zadacima iz geometrije uvek nacrtaj urednu skicu, obeleži dato i proveri zbir uglova (180° / 360°).',
+      'U složenim izrazima u Q: ujednači zapis → zagrade i stepeni → množenje/deljenje uz skraćivanje → sabiranje/oduzimanje.',
+      'Kod jednačina u Q pomnoži SVAKI član pozitivnim NZS imenilaca da nestanu svi razlomci.',
+      'Kod nejednačina u Q proveri da li si okrenuo znak pri deljenju negativnim brojem i testiraj nulom (x = 0)!'
+    ],
+    visualTitle:'Mapa 2. pismenog zadatka (Trougao + Racionalni brojevi)',
+    visualLead:'Četiri najvažnije strategije za maksimalan broj poena:',
+    cases:[
+      {label:'Geometrija trougla',rule:'Obeleži poznate uglove/stranice, koristi α+β+γ=180° i stavove SSS/SUS/USU.',example:'β₁ = 124°, α = 52° ⇒ γ = 72°, β = 56°'},
+      {label:'Izrazi u skupu Q',rule:'Prvo skraćuj unakrsno pri množenju/deljenju, pa tek onda sabiraj.',example:'(1/3 − 3/4) : (−5/6) = (−5/12)·(−6/5) = 1/2'},
+      {label:'Jednačine (NZS)',rule:'Pomnoži sve članove (i cele brojeve!) sa NZS imenilaca.',example:'x/3 − 1/2 = 1 |·6 ⇒ 2x − 3 = 6 ⇒ x = 9/2'},
+      {label:'Nejednačine u Q',rule:'Deliš/množiš negativnim brojem ⇒ OBAVEZNO okreni znak!',example:'−(2/3)x ≤ 4 ⇒ x ≥ −6'}
+    ],
+    strategy:[
+      'Prvo uradi zadatke koje najbrže znaš (obično uglovi trougla i upoređivanje u Q) da odmah osiguraš sigurne poene.',
+      'U složenom izrazu piši svaki korak u novom redu i skraćuj čim možeš.',
+      'Kod jednačina i nejednačina uvek uradi brzu proveru rešenja.',
+      'U dokazu podudarnosti jasno navedi 3 jednaka elementa + stav (SSS, SUS, USU, SSU)!'
+    ],
+    checkTip:'Poslednjih 5 minuta na pismenom proveri samo 3 stvari: (1) zbir uglova = 180°, (2) sve minuse ispred zagrada i razlomačkih crta, (3) okretanje znaka nejednačine!',
+    pitfall:'Najčešći gubitak poena na 2. pismenom: minus ispred razlomačke crte −(x − 2)/4 koji promeni samo prvi znak (−x − 2 umesto −x + 2) i zaboravljeno okretanje znaka nejednačine!',
+    wrongRight:[
+      {wrong:'(x + 1)/2 − (x − 3)/4 = 1 |·4 ⇒ 2x + 2 − x − 3 = 4',right:'2(x + 1) − (x − 3) = 4 ⇒ 2x + 2 − x + 3 = 4 ⇒ x = −1',why:'Minus ispred (x − 3) menja oba znaka u −x + 3!'},
+      {wrong:'−(3/5)x > 6 ⇒ x > −10',right:'−(3/5)x > 6 |·(−5/3) ⇒ x < −10',why:'Množenje negativnim brojem −5/3 okreće > u <!'}
+    ],
+    quickChecks:[
+      {q:'Izračunaj: (−3/4) : (−9/8) − 1/3.',a:'+(3/4)·(8/9) − 1/3 = 2/3 − 1/3 = 1/3.'},
+      {q:'Jedan ugao pri vrhu jednakokrakog trougla je 44°. Koliki je spoljašnji ugao na osnovici?',a:'Unutrašnji na osnovici: (180° − 44°):2 = 68° ⇒ spoljašnji: 180° − 68° = 112°.'}
+    ],
+    remember:'Na 2. pismenom pobeđuje uredan postupak: skica u geometriji, skraćivanje u izrazima, NZS u jednačinama i okretanje znaka u nejednačinama!',
+    examples:[
+      {
+        title:'Tip 1: Složeni izraz u Q (Osnovni/Srednji)',
+        statement:'Izračunaj vrednost izraza: (2/5 − 0,9) : (−3/4) + (−1/2)² · 4/3.',
+        steps:[
+          'Pretvorimo 0,9 = 9/10 ⇒ 2/5 − 9/10 = 4/10 − 9/10 = −5/10 = −1/2.',
+          'Deljenje: (−1/2) : (−3/4) = +(1/2) · (4/3) = +2/3.',
+          'Stepen i množenje: (−1/2)² · 4/3 = (1/4) · (4/3) = 1/3.',
+          'Zbir: 2/3 + 1/3 = 3/3 = 1.'
+        ],
+        answer:'1.'
+      },
+      {
+        title:'Tip 2: Jednačina sa razlomačkim crtama (Srednji)',
+        statement:'Reši u skupu Q jednačinu: (2x − 1)/4 − (x − 3)/6 = 1/2.',
+        steps:[
+          'Pomnožimo celu jednačinu sa NZS(4, 6, 2) = 12: 3(2x − 1) − 2(x − 3) = 6.',
+          'Oslobodimo se zagrada (pazi −2 · (−3) = +6!): 6x − 3 − 2x + 6 = 6.',
+          '4x + 3 = 6 ⇒ 4x = 3 ⇒ x = 3/4 (= 0,75).'
+        ],
+        answer:'x = 3/4 (ili 0,75).'
+      },
+      {
+        title:'Tip 3: Geometrija trougla + transverzala (Napredni)',
+        statement:'U trouglu ABC spoljašnji ugao kod temena C iznosi 130°, a unutrašnji uglovi α i β odnose se kao 2 : 3. Odredi sve unutrašnje uglove trougla i poređaj stranice od najkraće do najduže.',
+        steps:[
+          'γ = 180° − 130° = 50°.',
+          'Iz γ₁ = α + β sledi 2k + 3k = 130° ⇒ 5k = 130° ⇒ k = 26°.',
+          'α = 52°, β = 78° (provera: 52° + 78° + 50° = 180° ✓).',
+          'Pošto je γ (50°) < α (52°) < β (78°), sledi c < a < b.'
+        ],
+        answer:'α = 52°, β = 78°, γ = 50°;  c < a < b.'
+      }
+    ],
+    tasks:[
+      {level:'basic',prompt:'Poređaj u rastući poredak: −0,75; −4/5; 0; −2/3; −0,7.',hint:'Pretvori sve u decimalni oblik na 2–3 decimale.',steps:['−4/5 = −0,80; −0,75; −0,70; −2/3 = −0,666…','Rastući: −4/5 < −0,75 < −0,7 < −2/3 < 0.'],answer:'−4/5 < −0,75 < −0,7 < −2/3 < 0.'},
+      {level:'basic',prompt:'Dva unutrašnja suprotna ugla na paralelnim pravama p ∥ q razlikuju se za 34°. Odredi oba ugla.',hint:'α + β = 180° i α − β = 34°.',steps:['2α = 214° ⇒ α = 107°;  β = 73°.'],answer:'107° i 73°.'},
+      {level:'medium',prompt:'Izračunaj: [−1 1/3 + 0,5 · (−4/3)] : (−2/3).',hint:'Prvo množenje u zagradi: (1/2)·(−4/3) = −2/3!',steps:['[−4/3 − 2/3] : (−2/3) = (−2) : (−2/3) = (−2) · (−3/2) = +3.'],answer:'3.'},
+      {level:'medium',prompt:'Dve stranice trougla su 8 cm i 13 cm. Koliko celobrojnih vrednosti može imati treća stranica c?',hint:'13 − 8 < c < 13 + 8 ⇒ 5 < c < 21.',steps:['c ∈ {6, 7, …, 20} ⇒ 20 − 6 + 1 = 15 vrednosti.'],answer:'15 celobrojnih vrednosti (od 6 cm do 20 cm).'},
+      {level:'advanced',prompt:'Reši u Q jednačinu: (x + 2)/3 − (2x − 1)/5 = 1.',hint:'Pomnoži sve sa NZS(3, 5) = 15.',steps:['5(x + 2) − 3(2x − 1) = 15 ⇒ 5x + 10 − 6x + 3 = 15.','−x + 13 = 15 ⇒ −x = 2 ⇒ x = −2.'],answer:'x = −2.'},
+      {level:'advanced',prompt:'Reši u Q nejednačinu i odredi najveći ceo broj u rešenju: 1/2 − (3/4) · x > 2.',hint:'Prebaci 1/2 desno i pazi na okretanje znaka pri množenju sa −4/3!',steps:['−(3/4)x > 3/2 ⇒ x < (3/2)·(−4/3) = −2.','Najveći ceo broj strogo manji od −2 je −3.'],answer:'x < −2; najveći ceo broj je −3.'}
+    ]
   }
 });
 
@@ -449,15 +535,125 @@ registerExams({
         answer:'a) R = 12 cm, CT = 8 cm;  b) SUS konstrukcija sa 60°, jedinstveno rešenje.'
       }
     ]
+  },
+
+  'g6-test-racionalni':{
+    title:'Završni test — Racionalni brojevi (6. razred)',
+    subtitle:'Pravi školski pismeni test: skup Q, upoređivanje, apsolutna vrednost, sve četiri operacije, složeni izrazi, jednačine i nejednačine u Q.',
+    durationMin:45,
+    tools:'Sveska u kvadratiće i olovka (bez digitrona)',
+    advice:'U izrazima uvek skraćuj unakrsno pre množenja, u jednačinama množi sve članove sa NZS, a kod nejednačina pazi na okretanje znaka!',
+    tasks:[
+      {
+        level:'basic',points:12,topic:'Upoređivanje i decimalni zapis u Q',
+        prompt:'a) Zapiši kao neskrativ razlomak: −0,35 i −1,25.<br>b) Poređaj od najmanjeg do najvećeg: −3/4; −0,8; −2/3; 0,2; −0,7.',
+        hint:'U b) pretvori sve u decimalne brojeve sa 2–3 decimale.',
+        steps:['a) −0,35 = −35/100 = −7/20;  −1,25 = −125/100 = −5/4.','b) −0,80 < −0,75 (−3/4) < −0,70 < −0,666… (−2/3) < 0,2.'],
+        rubric:'6p za a) + 6p za tačan poredak u b).',
+        answer:'a) −7/20 i −5/4;  b) −0,8 < −3/4 < −0,7 < −2/3 < 0,2.'
+      },
+      {
+        level:'basic',points:14,topic:'Sabiranje i oduzimanje u Q',
+        prompt:'Izračunaj i skrati: (−3/5 + 1/4) − (2/5 − 3/4) + (−1/2).',
+        hint:'Skini zagrade pa grupiši petine i četvrtine!',
+        steps:['−3/5 + 1/4 − 2/5 + 3/4 − 1/2 = (−3/5 − 2/5) + (1/4 + 3/4) − 1/2.','−1 + 1 − 1/2 = −1/2.'],
+        rubric:'6p oslobađanje zagrada + 8p tačan rezultat.',
+        answer:'−1/2 (ili −0,5).'
+      },
+      {
+        level:'medium',points:16,topic:'Množenje, deljenje i distributivnost u Q',
+        prompt:'a) Izračunaj: (−2 1/4) · (−4/9) : (−3/2).<br>b) Primenom distributivnosti izračunaj: (−3/7) · 2,85 + (−3/7) · 4,15.',
+        hint:'a) Tri minusa daju −; pretvori −2 1/4 = −9/4. b) Izvuci (−3/7)!',
+        steps:['a) −(9/4) · (4/9) · (2/3) = −1 · (2/3) = −2/3.','b) (−3/7) · (2,85 + 4,15) = (−3/7) · 7 = −3.'],
+        rubric:'8p za a) + 8p za b).',
+        answer:'a) −2/3;  b) −3.'
+      },
+      {
+        level:'medium',points:18,topic:'Složeni brojevni izraz u skupu Q',
+        prompt:'Izračunaj vrednost izraza: (−2/3)² : (−4/9) + (1/4 − 0,75) : (−1/6).',
+        hint:'(−2/3)² = +4/9;  0,75 = 3/4, pa je 1/4 − 3/4 = −1/2!',
+        steps:['(4/9) : (−4/9) = −1.','(1/4 − 3/4) : (−1/6) = (−1/2) · (−6) = +3.','−1 + 3 = 2.'],
+        rubric:'6p prvi deo + 8p drugi deo + 4p konačan zbir.',
+        answer:'2.'
+      },
+      {
+        level:'advanced',points:20,topic:'Jednačina u skupu Q (NZS)',
+        prompt:'Reši u skupu Q jednačinu i uradi proveru: (x + 2)/2 − (x − 1)/3 = 1.',
+        hint:'Pomnoži celu jednačinu sa NZS(2, 3) = 6 (uključujući i 1!) i pazi na −2(x − 1) = −2x + 2.',
+        steps:['3(x + 2) − 2(x − 1) = 6 ⇒ 3x + 6 − 2x + 2 = 6.','x + 8 = 6 ⇒ x = −2.','Provera: (−2 + 2)/2 − (−2 − 1)/3 = 0 − (−1) = +1 ✓.'],
+        rubric:'8p množenje sa NZS + 8p rešavanje + 4p provera.',
+        answer:'x = −2.'
+      },
+      {
+        level:'advanced',points:20,topic:'Nejednačina i jednačina sa |x| u Q',
+        prompt:'a) Reši nejednačinu u Q i odredi najveći ceo broj u rešenju: 2/3 − (4/5) · x > 2.<br>b) Reši jednačinu u Q: |x − 1/2| = 3/2.',
+        hint:'U a) množiš sa −5/4 pa okreni > u <; u b) dva slučaja (+3/2 i −3/2).',
+        steps:['a) −(4/5)x > 2 − 2/3 = 4/3 ⇒ x < (4/3) · (−5/4) = −5/3 (= −1,66…).','a) Najveći ceo broj strogo manji od −1,66… je −2.','b) x − 1/2 = 3/2 ⇒ x = 2;  x − 1/2 = −3/2 ⇒ x = −1.'],
+        rubric:'12p za a) + 8p za b).',
+        answer:'a) x < −5/3, najveći ceo −2;  b) x ∈ {−1, 2}.'
+      }
+    ],
+    tasksB:[
+      {
+        level:'basic',points:12,topic:'Upoređivanje i decimalni zapis u Q',
+        prompt:'a) Zapiši kao neskrativ razlomak: −0,45 i −1,75.<br>b) Poređaj od najmanjeg do najvećeg: −5/8; −0,6; −2/3; 0,1; −0,65.',
+        hint:'−5/8 = −0,625; −2/3 = −0,666…',
+        steps:['a) −0,45 = −9/20;  −1,75 = −7/4.','b) −2/3 < −0,65 < −5/8 < −0,6 < 0,1.'],
+        rubric:'6p za a) + 6p za b).',
+        answer:'a) −9/20 i −7/4;  b) −2/3 < −0,65 < −5/8 < −0,6 < 0,1.'
+      },
+      {
+        level:'basic',points:14,topic:'Sabiranje i oduzimanje u Q',
+        prompt:'Izračunaj i skrati: (−2/7 + 1/3) − (5/7 − 2/3) + (−3/4).',
+        hint:'Skini zagrade pa grupiši sedmine i trećine!',
+        steps:['(−2/7 − 5/7) + (1/3 + 2/3) − 3/4 = −1 + 1 − 3/4 = −3/4.'],
+        rubric:'6p zagrade + 8p konačan rezultat.',
+        answer:'−3/4 (ili −0,75).'
+      },
+      {
+        level:'medium',points:16,topic:'Množenje, deljenje i distributivnost u Q',
+        prompt:'a) Izračunaj: (−1 3/5) · (−5/8) : (−4/3).<br>b) Primenom distributivnosti izračunaj: (−5/9) · 3,4 + (−5/9) · 5,6.',
+        hint:'a) −1 3/5 = −8/5; tri minusa daju −. b) Izvuci (−5/9).',
+        steps:['a) −(8/5) · (5/8) · (3/4) = −3/4.','b) (−5/9) · (3,4 + 5,6) = (−5/9) · 9 = −5.'],
+        rubric:'8p za a) + 8p za b).',
+        answer:'a) −3/4;  b) −5.'
+      },
+      {
+        level:'medium',points:18,topic:'Složeni brojevni izraz u skupu Q',
+        prompt:'Izračunaj vrednost izraza: (−3/4)² : (−9/16) + (0,5 − 5/6) : (−1/9).',
+        hint:'(−3/4)² = +9/16;  0,5 − 5/6 = 3/6 − 5/6 = −1/3.',
+        steps:['(9/16) : (−9/16) = −1.','(−1/3) : (−1/9) = +(1/3) · 9 = +3.','−1 + 3 = 2.'],
+        rubric:'6p prvi deo + 8p drugi deo + 4p konačan zbir.',
+        answer:'2.'
+      },
+      {
+        level:'advanced',points:20,topic:'Jednačina u skupu Q (NZS)',
+        prompt:'Reši u skupu Q jednačinu i uradi proveru: (x + 3)/3 − (x − 1)/2 = 1.',
+        hint:'Pomnoži celu jednačinu sa NZS(3, 2) = 6 i pazi na −3(x − 1) = −3x + 3!',
+        steps:['2(x + 3) − 3(x − 1) = 6 ⇒ 2x + 6 − 3x + 3 = 6.','−x + 9 = 6 ⇒ −x = −3 ⇒ x = 3.','Provera: (3+3)/3 − (3−1)/2 = 2 − 1 = 1 ✓.'],
+        rubric:'8p množenje sa NZS + 8p rešavanje + 4p provera.',
+        answer:'x = 3.'
+      },
+      {
+        level:'advanced',points:20,topic:'Nejednačina i jednačina sa |x| u Q',
+        prompt:'a) Reši nejednačinu u Q i odredi najveći ceo broj u rešenju: 1/2 − (3/5) · x > 2.<br>b) Reši jednačinu u Q: |x + 1/4| = 5/4.',
+        hint:'U a) množiš sa −5/3 pa okreni > u <; u b) dva slučaja (+5/4 i −5/4).',
+        steps:['a) −(3/5)x > 3/2 ⇒ x < (3/2) · (−5/3) = −5/2 (= −2,5).','a) Najveći ceo broj strogo manji od −2,5 je −3.','b) x + 1/4 = 5/4 ⇒ x = 1;  x + 1/4 = −5/4 ⇒ x = −6/4 = −3/2.'],
+        rubric:'12p za a) + 8p za b).',
+        answer:'a) x < −5/2, najveći ceo −3;  b) x ∈ {−3/2, 1}.'
+      }
+    ]
   }
 });
 
-/* Registracija oblasti Testovi za 6. razred (Faza 1 + Faza 2 testovi aktivni!) */
+/* Registracija oblasti Testovi za 6. razred (Faze 1–3 testovi aktivni!) */
 const testItems=[
   ['g6-inicijalni-test',null,L('Inicijalni test — 6. razred (obnova 5. razreda)','Иницијални тест — 6. разред (обнова 5. разреда)'),'test'],
   ['g6-priprema-pismeni-1',null,L('Priprema za 1. pismeni zadatak (Celi brojevi)','Припрема за 1. писмени задатак (Цели бројеви)'),'practice'],
   ['g6-test-celi',null,L('Završni test — Celi brojevi (Grupa A i B)','Завршни тест — Цели бројеви (Група А и Б)'),'test'],
-  ['g6-test-trougao',null,L('Završni test — Trougao (Grupa A i B)','Завршни тест — Троугао (Група А и Б)'),'test']
+  ['g6-test-trougao',null,L('Završni test — Trougao (Grupa A i B)','Завршни тест — Троугао (Група А и Б)'),'test'],
+  ['g6-priprema-pismeni-2',null,L('Priprema za 2. pismeni zadatak (Trougao i Racionalni)','Припрема за 2. писмени задатак (Троугао и Рационални)'),'practice'],
+  ['g6-test-racionalni',null,L('Završni test — Racionalni brojevi (Grupa A i B)','Завршни тест — Рационални бројеви (Група А и Б)'),'test']
 ];
 const testLessons={};
 testItems.forEach(([id,,title,kind])=>{

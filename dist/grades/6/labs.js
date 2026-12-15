@@ -17,6 +17,15 @@ const TRIANGLE_LAB_LESSONS=new Set([
   'g6-znacajne-tacke-trougla'
 ]);
 
+const RATIONAL_LAB_LESSONS=new Set([
+  'g6-skup-racionalnih',
+  'g6-suprotni-apsolutna-q',
+  'g6-ekvivalentni-decimalni',
+  'g6-uporedjivanje-q',
+  'g6-sabiranje-oduzimanje-q',
+  'g6-mnozenje-q'
+]);
+
 function sc(){return window.getSiteScript?.()==='latn'?'latn':'cyrl'}
 function tx(l,c){return sc()==='latn'?l:c}
 function fmt(n){return n<0?'−'+Math.abs(n):String(n)}
@@ -347,11 +356,196 @@ function mountTriangleLab(lessonId,slot){
   paint();
 }
 
+function mountRationalLab(lessonId,slot){
+  if(!slot)return;
+  let mode=lessonId==='g6-uporedjivanje-q'?'compare':(lessonId==='g6-ekvivalentni-decimalni'?'reduce':'line');
+  let numA=-5,denA=4;
+  let cNum1=-3,cDen1=4,cNum2=-2,cDen2=3;
+  let redBase=0,redK=4;
+  const bases=[[-3,4],[-2,5],[5,6],[-3,8],[4,7]];
+  let ch=null,streak=0,chFeedback='';
+
+  const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t}return a||1};
+  const lcm=(a,b)=>Math.abs(a*b)/gcd(a,b);
+  const fStr=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return d===1?fmt(n):`${n<0?'−':''}${Math.abs(n)}/${d}`};
+
+  function nextQChallenge(){
+    const pool=[
+      {qLat:'Izračunaj: −3/4 + 1/2 = ? (upiši razlomak npr. -1/4 ili -0,25)',qCyrl:'Израчунај: −3/4 + 1/2 = ? (упиши разломак нпр. -1/4 или -0,25)',ans:-0.25},
+      {qLat:'Izračunaj: (−2/3) · (−3/4) = ?',qCyrl:'Израчунај: (−2/3) · (−3/4) = ?',ans:0.5},
+      {qLat:'Izračunaj: (−5/6) : (5/3) = ?',qCyrl:'Израчунај: (−5/6) : (5/3) = ?',ans:-0.5},
+      {qLat:'Izračunaj: −|−7/4| + 3/4 = ?',qCyrl:'Израчунај: −|−7/4| + 3/4 = ?',ans:-1},
+      {qLat:'Zapiši −3/8 kao decimalni broj (npr. -0,375):',qCyrl:'Запиши −3/8 као децимални број (нпр. -0,375):',ans:-0.375},
+      {qLat:'Izračunaj: −1,5 − (−2,25) = ?',qCyrl:'Израчунај: −1,5 − (−2,25) = ?',ans:0.75}
+    ];
+    ch=pool[Math.floor(Math.random()*pool.length)];
+    chFeedback='';
+  }
+  nextQChallenge();
+
+  function buildLineSvg(n,d){
+    const val=n/d;
+    const lim=Math.max(3,Math.ceil(Math.abs(val))+1);
+    const x0=36,x1=604,y=118;
+    const px=v=>Math.round(x0+((v+lim)/(2*lim))*(x1-x0));
+    let ticks='';
+    for(let v=-lim;v<=lim;v++){
+      const x=px(v);
+      ticks+=`<line x1="${x}" y1="${v===0?y-14:y-8}" x2="${x}" y2="${v===0?y+14:y+8}" stroke="${v===0?'#0d6e7a':'currentColor'}" stroke-width="${v===0?3:1.5}" opacity="${v===0?1:.65}"/>`;
+      ticks+=`<text x="${x}" y="${y+28}" text-anchor="middle" font-size="12" font-weight="${v===0?800:700}" fill="${v<0?'#e11d48':v===0?'#0d6e7a':'#059669'}">${fmt(v)}</text>`;
+    }
+    const xq=px(val),xo=px(-val),xz=px(0);
+    const col=val<0?'#e11d48':val>0?'#059669':'#0d6e7a';
+    const arcs=val!==0?`<path d="M ${xz} ${y-8} Q ${Math.round((xz+xq)/2)} 42 ${xq} ${y-8}" fill="none" stroke="${col}" stroke-width="3"/><path d="M ${xz} ${y-8} Q ${Math.round((xz+xo)/2)} 42 ${xo} ${y-8}" fill="none" stroke="#5528c9" stroke-width="2.4" stroke-dasharray="5 4"/>`:'';
+    const dots=`<circle cx="${xq}" cy="${y}" r="8" fill="${col}" stroke="#fff" stroke-width="2.2"/><text x="${xq}" y="30" text-anchor="middle" font-size="13.5" font-weight="800" fill="${col}">q = ${fStr(n,d)}</text>`+
+      (val!==0?`<circle cx="${xo}" cy="${y}" r="6.5" fill="#5528c9" stroke="#fff" stroke-width="2"/><text x="${xo}" y="${y-22}" text-anchor="middle" font-size="12" font-weight="800" fill="#5528c9">−q = ${fStr(-n,d)}</text>`:'');
+    return `<svg class="g6-lab-svg" viewBox="0 0 640 175" role="img" aria-label="${tx('Brojevna prava racionalnih brojeva','Бројевна права рационалних бројева')}"><line x1="18" y1="${y}" x2="622" y2="${y}" stroke="currentColor" stroke-width="2.2" opacity=".75"/>${ticks}${arcs}${dots}</svg>`;
+  }
+
+  function buildCompareSvg(n1,d1,n2,d2){
+    const v1=n1/d1,v2=n2/d2;
+    const lim=Math.max(2,Math.ceil(Math.max(Math.abs(v1),Math.abs(v2)))+1);
+    const x0=36,x1=604,y=118;
+    const px=v=>Math.round(x0+((v+lim)/(2*lim))*(x1-x0));
+    let ticks='';
+    for(let v=-lim;v<=lim;v++){
+      const x=px(v);
+      ticks+=`<line x1="${x}" y1="${v===0?y-13:y-8}" x2="${x}" y2="${v===0?y+13:y+8}" stroke="${v===0?'#0d6e7a':'currentColor'}" stroke-width="${v===0?2.8:1.4}" opacity=".7"/>`;
+      ticks+=`<text x="${x}" y="${y+28}" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" opacity=".8">${fmt(v)}</text>`;
+    }
+    const xA=px(v1),xB=px(v2);
+    const cmp=v1<v2?'&lt;':(v1>v2?'&gt;':'=');
+    return `<svg class="g6-lab-svg" viewBox="0 0 640 175" role="img" aria-label="${tx('Upoređivanje racionalnih brojeva','Упоређивање рационалних бројева')}">
+      <line x1="18" y1="${y}" x2="622" y2="${y}" stroke="currentColor" stroke-width="2.2" opacity=".75"/>${ticks}
+      <circle cx="${xA}" cy="${y}" r="8" fill="#5528c9" stroke="#fff" stroke-width="2.2"/>
+      <text x="${xA}" y="42" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5528c9">A = ${n1}/${d1}</text>
+      <line x1="${xA}" y1="48" x2="${xA}" y2="${y-10}" stroke="#5528c9" stroke-width="1.6" stroke-dasharray="3 3"/>
+      <circle cx="${xB}" cy="${y}" r="8" fill="#0d6e7a" stroke="#fff" stroke-width="2.2"/>
+      <text x="${xB}" y="76" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0d6e7a">B = ${n2}/${d2}</text>
+      <line x1="${xB}" y1="82" x2="${xB}" y2="${y-10}" stroke="#0d6e7a" stroke-width="1.6" stroke-dasharray="3 3"/>
+      <text x="320" y="24" text-anchor="middle" font-size="15" font-weight="800" fill="#e11d48">${n1}/${d1}  ${cmp}  ${n2}/${d2}</text>
+    </svg>`;
+  }
+
+  function buildReduceSvg(baseIdx,k){
+    const [bn,bd]=bases[baseIdx];
+    const en=bn*k,ed=bd*k;
+    const sign=bn<0?'−':'';
+    return `<svg class="g6-lab-svg" viewBox="0 0 640 175" role="img" aria-label="${tx('Vizuelno skraćivanje razlomka u dve boje','Визуелно скраћивање разломка у две боје')}">
+      <text x="148" y="66" text-anchor="middle" font-size="28" font-weight="800" fill="currentColor">${sign}${Math.abs(en)}</text>
+      <line x1="112" y1="78" x2="184" y2="78" stroke="currentColor" stroke-width="3"/>
+      <text x="148" y="112" text-anchor="middle" font-size="28" font-weight="800" fill="currentColor">${ed}</text>
+      <line x1="122" y1="68" x2="174" y2="42" stroke="#e11d48" stroke-width="3.2" stroke-linecap="round"/>
+      <line x1="122" y1="114" x2="174" y2="88" stroke="#0d6e7a" stroke-width="3.2" stroke-linecap="round"/>
+      <text x="198" y="46" font-size="14" font-weight="800" fill="#e11d48">: ${k}</text>
+      <text x="198" y="116" font-size="14" font-weight="800" fill="#0d6e7a">: ${k}</text>
+      <text x="275" y="88" text-anchor="middle" font-size="26" font-weight="800" fill="currentColor">=</text>
+      <text x="366" y="66" text-anchor="middle" font-size="28" font-weight="800" fill="#e11d48">${sign}${Math.abs(bn)}</text>
+      <line x1="334" y1="78" x2="398" y2="78" stroke="currentColor" stroke-width="3"/>
+      <text x="366" y="112" text-anchor="middle" font-size="28" font-weight="800" fill="#0d6e7a">${bd}</text>
+      <text x="515" y="76" text-anchor="middle" font-size="15" font-weight="800" fill="#059669">NZD = ${k}</text>
+      <text x="515" y="102" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor" opacity=".8">${(bn/bd).toFixed(3).replace(/\.?0+$/,'').replace('.',',')}</text>
+      <text x="320" y="154" text-anchor="middle" font-size="13.5" font-weight="700" fill="currentColor" opacity=".8">${tx('Precrtavanjem istog faktora k vrednost racionalnog broja ostaje 100% ista!','Прецртавањем истог фактора k вредност рационалног броја остаје 100% иста!')}</text>
+    </svg>`;
+  }
+
+  function paint(){
+    const isChallenge=mode==='challenge';
+    const gA=gcd(numA,denA);
+    const decA=(numA/denA).toFixed(4).replace(/\.?0+$/,'').replace('.',',');
+    const nzs=lcm(cDen1,cDen2),ln1=cNum1*(nzs/cDen1),ln2=cNum2*(nzs/cDen2);
+    const cmpSym=ln1<ln2?'<':(ln1>ln2?'>':'=');
+    const [bn,bd]=bases[redBase];
+    const readout=mode==='line'
+      ? `q = ${numA}/${denA} = <strong>${fStr(numA,denA)}</strong> = <strong>${decA}</strong> · |q| = <strong>${fStr(Math.abs(numA),denA)}</strong> · ${tx('Suprotan:','Супротан:')} <strong>${fStr(-numA,denA)}</strong>`
+      : mode==='compare'
+        ? `NZS(${cDen1}, ${cDen2}) = ${nzs} ⇒ ${ln1}/${nzs} <strong>${cmpSym}</strong> ${ln2}/${nzs} ⇒ <strong>${cNum1}/${cDen1} ${cmpSym} ${cNum2}/${cDen2}</strong>.`
+        : `${bn*redK}/${bd*redK} = (${bn}·${redK})/(${bd}·${redK}) = <strong>${fStr(bn,bd)}</strong> (${tx('neskrativ oblik, NZD =','нескратив облик, НЗД =')} ${redK}).`;
+
+    slot.innerHTML=`
+      <section id="lekcija-lab" class="studio-section" aria-label="${tx('Interaktivna laboratorija: Racionalni brojevi','Интерактивна лабораторија: Рационални бројеви')}">
+        <div class="wrap">
+          <div class="g6-lab-card">
+            <div class="g6-lab-head">
+              <div>
+                <p class="eyebrow">🧪 ${tx('INTERAKTIVNA LABORATORIJA · 6. RAZRED','ИНТЕРАКТИВНА ЛАБОРАТОРИЈА · 6. РАЗРЕД')}</p>
+                <h2>${tx('Laboratorija racionalnih brojeva (Q)','Лабораторија рационалних бројева (Q)')}</h2>
+              </div>
+              <div class="g6-lab-tabs" role="tablist">
+                <button type="button" class="g6-lab-btn ${mode==='line'?'active':''}" data-qlab-mode="line">${tx('Brojevna prava Q','Бројевна права Q')}</button>
+                <button type="button" class="g6-lab-btn ${mode==='compare'?'active':''}" data-qlab-mode="compare">${tx('Upoređivanje','Упоређивање')}</button>
+                <button type="button" class="g6-lab-btn ${mode==='reduce'?'active':''}" data-qlab-mode="reduce">${tx('Skraćivanje','Скраћивање')}</button>
+                <button type="button" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-qlab-mode="challenge">🎯 ${tx('Mini-izazov','Мини-изазов')}</button>
+              </div>
+            </div>
+            ${!isChallenge?`
+              ${mode==='line'?buildLineSvg(numA,denA):(mode==='compare'?buildCompareSvg(cNum1,cDen1,cNum2,cDen2):buildReduceSvg(redBase,redK))}
+              <div class="g6-lab-controls">
+                ${mode==='line'?`
+                  <label><span>${tx('Brojilac','Бројилац')} a = <b>${fmt(numA)}</b></span><input type="range" min="-12" max="12" value="${numA}" data-qlab-na></label>
+                  <label><span>${tx('Imenilac','Именилац')} b = <b>${denA}</b></span><input type="range" min="1" max="8" value="${denA}" data-qlab-da></label>
+                `:mode==='compare'?`
+                  <label><span>A = <b>${cNum1}/${cDen1}</b></span><input type="range" min="-8" max="8" value="${cNum1}" data-qlab-cn1></label>
+                  <label><span>B = <b>${cNum2}/${cDen2}</b></span><input type="range" min="-8" max="8" value="${cNum2}" data-qlab-cn2></label>
+                `:`
+                  <label><span>${tx('Faktor skraćivanja','Фактор скраћивања')} k = <b>${redK}</b></span><input type="range" min="2" max="9" value="${redK}" data-qlab-rk></label>
+                  <button type="button" class="g6-lab-btn" data-qlab-rnext>↻ ${tx('Drugi razlomak','Други разломак')}</button>
+                `}
+              </div>
+              <p class="g6-lab-readout">${readout}</p>
+            `:`
+              <div class="g6-lab-challenge">
+                <p class="g6-lab-ch-q">${tx(ch.qLat,ch.qCyrl)}</p>
+                <form class="g6-lab-ch-form" data-qlab-ch-form>
+                  <input type="text" inputmode="text" autocomplete="off" placeholder="${tx('npr. -1/4 ili -0,25','нпр. -1/4 или -0,25')}" data-qlab-ch-input>
+                  <button type="submit" class="g6-lab-btn active">${tx('Proveri','Провери')}</button>
+                  <button type="button" class="g6-lab-btn" data-qlab-ch-next>↻ ${tx('Novi zadatak','Нови задатак')}</button>
+                </form>
+                <p class="g6-lab-readout">${chFeedback||tx(`Niz tačnih pogodaka: ${streak}`,`Низ тачних погодака: ${streak}`)}</p>
+              </div>
+            `}
+          </div>
+        </div>
+      </section>
+    `;
+
+    slot.querySelectorAll('[data-qlab-mode]').forEach(btn=>btn.addEventListener('click',()=>{mode=btn.dataset.qlabMode;paint()}));
+    slot.querySelector('[data-qlab-na]')?.addEventListener('input',e=>{numA=Number(e.target.value);paint()});
+    slot.querySelector('[data-qlab-da]')?.addEventListener('input',e=>{denA=Number(e.target.value);paint()});
+    slot.querySelector('[data-qlab-cn1]')?.addEventListener('input',e=>{cNum1=Number(e.target.value);paint()});
+    slot.querySelector('[data-qlab-cn2]')?.addEventListener('input',e=>{cNum2=Number(e.target.value);paint()});
+    slot.querySelector('[data-qlab-rk]')?.addEventListener('input',e=>{redK=Number(e.target.value);paint()});
+    slot.querySelector('[data-qlab-rnext]')?.addEventListener('click',()=>{redBase=(redBase+1)%bases.length;paint()});
+    slot.querySelector('[data-qlab-ch-next]')?.addEventListener('click',()=>{nextQChallenge();paint()});
+    slot.querySelector('[data-qlab-ch-form]')?.addEventListener('submit',e=>{
+      e.preventDefault();
+      const raw=(slot.querySelector('[data-qlab-ch-input]')?.value||'').trim().replace(/[−–—]/g,'-').replace(',','.');
+      let val=NaN;
+      if(/^(-?\d+)\s*\/\s*(\d+)$/.test(raw)){const m=raw.match(/^(-?\d+)\s*\/\s*(\d+)$/);val=Number(m[1])/Number(m[2])}
+      else if(raw!=='')val=Number(raw);
+      if(!Number.isFinite(val)){
+        chFeedback=tx('Unesi razlomak (npr. -1/4) ili decimalni broj (npr. -0,25).','Унеси разломак (нпр. -1/4) или децимални број (нпр. -0,25).');
+      }else if(Math.abs(val-ch.ans)<1e-6){
+        streak++;
+        chFeedback=tx(`✅ Tačno! Niz pogodaka: ${streak}`,`✅ Тачно! Низ погодака: ${streak}`);
+        nextQChallenge();
+      }else{
+        streak=0;
+        chFeedback=tx('❌ Pokušaj ponovo! Proveri znak i svedi na zajednički imenilac.','❌ Покушај поново! Провери знак и сведи на заједнички именилац.');
+      }
+      paint();
+    });
+  }
+
+  paint();
+}
+
 window.MatematikONGradeLabs={
-  hasLab(id){return INTEGER_LAB_LESSONS.has(id)||TRIANGLE_LAB_LESSONS.has(id)},
+  hasLab(id){return INTEGER_LAB_LESSONS.has(id)||TRIANGLE_LAB_LESSONS.has(id)||RATIONAL_LAB_LESSONS.has(id)},
   mount(id,slot){
     if(INTEGER_LAB_LESSONS.has(id))mountIntegerLineLab(id,slot);
     else if(TRIANGLE_LAB_LESSONS.has(id))mountTriangleLab(id,slot);
+    else if(RATIONAL_LAB_LESSONS.has(id))mountRationalLab(id,slot);
   }
 };
 })();
