@@ -1,4 +1,4 @@
-/* MatematikON 5 — Pristupačnost (:focus-visible, reduced-motion), Tamna tema i bedževi */
+/* MatematikOS (МатематикОШ) — Pristupačnost (:focus-visible, reduced-motion), Tamna tema i bedževi */
 
 /* Globalni štit za HTML5 [hidden] atribut */
 [hidden] {
@@ -1774,6 +1774,13 @@ html[data-theme="dark"] .g6-lab-btn {
   background: #232b4d;
   border-color: rgba(186, 198, 240, 0.28);
   color: #eef1ff;
+}
+html[data-theme="dark"] .brand > span:first-child {
+  background: linear-gradient(135deg, #0f2544 0%, #0d6e7a 58%, #14b8a6 100%);
+  box-shadow: 0 4px 14px rgba(20, 184, 166, 0.34);
+}
+html[data-theme="dark"] .brand > span:last-child {
+  color: #5eead4;
 }
 html[data-theme="dark"] .g6-lab-btn.active {
   background: #c7ff55;

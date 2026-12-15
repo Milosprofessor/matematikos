@@ -264,7 +264,7 @@ function render(){
   const G=window.MatematikONGrades;
   const grade=G?G.getActiveGrade():5;
   if(grade!==5&&!window.MatematikONOlympiadByGrade?.[grade]){
-    document.title=tx(`Takmičarski kutak — ${grade}. razred — MatematikON`,`Такмичарски кутак — ${grade}. разред — MatematikON`);
+    document.title=tx(`Takmičarski kutak — ${grade}. razred — MatematikOS`,`Такмичарски кутак — ${grade}. разред — МатематикОШ`);
     root.innerHTML=`<section class="area-overview"><nav class="breadcrumbs"><a href="${G.buildUrl('/index.html',{},grade)}">${tx('Početna','Почетна')}</a><span>›</span><strong>${tx('Takmičarski kutak','Такмичарски кутак')} (${grade}. ${tx('razred','разред')})</strong></nav><div class="grade-soon-panel"><p class="eyebrow">${tx(`MATEMATIKA ZA ${grade}. RAZRED`,`МАТЕМАТИКА ЗА ${grade}. РАЗРЕД`)}</p><h1>🏆 ${tx(`Takmičarski kutak — ${grade}. razred`,`Такмичарски кутак — ${grade}. разред`)}</h1><p>${grade===6?tx('Pripremamo 15 autorskih olimpijskih zadataka za 6. razred (opštinski i okružni nivo) sa po 2 nagoveštaja, kompletnim dokazima i A4 štampom (Faza 6).','Припремамо 15 ауторских олимпијских задатака за 6. разред (општински и окружни ниво) са по 2 наговештаја, комплетним доказима и А4 штампом (Фаза 6).'):tx(`Takmičarski kutak za ${grade}. razred je u pripremi.`,`Такмичарски кутак за ${grade}. разред је у припреми.`)}</p><div class="grade-soon-actions"><a class="cta" href="/takmicenje.html">${tx('Otvori Takmičarski kutak 5. razreda →','Отвори Такмичарски кутак 5. разреда →')}</a><a class="cta-secondary" href="${G.buildUrl('/index.html',{},grade)}">${tx(`← Nazad na ${grade}. razred`,`← Назад на ${grade}. разред`)}</a></div></div></section>`;
     return;
   }
@@ -273,11 +273,11 @@ function render(){
   const pct=Math.round(doneCount/TASKS.length*100);
   const shown=TASKS.filter(t=>(activeArea==='all'||t.area===activeArea)&&(activeRank==='all'||t.rank===activeRank));
 
-  document.title=tx('Takmičarski kutak — 5. razred — MatematikON','Такмичарски кутак — 5. разред — MatematikON');
+  document.title=tx('Takmičarski kutak — 5. razred — MatematikOS','Такмичарски кутак — 5. разред — МатематикОШ');
 
   root.innerHTML=`
     <div class="olymp-print-head">
-      <strong>MatematikON 5 — ${tx('Takmičarski kutak (Opštinsko i Okružno takmičenje)','Такмичарски кутак (Општинско и Окружно такмичење)')}</strong>
+      <strong>${tx('MatematikOS','МатематикОШ')} (5.) — ${tx('Takmičarski kutak (Opštinsko i Okružno takmičenje)','Такмичарски кутак (Општинско и Окружно такмичење)')}</strong>
       <p>${tx('5. razred osnovne škole · Zadaci za dodatnu nastavu i rad u svesci','5. разред основне школе · Задаци за додатну наставу и рад у свесци')}</p>
     </div>
 

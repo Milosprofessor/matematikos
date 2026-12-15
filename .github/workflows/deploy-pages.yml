@@ -1,4 +1,4 @@
-name: Publish MatematikON 5 on GitHub Pages
+name: Publish MatematikOS on GitHub Pages
 on:
   push:
     branches: [main]
@@ -30,7 +30,7 @@ jobs:
         run: |
           python3 scripts/build-pages.py --sync
           python3 scripts/qa_verify_all.py
-          for f in _site/*.js; do node --check "$f"; done
+          for f in _site/*.js _site/grades/*/*.js; do [ -f "$f" ] && node --check "$f"; done
           test -f _site/index.html
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5

@@ -5,7 +5,7 @@ import re
 import shutil
 import sys
 
-BASE = '/matematikon/'
+BASE = '/matematikos/'
 ROOT = Path('.')
 SOURCE = Path('dist')
 DEST = Path('_site')
@@ -99,7 +99,7 @@ def main() -> None:
         for match in ASSET_PATTERN.finditer(content):
             if match.group('name') in filenames:
                 problems.append(f'{rel}: root-local asset {match.group(0)}')
-        for match in re.finditer(r'/matematikon/([a-zA-Z0-9._/-]+\.(?:html|js|css|svg|png|webmanifest))', content):
+        for match in re.finditer(r'/matematikos/([a-zA-Z0-9._/-]+\.(?:html|js|css|svg|png|webmanifest))', content):
             if match.group(1) not in filenames:
                 problems.append(f'{rel}: missing asset {match.group(1)}')
     if problems:

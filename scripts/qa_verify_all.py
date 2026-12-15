@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Potpuna QA verifikacija za MatematikON 5 (sintaksa, matematika, parser, PPT/sveska, SEO/PWA, sync)."""
+"""Potpuna QA verifikacija za MatematikOS / МатематикОШ (sintaksa, matematika, parser, PPT/sveska, SEO/PWA, sync)."""
 import base64
 import io
 from pathlib import Path
@@ -105,8 +105,8 @@ def check_html_and_css_standards() -> None:
         ]:
             if needle not in txt:
                 fail(f"{name}: nedostaje {label}")
-        if "matematikon-5" in txt:
-            fail(f"{name}: sadrzi zastarelu referencu na matematikon-5")
+        if "matematikon-5" in txt or "/matematikon/" in txt or "MatematikON" in txt:
+            fail(f"{name}: sadrzi zastarelu referencu na matematikon-5 ili MatematikON")
         if "cas.html" in txt or "classroom.css" in txt:
             fail(f"{name}: sadrzi zastarelu referencu na cas.html ili classroom.css")
 
@@ -960,7 +960,7 @@ console.log(JSON.stringify({ lessons: expectedLessons.length, totalSlides, total
 
 
 def main() -> None:
-    print("=== MatematikON — QA Verifikacija (5–8. razred) ===")
+    print("=== MatematikOS (МатематикОШ) — QA Verifikacija (5–8. razred) ===")
     check_js_syntax()
     check_dist_sync()
     check_html_and_css_standards()

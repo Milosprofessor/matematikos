@@ -1,11 +1,11 @@
-# MatematikON — Pravila Ekspertskog Tima i Standardi Razvoja (5–8. razred)
+# MatematikOS (МатематикОШ) — Pravila Ekspertskog Tima i Standardi Razvoja (5–8. razred)
 
-Radi isključivo u ovom projektu (`matematikon`). Projekti `matematikon-5`, `matematikon6-8` i `python-od-nule` su odvojeni projekti.
+Radi isključivo u ovom projektu (`matematikos`). Projekti `matematikon-5`, `matematikon6-8` i `python-od-nule` su odvojeni projekti.
 
 ## 1. Ekspertski Tim (Interne AI Uloge)
 Napomena o kredibilitetu: sva imena su interne radne uloge AI tima i nikada se ne predstavljaju kao stvarni zaposleni, diplome ili ljudske biografije na javnom sajtu.
 
-### Matematičko-pedagoško jezgro (MatematikON)
+### Matematičko-pedagoško jezgro (MatematikOS / МатематикОШ)
 - **Prof. dr Milutin Petrović** — Glavni matematičar i arhitekta kurikuluma (stroga matematička tačnost, teorija, notacija, struktura oblasti za 5–8. razred).
 - **Dr Jelena Kovačević** — Nezavisna matematička recenzentkinja (nezavisna provera svih zadataka, generatora, rešenja, alternativnih zapisa i ocenjivanja odgovora).
 - **Nataša Savić** — Nastavnica matematike u osnovnoj školi (usklađenost sa nastavnim planom za 5–8. razred, metodički koraci, pripreme za pismene zadatke i tipične učeničke greške).

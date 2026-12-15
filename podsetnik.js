@@ -71,7 +71,7 @@ function render(){
   const G=window.MatematikONGrades;
   const grade=G?G.getActiveGrade():5;
   if(grade!==5&&!window.MatematikONPodsetnikByGrade?.[grade]){
-    document.title=tx(`Podsetnik formula ${grade}. razreda — MatematikON`,`Подсетник формула ${grade}. разреда — MatematikON`);
+    document.title=tx(`Podsetnik formula ${grade}. razreda — MatematikOS`,`Подсетник формула ${grade}. разреда — МатематикОШ`);
     document.querySelectorAll('.site-menu a').forEach(a=>a.classList.toggle('active',a.dataset.shell==='formulas'));
     main.innerHTML=`<section class="area-overview"><nav class="breadcrumbs"><a href="${G.buildUrl('/index.html',{},grade)}">${tx('Početna','Почетна')}</a><span>›</span><strong>${tx('Podsetnik formula','Подсетник формула')} (${grade}. ${tx('razred','разред')})</strong></nav><div class="grade-soon-panel"><p class="eyebrow">${tx(`MATEMATIKA ZA ${grade}. RAZRED`,`МАТЕМАТИКА ЗА ${grade}. РАЗРЕД`)}</p><h1>${tx(`Podsetnik svih formula ${grade}. razreda`,`Подсетник свих формула ${grade}. разреда`)}</h1><p>${grade===6?tx('Podsetnik svih formula 6. razreda (sa A4 štampom i filterom po oblastima) dopunjavamo uporedo sa oblastima i kompletiramo u Fazi 6.','Подсетник свих формула 6. разреда (са А4 штампом и филтером по областима) допуњавамо упоредо са областима и комплетирамо у Фази 6.'):tx(`Gradivo i podsetnik formula za ${grade}. razred su u pripremi.`, `Градиво и подсетник формула за ${grade}. разред су у припреми.`)}</p><div class="grade-soon-actions"><a class="cta" href="/podsetnik.html">${tx('Otvori podsetnik za 5. razred →','Отвори подсетник за 5. разред →')}</a><a class="cta-secondary" href="${G.buildUrl('/index.html',{},grade)}">${tx(`← Nazad na ${grade}. razred`,`← Назад на ${grade}. разред`)}</a></div></div></section>`;
     return;
@@ -86,7 +86,7 @@ function render(){
     .filter(g=>g.lessons.length>0);
   const shownCount=filteredGroups.reduce((s,g)=>s+g.lessons.length,0);
 
-  document.title=tx('Podsetnik svih formula 5. razreda — MatematikON','Подсетник свих формула 5. разреда — MatematikON');
+  document.title=tx('Podsetnik svih formula 5. razreda — MatematikOS','Подсетник свих формула 5. разреда — МатематикОШ');
   document.querySelectorAll('.site-menu a').forEach(a=>a.classList.toggle('active',a.dataset.shell==='formulas'));
 
   const activeGroupObj=groups.find(g=>g.key===activeArea);
@@ -97,7 +97,7 @@ function render(){
 
   main.innerHTML=`
     <div class="podsetnik-print-head">
-      <strong>MatematikON 5 — ${tx('Podsetnik svih formula 5. razreda','Подсетник свих формула 5. разреда')}</strong>
+      <strong>${tx('MatematikOS','МатематикОШ')} (5.) — ${tx('Podsetnik svih formula 5. razreda','Подсетник свих формула 5. разреда')}</strong>
       <p>${tx('Oblast','Област')}: ${printScope} · ${tx('Ukupno formula','Укупно формула')}: ${shownCount}</p>
     </div>
 

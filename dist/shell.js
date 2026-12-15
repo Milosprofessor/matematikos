@@ -151,7 +151,7 @@ function renderHomeForGrade(){
       main.dataset.renderedGrade='5';
     }
     document.querySelectorAll('[data-home]').forEach(el=>{const value=copy[script][el.dataset.home];if(value)el.innerHTML=value});
-    document.title=tx('MatematikON — Matematika za 5. razred','MatematikON — Математика за 5. разред');
+    document.title=tx('MatematikOS — Matematika za 5. razred','МатематикОШ — Математика за 5. разред');
     window.MatematikONProgress?.enhanceHome?.();
     return;
   }
@@ -192,7 +192,7 @@ function renderHomeForGrade(){
   <a class="podsetnik-promo-card" href="${G.buildUrl('/podsetnik.html',{},6)}"><div class="podsetnik-promo-left"><span class="podsetnik-promo-icon" aria-hidden="true">📐</span><div><h3>${tx('Podsetnik svih formula 6. razreda','Подсетник свих формула 6. разреда')}</h3><p>${tx('Sve ključne formule, pravila i zamke iz 6 oblasti 6. razreda na jednoj A4 stranici.','Све кључне формуле, правила и замке из 6 области 6. разреда на једној А4 страници.')}</p></div></div><span class="podsetnik-promo-cta">${tx('Otvori podsetnik →','Отвори подсетник →')}</span></a>
   <a class="podsetnik-promo-card olymp-promo" href="${G.buildUrl('/takmicenje.html',{},6)}"><div class="podsetnik-promo-left"><span class="podsetnik-promo-icon olymp-icon" aria-hidden="true">🏆</span><div><h3>${tx('Takmičarski kutak (6. razred)','Такмичарски кутак (6. разред)')}</h3><p>${tx('15 autorskih zadataka ranga Opštinskog i Okružnog takmičenja za 6. razred sa dokazima i A4 štampom.','15 ауторских задатака ранга Општинског и Окружног такмичења за 6. разред са доказима и А4 штампом.')}</p></div></div><span class="podsetnik-promo-cta">${tx('Otvori takmičarski kutak →','Отвори такмичарски кутак →')}</span></a>
 </section>`;
-    document.title=tx('MatematikON — Matematika za 6. razred','MatematikON — Математика за 6. разред');
+    document.title=tx('MatematikOS — Matematika za 6. razred','МатематикОШ — Математика за 6. разред');
     window.MatematikONProgress?.enhanceHome?.();
     return;
   }
@@ -218,13 +218,22 @@ function renderHomeForGrade(){
   </div>
 </section>`;
   main.querySelectorAll('[data-switch-to]').forEach(btn=>btn.addEventListener('click',()=>switchGrade(Number(btn.dataset.switchTo))));
-  document.title=tx(`MatematikON — ${activeGrade}. razred (u pripremi)`,`MatematikON — ${activeGrade}. разред (у припреми)`);
+  document.title=tx(`MatematikOS — ${activeGrade}. razred (u pripremi)`,`МатематикОШ — ${activeGrade}. разред (у припреми)`);
+}
+
+function renderBrand(){
+  const html=script==='latn'?'<span aria-hidden="true">π</span>Matematik<span>OS</span>':'<span aria-hidden="true">π</span>Математик<span>ОШ</span>';
+  const aria=script==='latn'?'MatematikOS — Početna':'МатематикОШ — Почетна';
+  document.querySelectorAll('.brand').forEach(el=>{
+    el.innerHTML=html;
+    el.setAttribute('aria-label',aria);
+  });
 }
 
 function applyTheme(){
   document.documentElement.setAttribute('data-theme',theme);
   const meta=document.querySelector('meta[name="theme-color"]');
-  if(meta)meta.setAttribute('content',theme==='dark'?'#0f1221':'#5528c9');
+  if(meta)meta.setAttribute('content',theme==='dark'?'#0f1221':'#0d6e7a');
   if(themeBtn){
     const toDark=theme!=='dark';
     themeBtn.textContent=toDark?'🌙':'☀️';
@@ -259,6 +268,7 @@ function bindMobileMenuClose(){
 
 function render(){
   document.documentElement.lang=script==='latn'?'sr-Latn':'sr-Cyrl';
+  renderBrand();
   renderGradeBar();
   renderSiteMenuForGrade();
   document.querySelectorAll('[data-shell]').forEach(el=>{const value=copy[script][el.dataset.shell];if(value)el.innerHTML=value});

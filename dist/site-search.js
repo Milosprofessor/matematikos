@@ -305,7 +305,7 @@ function syncActive(){
 
 function renderModalCopy(){
   if(!modalBackdrop)return;
-  modalBackdrop.setAttribute('aria-label',tx('Pretraga sajta MatematikON 5','Претрага сајта MatematikON 5'));
+  modalBackdrop.setAttribute('aria-label',tx('Pretraga sajta MatematikOS','Претрага сајта МатематикОШ'));
   if(inputEl){
     inputEl.placeholder=tx('Pretraži lekcije, formule, pojmove ili testove (npr. skraćivanje, NZS, uglovi)…','Претражи лекције, формуле, појмове или тестове (нпр. скраћивање, НЗС, углови)…');
     inputEl.setAttribute('aria-label',tx('Pretraga lekcija i testova','Претрага лекција и тестова'));
@@ -332,7 +332,7 @@ function ensureModal(){
   modalBackdrop.className='search-modal-backdrop';
   modalBackdrop.setAttribute('role','dialog');
   modalBackdrop.setAttribute('aria-modal','true');
-  modalBackdrop.setAttribute('aria-label','Pretraga sajta MatematikON 5');
+  modalBackdrop.setAttribute('aria-label','Pretraga sajta MatematikOS');
   modalBackdrop.innerHTML=`
     <div class="search-modal">
       <div class="search-modal-head">

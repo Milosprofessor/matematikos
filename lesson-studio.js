@@ -599,7 +599,7 @@ function slideXml(slide,idx,total,meta={}){
     }
     add(pptBox(sid,'SumCap',7640000,4320000,3850000,1920000,[
       pptPara('🏆 '+tx('Odličan posao!','Одличан посао!'),{sz:1700,bold:true,color:'14522D',spcAft:60000}),
-      pptPara(tx('Otvori svesku i uradi 6 zadataka po nivoima na platformi MatematikON 5.','Отвори свеску и уради 6 задатака по нивоима на платформи MatematikON 5.'),{sz:1350,color:'345345',spcAft:0})
+      pptPara(tx('Otvori svesku i uradi 6 zadataka po nivoima na platformi MatematikOS.','Отвори свеску и уради 6 задатака по нивоима на платформи МатематикОШ.'),{sz:1350,color:'345345',spcAft:0})
     ],{fill:'FFFFFF',stroke:'B7EACD',strokeW:12700,anchor:'ctr'}));
   }
 
@@ -669,7 +669,7 @@ function buildPptxBytes(data,lessonTitle,areaTitle,opts={}){
   });
   files.push({
     name:'ppt/theme/theme1.xml',
-    data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="MatematikON"><a:themeElements><a:clrScheme name="MatematikON"><a:dk1><a:srgbClr val="17142E"/></a:dk1><a:lt1><a:srgbClr val="FFFFFF"/></a:lt1><a:dk2><a:srgbClr val="241D43"/></a:dk2><a:lt2><a:srgbClr val="F8F7FC"/></a:lt2><a:accent1><a:srgbClr val="5B32D6"/></a:accent1><a:accent2><a:srgbClr val="D7FF64"/></a:accent2><a:accent3><a:srgbClr val="7C4DFF"/></a:accent3><a:accent4><a:srgbClr val="2C9B50"/></a:accent4><a:accent5><a:srgbClr val="E65D8F"/></a:accent5><a:accent6><a:srgbClr val="6D6980"/></a:accent6><a:hlink><a:srgbClr val="5B32D6"/></a:hlink><a:folHlink><a:srgbClr val="7C4DFF"/></a:folHlink></a:clrScheme><a:fontScheme name="MatematikON"><a:majorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:majorFont><a:minorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:minorFont></a:fontScheme><a:fmtScheme name="MatematikON"><a:fillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:fillStyleLst><a:lnStyleLst><a:ln w="9525"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln><a:ln w="19050"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln><a:ln w="25400"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln></a:lnStyleLst><a:effectStyleLst><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle></a:effectStyleLst><a:bgFillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:bgFillStyleLst></a:fmtScheme></a:themeElements></a:theme>`
+    data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="MatematikOS"><a:themeElements><a:clrScheme name="MatematikOS"><a:dk1><a:srgbClr val="17142E"/></a:dk1><a:lt1><a:srgbClr val="FFFFFF"/></a:lt1><a:dk2><a:srgbClr val="241D43"/></a:dk2><a:lt2><a:srgbClr val="F8F7FC"/></a:lt2><a:accent1><a:srgbClr val="5B32D6"/></a:accent1><a:accent2><a:srgbClr val="D7FF64"/></a:accent2><a:accent3><a:srgbClr val="7C4DFF"/></a:accent3><a:accent4><a:srgbClr val="2C9B50"/></a:accent4><a:accent5><a:srgbClr val="E65D8F"/></a:accent5><a:accent6><a:srgbClr val="6D6980"/></a:accent6><a:hlink><a:srgbClr val="5B32D6"/></a:hlink><a:folHlink><a:srgbClr val="7C4DFF"/></a:folHlink></a:clrScheme><a:fontScheme name="MatematikOS"><a:majorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:majorFont><a:minorFont><a:latin typeface="Calibri"/><a:ea typeface=""/><a:cs typeface=""/></a:minorFont></a:fontScheme><a:fmtScheme name="MatematikOS"><a:fillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:fillStyleLst><a:lnStyleLst><a:ln w="9525"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln><a:ln w="19050"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln><a:ln w="25400"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln></a:lnStyleLst><a:effectStyleLst><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle></a:effectStyleLst><a:bgFillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:bgFillStyleLst></a:fmtScheme></a:themeElements></a:theme>`
   });
   const kindImgMap={hero:'topic',theory:'topic',visual:'topic',method:'pitfall',pitfall:'pitfall',summary:'summary'};
   const lessonFormula=pick(data.formula);
@@ -731,7 +731,7 @@ async function downloadPptx(id,data,lessonTitle,areaTitle,area,btn){
     const a=document.createElement('a');
     a.href=url;
     const g=G?G.getActiveGrade():5;
-    a.download=`MatematikON-${g}-${id}.pptx`;
+    a.download=`MatematikOS-${g}-${id}.pptx`;
     document.body.appendChild(a);
     a.click();
     setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},500);
@@ -1075,7 +1075,7 @@ function renderWrittenExam(id,exam,container){
     <section id="test-pismeni-sveska" class="studio-section exam-studio-section" aria-label="${tx('Pismeni test za rad u svesci','Писмени тест за рад у свесци')}">
       <div class="wrap">
         <div class="exam-print-sheet-head">
-          <strong>MatematikON (${activeGrade}.) — ${pick(exam.title)} · ${groupLabel}</strong>
+          <strong>${tx('MatematikOS','МатематикОШ')} (${activeGrade}.) — ${pick(exam.title)} · ${groupLabel}</strong>
           <div><span>${tx('Ime i prezime: ________________________','Име и презиме: ________________________')}</span><span>${tx('Odeljenje: ______','Одељење: ______')}</span><span>${tx('Datum: ____________','Датум: ____________')}</span><span>${tx('Poeni: ____ / 100','Поени: ____ / 100')}</span></div>
         </div>
         <div class="studio-head exam-head">
@@ -1368,7 +1368,7 @@ function render(){
         <div class="ppt-window" data-area="${activeEntry.area||'prirodni'}" tabindex="0" aria-label="${tx('Prozor prezentacije — koristi strelice levo i desno za slajdove','Прозор презентације — користи стрелице лево и десно за слајдове')}">
           <div class="ppt-chrome">
             <div class="ppt-chrome-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-            <span class="ppt-chrome-title">${lessonTitle} — MatematikON (${grade}.).pptx</span>
+            <span class="ppt-chrome-title">${lessonTitle} — ${tx('MatematikOS','МатематикОШ')} (${grade}.).pptx</span>
             <div class="ppt-chrome-right">
               <span class="ppt-chrome-counter">${tx('Slajd','Слајд')} <b>${currentSlide+1}</b> / ${slides.length}</span>
               <button type="button" class="ppt-fs-exit-btn" data-ppt-fs-exit ${document.fullscreenElement||pseudoFullscreen?'':'hidden'}>✕ ${tx('Izađi','Изађи')}</button>
@@ -1432,7 +1432,7 @@ function render(){
 
         <div class="notebook-tasks-block">
           <div class="worksheet-print-head">
-            <strong>MatematikON (${grade}. ${tx('razred','разред')}) — ${tx('Radni list za rad u svesci','Радни лист за рад у свесци')}</strong>
+            <strong>${tx('MatematikOS','МатематикОШ')} (${grade}. ${tx('razred','разред')}) — ${tx('Radni list za rad u svesci','Радни лист за рад у свесци')}</strong>
             <div class="worksheet-print-sub">${lessonTitle} · ${areaTitle}</div>
             <div class="worksheet-print-fields">
               <span>${tx('Ime i prezime: ________________________','Име и презиме: ________________________')}</span>

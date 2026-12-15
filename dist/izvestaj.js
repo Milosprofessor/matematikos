@@ -107,7 +107,7 @@ function collectReportData(){
 
 function exportBackup(){
   const payload={
-    app:'matematikon-5',
+    app:'matematikos',
     schemaVersion:1,
     exportedAt:new Date().toISOString(),
     data:{}
@@ -121,7 +121,7 @@ function exportBackup(){
   const a=document.createElement('a');
   const stamp=new Date().toISOString().slice(0,10);
   a.href=url;
-  a.download=`matematikon5-napredak-${stamp}.json`;
+  a.download=`matematikos-napredak-${stamp}.json`;
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -136,7 +136,7 @@ function importBackup(file){
   reader.onload=()=>{
     try{
       const parsed=JSON.parse(String(reader.result||''));
-      if(!parsed||parsed.app!=='matematikon-5'||!parsed.data||typeof parsed.data!=='object'){
+      if(!parsed||(parsed.app!=='matematikos'&&parsed.app!=='matematikon-5')||!parsed.data||typeof parsed.data!=='object'){
         throw new Error('invalid');
       }
       const allowed=new Set(Object.values(KEYS));
@@ -149,7 +149,7 @@ function importBackup(file){
       });
       statusBanner={ok:true,msg:tx(`Napredak je uspešno učitan (${restored} sačuvanih celina). Svi rezultati su osveženi!`,`Напредак је успешно учитан (${restored} сачуваних целина). Сви резултати су освежени!`)};
     }catch(e){
-      statusBanner={ok:false,msg:tx('Izabrani fajl nije ispravna kopija napretka sa MatematikON 5 platforme.','Изабрани фајл није исправна копија напретка са MatematikON 5 платформе.')};
+      statusBanner={ok:false,msg:tx('Izabrani fajl nije ispravna kopija napretka sa MatematikOS platforme.','Изабрани фајл није исправна копија напретка са МатематикОШ платформе.')};
     }
     render();
   };
@@ -162,17 +162,17 @@ function render(){
   const G=window.MatematikONGrades;
   const grade=G?G.getActiveGrade():5;
   if(grade!==5&&!G?.getCatalogFor(grade)?.allEntries?.length){
-    document.title=tx(`Moj izveštaj napretka (${grade}. razred) — MatematikON`,`Мој извештај напретка (${grade}. разред) — MatematikON`);
+    document.title=tx(`Moj izveštaj napretka (${grade}. razred) — MatematikOS`,`Мој извештај напретка (${grade}. разред) — МатематикОШ`);
     root.innerHTML=`<section class="area-overview"><nav class="breadcrumbs"><a href="${G.buildUrl('/index.html',{},grade)}">${tx('Početna','Почетна')}</a><span>›</span><strong>${tx('Moj izveštaj napretka','Мој извештај напретка')} (${grade}. ${tx('razred','разред')})</strong></nav><div class="grade-soon-panel"><p class="eyebrow">${tx(`MATEMATIKA ZA ${grade}. RAZRED`,`МАТЕМАТИКА ЗА ${grade}. РАЗРЕД`)}</p><h1>📊 ${tx(`Moj izveštaj napretka — ${grade}. razred`,`Мој извештај напретка — ${grade}. разред`)}</h1><p>${tx(`Čim objavimo prve lekcije za ${grade}. razred (Faza 1 — Celi brojevi), ovde će se automatski prikazivati tvoj napredak, ocene sa pismenih testova i Sveska grešaka — odvojeno od 5. razreda.`, `Чим објавимо прве лекције за ${grade}. разред (Фаза 1 — Цели бројеви), овде ће се аутоматски приказивати твој напредак, оцене са писмених тестова и Свеска грешака — одвојено од 5. разреда.`)}</p><div class="grade-soon-actions"><a class="cta" href="/izvestaj.html">${tx('Pogledaj izveštaj za 5. razred →','Погледај извештај за 5. разред →')}</a><a class="cta-secondary" href="${G.buildUrl('/index.html',{},grade)}">${tx(`← Nazad na ${grade}. razred`,`← Назад на ${grade}. разред`)}</a></div></div></section>`;
     return;
   }
   const d=collectReportData();
   const todayStr=new Date().toLocaleDateString(script()==='latn'?'sr-Latn-RS':'sr-Cyrl-RS');
-  document.title=tx('Moj izveštaj napretka — MatematikON 5','Мој извештај напретка — MatematikON 5');
+  document.title=tx('Moj izveštaj napretka — MatematikOS','Мој извештај напретка — МатематикОШ');
 
   root.innerHTML=`
     <div class="report-print-head">
-      <strong>MatematikON 5 — ${tx('Izveštaj napretka učenika (5. razred)','Извештај напретка ученика (5. разред)')}</strong>
+      <strong>${tx('MatematikOS','МатематикОШ')} (5.) — ${tx('Izveštaj napretka učenika (5. razred)','Извештај напретка ученика (5. разред)')}</strong>
       <p>${tx('Učenik:','Ученик:')} <b>${d.studentName||tx('____________________________','____________________________')}</b> · ${tx('Datum:','Датум:')} ${todayStr}</p>
     </div>
 

@@ -38,7 +38,7 @@ const registry={
     short:L('6. razred','6. разред'),
     eyebrow:L('MATEMATIKA ZA 6. RAZRED','МАТЕМАТИКА ЗА 6. РАЗРЕД'),
     heroTitle:L('Šesti razred.<br><em>Korak po korak.</em>','Шести разред.<br><em>Корак по корак.</em>'),
-    heroLead:L('Celi i racionalni brojevi, trougao, četvorougao, površine, proporcionalnost i procenti — po standardu platforme MatematikON.','Цели и рационални бројеви, троугао, четвороугао, површине, пропорционалност и проценти — по стандарду платформе MatematikON.'),
+    heroLead:L('Celi i racionalni brojevi, trougao, četvorougao, površine, proporcionalnost i procenti — po standardu platforme MatematikOS.','Цели и рационални бројеви, троугао, четвороугао, површине, пропорционалност и проценти — по стандарду платформе МатематикОШ.'),
     heroCta:L('Pregledaj oblasti 6. razreda <span>↓</span>','Прегледај области 6. разреда <span>↓</span>'),
     heroCtaHref:'#oblasti',
     symbols:['ℤ','frac:-3/4','△','6.'],
