@@ -208,6 +208,88 @@ register({
       {level:'advanced',prompt:'Reši u Q jednačinu: (x + 2)/3 − (2x − 1)/5 = 1.',hint:'Pomnoži sve sa NZS(3, 5) = 15.',steps:['5(x + 2) − 3(2x − 1) = 15 ⇒ 5x + 10 − 6x + 3 = 15.','−x + 13 = 15 ⇒ −x = 2 ⇒ x = −2.'],answer:'x = −2.'},
       {level:'advanced',prompt:'Reši u Q nejednačinu i odredi najveći ceo broj u rešenju: 1/2 − (3/4) · x > 2.',hint:'Prebaci 1/2 desno i pazi na okretanje znaka pri množenju sa −4/3!',steps:['−(3/4)x > 3/2 ⇒ x < (3/2)·(−4/3) = −2.','Najveći ceo broj strogo manji od −2 je −3.'],answer:'x < −2; najveći ceo broj je −3.'}
     ]
+  },
+
+  'g6-priprema-pismeni-3':{
+    richMode:true,
+    summary:'Kompletna priprema za 3. školski pismeni zadatak u 6. razredu: paralelogram, pravougaonik, romb, kvadrat, trapez i srednja linija, deltoid, osna i centralna simetrija, vektori i translacija!',
+    realLife:'Treći pismeni spaja svet četvorouglova sa geometrijskim preslikavanjima (simetrijom i translacijom) — znanje koje je osnova i za računarsku grafiku, arhitekturu i fiziku!',
+    goals:[
+      'Da nepogrešivo koristiš osobine uglova, stranica i dijagonala svih vrsta četvorouglova',
+      'Da rešavaš zadatke sa srednjom linijom trapeza m = (a + b) / 2 i deltoidom',
+      'Da tačno određuješ slike tačaka i figura pri simetriji (x-osa, y-osa, O) i translaciji vektorom v'
+    ],
+    keyIdea:'Šest stubova 3. pismenog zadatka: (1) zbir uglova 360° i paralelogram, (2) pravougaonik i romb (dijagonale!), (3) trapez i srednja linija m = (a+b)/2, (4) deltoid, (5) simetrije i translacija u koordinatama, (6) konstrukcija četvorougla sa diskusijom!',
+    formula:'α+β+γ+δ = 360° · m = (a+b)/2 · Sx:(x,−y) · Sy:(−x,y) · SO:(−x,−y) · T:(x+vx,y+vy)',
+    keyFacts:[
+      'Paralelogram: susedni uglovi = 180°, naspramni = jednaki, a + b = O/2, dijagonale se polove.',
+      'Romb: 4 jednake stranice, d₁ ⊥ d₂, dijagonale polove uglove (kod 60°: kraća dijagonala = stranica!).',
+      'Trapez: uglovi na istom kraku = 180°, srednja linija m = (a + b)/2 ⇒ a + b = 2m.',
+      'Preslikavanja: x-osa čuva x, y-osa čuva y, centralna O menja oba znaka; translacija sabira (x + vx, y + vy)!'
+    ],
+    visualTitle:'Mapa 3. pismenog zadatka (Četvorougao + Preslikavanja)',
+    visualLead:'Brza šema za rešavanje bez greške:',
+    cases:[
+      {label:'Paralelogram & Romb',rule:'Susedni 180°, dijagonale romba normalne i polove uglove.',example:'Dijagonala romba 35° ⇒ α = 70°, β = 110°'},
+      {label:'Trapez (m)',rule:'Čim vidiš srednju liniju m, zapiši a + b = 2m!',example:'m = 14 cm, b = 9 cm ⇒ a = 28 − 9 = 19 cm'},
+      {label:'Simetrije',rule:'Sx:(x,−y), Sy:(−x,y), SO:(−x,−y); oko tačke S: (2xS−x, 2yS−y).',example:'A(−3, 5) → Sx(−3, −5), Sy(3, 5), SO(3, −5)'},
+      {label:'Vektori & Konstrukcija',rule:'Vektor AB = B − A; trapez (a,b,c,d) ima pomoćni △(a−b, c, d).',example:'A(1,2), B(5,2), C(7,5) ⇒ D = A + BC = (3, 5)'}
+    ],
+    strategy:[
+      'Nacrtaj urednu skicu za svaki geometrijski zadatak i obeleži poznate uglove i jednake stranice.',
+      'Kod romba i pravougaonika odmah nacrtaj obe dijagonale — one otkrivaju pravougle ili jednakokrake trouglove!',
+      'Kod koordinatnih zadataka zapiši pravilo pre zamene brojeva (pazi na dvostruke minuse!).',
+      'Kod konstrukcije četvorougla uvek napiši i korak diskusije (npr. |c − d| < a − b < c + d).'
+    ],
+    checkTip:'Poslednjih 5 minuta proveri: (1) kod trapeza jesi li pomnožio m sa 2 (a + b = 2m), (2) kod paralelograma da li si podelio obim sa 2 (a + b = O/2), (3) kod x-ose da li je x ostalo ISTO!',
+    pitfall:'Najčešći gubitak poena na 3. pismenom: mešanje x-ose i y-ose u koordinatama i zaboravljanje da kod romba dijagonala polovi ugao (pa je ugao romba DVOSTRUKO veći)!',
+    wrongRight:[
+      {wrong:'Slika A(4, −3) u odnosu na x-osu je (−4, −3).',right:'Slika u odnosu na x-osu je (4, 3)!',why:'Kod x-ose x ostaje isto (4), a y menja znak (−3 → +3)!'},
+      {wrong:'Jedna dijagonala romba gradi 30° sa stranicom ⇒ ugao romba je 30°.',right:'Ugao romba je 2 · 30° = 60° (a susedni je 120°)!',why:'Dijagonale romba su simetrale njegovih unutrašnjih uglova!'}
+    ],
+    quickChecks:[
+      {q:'Obim jednakokrakog trapeza je 48 cm, a srednja linija 15 cm. Koliki je krak c?',a:'a + b = 30 cm ⇒ 2c = 48 − 30 = 18 ⇒ c = 9 cm.'},
+      {q:'Tačka A(2, −5) preslika se centralno oko O(0, 0), pa translira za v(3, −1). Gde završi?',a:'SO(2, −5) = (−2, 5) → + v(3, −1) = (1, 4).'}
+    ],
+    remember:'Na 3. pismenom skica + dijagonale + formula m = (a+b)/2 + tačni znaci koordinata garantuju čistu peticu!',
+    examples:[
+      {
+        title:'Tip 1: Uglovi romba preko dijagonala (Osnovni/Srednji)',
+        statement:'Dijagonale romba grade sa jednom stranicom dva ugla u razmeri 2 : 3. Izračunaj sve unutrašnje uglove romba.',
+        steps:[
+          'Pošto je d₁ ⊥ d₂, ta dva ugla su oštri uglovi pravouglog trougla, pa je njihov zbir 90°!',
+          '2k + 3k = 90° ⇒ 5k = 90° ⇒ k = 18° ⇒ uglovi su 36° i 54°.',
+          'Uglovi romba su dvostruko veći: 72°, 108°, 72°, 108°.'
+        ],
+        answer:'72°, 108°, 72° i 108°.'
+      },
+      {
+        title:'Tip 2: Trapez — osnovice iz srednje linije i razlike (Srednji)',
+        statement:'Srednja linija trapeza je 17 cm, a veća osnovica je za 10 cm duža od manje. Odredi obe osnovice trapeza.',
+        steps:[
+          'a + b = 2 · 17 = 34 cm i a = b + 10.',
+          '(b + 10) + b = 34 ⇒ 2b = 24 ⇒ b = 12 cm, a = 22 cm.'
+        ],
+        answer:'a = 22 cm,  b = 12 cm.'
+      },
+      {
+        title:'Tip 3: Simetrija i translacija u koordinatama (Napredni)',
+        statement:'Tačka A(−4, 3) najpre se preslika osno u odnosu na y-osu u tačku A₁, a zatim se A₁ translira za vektor v(−2, −5) u tačku A₂. Odredi koordinate A₁ i A₂.',
+        steps:[
+          'Osna simetrija u odnosu na y-osu menja znak x: A(−4, 3) → A₁(4, 3).',
+          'Translacija za v(−2, −5): A₂(4 − 2, 3 − 5) = A₂(2, −2).'
+        ],
+        answer:'A₁(4, 3),  A₂(2, −2).'
+      }
+    ],
+    tasks:[
+      {level:'basic',prompt:'Zbir dva naspramna ugla paralelograma je 148°. Odredi sve uglove paralelograma.',hint:'Podeli sa 2, pa nađi suplement do 180°.',steps:['148° : 2 = 74°;  180° − 74° = 106°.'],answer:'74°, 106°, 74° i 106°.'},
+      {level:'basic',prompt:'Osnovice trapeza su 21 cm i 13 cm. Izračunaj srednju liniju m.',hint:'m = (a + b) : 2.',steps:['m = (21 + 13) : 2 = 17 cm.'],answer:'m = 17 cm.'},
+      {level:'medium',prompt:'Oštar ugao romba je 60°, a njegov obim je 48 cm. Kolika je kraća dijagonala romba?',hint:'a = 48 : 4 = 12 cm, a kod 60° je d₂ = a!',steps:['a = 12 cm ⇒ d₂ = 12 cm.'],answer:'12 cm.'},
+      {level:'medium',prompt:'U deltoidu ABCD (osa AC) je ∠A = 108° i ∠C = 44°. Izračunaj ∠B i ∠D.',hint:'∠B = ∠D = (360° − 108° − 44°) : 2.',steps:['(360° − 152°) : 2 = 208° : 2 = 104°.'],answer:'∠B = ∠D = 104°.'},
+      {level:'advanced',prompt:'Tačka M(3, −4) preslika se u odnosu na x-osu u M₁, pa zatim centralno oko O(0, 0) u M₂. Odredi M₁ i M₂.',hint:'x-osa → (3, 4), pa O(0,0) menja oba znaka!',steps:['M₁(3, 4);  M₂(−3, −4).'],answer:'M₁(3, 4),  M₂(−3, −4).'},
+      {level:'advanced',prompt:'Tri temena paralelograma ABCD su A(−1, 2), B(4, 2) i C(6, 6). Odredi četvrto teme D i ispitaj da li postoji trapez sa a = 9, b = 4, c = 3, d = 3.',hint:'D = A + BC; za trapez proveri |c−d| < a−b < c+d.',steps:['BC = (2, 4) ⇒ D(−1 + 2, 2 + 4) = D(1, 6).','Trapez: a − b = 5, 3 + 3 = 6 > 5 ✓ ⇒ postoji!'],answer:'D(1, 6); trapez postoji.'}
+    ]
   }
 });
 
@@ -643,17 +725,127 @@ registerExams({
         answer:'a) x < −5/2, najveći ceo −3;  b) x ∈ {−3/2, 1}.'
       }
     ]
+  },
+
+  'g6-test-cetvorougao':{
+    title:'Završni test — Četvorougao i preslikavanja (6. razred)',
+    subtitle:'Pravi školski pismeni test: zbir uglova, paralelogram, pravougaonik, romb, trapez i srednja linija, deltoid, simetrije, vektori, translacija i konstrukcije.',
+    durationMin:45,
+    tools:'Sveska, olovka, lenjir i šestar (bez digitrona)',
+    advice:'Nacrtaj uredne skice za četvorouglove, proveri da zbir uglova iznosi 360°, a kod koordinata dvaput proveri predznake!',
+    tasks:[
+      {
+        level:'basic',points:12,topic:'Zbir uglova četvorougla',
+        prompt:'Unutrašnji uglovi četvorougla odnose se kao 2 : 3 : 4 : 6. Izračunaj sva četiri ugla četvorougla.',
+        hint:'2k + 3k + 4k + 6k = 15k = 360°.',
+        steps:['15k = 360° ⇒ k = 24°.','Uglovi: 48°, 72°, 96° i 144° (provera: 48 + 72 + 96 + 144 = 360° ✓).'],
+        rubric:'4p jednačina + 8p sva četiri tačna ugla.',
+        answer:'48°, 72°, 96° i 144°.'
+      },
+      {
+        level:'basic',points:14,topic:'Paralelogram — uglovi i obim',
+        prompt:'a) Jedan ugao paralelograma je za 32° veći od njemu susednog ugla. Odredi sve uglove paralelograma.<br>b) Obim paralelograma je 58 cm, a jedna stranica je 17 cm. Odredi susednu stranicu.',
+        hint:'a) x + (x + 32°) = 180°;  b) a + b = 58 : 2 = 29 cm.',
+        steps:['a) 2x = 148° ⇒ x = 74°, drugi ugao 106° (74°, 106°, 74°, 106°).','b) b = 29 − 17 = 12 cm.'],
+        rubric:'8p za a) + 6p za b).',
+        answer:'a) 74°, 106°, 74°, 106°;  b) b = 12 cm.'
+      },
+      {
+        level:'medium',points:16,topic:'Romb i pravougaonik (dijagonale)',
+        prompt:'a) Oštar ugao romba je 60°, a njegova kraća dijagonala je 8 cm. Izračunaj obim romba.<br>b) Dijagonale pravougaonika seku se pod oštrim uglom od 56°. Izračunaj uglove koje dijagonala gradi sa stranicama pravougaonika.',
+        hint:'a) Kraća dijagonala = stranica a;  b) jednakokraki △BOC sa uglom 56° pri vrhu.',
+        steps:['a) a = 8 cm ⇒ O = 4 · 8 = 32 cm.','b) (180° − 56°) : 2 = 62° i 90° − 62° = 28°.'],
+        rubric:'8p za a) + 8p za b).',
+        answer:'a) O = 32 cm;  b) 28° i 62°.'
+      },
+      {
+        level:'medium',points:18,topic:'Trapez, srednja linija i deltoid',
+        prompt:'a) Srednja linija trapeza je 16 cm, a veća osnovica je za 8 cm duža od manje. Odredi obe osnovice.<br>b) U deltoidu ABCD (osa simetrije AC) je ∠A = 102° i ∠C = 54°. Izračunaj ∠B i ∠D.',
+        hint:'a) a + b = 2 · 16 = 32 cm;  b) ∠B = ∠D = (360° − 102° − 54°) : 2.',
+        steps:['a) (b + 8) + b = 32 ⇒ 2b = 24 ⇒ b = 12 cm, a = 20 cm.','b) (360° − 156°) : 2 = 204° : 2 = 102° ⇒ ∠B = ∠D = 102°.'],
+        rubric:'10p za a) + 8p za b).',
+        answer:'a) a = 20 cm, b = 12 cm;  b) ∠B = ∠D = 102°.'
+      },
+      {
+        level:'advanced',points:20,topic:'Simetrije i translacija u koordinatama',
+        prompt:'Data je tačka A(−3, 4). Odredi koordinate njene slike:<br>a) A₁ u odnosu na x-osu;<br>b) A₂ centralno simetrične u odnosu na O(0, 0);<br>c) A₃ dobijene translacijom tačke A za vektor v(6, −7);<br>d) četvrto teme D paralelograma ABCD ako je B(2, 4) i C(4, 7).',
+        hint:'x-osa: (x, −y); O: (−x, −y); translacija: A + v; D = A + BC.',
+        steps:['a) A₁(−3, −4).','b) A₂(3, −4).','c) A₃(−3 + 6, 4 − 7) = A₃(3, −3).','d) BC = (2, 3) ⇒ D(−3 + 2, 4 + 3) = D(−1, 7).'],
+        rubric:'Po 5 poena za svaku tačku (a, b, c, d).',
+        answer:'a) (−3, −4);  b) (3, −4);  c) (3, −3);  d) D(−1, 7).'
+      },
+      {
+        level:'advanced',points:20,topic:'Konstrukcija četvorougla i diskusija',
+        prompt:'a) Opiši konstrukciju romba čije su dijagonale d₁ = 8 cm i d₂ = 6 cm.<br>b) Ispitaj diskusiju za konstrukciju trapeza sa osnovicama a = 12 cm, b = 5 cm i kracima c = 4 cm, d = 5 cm (da li trapez postoji?).',
+        hint:'a) Simetrala AC daje 90° i središte O;  b) pomoćni trougao ima stranice a − b = 7, c = 4, d = 5!',
+        steps:['a) Nanesemo AC = 8 cm, konstruišemo simetralu s kroz O i nanesemo OB = OD = 3 cm; spojimo A–B–C–D.','b) a − b = 7 cm; proverimo |5 − 4| < 7 < 5 + 4 ⇒ 1 < 7 < 9 ✓ ⇒ trapez POSTOJI (jedinstveno rešenje).'],
+        rubric:'10p za a) + 10p za b).',
+        answer:'a) Simetrala AC = 8 cm + OB = OD = 3 cm;  b) DA, postoji (1 < 7 < 9).'
+      }
+    ],
+    tasksB:[
+      {
+        level:'basic',points:12,topic:'Zbir uglova četvorougla',
+        prompt:'Unutrašnji uglovi četvorougla odnose se kao 3 : 4 : 5 : 6. Izračunaj sva četiri ugla četvorougla.',
+        hint:'18k = 360°.',
+        steps:['18k = 360° ⇒ k = 20°.','Uglovi: 60°, 80°, 100° i 120° (zbir = 360° ✓).'],
+        rubric:'4p jednačina + 8p sva četiri ugla.',
+        answer:'60°, 80°, 100° i 120°.'
+      },
+      {
+        level:'basic',points:14,topic:'Paralelogram — uglovi i obim',
+        prompt:'a) Jedan ugao paralelograma je za 44° manji od njemu susednog ugla. Odredi sve uglove paralelograma.<br>b) Obim paralelograma je 64 cm, a jedna stranica je 19 cm. Odredi susednu stranicu.',
+        hint:'a) x + (x + 44°) = 180°;  b) a + b = 32 cm.',
+        steps:['a) 2x = 136° ⇒ x = 68°, drugi ugao 112° (68°, 112°, 68°, 112°).','b) b = 32 − 19 = 13 cm.'],
+        rubric:'8p za a) + 6p za b).',
+        answer:'a) 68°, 112°, 68°, 112°;  b) b = 13 cm.'
+      },
+      {
+        level:'medium',points:16,topic:'Romb i pravougaonik (dijagonale)',
+        prompt:'a) Tup ugao romba je 120°, a njegova kraća dijagonala je 9 cm. Izračunaj obim romba.<br>b) Dijagonale pravougaonika seku se pod oštrim uglom od 48°. Izračunaj uglove koje dijagonala gradi sa stranicama pravougaonika.',
+        hint:'a) Oštar ugao je 60° ⇒ a = d₂;  b) (180° − 48°) : 2.',
+        steps:['a) a = 9 cm ⇒ O = 4 · 9 = 36 cm.','b) (180° − 48°) : 2 = 66° i 90° − 66° = 24°.'],
+        rubric:'8p za a) + 8p za b).',
+        answer:'a) O = 36 cm;  b) 24° i 66°.'
+      },
+      {
+        level:'medium',points:18,topic:'Trapez, srednja linija i deltoid',
+        prompt:'a) Srednja linija trapeza je 18 cm, a veća osnovica je za 6 cm duža od manje. Odredi obe osnovice.<br>b) U deltoidu ABCD (osa simetrije AC) je ∠A = 114° i ∠C = 46°. Izračunaj ∠B i ∠D.',
+        hint:'a) a + b = 36 cm;  b) ∠B = ∠D = (360° − 114° − 46°) : 2.',
+        steps:['a) 2b + 6 = 36 ⇒ 2b = 30 ⇒ b = 15 cm, a = 21 cm.','b) (360° − 160°) : 2 = 200° : 2 = 100° ⇒ ∠B = ∠D = 100°.'],
+        rubric:'10p za a) + 8p za b).',
+        answer:'a) a = 21 cm, b = 15 cm;  b) ∠B = ∠D = 100°.'
+      },
+      {
+        level:'advanced',points:20,topic:'Simetrije i translacija u koordinatama',
+        prompt:'Data je tačka A(4, −2). Odredi koordinate njene slike:<br>a) A₁ u odnosu na y-osu;<br>b) A₂ centralno simetrične u odnosu na O(0, 0);<br>c) A₃ dobijene translacijom tačke A za vektor v(−5, 6);<br>d) četvrto teme D paralelograma ABCD ako je B(9, −2) i C(11, 2).',
+        hint:'y-osa: (−x, y); O: (−x, −y); translacija: A + v; D = A + BC.',
+        steps:['a) A₁(−4, −2).','b) A₂(−4, 2).','c) A₃(4 − 5, −2 + 6) = A₃(−1, 4).','d) BC = (2, 4) ⇒ D(4 + 2, −2 + 4) = D(6, 2).'],
+        rubric:'Po 5 poena za svaku tačku (a, b, c, d).',
+        answer:'a) (−4, −2);  b) (−4, 2);  c) (−1, 4);  d) D(6, 2).'
+      },
+      {
+        level:'advanced',points:20,topic:'Konstrukcija četvorougla i diskusija',
+        prompt:'a) Opiši konstrukciju kvadrata čija je dijagonala d = 6 cm.<br>b) Ispitaj diskusiju za konstrukciju trapeza sa osnovicama a = 11 cm, b = 4 cm i kracima c = 3 cm, d = 4 cm (da li trapez postoji?).',
+        hint:'a) Kvadrat je romb sa d₁ = d₂ = 6 cm;  b) proveri a − b = 7 naspram c + d = 7!',
+        steps:['a) Nanesemo AC = 6 cm, simetralom nađemo O pod 90°, nanesemo OB = OD = 3 cm i spojimo A–B–C–D.','b) a − b = 7 cm, c + d = 3 + 4 = 7 cm (nije STROGO veće!) ⇒ trapez NE POSTOJI!'],
+        rubric:'10p za a) + 10p za b).',
+        answer:'a) Simetrala AC = 6 cm + OB = OD = 3 cm;  b) NE postoji (3 + 4 = 7 ≯ 7).'
+      }
+    ]
   }
 });
 
-/* Registracija oblasti Testovi za 6. razred (Faze 1–3 testovi aktivni!) */
+/* Registracija oblasti Testovi za 6. razred (Faze 1–4 testovi aktivni!) */
 const testItems=[
   ['g6-inicijalni-test',null,L('Inicijalni test — 6. razred (obnova 5. razreda)','Иницијални тест — 6. разред (обнова 5. разреда)'),'test'],
   ['g6-priprema-pismeni-1',null,L('Priprema za 1. pismeni zadatak (Celi brojevi)','Припрема за 1. писмени задатак (Цели бројеви)'),'practice'],
   ['g6-test-celi',null,L('Završni test — Celi brojevi (Grupa A i B)','Завршни тест — Цели бројеви (Група А и Б)'),'test'],
   ['g6-test-trougao',null,L('Završni test — Trougao (Grupa A i B)','Завршни тест — Троугао (Група А и Б)'),'test'],
   ['g6-priprema-pismeni-2',null,L('Priprema za 2. pismeni zadatak (Trougao i Racionalni)','Припрема за 2. писмени задатак (Троугао и Рационални)'),'practice'],
-  ['g6-test-racionalni',null,L('Završni test — Racionalni brojevi (Grupa A i B)','Завршни тест — Рационални бројеви (Група А и Б)'),'test']
+  ['g6-test-racionalni',null,L('Završni test — Racionalni brojevi (Grupa A i B)','Завршни тест — Рационални бројеви (Група А и Б)'),'test'],
+  ['g6-priprema-pismeni-3',null,L('Priprema za 3. pismeni zadatak (Četvorougao i preslikavanja)','Припрема за 3. писмени задатак (Четвороугао и пресликавања)'),'practice'],
+  ['g6-test-cetvorougao',null,L('Završni test — Četvorougao i preslikavanja (Grupa A i B)','Завршни тест — Четвороугао и пресликавања (Група А и Б)'),'test']
 ];
 const testLessons={};
 testItems.forEach(([id,,title,kind])=>{

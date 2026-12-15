@@ -26,6 +26,15 @@ const RATIONAL_LAB_LESSONS=new Set([
   'g6-mnozenje-q'
 ]);
 
+const QUAD_LAB_LESSONS=new Set([
+  'g6-paralelogram-osobine',
+  'g6-pravougaonik-romb-kvadrat',
+  'g6-trapez-srednja-linija',
+  'g6-deltoid',
+  'g6-osna-centralna-simetrija',
+  'g6-vektori-translacija'
+]);
+
 function sc(){return window.getSiteScript?.()==='latn'?'latn':'cyrl'}
 function tx(l,c){return sc()==='latn'?l:c}
 function fmt(n){return n<0?'−'+Math.abs(n):String(n)}
@@ -540,12 +549,170 @@ function mountRationalLab(lessonId,slot){
   paint();
 }
 
+function mountQuadTransformLab(lessonId,slot){
+  if(!slot)return;
+  let mode=lessonId==='g6-vektori-translacija'?'translate':'axial';
+  let axis='x';
+  let ptX=3,ptY=2;
+  let vx=3,vy=-2;
+  let ch=null,streak=0,chFeedback='';
+
+  function nextQuadChallenge(){
+    const pool=[
+      {qLat:'Jedan ugao paralelograma je 64°. Koliki je njemu SUSEDNI ugao (u stepenima)?',qCyrl:'Један угао паралелограма је 64°. Колики је њему СУСЕДНИ угао (у степенима)?',ans:116},
+      {qLat:'Osnovice trapeza su 17 cm i 9 cm. Kolika je dužina srednje linije m (u cm)?',qCyrl:'Основице трапеза су 17 cm и 9 cm. Колика је дужина средње линије m (у cm)?',ans:13},
+      {qLat:'Jedna dijagonala romba gradi sa stranicom ugao 34°. Koliki je ceo taj unutrašnji ugao romba?',qCyrl:'Једна дијагонала ромба гради са страницом угао 34°. Колики је цео тај унутрашњи угао ромба?',ans:68},
+      {qLat:'Srednja linija trapeza je 15 cm, a manja osnovica 11 cm. Kolika je veća osnovica (u cm)?',qCyrl:'Средња линија трапеза је 15 cm, а мања основица 11 cm. Колика је већа основица (у cm)?',ans:19},
+      {qLat:'Tačka A(−3, 4) translira se za vektor v(7, −2). Kolika je x-koordinata slike A₁?',qCyrl:'Тачка A(−3, 4) транслира се за вектор v(7, −2). Колика је x-координата слике A₁?',ans:4}
+    ];
+    ch=pool[Math.floor(Math.random()*pool.length)];
+    chFeedback='';
+  }
+  nextQuadChallenge();
+
+  function gridBase(inner,aria){
+    const cx=320,cy=108,step=36;
+    let lines='';
+    for(let gx=-7;gx<=7;gx++){
+      const x=cx+gx*step;
+      lines+=`<line x1="${x}" y1="14" x2="${x}" y2="202" stroke="currentColor" stroke-width="${gx===0?2.2:1}" opacity="${gx===0?.7:.14}"/>`;
+      if(gx!==0&&Math.abs(gx)<=6)lines+=`<text x="${x}" y="${cy+15}" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor" opacity=".65">${fmt(gx)}</text>`;
+    }
+    for(let gy=-2;gy<=2;gy++){
+      const y=cy-gy*step;
+      lines+=`<line x1="48" y1="${y}" x2="592" y2="${y}" stroke="currentColor" stroke-width="${gy===0?2.2:1}" opacity="${gy===0?.7:.14}"/>`;
+      if(gy!==0)lines+=`<text x="${cx-12}" y="${y+4}" text-anchor="end" font-size="10.5" font-weight="700" fill="currentColor" opacity=".65">${fmt(gy)}</text>`;
+    }
+    lines+=`<text x="586" y="${cy-8}" font-size="12" font-weight="800" fill="currentColor" opacity=".8">x</text><text x="${cx+10}" y="24" font-size="12" font-weight="800" fill="currentColor" opacity=".8">y</text>`;
+    return `<svg class="g6-lab-svg" viewBox="0 0 640 215" role="img" aria-label="${aria}">${lines}${inner}</svg>`;
+  }
+
+  function buildSymSvg(curMode){
+    const cx=320,cy=108,step=36;
+    const px=v=>cx+v*step,py=v=>cy-v*step;
+    const tx2=curMode==='central'?-ptX:(axis==='y'?-ptX:ptX);
+    const ty2=curMode==='central'?-ptY:(axis==='x'?-ptY:ptY);
+    const x1=px(ptX),y1=py(ptY),x2=px(tx2),y2=py(ty2);
+    const axisHighlight=curMode==='axial'
+      ? (axis==='x'?`<line x1="48" y1="${cy}" x2="592" y2="${cy}" stroke="#e11d48" stroke-width="3.2"/>`:`<line x1="${cx}" y1="14" x2="${cx}" y2="202" stroke="#e11d48" stroke-width="3.2"/>`)
+      : `<circle cx="${cx}" cy="${cy}" r="6" fill="#e11d48" stroke="#fff" stroke-width="2"/><text x="${cx+10}" y="${cy-8}" font-size="12" font-weight="800" fill="#e11d48">O(0,0)</text>`;
+    const seg=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#5528c9" stroke-width="2.2" stroke-dasharray="5 4"/>`;
+    const dots=`<circle cx="${x1}" cy="${y1}" r="7.5" fill="#0d6e7a" stroke="#fff" stroke-width="2.2"/><text x="${x1+10}" y="${y1-8}" font-size="13" font-weight="800" fill="#0d6e7a">A(${fmt(ptX)}, ${fmt(ptY)})</text>
+      <circle cx="${x2}" cy="${y2}" r="7.5" fill="#5528c9" stroke="#fff" stroke-width="2.2"/><text x="${x2+10}" y="${y2+16}" font-size="13" font-weight="800" fill="#5528c9">A₁(${fmt(tx2)}, ${fmt(ty2)})</text>`;
+    return gridBase(axisHighlight+seg+dots,tx('Koordinatna mreža i simetrija','Координатна мрежа и симетрија'));
+  }
+
+  function buildTransSvg(){
+    const cx=320,cy=108,step=36;
+    const px=v=>cx+v*step,py=v=>cy-v*step;
+    const basePts=[[-3,0],[-1,0],[-2,2]];
+    const imgPts=basePts.map(([x,y])=>[x+vx,y+vy]);
+    const poly1=basePts.map(([x,y])=>`${px(x)},${py(y)}`).join(' ');
+    const poly2=imgPts.map(([x,y])=>`${px(x)},${py(y)}`).join(' ');
+    const arrows=basePts.map(([x,y],i)=>{
+      const [nx,ny]=imgPts[i];
+      return `<line x1="${px(x)}" y1="${py(y)}" x2="${px(nx)}" y2="${py(ny)}" stroke="#e11d48" stroke-width="${i===2?2.6:1.6}" stroke-dasharray="${i===2?'':'4 3'}"/>`;
+    }).join('');
+    const inner=`
+      <polygon points="${poly1}" fill="rgba(13,110,122,0.2)" stroke="#0d6e7a" stroke-width="2.6"/>
+      <polygon points="${poly2}" fill="rgba(85,40,201,0.2)" stroke="#5528c9" stroke-width="2.6"/>
+      ${arrows}
+      <text x="${px(-2)}" y="${py(2)-10}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0d6e7a">△ABC</text>
+      <text x="${px(-2+vx)}" y="${py(2+vy)-10}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5528c9">△A₁B₁C₁</text>
+    `;
+    return gridBase(inner,tx('Translacija figure vektorom','Транслација фигуре вектором'));
+  }
+
+  function paint(){
+    const isChallenge=mode==='challenge';
+    const tx2=mode==='central'?-ptX:(axis==='y'?-ptX:ptX);
+    const ty2=mode==='central'?-ptY:(axis==='x'?-ptY:ptY);
+    const readout=mode==='axial'
+      ? tx(`Osna simetrija u odnosu na ${axis}-osu: A(${fmt(ptX)}, ${fmt(ptY)}) → `,`Осна симетрија у односу на ${axis}-осу: A(${fmt(ptX)}, ${fmt(ptY)}) → `)+`<strong>A₁(${fmt(tx2)}, ${fmt(ty2)})</strong>.`
+      : mode==='central'
+        ? tx(`Centralna simetrija u odnosu na O(0, 0): A(${fmt(ptX)}, ${fmt(ptY)}) → `,`Централна симетрија у односу на O(0, 0): A(${fmt(ptX)}, ${fmt(ptY)}) → `)+`<strong>A₁(${fmt(-ptX)}, ${fmt(-ptY)})</strong> (${tx('oba znaka se menjaju','оба знака се мењају')}).`
+        : tx(`Translacija za vektor v(${fmt(vx)}, ${fmt(vy)}): svako teme (x, y) prelazi u `,`Транслација за вектор v(${fmt(vx)}, ${fmt(vy)}): свако теме (x, y) прелази у `)+`<strong>(x ${vx>=0?'+':'−'} ${Math.abs(vx)}, y ${vy>=0?'+':'−'} ${Math.abs(vy)})</strong>.`;
+
+    slot.innerHTML=`
+      <section id="lekcija-lab" class="studio-section" aria-label="${tx('Interaktivna laboratorija: Koordinatna mreža, simetrija i vektori','Интерактивна лабораторија: Координатна мрежа, симетрија и вектори')}">
+        <div class="wrap">
+          <div class="g6-lab-card">
+            <div class="g6-lab-head">
+              <div>
+                <p class="eyebrow">🧭 ${tx('INTERAKTIVNA LABORATORIJA · 6. RAZRED','ИНТЕРАКТИВНА ЛАБОРАТОРИЈА · 6. РАЗРЕД')}</p>
+                <h2>${tx('Koordinatna mreža, simetrija i vektori','Координатна мрежа, симетрија и вектори')}</h2>
+              </div>
+              <div class="g6-lab-tabs" role="tablist">
+                <button type="button" class="g6-lab-btn ${mode==='axial'?'active':''}" data-clab-mode="axial">${tx('Osna simetrija','Осна симетрија')}</button>
+                <button type="button" class="g6-lab-btn ${mode==='central'?'active':''}" data-clab-mode="central">${tx('Centralna (O)','Централна (O)')}</button>
+                <button type="button" class="g6-lab-btn ${mode==='translate'?'active':''}" data-clab-mode="translate">${tx('Translacija v','Транслација v')}</button>
+                <button type="button" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-clab-mode="challenge">🎯 ${tx('Mini-izazov','Мини-изазов')}</button>
+              </div>
+            </div>
+            ${!isChallenge?`
+              ${mode==='translate'?buildTransSvg():buildSymSvg(mode)}
+              <div class="g6-lab-controls">
+                ${mode!=='translate'?`
+                  <label><span>x = <b>${fmt(ptX)}</b></span><input type="range" min="-5" max="5" value="${ptX}" data-clab-x></label>
+                  <label><span>y = <b>${fmt(ptY)}</b></span><input type="range" min="-2" max="2" value="${ptY}" data-clab-y></label>
+                  ${mode==='axial'?`<button type="button" class="g6-lab-btn active" data-clab-axis>${tx('Osa:','Оса:')} ${axis}-osa (⇄)</button>`:''}
+                `:`
+                  <label><span>vx = <b>${fmt(vx)}</b></span><input type="range" min="-3" max="5" value="${vx}" data-clab-vx></label>
+                  <label><span>vy = <b>${fmt(vy)}</b></span><input type="range" min="-2" max="1" value="${vy}" data-clab-vy></label>
+                `}
+              </div>
+              <p class="g6-lab-readout">${readout}</p>
+            `:`
+              <div class="g6-lab-challenge">
+                <p class="g6-lab-ch-q">${tx(ch.qLat,ch.qCyrl)}</p>
+                <form class="g6-lab-ch-form" data-clab-ch-form>
+                  <input type="text" inputmode="text" autocomplete="off" placeholder="${tx('Upiši broj…','Упиши број…')}" data-clab-ch-input>
+                  <button type="submit" class="g6-lab-btn active">${tx('Proveri','Провери')}</button>
+                  <button type="button" class="g6-lab-btn" data-clab-ch-next>↻ ${tx('Novi zadatak','Нови задатак')}</button>
+                </form>
+                <p class="g6-lab-readout">${chFeedback||tx(`Niz tačnih pogodaka: ${streak}`,`Низ тачних погодака: ${streak}`)}</p>
+              </div>
+            `}
+          </div>
+        </div>
+      </section>
+    `;
+
+    slot.querySelectorAll('[data-clab-mode]').forEach(btn=>btn.addEventListener('click',()=>{mode=btn.dataset.clabMode;paint()}));
+    slot.querySelector('[data-clab-x]')?.addEventListener('input',e=>{ptX=Number(e.target.value);paint()});
+    slot.querySelector('[data-clab-y]')?.addEventListener('input',e=>{ptY=Number(e.target.value);paint()});
+    slot.querySelector('[data-clab-axis]')?.addEventListener('click',()=>{axis=axis==='x'?'y':'x';paint()});
+    slot.querySelector('[data-clab-vx]')?.addEventListener('input',e=>{vx=Number(e.target.value);paint()});
+    slot.querySelector('[data-clab-vy]')?.addEventListener('input',e=>{vy=Number(e.target.value);paint()});
+    slot.querySelector('[data-clab-ch-next]')?.addEventListener('click',()=>{nextQuadChallenge();paint()});
+    slot.querySelector('[data-clab-ch-form]')?.addEventListener('submit',e=>{
+      e.preventDefault();
+      const raw=(slot.querySelector('[data-clab-ch-input]')?.value||'').trim().replace(/[°−–—]/g,m=>m==='°'?'':'-');
+      const num=Number(raw);
+      if(!Number.isFinite(num)||raw===''){
+        chFeedback=tx('Unesi broj (npr. 116).','Унеси број (нпр. 116).');
+      }else if(num===ch.ans){
+        streak++;
+        chFeedback=tx(`✅ Tačno! Odgovor je ${ch.ans} · Niz: ${streak}`,`✅ Тачно! Одговор је ${ch.ans} · Низ: ${streak}`);
+        nextQuadChallenge();
+      }else{
+        streak=0;
+        chFeedback=tx('❌ Pokušaj ponovo! Proveri osobine četvorougla ili koordinate.','❌ Покушај поново! Провери особине четвороугла или координате.');
+      }
+      paint();
+    });
+  }
+
+  paint();
+}
+
 window.MatematikONGradeLabs={
-  hasLab(id){return INTEGER_LAB_LESSONS.has(id)||TRIANGLE_LAB_LESSONS.has(id)||RATIONAL_LAB_LESSONS.has(id)},
+  hasLab(id){return INTEGER_LAB_LESSONS.has(id)||TRIANGLE_LAB_LESSONS.has(id)||RATIONAL_LAB_LESSONS.has(id)||QUAD_LAB_LESSONS.has(id)},
   mount(id,slot){
     if(INTEGER_LAB_LESSONS.has(id))mountIntegerLineLab(id,slot);
     else if(TRIANGLE_LAB_LESSONS.has(id))mountTriangleLab(id,slot);
     else if(RATIONAL_LAB_LESSONS.has(id))mountRationalLab(id,slot);
+    else if(QUAD_LAB_LESSONS.has(id))mountQuadTransformLab(id,slot);
   }
 };
 })();
