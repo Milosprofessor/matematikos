@@ -15,10 +15,10 @@ const HTML_TAG_RE=/(<\/?(?:span|b|strong|i|em|sup|sub|br|code|small)\b[^>]*>)/gi
 /* Srpske reči koje se ponekad pišu VELIKIM SLOVIMA radi isticanja — uvek idu u ćirilicu.
    PAŽNJA: dvoslovne kombinacije koje su geometrijske duži/vektori (OD, PA, DA, DO, PO, SA, KO...)
    NAMERNO nisu ovde kako bi |OD|, |PA|, DA, PO itd. uvek ostali na latinici! */
-const SERBIAN_ALL_CAPS=/^(?:NE|NI|NA|SVIH|MORA|NIJE|NISU|SAMO|NEMA|UVEK|OBIM|TEME|SMER|ISTI|ISTE|ISTU|KROZ|PRVI|PRVU|DVE|OBE|OBA|SVA|PRE|BEZ|TEK|DOK|JESU|ILI|OKO|SVE|OVO|ONA|ONI|STO|DVA|TRI|PET|BROJ|SKUP|UGAO|KRUG|NULA|PAZI|UVOD|RAD|DOM|SEČE|MOŽE|VIŠE|ISTO|PRVO|ČAK|IPAK|KADA|AKO|ONDA|ZATO|VEĆ)$/;
+const SERBIAN_ALL_CAPS=/^(?:NE|NI|NA|SVIH|MORA|NIJE|NISU|SAMO|NEMA|UVEK|OBIM|TEME|SMER|KRAJ|KOJU|KOJA|ISTI|ISTE|ISTU|KROZ|PRVI|PRVU|DVE|OBE|OBA|SVA|PRE|BEZ|TEK|DOK|JESU|ILI|OKO|SVE|OVO|ONA|ONI|STO|DVA|TRI|PET|BROJ|SKUP|UGAO|KRUG|NULA|PAZI|UVOD|RAD|DOM|SEČE|MOŽE|VIŠE|ISTO|PRVO|ČAK|IPAK|KADA|AKO|ONDA|ZATO|VEĆ)$/;
 
 /* Jedinice mere, nazivi i česte matematičke oznake koje ostaju na latinici */
-const KEEP_TOKEN=/^(?:mm|cm|dm|km|m|kg|g|l|dl|ml|min|sec|din|rsd|cm²|m²|dm²|mm²|PowerPoint|MatematikOS|MatematikON|pptx|PDF|x|y|z|n|k|a|b|c|d|e|f|g|h|p|q|r|s|t|v|w|A|B|C|D|E|F|G|H|K|L|M|N|O|P|Q|R|S|T|V|X|Y|Z|N₀|OTp|ABCDE|ABCDEF)$/;
+const KEEP_TOKEN=/^(?:mm|cm|dm|km|m|kg|g|l|dl|ml|min|sec|din|rsd|cm²|m²|dm²|mm²|PowerPoint|MatematikOS|MatematikON|pptx|PDF|vx|vy|vz|ax|ay|bx|by|x|y|z|n|k|a|b|c|d|e|f|g|h|p|q|r|s|t|v|w|A|B|C|D|E|F|G|H|K|L|M|N|O|P|Q|R|S|T|V|X|Y|Z|N₀|OTp|ABCDE|ABCDEF)$/;
 
 function convertWord(word,isGeomContext){
   if(word==='NZD')return 'НЗД';

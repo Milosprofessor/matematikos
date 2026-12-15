@@ -655,7 +655,7 @@ function mountQuadTransformLab(lessonId,slot){
                 ${mode!=='translate'?`
                   <label><span>x = <b>${fmt(ptX)}</b></span><input type="range" min="-5" max="5" value="${ptX}" data-clab-x></label>
                   <label><span>y = <b>${fmt(ptY)}</b></span><input type="range" min="-2" max="2" value="${ptY}" data-clab-y></label>
-                  ${mode==='axial'?`<button type="button" class="g6-lab-btn active" data-clab-axis>${tx('Osa:','Оса:')} ${axis}-osa (⇄)</button>`:''}
+                  ${mode==='axial'?`<button type="button" class="g6-lab-btn active" data-clab-axis>${tx(`Osa: ${axis}-osa (⇄)`,`Оса: ${axis}-оса (⇄)`)}</button>`:''}
                 `:`
                   <label><span>vx = <b>${fmt(vx)}</b></span><input type="range" min="-3" max="5" value="${vx}" data-clab-vx></label>
                   <label><span>vy = <b>${fmt(vy)}</b></span><input type="range" min="-2" max="1" value="${vy}" data-clab-vy></label>

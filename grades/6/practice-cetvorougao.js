@@ -251,16 +251,16 @@ const templates=[
 
   /* 8. Konstrukcije četvorouglova */
   C('c8-b-para','basic','g6-konstrukcije-cetvorouglova',[
-    ['Paralelogram: a = 7 cm, b = 5 cm, d₁ = 10 cm','yes','|7 − 5| = 2 < 10 < 12 = 7 + 5 ⇒ postoji jedinstveno rešenje.','|7 − 5| = 2 < 10 < 12 = 7 + 5 ⇒ постоји јединствено решење.'],
-    ['Paralelogram: a = 6 cm, b = 4 cm, d₁ = 10 cm','no','6 + 4 = 10 (nije strogo veće!) ⇒ NEMA rešenje.','6 + 4 = 10 (није строго веће!) ⇒ НЕМА решење.'],
-    ['Pravougaonik: stranica a = 5 cm, dijagonala d = 5 cm','no','Dijagonala pravougaonika mora biti strogo duža od stranice (a < d) ⇒ NEMA rešenje.','Дијагонала правоугаоника мора бити строго дужа од странице (a < d) ⇒ НЕМА решење.'],
-    ['Romb: dijagonale d₁ = 8 cm, d₂ = 6 cm','yes','Za svake pozitivne dijagonale d₁, d₂ postoji jedinstven romb!','За сваке позитивне дијагонале d₁, d₂ постоји јединствен ромб!'],
-    ['Trapez: a = 10 cm, b = 6 cm, c = 3 cm, d = 3 cm','yes','a − b = 4 cm, a 3 + 3 = 6 > 4 ✓ ⇒ trapez POSTOJI!','a − b = 4 cm, а 3 + 3 = 6 > 4 ✓ ⇒ трапез ПОСТОЈИ!']
+    ['Paralelogram: a = 7 cm, b = 5 cm, d₁ = 10 cm','Паралелограм: a = 7 cm, b = 5 cm, d₁ = 10 cm','yes','|7 − 5| = 2 < 10 < 12 = 7 + 5 ⇒ postoji jedinstveno rešenje.','|7 − 5| = 2 < 10 < 12 = 7 + 5 ⇒ постоји јединствено решење.'],
+    ['Paralelogram: a = 6 cm, b = 4 cm, d₁ = 10 cm','Паралелограм: a = 6 cm, b = 4 cm, d₁ = 10 cm','no','6 + 4 = 10 (nije strogo veće!) ⇒ NEMA rešenje.','6 + 4 = 10 (није строго веће!) ⇒ НЕМА решење.'],
+    ['Pravougaonik: stranica a = 5 cm, dijagonala d = 5 cm','Правоугаоник: страница a = 5 cm, дијагонала d = 5 cm','no','Dijagonala pravougaonika mora biti strogo duža od stranice (a < d) ⇒ NEMA rešenje.','Дијагонала правоугаоника мора бити строго дужа од странице (a < d) ⇒ НЕМА решење.'],
+    ['Romb: dijagonale d₁ = 8 cm, d₂ = 6 cm','Ромб: дијагонале d₁ = 8 cm, d₂ = 6 cm','yes','Za svake pozitivne dijagonale d₁, d₂ postoji jedinstven romb!','За сваке позитивне дијагонале d₁, d₂ постоји јединствен ромб!'],
+    ['Trapez: a = 10 cm, b = 6 cm, c = 3 cm, d = 3 cm','Трапез: a = 10 cm, b = 6 cm, c = 3 cm, d = 3 cm','yes','a − b = 4 cm, a 3 + 3 = 6 > 4 ✓ ⇒ trapez POSTOJI!','a − b = 4 cm, а 3 + 3 = 6 > 4 ✓ ⇒ трапез ПОСТОЈИ!']
   ],v=>({
-    prompt:L(`Da li sledeća konstrukcija četvorougla ima rešenje: <b>${v[0]}</b>?`,`Да ли следећа конструкција четвороугла има решење: <b>${v[0]}</b>?`),
-    answer:v[1],choices:yesNo,
+    prompt:L(`Da li sledeća konstrukcija četvorougla ima rešenje: <b>${v[0]}</b>?`,`Да ли следећа конструкција четвороугла има решење: <b>${v[1]}</b>?`),
+    answer:v[2],choices:yesNo,
     hint:L('Proveri uslov pomoćnog trougla: paralelogram |a−b| < d₁ < a+b; pravougaonik a < d; trapez |c−d| < a−b < c+d!','Провери услов помоћног троугла: паралелограм |a−b| < d₁ < a+b; правоугаоник a < d; трапез |c−d| < a−b < c+d!'),
-    steps:[L(v[2],v[3])]
+    steps:[L(v[3],v[4])]
   })),
   N('c8-m-trapdiff','medium','g6-konstrukcije-cetvorouglova',[[11,5],[14,6],[9,4],[16,7],[13,5]],v=>({
     prompt:L(`Pri konstrukciji trapeza sa osnovicama <b>a = ${v[0]} cm</b> i <b>b = ${v[1]} cm</b> povlačimo paralelu kraku da dobijemo pomoćni trougao △EBC. Kolika je dužina njegove osnovice EB (u cm)?`,`При конструкцији трапеза са основицама <b>a = ${v[0]} cm</b> и <b>b = ${v[1]} cm</b> повлачимо паралелу краку да добијемо помоћни троугао △EBC. Колика је дужина његове основице EB (у cm)?`),
