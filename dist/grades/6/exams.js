@@ -840,6 +840,7 @@ registerExams({
     area:'Površina trougla i četvorouglova',
     title:'Završni test — Površina trougla i četvorouglova',
     duration:45,
+    tools:'Sveska u kvadratiće, olovka i lenjir (bez digitrona)',
     advice:'Pre formule SVE dužine pretvori u istu jedinicu! Kod trougla, trapeza, romba i deltoida NIKAD ne zaboravi „/ 2“, a u obrnutom zadatku uvek prvo izračunaj 2P!',
     tasks:[
       {
@@ -948,6 +949,7 @@ registerExams({
     area:'Koordinate, proporcionalnost i procenti',
     title:'Završni test — Koordinate, proporcionalnost i procenti',
     duration:45,
+    tools:'Sveska u kvadratiće, olovka i lenjir (bez digitrona)',
     advice:'Kod svakog tekstualnog zadatka prvo proveri da li je proporcionalnost direktna (↑↑) ili obrnuta (↑↓), a kod procenata pazi na šta se popust odnosi!',
     tasks:[
       {

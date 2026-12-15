@@ -125,7 +125,7 @@ const templates=[
     const ans=(v[0]*v[1])/v[2];
     return{
       prompt:L(`Ekipa od <b>${v[0]} radnika</b> završi posao za <b>${v[1]} dana</b>. Za koliko dana će isti posao završiti <b>${v[2]} radnika</b>?`,`Екипа од <b>${v[0]} радника</b> заврши посао за <b>${v[1]} дана</b>. За колико дана ће исти посао завршити <b>${v[2]} радника</b>?`),
-      answer:ans,unit:' dana',
+      answer:ans,unit:L(' dana',' дана'),
       hint:L('Obrnuta proporcionalnost: x₁ · y₁ = x₂ · y₂! Više radnika ⇒ manje dana!','Обрнута пропорционалност: x₁ · y₁ = x₂ · y₂! Више радника ⇒ мање дана!'),
       steps:[L(`${v[0]} · ${v[1]} = ${v[2]} · x ⇒ ${v[0]*v[1]} = ${v[2]}x ⇒ x = ${ans} dana.`,`${v[0]} · ${v[1]} = ${v[2]} · x ⇒ ${v[0]*v[1]} = ${v[2]}x ⇒ x = ${ans} дана.`)]
     };
@@ -145,7 +145,7 @@ const templates=[
     const actionCyrl=v[3]>0?`отишло је ${v[3]}`:`придружило се још ${Math.abs(v[3])}`;
     return{
       prompt:L(`Zaliha hrane dovoljna je za <b>${v[0]} planinara</b> na <b>${v[1]} dana</b>. Posle <b>${v[2]} dana</b> ${actionLat} planinara. Koliko dana će preostala hrana trajati preostaloj grupi?`,`Залиха хране довољна је за <b>${v[0]} планинара</b> на <b>${v[1]} дана</b>. После <b>${v[2]} дана</b> ${actionCyrl} планинара. Колико дана ће преостала храна трајати преосталој групи?`),
-      answer:ans,unit:' dana',
+      answer:ans,unit:L(' dana',' дана'),
       hint:L('Prvo oduzmi protekle dane da nađeš preostali broj dana za staru grupu, pa primeni x₁·y₁ = x₂·y₂!','Прво одузми протекле дане да нађеш преостали број дана за стару групу, па примени x₁·y₁ = x₂·y₂!'),
       steps:[
         L(`Preostali dani za ${v[0]} planinara: ${v[1]} − ${v[2]} = ${remDays}; novi broj planinara: ${newCnt}.`,`Преостали дани за ${v[0]} планинара: ${v[1]} − ${v[2]} = ${remDays}; нови број планинара: ${newCnt}.`),

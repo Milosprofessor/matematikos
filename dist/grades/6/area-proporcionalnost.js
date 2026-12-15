@@ -73,16 +73,16 @@ const SVGS={
 
   'g6-procenti-primena':s=>svgBase(`
     <rect x="46" y="64" width="388" height="40" rx="10" fill="rgba(13,110,122,0.14)" stroke="#0d6e7a" stroke-width="2"/>
-    <rect x="46" y="64" width="116" height="40" rx="10" fill="rgba(85,40,201,0.3)" stroke="#5528c9" stroke-width="2"/>
-    <text x="104" y="89" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#5528c9">30%</text>
-    <text x="296" y="89" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#0d6e7a">70%</text>
+    <rect x="46" y="64" width="116" height="40" rx="10" fill="rgba(124,92,246,0.34)" stroke="#7c5cf6" stroke-width="2"/>
+    <text x="104" y="89" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="var(--ppt-svg-ink)">30%</text>
+    <text x="296" y="89" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="var(--ppt-svg-ink)">70%</text>
     <rect x="46" y="130" width="184" height="74" rx="12" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="1.6"/>
     <text x="138" y="158" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#059669">${s==='cyrl'?'Поскупљење +p%':'Poskupljenje +p%'}</text>
     <text x="138" y="186" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="var(--ppt-svg-ink)">× (100 + p) / 100</text>
     <rect x="250" y="130" width="184" height="74" rx="12" fill="rgba(225,29,72,0.12)" stroke="#e11d48" stroke-width="1.6"/>
     <text x="342" y="158" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#e11d48">${s==='cyrl'?'Попуст −p%':'Popust −p%'}</text>
     <text x="342" y="186" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="var(--ppt-svg-ink)">× (100 − p) / 100</text>
-    <text x="240" y="258" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#5528c9">1% = 1/100 · 25% = 1/4 · 50% = 1/2 · 75% = 3/4</text>
+    <text x="240" y="258" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="var(--ppt-svg-ink)">1% = 1/100 · 25% = 1/4 · 50% = 1/2 · 75% = 3/4</text>
   `,'Procenti i primena'),
 
   'g6-tabele-dijagrami-podaci':s=>svgBase(`
