@@ -1,0 +1,19 @@
+{
+  "name": "MatematikON — Matematika za 5–8. razred",
+  "short_name": "MatematikON",
+  "description": "Interaktivne lekcije, PowerPoint prezentacije, zadaci za rad u svesci, pametno vežbanje po nivoima, podsetnici formula i pripreme za pismene zadatke iz matematike za osnovnu školu.",
+  "lang": "sr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f5fb",
+  "theme_color": "#5528c9",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

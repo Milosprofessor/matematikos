@@ -1,0 +1,205 @@
+(function(){
+const L=(lat,cyrl)=>[lat,cyrl];
+const ACTIVE_GRADE_KEY='matematikon-active-grade';
+const VALID_GRADES=[5,6,7,8];
+
+const STORAGE_MAP_G5={
+  learning:'matematikon-learning-v1',
+  notebook:'matematikon-notebook-v1',
+  exams:'matematikon-exams-v1',
+  mistakes:'matematikon-mistakes-v1',
+  olympiad:'matematikon-olympiad-v1',
+  student:'matematikon-student-name'
+};
+
+const registry={
+  5:{
+    id:5,
+    status:'ready',
+    short:L('5. razred','5. разред'),
+    eyebrow:L('MATEMATIKA ZA 5. RAZRED','МАТЕМАТИКА ЗА 5. РАЗРЕД'),
+    heroTitle:L('Izaberi oblast.<br><em>Uči korak po korak.</em>','Изабери област.<br><em>Учи корак по корак.</em>'),
+    heroLead:L('Svaka oblast ima svoj pregled, jasne lekcije, rešene primere i interaktivne zadatke.','Свака област има свој преглед, јасне лекције, решене примере и интерактивне задатке.'),
+    heroCta:L('Započni inicijalni test <span>→</span>','Започни иницијални тест <span>→</span>'),
+    heroCtaHref:'/lekcija.html?id=inicijalni-test',
+    symbols:['∠','frac:3/4','∑','5.'],
+    navAreas:[
+      {key:'prirodni',shell:'natural',label:L('Prirodni brojevi','Природни бројеви')},
+      {key:'deljivost',shell:'divisibility',label:L('Deljivost','Дељивост')},
+      {key:'skupovi',shell:'sets',label:L('Skupovi','Скупови')},
+      {key:'razlomci',shell:'fractions',label:L('Razlomci','Разломци')},
+      {key:'geometrija',shell:'geometry',label:L('Geometrija','Геометрија')},
+      {key:'testovi',shell:'tests',label:L('Testovi','Тестови')}
+    ]
+  },
+  6:{
+    id:6,
+    status:'building',
+    short:L('6. razred','6. разред'),
+    eyebrow:L('MATEMATIKA ZA 6. RAZRED','МАТЕМАТИКА ЗА 6. РАЗРЕД'),
+    heroTitle:L('Šesti razred.<br><em>Korak po korak.</em>','Шести разред.<br><em>Корак по корак.</em>'),
+    heroLead:L('Celi i racionalni brojevi, trougao, četvorougao, površine, proporcionalnost i procenti — po standardu platforme MatematikON.','Цели и рационални бројеви, троугао, четвороугао, површине, пропорционалност и проценти — по стандарду платформе MatematikON.'),
+    heroCta:L('Pregledaj oblasti 6. razreda <span>↓</span>','Прегледај области 6. разреда <span>↓</span>'),
+    heroCtaHref:'#oblasti',
+    symbols:['ℤ','frac:-3/4','△','6.'],
+    navAreas:[
+      {key:'celi-brojevi',shell:'g6-celi',label:L('Celi brojevi','Цели бројеви')},
+      {key:'trougao',shell:'g6-trougao',label:L('Trougao','Троугао')},
+      {key:'racionalni-brojevi',shell:'g6-racionalni',label:L('Racionalni brojevi','Рационални бројеви')},
+      {key:'cetvorougao',shell:'g6-cetvorougao',label:L('Četvorougao','Четвороугао')},
+      {key:'povrsina',shell:'g6-povrsina',label:L('Površina','Површина')},
+      {key:'proporcionalnost',shell:'g6-proporcionalnost',label:L('Proporcionalnost','Пропорционалност')},
+      {key:'testovi',shell:'tests',label:L('Testovi','Тестови')}
+    ]
+  },
+  7:{
+    id:7,
+    status:'soon',
+    short:L('7. razred','7. разред'),
+    eyebrow:L('MATEMATIKA ZA 7. RAZRED · U PRIPREMI','МАТЕМАТИКА ЗА 7. РАЗРЕД · У ПРИПРЕМИ'),
+    heroTitle:L('Sedmi razred.<br><em>Dolazi uskoro.</em>','Седми разред.<br><em>Долази ускоро.</em>'),
+    heroLead:L('Pripremamo kompletno gradivo 7. razreda od nule: realni brojevi, Pitagorina teorema, stepeni, polinomi, mnogougao, krug i obrada podataka.','Припремамо комплетно градиво 7. разреда од нуле: реални бројеви, Питагорина теорема, степени, полиноми, многоугао, круг и обрада података.'),
+    plannedAreas:[
+      L('Realni brojevi i kvadratni koren','Реални бројеви и квадратни корен'),
+      L('Pitagorina teorema i primene','Питагорина теорема и примене'),
+      L('Stepeni i standardni zapis','Степени и стандардни запис'),
+      L('Mnogougao i značajne tačke','Многоугао и значајне тачке'),
+      L('Celi algebarski izrazi i polinomi','Цели алгебарски изрази и полиноми'),
+      L('Krug, kružni isečak, rotacija i podaci','Круг, кружни исечак, ротација и подаци')
+    ],
+    symbols:['√','x²','π','7.'],
+    navAreas:[]
+  },
+  8:{
+    id:8,
+    status:'soon',
+    short:L('8. razred','8. разред'),
+    eyebrow:L('MATEMATIKA ZA 8. RAZRED · U PRIPREMI','МАТЕМАТИКА ЗА 8. РАЗРЕД · У ПРИПРЕМИ'),
+    heroTitle:L('Osmi razred.<br><em>Dolazi uskoro.</em>','Осми разред.<br><em>Долази ускоро.</em>'),
+    heroLead:L('Pripremamo kompletno gradivo 8. razreda i pripremu za završni ispit: sličnost, linearne jednačine i funkcije, sistemi, prizma, piramida i obrtna tela.','Припремамо комплетно градиво 8. разреда и припрему за завршни испит: сличност, линеарне једначине и функције, системи, призма, пирамида и обртна тела.'),
+    plannedAreas:[
+      L('Sličnost i Talesova teorema','Сличност и Талесова теорема'),
+      L('Tačka, prava i ravan u prostoru','Тачка, права и раван у простору'),
+      L('Linearne jednačine, nejednačine i funkcija','Линеарне једначине, неједначине и функција'),
+      L('Sistemi linearnih jednačina','Системи линеарних једначина'),
+      L('Prizma, piramida, valjak, kupa i lopta','Призма, пирамида, ваљак, купа и лопта'),
+      L('Priprema za završni ispit (probni testovi)','Припрема за завршни испит (пробни тестови)')
+    ],
+    symbols:['∼','y=kx','V','8.'],
+    navAreas:[]
+  }
+};
+
+function parseGrade(raw){
+  const n=Number(raw);
+  return VALID_GRADES.includes(n)?n:null;
+}
+
+function getActiveGrade(){
+  try{
+    const params=new URLSearchParams(location.search);
+    const fromUrl=parseGrade(params.get('razred'));
+    if(fromUrl)return fromUrl;
+    const page=document.body?.dataset?.page;
+    if(page==='home'){
+      const stored=parseGrade(localStorage.getItem(ACTIVE_GRADE_KEY));
+      if(stored)return stored;
+    }
+  }catch(e){}
+  return 5;
+}
+
+function setActiveGrade(grade){
+  const g=parseGrade(grade)||5;
+  try{localStorage.setItem(ACTIVE_GRADE_KEY,String(g))}catch(e){}
+  return g;
+}
+
+function storageKey(kind,grade=getActiveGrade()){
+  if(kind==='student')return STORAGE_MAP_G5.student;
+  const g=parseGrade(grade)||5;
+  if(g===5)return STORAGE_MAP_G5[kind]||`matematikon-${kind}-v1`;
+  return `matematikon-g${g}-${kind}-v1`;
+}
+
+function buildUrl(path,paramsObj,grade=getActiveGrade()){
+  const g=parseGrade(grade)||5;
+  const sp=new URLSearchParams();
+  if(g!==5)sp.set('razred',String(g));
+  if(paramsObj){
+    Object.entries(paramsObj).forEach(([k,v])=>{
+      if(v!==undefined&&v!==null&&v!=='')sp.set(k,String(v));
+    });
+  }
+  const qs=sp.toString();
+  return qs?`${path}?${qs}`:path;
+}
+
+function homeUrl(grade=getActiveGrade()){
+  const g=parseGrade(grade)||5;
+  return g===5?'/':`/index.html?razred=${g}`;
+}
+
+function areaUrl(areaId,grade=getActiveGrade()){
+  return buildUrl('/oblast.html',{oblast:areaId},grade);
+}
+
+function lessonUrl(lessonId,grade=getActiveGrade()){
+  return buildUrl('/lekcija.html',{id:lessonId},grade);
+}
+
+function practiceUrl(areaId,extra,grade=getActiveGrade()){
+  return buildUrl('/pametno-vezbanje.html',Object.assign({oblast:areaId},extra||{}),grade);
+}
+
+function registerGradeCatalog(grade,catalogData){
+  const g=parseGrade(grade);
+  if(!g||!registry[g])return;
+  registry[g].catalog=catalogData;
+  if(catalogData?.status)registry[g].status=catalogData.status;
+  if(catalogData?.heroCta)registry[g].heroCta=catalogData.heroCta;
+  if(catalogData?.heroCtaHref)registry[g].heroCtaHref=catalogData.heroCtaHref;
+}
+
+function getGrade(grade=getActiveGrade()){
+  return registry[parseGrade(grade)||5]||registry[5];
+}
+
+function getCatalogFor(grade=getActiveGrade()){
+  const g=parseGrade(grade)||5;
+  if(g===5)return window.MatematikONCatalog||null;
+  return registry[g]?.catalog||null;
+}
+
+const loadedScripts=new Map();
+function loadModuleScript(src){
+  if(loadedScripts.has(src))return loadedScripts.get(src);
+  const promise=new Promise((resolve,reject)=>{
+    const s=document.createElement('script');
+    s.src=src;
+    s.onload=()=>resolve(true);
+    s.onerror=()=>reject(new Error('Failed to load '+src));
+    document.body.appendChild(s);
+  });
+  loadedScripts.set(src,promise);
+  return promise;
+}
+
+window.MatematikONGrades={
+  VALID_GRADES,
+  registry,
+  parseGrade,
+  getActiveGrade,
+  setActiveGrade,
+  storageKey,
+  buildUrl,
+  homeUrl,
+  areaUrl,
+  lessonUrl,
+  practiceUrl,
+  registerGradeCatalog,
+  getGrade,
+  getCatalogFor,
+  loadModuleScript
+};
+})();
