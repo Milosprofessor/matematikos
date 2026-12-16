@@ -2,7 +2,7 @@
 const H=window.MatematikONWorkbookHelpers;
 const G7=window.MatematikONG7Catalog;
 if(!H||!G7)return;
-const {pair,pairs}=H;
+const {pair,pairs,register}=H;
 const L=(lat,cyrl)=>[lat,cyrl];
 
 function mapTasks(list){
@@ -251,17 +251,215 @@ registerExams({
         answer:'a) x ∈ {−8, 4};  b) x = 13;  c) S = ∅.'
       }
     ]
+  },
+
+  'g7-test-pitagora':{
+    title:'Završni test — Pitagorina teorema (7. razred)',
+    subtitle:'Pravi školski pismeni test (Grupa A i Grupa B · 100 poena · ocena 1–5): računanje stranica, obrnuta Pitagora i konstrukcija √n, pravougaonik i kvadrat, trougao, romb, trapez i koordinate.',
+    durationMin:45,
+    tools:'Sveska u kvadratiće, olovka, lenjir i šestar (bez digitrona)',
+    advice:'Za svaki geometrijski zadatak nacrtaj urednu skicu, označi prav ugao (90°) i proveri da li koristiš polovine (a/2, d/2, (a−b)/2) pre kvadriranja!',
+    tasks:[
+      {
+        level:'basic',points:12,topic:'Hipotenuza, kateta i obrnuta Pitagora',
+        prompt:'a) U pravouglom trouglu hipotenuza iznosi 17 cm, a jedna kateta 8 cm. Izračunaj drugu katetu i površinu trougla.<br>b) Ispitaj da li je trougao sa stranicama 9 cm, 12 cm i 15 cm pravougli.',
+        hint:'a) Kateta se dobija oduzimanjem (17² − 8²);  b) uporedi 9² + 12² sa 15².',
+        steps:['a) b = √(289 − 64) = √225 = 15 cm;  P = (8 · 15) / 2 = 60 cm².','b) 81 + 144 = 225 = 15² ✓ ⇒ DA, trougao je pravougli.'],
+        rubric:'6p za a) + 6p za b).',
+        answer:'a) b = 15 cm, P = 60 cm²;  b) DA, pravougli je.'
+      },
+      {
+        level:'basic',points:14,topic:'Pravougaonik i kvadrat',
+        prompt:'a) Dijagonala pravougaonika je 13 cm, a jedna stranica 5 cm. Izračunaj obim i površinu pravougaonika.<br>b) Dijagonala kvadrata iznosi 14 cm. Izračunaj stranicu i površinu kvadrata.',
+        hint:'a) Trojka (5, 12, 13);  b) a = d / √2 = (d√2)/2, P = d² / 2.',
+        steps:['a) b = √(169 − 25) = 12 cm ⇒ O = 34 cm, P = 60 cm².','b) a = 14 / √2 = 7√2 cm;  P = 14² / 2 = 98 cm².'],
+        rubric:'7p za a) + 7p za b).',
+        answer:'a) O = 34 cm, P = 60 cm²;  b) a = 7√2 cm, P = 98 cm².'
+      },
+      {
+        level:'medium',points:16,topic:'Jednakokraki i jednakostranični trougao',
+        prompt:'a) Osnovica jednakokrakog trougla je 16 cm, a krak 10 cm. Izračunaj visinu na osnovicu i površinu trougla.<br>b) Površina jednakostraničnog trougla je 25√3 cm². Izračunaj visinu h i obim O.',
+        hint:'a) a/2 = 8 cm;  b) (a²√3)/4 = 25√3 ⇒ a² = 100!',
+        steps:['a) hₐ = √(10² − 8²) = 6 cm ⇒ P = (16 · 6) / 2 = 48 cm².','b) a = 10 cm ⇒ h = 5√3 cm, O = 30 cm.'],
+        rubric:'8p za a) + 8p za b).',
+        answer:'a) hₐ = 6 cm, P = 48 cm²;  b) h = 5√3 cm, O = 30 cm.'
+      },
+      {
+        level:'medium',points:18,topic:'Romb — dijagonale, obim i visina',
+        prompt:'Obim romba iznosi 40 cm, a jedna njegova dijagonala 12 cm. Izračunaj drugu dijagonalu d₂, površinu P i visinu h romba.',
+        hint:'a = 10 cm, d₁/2 = 6 cm ⇒ nađi d₂/2, pomnoži sa 2, pa P = (d₁·d₂)/2 i h = P / a!',
+        steps:['a = 10 cm, d₁/2 = 6 cm ⇒ d₂/2 = √(100 − 36) = 8 cm ⇒ d₂ = 16 cm.','P = (12 · 16) / 2 = 96 cm² ⇒ h = 96 : 10 = 9,6 cm.'],
+        rubric:'8p za d₂ + 5p za P + 5p za h.',
+        answer:'d₂ = 16 cm,  P = 96 cm²,  h = 9,6 cm.'
+      },
+      {
+        level:'advanced',points:20,topic:'Trapez — Pitagorina teorema',
+        prompt:'Jednakokraki trapez ima osnovice a = 22 cm i b = 12 cm i krak c = 13 cm. Izračunaj visinu h, površinu P i dužinu dijagonale d trapeza.',
+        hint:'x = (22 − 12)/2 = 5 cm; za dijagonalu je m = (22 + 12)/2 = 17 cm!',
+        steps:['x = 5 cm ⇒ h = √(13² − 5²) = 12 cm.','m = 17 cm ⇒ P = m · h = 17 · 12 = 204 cm².','d = √(h² + m²) = √(144 + 289) = √433 cm.'],
+        rubric:'8p za h + 6p za P + 6p za d.',
+        answer:'h = 12 cm,  P = 204 cm²,  d = √433 cm.'
+      },
+      {
+        level:'advanced',points:20,topic:'Koordinate i konstrukcija √n',
+        prompt:'a) Izračunaj rastojanje tačaka A(−3, 2) i B(5, −4) u koordinatnom sistemu.<br>b) Opiši konstrukciju tačke √10 na brojevnoj pravoj.',
+        hint:'a) Δx = 5 − (−3) = 8, Δy = −4 − 2 = −6;  b) 10 = 3² + 1².',
+        steps:['a) d(A, B) = √(8² + (−6)²) = √(64 + 36) = 10.','b) Na brojevnoj pravoj od 0 do 3 uzmemo katetu 3, podignemo normalu dužine 1 ⇒ hipotenuza je √10; šestarom iz 0 prenesemo udesno na pravu.'],
+        rubric:'10p za a) + 10p za b).',
+        answer:'a) d(A, B) = 10;  b) katete 3 i 1, šestarom iz 0.'
+      }
+    ],
+    tasksB:[
+      {
+        level:'basic',points:12,topic:'Hipotenuza, kateta i obrnuta Pitagora',
+        prompt:'a) U pravouglom trouglu hipotenuza iznosi 25 cm, a jedna kateta 7 cm. Izračunaj drugu katetu i površinu trougla.<br>b) Ispitaj da li je trougao sa stranicama 6 cm, 8 cm i 11 cm pravougli.',
+        hint:'a) Trojka (7, 24, 25);  b) uporedi 6² + 8² sa 11².',
+        steps:['a) b = √(625 − 49) = √576 = 24 cm;  P = (7 · 24) / 2 = 84 cm².','b) 36 + 64 = 100 ≠ 121 ⇒ NE, trougao nije pravougli.'],
+        rubric:'6p za a) + 6p za b).',
+        answer:'a) b = 24 cm, P = 84 cm²;  b) NE, nije pravougli.'
+      },
+      {
+        level:'basic',points:14,topic:'Pravougaonik i kvadrat',
+        prompt:'a) Dijagonala pravougaonika je 20 cm, a jedna stranica 12 cm. Izračunaj obim i površinu pravougaonika.<br>b) Dijagonala kvadrata iznosi 12 cm. Izračunaj stranicu i površinu kvadrata.',
+        hint:'a) Trojka (12, 16, 20);  b) a = 12 / √2 = 6√2, P = d² / 2.',
+        steps:['a) b = √(400 − 144) = 16 cm ⇒ O = 56 cm, P = 192 cm².','b) a = 6√2 cm;  P = 12² / 2 = 72 cm².'],
+        rubric:'7p za a) + 7p za b).',
+        answer:'a) O = 56 cm, P = 192 cm²;  b) a = 6√2 cm, P = 72 cm².'
+      },
+      {
+        level:'medium',points:16,topic:'Jednakokraki i jednakostranični trougao',
+        prompt:'a) Osnovica jednakokrakog trougla je 10 cm, a krak 13 cm. Izračunaj visinu na osnovicu i površinu trougla.<br>b) Površina jednakostraničnog trougla je 16√3 cm². Izračunaj visinu h i obim O.',
+        hint:'a) a/2 = 5 cm;  b) (a²√3)/4 = 16√3 ⇒ a² = 64!',
+        steps:['a) hₐ = √(13² − 5²) = 12 cm ⇒ P = (10 · 12) / 2 = 60 cm².','b) a = 8 cm ⇒ h = 4√3 cm, O = 24 cm.'],
+        rubric:'8p za a) + 8p za b).',
+        answer:'a) hₐ = 12 cm, P = 60 cm²;  b) h = 4√3 cm, O = 24 cm.'
+      },
+      {
+        level:'medium',points:18,topic:'Romb — dijagonale, obim i visina',
+        prompt:'Obim romba iznosi 60 cm, a jedna njegova dijagonala 18 cm. Izračunaj drugu dijagonalu d₂, površinu P i visinu h romba.',
+        hint:'a = 15 cm, d₁/2 = 9 cm ⇒ trojka (9, 12, 15)!',
+        steps:['a = 15 cm, d₁/2 = 9 cm ⇒ d₂/2 = √(225 − 81) = 12 cm ⇒ d₂ = 24 cm.','P = (18 · 24) / 2 = 216 cm² ⇒ h = 216 : 15 = 14,4 cm.'],
+        rubric:'8p za d₂ + 5p za P + 5p za h.',
+        answer:'d₂ = 24 cm,  P = 216 cm²,  h = 14,4 cm.'
+      },
+      {
+        level:'advanced',points:20,topic:'Trapez — Pitagorina teorema',
+        prompt:'Pravougli trapez ima osnovice a = 15 cm i b = 9 cm i kosi krak c = 10 cm. Izračunaj visinu h, površinu P i kraću dijagonalu d₂ trapeza.',
+        hint:'x = 15 − 9 = 6 cm; kraća dijagonala je d₂ = √(b² + h²)!',
+        steps:['h = √(10² − 6²) = 8 cm.','P = ((15 + 9) · 8) / 2 = 96 cm².','d₂ = √(9² + 8²) = √(81 + 64) = √145 cm.'],
+        rubric:'8p za h + 6p za P + 6p za d₂.',
+        answer:'h = 8 cm,  P = 96 cm²,  d₂ = √145 cm.'
+      },
+      {
+        level:'advanced',points:20,topic:'Koordinate i konstrukcija √n',
+        prompt:'a) Izračunaj rastojanje tačaka A(−2, −3) i B(3, 9) u koordinatnom sistemu.<br>b) Opiši konstrukciju tačke √13 na brojevnoj pravoj.',
+        hint:'a) Δx = 3 − (−2) = 5, Δy = 9 − (−3) = 12;  b) 13 = 3² + 2².',
+        steps:['a) d(A, B) = √(5² + 12²) = √(25 + 144) = 13.','b) Na brojevnoj pravoj od 0 do 3 uzmemo katetu 3, podignemo normalu dužine 2 ⇒ hipotenuza je √13; šestarom iz 0 prenesemo udesno na pravu.'],
+        rubric:'10p za a) + 10p za b).',
+        answer:'a) d(A, B) = 13;  b) katete 3 i 2, šestarom iz 0.'
+      }
+    ]
+  }
+});
+
+/* Priprema za 1. pismeni zadatak — 7. razred (Realni brojevi + Pitagorina teorema) */
+register({
+  'g7-priprema-pismeni-1':{
+    richMode:true,
+    summary:'Kompletna priprema za 1. školski pismeni zadatak u 7. razredu: Realni brojevi, kvadratni koren, racionalisanje, jednačine x² = a i √x = a, i Pitagorina teorema sa primenama!',
+    realLife:'Prvi pismeni spaja dve najveće celine prvog polugodišta 7. razreda — računanje sa korenima i geometriju Pitagorine teoreme. Ko savlada ovih 6 tipova zadataka, na kontrolni izlazi sa punim samopouzdanjem!',
+    goals:[
+      'Da bez greške rešavaš izraze sa kvadratnim korenima, delimičnim korenovanjem i racionalisanjem',
+      'Da nepogrešivo primeniš Pitagorinu teoremu na pravougaonik, kvadrat, trougao, romb, trapez i koordinate',
+      'Da izbegneš najčešće zamke 1. pismenog (znak kod √(a²), oba rešenja kod x² = a i polovine dijagonala/osnovica)'
+    ],
+    keyIdea:'Šest stubova 1. pismenog u 7. razredu: (1) skupovi Q/I i upoređivanje, (2) izraz sa korenima i racionalisanjem, (3) jednačina x² = a / √x = a, (4) kvadrat/pravougaonik ili trougao, (5) romb ili trapez, (6) rastojanje u koordinatama ili konstrukcija √n!',
+    formula:'√(a²) = |a|   |   a/√b = (a√b)/b   |   c² = a² + b²   |   d_kv = a√2   |   h_jt = (a√3)/2   |   d(A,B) = √(Δx² + Δy²)',
+    keyFacts:[
+      'U izrazima sa korenima PRVO izvuci najveći kvadrat ispred korena i racionališi razlomke, pa tek onda sabiraj slične!',
+      'Kod x² = a (a > 0) OBAVEZNO zapiši OBA rešenja (+√a i −√a); kod √x = −k odmah napiši S = ∅!',
+      'U geometriji uvek nacrtaj skicu i proveri polovine: u jednakokrakom a/2, u rombu d₁/2 i d₂/2, u jednakokrakom trapezu (a − b)/2!',
+      'Kod koordinata stavi negativne brojeve u zagrade pri oduzimanju: 5 − (−3) = 8!'
+    ],
+    visualTitle:'Mapa 1. pismenog zadatka (Realni brojevi + Pitagora)',
+    visualLead:'Četiri glavne strategije za maksimalnih 100 poena:',
+    cases:[
+      {label:'Koreni i racionalisanje',rule:'Izvuci kvadrat ispred √, racionališi imenilac, saberi slične.',example:'10/√2 + √18 − √8 = 5√2 + 3√2 − 2√2 = 6√2'},
+      {label:'Jednačine u R',rule:'Odvoji kvadrat ili koren; proveri znak desne strane!',example:'(x − 2)² = 16 ⇒ x ∈ {−2, 6}'},
+      {label:'Trougao i romb',rule:'Jednakostranični: h = a√3/2; Romb: a² = (d₁/2)² + (d₂/2)².',example:'d₁ = 16, d₂ = 12 ⇒ a = 10, h = 9,6'},
+      {label:'Trapez i koordinate',rule:'Pravougli x = a − b; Jednakokraki x = (a − b)/2; d = √(Δx² + Δy²).',example:'A(−1, 2), B(5, −6) ⇒ d = √(36 + 64) = 10'}
+    ],
+    strategy:[
+      'Uradi prvo zadatke iz računanja korena i Pitagorinih trojki — brzo donose sigurne poene.',
+      'Kod svakog geometrijskog zadatka nacrtaj skicu sa označenim pravim uglom (90°) i poznatim merama.',
+      'Pazi da kod jednakostraničnog trougla, romba i trapeza ne pomešaš cele dužine sa polovinama.',
+      'Poslednjih 5 minuta proveri: sva ± rešenja kod x² = a, racionalisanje imenioca i jedinice (cm vs cm²)!'
+    ],
+    checkTip:'Brza provera pred predaju: da li je ijedan koren ostao u imeniocu ili neuprošćen (npr. √18 umesto 3√2)? Ako jeste — uprosti ga!',
+    pitfall:'Najčešći gubitak poena na 1. pismenom: √(a + b) razdvojeno kao √a + √b, zaboravljeno negativno rešenje kod x² = a, i korišćenje cele dijagonale umesto d/2 u rombu!',
+    wrongRight:[
+      {wrong:'√(36 + 64) = 6 + 8 = 14',right:'√(36 + 64) = √100 = 10',why:'Koren se NIKAD ne razdvaja na sabirke — prvo saberi pod korenom!'},
+      {wrong:'Romb d₁ = 16, d₂ = 12 ⇒ a = √(16² + 12²) = 20',right:'d₁/2 = 8, d₂/2 = 6 ⇒ a = √(8² + 6²) = 10!',why:'Dijagonale romba se polove, pa su katete 8 i 6, a ne 16 i 12!'}
+    ],
+    quickChecks:[
+      {q:'Uprosti: 6 / √3 + √12.',a:'2√3 + 2√3 = 4√3.'},
+      {q:'Kolika je dijagonala kvadrata površine 32 cm²?',a:'d² = 2P = 64 ⇒ d = 8 cm.'}
+    ],
+    remember:'Uprosti i racionališi korene + skica sa 90° + polovine (a/2, d/2, (a−b)/2) + oba rešenja za x² = a = 5 na 1. pismenom!',
+    examples:[
+      {
+        title:'Tip 1: Izraz sa korenima i racionalisanjem (Osnovni/Srednji)',
+        statement:'Izračunaj i uprosti: 12 / √3 + √75 − 2√27 + √((−4)²).',
+        steps:[
+          '12 / √3 = (12√3) / 3 = 4√3.',
+          '√75 = 5√3;  2√27 = 2 · 3√3 = 6√3;  √((−4)²) = 4.',
+          'Ukupno: (4 + 5 − 6)√3 + 4 = 3√3 + 4.'
+        ],
+        answer:'3√3 + 4.'
+      },
+      {
+        title:'Tip 2: Romb — druga dijagonala, površina i visina (Srednji)',
+        statement:'Obim romba iznosi 52 cm, a jedna njegova dijagonala 10 cm. Izračunaj drugu dijagonalu d₂, površinu P i visinu h.',
+        steps:[
+          'a = 52 : 4 = 13 cm;  d₁/2 = 5 cm.',
+          'd₂/2 = √(13² − 5²) = √144 = 12 cm ⇒ d₂ = 24 cm.',
+          'P = (10 · 24) / 2 = 120 cm² ⇒ h = 120 / 13 cm.'
+        ],
+        answer:'d₂ = 24 cm,  P = 120 cm²,  h = 120/13 cm.'
+      },
+      {
+        title:'Tip 3: Jednakokraki trapez + koordinate (Napredni)',
+        statement:'a) Jednakokraki trapez ima osnovice 20 cm i 8 cm, a krak 10 cm. Nađi površinu.  b) Izračunaj rastojanje tačaka A(−4, 1) i B(4, 16).',
+        steps:[
+          'a) x = (20 − 8)/2 = 6 cm ⇒ h = √(10² − 6²) = 8 cm ⇒ P = ((20 + 8) · 8)/2 = 112 cm².',
+          'b) Δx = 4 − (−4) = 8;  Δy = 16 − 1 = 15 ⇒ d(A, B) = √(8² + 15²) = √289 = 17.'
+        ],
+        answer:'a) P = 112 cm²;  b) d(A, B) = 17.'
+      }
+    ],
+    tasks:[
+      {level:'basic',prompt:'Izračunaj: √(2 1/4) + √((−7)²) − √(9 · 0,04) · 5.',hint:'2 1/4 = 9/4;  √(9 · 0,04) = 3 · 0,2 = 0,6.',steps:['1,5 + 7 − 0,6 · 5 = 8,5 − 3 = 5,5.'],answer:'5,5 (ili 11/2).'},
+      {level:'basic',prompt:'Uprosti: 8 / √2 + √50 − √32.',hint:'Svi članovi svode se na √2!',steps:['4√2 + 5√2 − 4√2 = 5√2.'],answer:'5√2.'},
+      {level:'medium',prompt:'Reši jednačine u R: a) (x + 1)² = 49;  b) 2 · √(x − 3) = 10.',hint:'U a) oba rešenja (±7); u b) podeli sa 2 pa kvadriraj.',steps:['a) x + 1 = ±7 ⇒ x ∈ {−8, 6}.','b) √(x − 3) = 5 ⇒ x − 3 = 25 ⇒ x = 28.'],answer:'a) x ∈ {−8, 6};  b) x = 28.'},
+      {level:'medium',prompt:'Stranice pravougaonika odnose se kao 3 : 4, a dijagonala je 25 cm. Izračunaj obim i površinu pravougaonika.',hint:'3k, 4k ⇒ d = 5k = 25 ⇒ k = 5!',steps:['a = 15 cm, b = 20 cm ⇒ O = 70 cm, P = 300 cm².'],answer:'O = 70 cm,  P = 300 cm².'},
+      {level:'advanced',prompt:'Površina jednakostraničnog trougla je 36√3 cm². Izračunaj visinu h, obim O i poluprečnik opisane kružnice R.',hint:'a²/4 = 36 ⇒ a = 12 cm;  R = (2/3) · h.',steps:['a = 12 cm ⇒ O = 36 cm;  h = 6√3 cm;  R = 4√3 cm.'],answer:'h = 6√3 cm,  O = 36 cm,  R = 4√3 cm.'},
+      {level:'advanced',prompt:'Pravougli trapez ima osnovice 17 cm i 9 cm i visinu 15 cm. Izračunaj kosi krak c, obim O i površinu P trapeza.',hint:'x = 17 − 9 = 8 cm ⇒ trojka (8, 15, 17)!',steps:['c = √(15² + 8²) = 17 cm.','O = 17 + 9 + 15 + 17 = 58 cm;  P = ((17 + 9)·15)/2 = 195 cm².'],answer:'c = 17 cm,  O = 58 cm,  P = 195 cm².'}
+    ]
   }
 });
 
 const testItems=[
   ['g7-inicijalni-test',null,L('Inicijalni test — 7. razred (obnova 6. razreda)','Иницијални тест — 7. разред (обнова 6. разреда)'),'test'],
-  ['g7-test-realni',null,L('Završni test — Realni brojevi i kvadratni koren (Grupa A i B)','Завршни тест — Реални бројеви и квадратни корен (Група А и Б)'),'test']
+  ['g7-test-realni',null,L('Završni test — Realni brojevi i kvadratni koren (Grupa A i B)','Завршни тест — Реални бројеви и квадратни корен (Група А и Б)'),'test'],
+  ['g7-priprema-pismeni-1',null,L('Priprema za 1. pismeni zadatak (Realni brojevi i Pitagora)','Припрема за 1. писмени задатак (Реални бројеви и Питагора)'),'practice'],
+  ['g7-test-pitagora',null,L('Završni test — Pitagorina teorema (Grupa A i B)','Завршни тест — Питагорина теорема (Група А и Б)'),'test']
 ];
 const testLessons={};
-testItems.forEach(([id])=>{
+testItems.forEach(([id,,,kind])=>{
   testLessons[id]={
-    tagline:L('Pravi školski pismeni test u dve grupe (Grupa A i Grupa B · 100 poena · ocena 1–5 · A4 štampa).','Прави школски писмени тест у две групе (Група А и Група Б · 100 поена · оцена 1–5 · А4 штампа).')
+    tagline:kind==='test'
+      ? L('Pravi školski pismeni test u dve grupe (Grupa A i Grupa B · 100 poena · ocena 1–5 · A4 štampa).','Прави школски писмени тест у две групе (Група А и Група Б · 100 поена · оцена 1–5 · А4 штампа).')
+      : L('Opširna priprema za pismeni zadatak: 9 slajdova strategije, 3 rešena primera i 6 zadataka za svesku.','Опширна припрема за писмени задатак: 9 слајдова стратегије, 3 решена примера и 6 задатака за свеску.')
   };
 });
 G7.registerAreaModule('testovi',{items:testItems,lessons:testLessons});

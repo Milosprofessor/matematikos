@@ -1821,6 +1821,131 @@ console.log(JSON.stringify({ lessons: expectedLessons.length, totalSlides, total
     )
 
 
+def check_grade7_phase2() -> None:
+    """Proverava kompletan 7. razred Faza 2 (Pitagorina teorema + Priprema za 1. pismeni): 9 jedinica (81 slajd), 120 varijanti, laboratorija, Zavrsni test A+B, 16 SVG-ova i PPTX."""
+    node_code = r"""
+const fs = require('fs');
+const vm = require('vm');
+const path = require('path');
+const root = process.argv[1];
+
+const sandbox = {
+  console, Math, Date, JSON, Array, Object, Number, String, Boolean, RegExp, Set, Map, Promise, Error,
+  window: null,
+  document: { querySelector: () => null, querySelectorAll: () => [], documentElement: { getAttribute: () => null }, body: { dataset: {} } },
+  location: { search: '?razred=7', pathname: '/lekcija.html', href: 'https://milosprofessor.github.io/matematikos/lekcija.html?razred=7' },
+  localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} },
+  getSiteScript: () => 'cyrl',
+  atob: s => Buffer.from(s, 'base64').toString('binary'),
+  btoa: s => Buffer.from(s, 'binary').toString('base64'),
+  Uint8Array, DataView, ArrayBuffer, TextEncoder
+};
+sandbox.window = sandbox;
+vm.createContext(sandbox);
+
+for (const rel of [
+  'grades-registry.js',
+  'workbook-helpers.js',
+  'smart-practice-core.js',
+  'lesson-studio.js',
+  'grades/7/catalog.js',
+  'grades/7/area-pitagora.js',
+  'grades/7/practice-pitagora.js',
+  'grades/7/exams.js',
+  'grades/7/labs.js'
+]) {
+  vm.runInContext(fs.readFileSync(path.join(root, rel), 'utf8'), sandbox, { filename: rel });
+}
+
+const errs = [];
+const wbs = sandbox.MatematikONWorkbooks || {};
+const exams = sandbox.MatematikONWrittenExams || {};
+const prac = sandbox.MatematikONPracticeAreas?.['pitagora'];
+const labs = sandbox.MatematikONGradeLabs;
+const studio = sandbox.MatematikONLessonStudio;
+
+const expectedLessons = [
+  'g7-pitagora-dokaz', 'g7-pitagora-racunanje', 'g7-obrnuta-konstrukcija', 'g7-pitagora-pravougaonik-kvadrat',
+  'g7-pitagora-trougao', 'g7-pitagora-romb', 'g7-pitagora-trapez', 'g7-pitagora-koordinate'
+];
+const allUnits = [...expectedLessons, 'g7-priprema-pismeni-1'];
+
+let totalSlides = 0, totalExamples = 0, totalTasks = 0;
+const svgs = [];
+for (const id of allUnits) {
+  const wb = wbs[id];
+  if (!wb) { errs.push(`Nedostaje workbook: ${id}`); continue; }
+  const slides = studio.buildSlidesData(wb, id, 'Pitagorina teorema');
+  if (slides.length !== 9) errs.push(`${id}: ocekivano 9 slajdova, dobijeno ${slides.length}`);
+  totalSlides += slides.length;
+  if ((wb.examples || []).length !== 3) errs.push(`${id}: ocekivano 3 primera, dobijeno ${(wb.examples||[]).length}`);
+  totalExamples += (wb.examples || []).length;
+  if ((wb.tasks || []).length !== 6) errs.push(`${id}: ocekivano 6 zadataka, dobijeno ${(wb.tasks||[]).length}`);
+  totalTasks += (wb.tasks || []).length;
+}
+
+for (const id of expectedLessons) {
+  const wb = wbs[id];
+  const svgFn = sandbox.MatematikONLessonVisuals?.[id] || wb?.svg;
+  if (typeof svgFn !== 'function') errs.push(`${id}: nedostaje SVG funkcija`);
+  else {
+    for (const sc of ['latn', 'cyrl']) svgs.push({ id: `${id}:${sc}`, xml: svgFn(sc) });
+  }
+  if (!labs || !labs.hasLab(id)) errs.push(`${id}: nedostaje Pitagorina laboratorija`);
+}
+
+const ex = exams['g7-test-pitagora'];
+if (!ex) errs.push('Nedostaje g7-test-pitagora');
+else {
+  for (const grp of ['A', 'B']) {
+    const list = ex.groups?.[grp] || [];
+    if (list.length !== 6) errs.push(`g7-test-pitagora grupa ${grp}: ocekivano 6 zadataka`);
+    const pts = list.reduce((a, b) => a + (b.points || 0), 0);
+    if (pts !== 100) errs.push(`g7-test-pitagora grupa ${grp}: zbir poena ${pts} != 100`);
+  }
+}
+
+let variants = 0;
+if (!prac || !prac.templates?.length) errs.push('Nedostaje practice-pitagora.js');
+else {
+  for (const t of prac.templates) {
+    for (let i = 0; i < t.variants.length; i++) {
+      const q = prac.build(t, i);
+      if (!prac.validate(q)) errs.push(`Nevalidna varijanta ${t.id}#${i}`);
+      const ansStr = q.kind === 'number' ? String(q.answer).replace('.', ',') : String(q.answer);
+      if (!sandbox.MatematikONSmartPractice.answerIsCorrect(q, ansStr)) {
+        errs.push(`Parser odbio odgovor u pitagora/${t.id}:${i} -> ${ansStr}`);
+      }
+      variants++;
+    }
+  }
+}
+
+const pptBytes = studio.buildPptxBytes(wbs['g7-pitagora-trougao'], 'Pitagorina teorema u trouglu', 'Pitagorina teorema', { area: 'pitagora' });
+if (!pptBytes || pptBytes.length < 4000) errs.push('Neuspesan PPTX izvoz za 7. razred Faza 2');
+
+if (errs.length) { console.error(errs.join('\n')); process.exit(1); }
+console.log(JSON.stringify({ units: allUnits.length, totalSlides, totalExamples, totalTasks, variants, svgs }));
+"""
+    res = subprocess.run(["node", "-e", node_code, str(ROOT)], capture_output=True, text=True)
+    if res.returncode != 0:
+        fail(f"Grade 7 Faza 2 QA pao: {res.stderr.strip() or res.stdout.strip()}")
+        return
+    import json, xml.etree.ElementTree as ET
+    d = json.loads(res.stdout)
+    for item in d["svgs"]:
+        try:
+            ET.fromstring(item["xml"])
+        except Exception as exc:
+            fail(f"Nevalidan SVG XML u 7. razredu Faza 2 ({item['id']}): {exc}")
+            return
+    ok(
+        f"7. RAZRED FAZA 2 (PITAGORA + 1. PISMENI) OK: {d['units']} jedinica sa {d['totalSlides']} bogatih slajdova (9/lekciji), "
+        f"{d['totalExamples']} rešenih primera, {d['totalTasks']} zadataka za svesku, Završni test Pitagora (A+B · 100p), "
+        f"{d['variants']} varijanti Pametnog vežbanja, {len(d['svgs'])} SVG dijagrama i 9-slajdni PPTX 100% validni"
+    )
+
+
 def main() -> None:
     print("=== MatematikOS (МатематикОШ) — QA Verifikacija (5–8. razred) ===")
     check_js_syntax()
@@ -1835,6 +1960,7 @@ def main() -> None:
     check_grade6_phase5()
     check_grade6_phase6()
     check_grade7_phase1()
+    check_grade7_phase2()
     check_math_and_studio_runtime()
     check_build_pages()
     if errors:

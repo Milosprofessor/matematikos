@@ -10,6 +10,17 @@ const REAL_LAB_LESSONS=new Set([
   'g7-jednacine-koren'
 ]);
 
+const PYTH_LAB_LESSONS=new Set([
+  'g7-pitagora-dokaz',
+  'g7-pitagora-racunanje',
+  'g7-obrnuta-konstrukcija',
+  'g7-pitagora-pravougaonik-kvadrat',
+  'g7-pitagora-trougao',
+  'g7-pitagora-romb',
+  'g7-pitagora-trapez',
+  'g7-pitagora-koordinate'
+]);
+
 function sc(){return window.getSiteScript?.()==='latn'?'latn':'cyrl'}
 function tx(l,c){return sc()==='latn'?l:c}
 
@@ -150,10 +161,163 @@ function mountRealRootLab(lessonId,slot){
   paint();
 }
 
+function mountPythagorasLab(lessonId,slot){
+  if(!slot)return;
+  let mode=lessonId==='g7-pitagora-koordinate'?'coords':'tri';
+  let a=3,b=4;
+  let x1=-2,y1=1,x2=4,y2=-7;
+  let challenge=null,streak=0,chFeedback='';
+
+  function nextPythCh(){
+    const pool=[
+      {q:tx('Katete pravouglog trougla su 6 cm i 8 cm. Kolika je hipotenuza c?','Катете правоуглог троугла су 6 cm и 8 cm. Колика је хипотенуза c?'),ans:10},
+      {q:tx('Hipotenuza je 13 cm, a jedna kateta 5 cm. Kolika je druga kateta?','Хипотенуза је 13 cm, а једна катета 5 cm. Колика је друга катета?'),ans:12},
+      {q:tx('Hipotenuza je 17 cm, a jedna kateta 8 cm. Kolika je druga kateta?','Хипотенуза је 17 cm, а једна катета 8 cm. Колика је друга катета?'),ans:15},
+      {q:tx('Dijagonale romba su 16 cm i 12 cm. Kolika je stranica a romba?','Дијагонале ромба су 16 cm и 12 cm. Колика је страница a ромба?'),ans:10},
+      {q:tx('Jednakokraki trougao ima osnovicu 12 cm i krak 10 cm. Kolika je visina hₐ?','Једнакокраки троугао има основицу 12 cm и крак 10 cm. Колика је висина hₐ?'),ans:8},
+      {q:tx('Pravougli trapez ima a = 15, b = 9, c = 10. Kolika je visina h?','Правоугли трапез има a = 15, b = 9, c = 10. Колика је висина h?'),ans:8},
+      {q:tx('Koliko je rastojanje tačke A(−3, 4) od koordinatnog početka O(0, 0)?','Колико је растојање тачке A(−3, 4) од координатног почетка O(0, 0)?'),ans:5},
+      {q:tx('Stranica kvadrata je 5√2 cm. Kolika je njegova dijagonala d?','Страница квадрата је 5√2 cm. Колика је његова дијагонала d?'),ans:10}
+    ];
+    challenge=pool[Math.floor(Math.random()*pool.length)];
+    chFeedback='';
+  }
+  nextPythCh();
+
+  function buildTriSvg(ca,cb){
+    const c2=ca*ca+cb*cb;
+    const {out,rem}=simplifyRadical(c2);
+    const cExact=rem===1?String(out):(out===1?`√${rem}`:`${out}√${rem}`);
+    const scale=Math.min(185/Math.max(cb,1),135/Math.max(ca,1));
+    const w=Math.round(cb*scale),h=Math.round(ca*scale);
+    const x0=110,y0=180;
+    const x1=x0+w,y1=y0-h;
+    return `<svg class="g6-lab-svg" viewBox="0 0 640 220" role="img" aria-label="${tx('Interaktivni pravougli trougao','Интерактивни правоугли троугао')}">
+      <polygon points="${x0},${y0} ${x1},${y0} ${x0},${y1}" fill="rgba(85,40,201,0.14)" stroke="#5528c9" stroke-width="2.6"/>
+      <rect x="${x0}" y="${y0-14}" width="14" height="14" fill="none" stroke="#e11d48" stroke-width="2"/>
+      <text x="${x0-16}" y="${Math.round((y0+y1)/2)+5}" text-anchor="end" font-size="15" font-weight="800" fill="#5528c9">a = ${ca}</text>
+      <text x="${Math.round((x0+x1)/2)}" y="${y0+22}" text-anchor="middle" font-size="15" font-weight="800" fill="#0d6e7a">b = ${cb}</text>
+      <text x="${Math.round((x0+x1)/2)+18}" y="${Math.round((y0+y1)/2)-8}" font-size="15.5" font-weight="800" fill="#e11d48">c = ${cExact}</text>
+      <rect x="358" y="34" width="256" height="152" rx="14" fill="rgba(13,110,122,0.09)" stroke="#0d6e7a" stroke-width="1.6"/>
+      <text x="486" y="64" text-anchor="middle" font-size="14" font-weight="800" fill="#0d6e7a">c² = a² + b²</text>
+      <text x="486" y="94" text-anchor="middle" font-size="15.5" font-weight="800" fill="currentColor">${ca}² + ${cb}² = ${ca*ca} + ${cb*cb} = ${c2}</text>
+      <text x="486" y="126" text-anchor="middle" font-size="16" font-weight="800" fill="#e11d48">c = √${c2} = ${cExact}</text>
+      <text x="486" y="156" text-anchor="middle" font-size="13" font-weight="700" fill="${rem===1?'#059669':'currentColor'}">${rem===1?tx('★ Pitagorina trojka!','★ Питагорина тројка!'):`≈ ${fmtDec(Math.sqrt(c2),2)}`}</text>
+    </svg>`;
+  }
+
+  function buildCoordSvg(ax,ay,bx,by){
+    const dx=bx-ax,dy=by-ay,d2=dx*dx+dy*dy;
+    const {out,rem}=simplifyRadical(d2);
+    const dExact=rem===1?String(out):(out===1?`√${rem}`:`${out}√${rem}`);
+    const ox=210,oy=114,u=11;
+    const px=v=>ox+v*u,py=v=>oy-v*u;
+    return `<svg class="g6-lab-svg" viewBox="0 0 640 228" role="img" aria-label="${tx('Rastojanje dve tačke u koordinatama','Растојање две тачке у координатама')}">
+      <line x1="86" y1="${oy}" x2="334" y2="${oy}" stroke="currentColor" stroke-width="1.6" opacity="0.55"/>
+      <line x1="${ox}" y1="18" x2="${ox}" y2="210" stroke="currentColor" stroke-width="1.6" opacity="0.55"/>
+      <polygon points="${px(ax)},${py(ay)} ${px(bx)},${py(ay)} ${px(bx)},${py(by)}" fill="rgba(85,40,201,0.13)"/>
+      <line x1="${px(ax)}" y1="${py(ay)}" x2="${px(bx)}" y2="${py(ay)}" stroke="#0d6e7a" stroke-width="2.2" stroke-dasharray="5 3"/>
+      <line x1="${px(bx)}" y1="${py(ay)}" x2="${px(bx)}" y2="${py(by)}" stroke="#059669" stroke-width="2.2" stroke-dasharray="5 3"/>
+      <line x1="${px(ax)}" y1="${py(ay)}" x2="${px(bx)}" y2="${py(by)}" stroke="#e11d48" stroke-width="2.8"/>
+      <circle cx="${px(ax)}" cy="${py(ay)}" r="5.5" fill="#5528c9"/><text x="${px(ax)-6}" y="${py(ay)-8}" text-anchor="end" font-size="12" font-weight="800" fill="#5528c9">A(${ax},${ay})</text>
+      <circle cx="${px(bx)}" cy="${py(by)}" r="5.5" fill="#e11d48"/><text x="${px(bx)+7}" y="${py(by)+4}" font-size="12" font-weight="800" fill="#e11d48">B(${bx},${by})</text>
+      <rect x="358" y="28" width="258" height="170" rx="14" fill="rgba(85,40,201,0.09)" stroke="#5528c9" stroke-width="1.6"/>
+      <text x="487" y="58" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5528c9">d(A, B) = √(Δx² + Δy²)</text>
+      <text x="487" y="88" text-anchor="middle" font-size="13.5" font-weight="700" fill="currentColor">Δx = ${bx} − (${ax}) = ${dx}</text>
+      <text x="487" y="112" text-anchor="middle" font-size="13.5" font-weight="700" fill="currentColor">Δy = ${by} − (${ay}) = ${dy}</text>
+      <text x="487" y="144" text-anchor="middle" font-size="15.5" font-weight="800" fill="#e11d48">d = √(${dx*dx} + ${dy*dy}) = ${dExact}</text>
+      <text x="487" y="172" text-anchor="middle" font-size="12.5" font-weight="700" fill="#059669">${rem===1?tx('Tačan ceo broj!','Тачан цео број!'):`≈ ${fmtDec(Math.sqrt(d2),2)}`}</text>
+    </svg>`;
+  }
+
+  function paint(){
+    const c2=a*a+b*b;
+    const {out,rem}=simplifyRadical(c2);
+    const cExact=rem===1?String(out):(out===1?`√${rem}`:`${out}√${rem}`);
+    slot.innerHTML=`
+      <section id="lekcija-lab" class="studio-section" aria-label="${tx('Interaktivna laboratorija: Pitagorina teorema','Интерактивна лабораторија: Питагорина теорема')}">
+        <div class="wrap">
+          <div class="g6-lab-card">
+            <div class="g6-lab-head">
+              <div>
+                <p class="eyebrow">🧪 ${tx('INTERAKTIVNA LABORATORIJA · 7. RAZRED','ИНТЕРАКТИВНА ЛАБОРАТОРИЈА · 7. РАЗРЕД')}</p>
+                <h2>${tx('Pitagorina teorema i rastojanje u koordinatama','Питагорина теорема и растојање у координатама')}</h2>
+              </div>
+              <div class="g6-lab-tabs" role="tablist">
+                <button type="button" class="g6-lab-btn ${mode==='tri'?'active':''}" data-p7-mode="tri">${tx('Pravougli trougao','Правоугли троугао')}</button>
+                <button type="button" class="g6-lab-btn ${mode==='coords'?'active':''}" data-p7-mode="coords">${tx('Rastojanje d(A, B)','Растојање d(A, B)')}</button>
+                <button type="button" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-p7-mode="challenge">🎯 ${tx('Mini-izazov','Мини-изазов')}</button>
+              </div>
+            </div>
+            ${mode==='challenge'?`
+              <div class="g6-lab-challenge">
+                <p class="g6-lab-ch-q">${challenge.q}</p>
+                <form class="g6-lab-ch-form" data-p7-form>
+                  <input type="text" inputmode="decimal" data-p7-input placeholder="${tx('Upiši broj…','Упиши број…')}" autocomplete="off">
+                  <button type="submit" class="g6-lab-btn active">${tx('Proveri','Провери')}</button>
+                  <button type="button" class="g6-lab-btn" data-p7-next>↻ ${tx('Novi zadatak','Нови задатак')}</button>
+                </form>
+                <p class="g6-lab-readout">${chFeedback||tx(`Niz tačnih pogodaka: ${streak}`,`Низ тачних погодака: ${streak}`)}</p>
+              </div>
+            `:mode==='tri'?`
+              ${buildTriSvg(a,b)}
+              <div class="g6-lab-controls">
+                <label><span>a = <b>${a}</b></span><input type="range" min="1" max="15" value="${a}" data-p7-a></label>
+                <label><span>b = <b>${b}</b></span><input type="range" min="1" max="15" value="${b}" data-p7-b></label>
+              </div>
+              <div class="g6-lab-tabs" style="margin-top:8px">
+                ${[[3,4],[5,12],[6,8],[8,15],[5,5],[1,2]].map(([pa,pb])=>`<button type="button" class="g6-lab-btn ${a===pa&&b===pb?'active':''}" data-p7-pair="${pa},${pb}">${pa}, ${pb}</button>`).join('')}
+              </div>
+              <p class="g6-lab-readout"><strong>c = √(${a}² + ${b}²) = ${cExact}</strong> &nbsp;|&nbsp; ${tx('Površina','Површина')}: <strong>P = ${fmtDec((a*b)/2,1)}</strong> &nbsp;|&nbsp; ${tx('Obim','Обим')}: <strong>O ≈ ${fmtDec(a+b+Math.sqrt(c2),2)}</strong></p>
+            `:`
+              ${buildCoordSvg(x1,y1,x2,y2)}
+              <div class="g6-lab-controls">
+                <label><span>x₁ = <b>${x1}</b></span><input type="range" min="-8" max="8" value="${x1}" data-p7-x1></label>
+                <label><span>y₁ = <b>${y1}</b></span><input type="range" min="-8" max="8" value="${y1}" data-p7-y1></label>
+                <label><span>x₂ = <b>${x2}</b></span><input type="range" min="-8" max="8" value="${x2}" data-p7-x2></label>
+                <label><span>y₂ = <b>${y2}</b></span><input type="range" min="-8" max="8" value="${y2}" data-p7-y2></label>
+              </div>
+              <p class="g6-lab-readout">${tx('Katete pravouglog trougla u mreži su','Катете правоуглог троугла у мрежи су')} |Δx| = <strong>${Math.abs(x2-x1)}</strong> ${tx('i','и')} |Δy| = <strong>${Math.abs(y2-y1)}</strong>!</p>
+            `}
+          </div>
+        </div>
+      </section>
+    `;
+
+    slot.querySelectorAll('[data-p7-mode]').forEach(btn=>btn.addEventListener('click',()=>{mode=btn.dataset.p7Mode;paint()}));
+    slot.querySelector('[data-p7-a]')?.addEventListener('input',e=>{a=Number(e.target.value);paint()});
+    slot.querySelector('[data-p7-b]')?.addEventListener('input',e=>{b=Number(e.target.value);paint()});
+    slot.querySelectorAll('[data-p7-pair]').forEach(btn=>btn.addEventListener('click',()=>{const [pa,pb]=btn.dataset.p7Pair.split(',').map(Number);a=pa;b=pb;paint()}));
+    slot.querySelector('[data-p7-x1]')?.addEventListener('input',e=>{x1=Number(e.target.value);paint()});
+    slot.querySelector('[data-p7-y1]')?.addEventListener('input',e=>{y1=Number(e.target.value);paint()});
+    slot.querySelector('[data-p7-x2]')?.addEventListener('input',e=>{x2=Number(e.target.value);paint()});
+    slot.querySelector('[data-p7-y2]')?.addEventListener('input',e=>{y2=Number(e.target.value);paint()});
+    slot.querySelector('[data-p7-next]')?.addEventListener('click',()=>{nextPythCh();paint()});
+    slot.querySelector('[data-p7-form]')?.addEventListener('submit',e=>{
+      e.preventDefault();
+      const raw=(slot.querySelector('[data-p7-input]')?.value||'').trim().replace(',','.');
+      const val=Number(raw);
+      if(!raw||!Number.isFinite(val)){
+        chFeedback=tx('Unesi broj (npr. 10).','Унеси број (нпр. 10).');
+      }else if(Math.abs(val-challenge.ans)<1e-6){
+        streak++;
+        chFeedback=tx(`✅ Tačno! Odgovor je ${challenge.ans} · Niz: ${streak}`,`✅ Тачно! Одговор је ${challenge.ans} · Низ: ${streak}`);
+        nextPythCh();
+      }else{
+        streak=0;
+        chFeedback=tx('❌ Pokušaj ponovo! Proveri da li sabiraš (hipotenuza) ili oduzimaš (kateta).','❌ Покушај поново! Провери да ли сабираш (хипотенуза) или одузимаш (катета).');
+      }
+      paint();
+    });
+  }
+  paint();
+}
+
 const g7LabsApi={
-  hasLab(id){return REAL_LAB_LESSONS.has(id)},
+  hasLab(id){return REAL_LAB_LESSONS.has(id)||PYTH_LAB_LESSONS.has(id)},
   mount(id,slot){
     if(REAL_LAB_LESSONS.has(id))mountRealRootLab(id,slot);
+    else if(PYTH_LAB_LESSONS.has(id))mountPythagorasLab(id,slot);
   }
 };
 if(window.MatematikONGrades?.registerGradeLabs)window.MatematikONGrades.registerGradeLabs(7,g7LabsApi);
