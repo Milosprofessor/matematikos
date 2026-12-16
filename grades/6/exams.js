@@ -48,7 +48,7 @@ register({
       'Da naučiš kako da rasporediš 45 minuta i uradiš brzu proveru pre predaje rada'
     ],
     keyIdea:'Na 1. pismenom zadatku 90% grešaka nastaje zbog znaka (sabiranje vs množenje, minus ispred zagrade, (−a)² vs −a² i okretanje znaka nejednačine).',
-    formula:'a − (−b) = a + b  ·  −(a − b) = −a + b  ·  −ax < b ⇒ x > −b : a',
+    formula:'a − (−b) = a + b   |   −(a − b) = −a + b   |   −ax < b ⇒ x > −b : a',
     keyFacts:[
       'Raspored vremena za 45 min: 1–2. zadatak ~10 min, 3–4. zadatak ~15 min, 5–6. zadatak ~15 min, provera znaka ~5 min.',
       'Kod složenih izraza uvek piši red po red — svaki tačan međukorak donosi bodove!',
@@ -134,7 +134,7 @@ register({
       'Da primeniš množenje sa NZS kod jednačina i okretanje znaka kod nejednačina u Q'
     ],
     keyIdea:'Šest tipova koji nose 100 poena na 2. pismenom: (1) uglovi trougla i transverzala, (2) podudarnost/nejednakost trougla, (3) upoređivanje i sabiranje/oduzimanje u Q, (4) složeni izraz u Q, (5) jednačina u Q sa NZS, (6) nejednačina u Q sa negativnim koeficijentom!',
-    formula:'α + β + γ = 180° · β₁ = α + γ · (a/b):(c/d) = (a·d)/(b·c) · a < 0: ax < b ⇒ x > b/a',
+    formula:'α + β + γ = 180°   |   β₁ = α + γ   |   (a/b):(c/d) = (a·d)/(b·c)   |   a < 0: ax < b ⇒ x > b/a',
     keyFacts:[
       'U zadacima iz geometrije uvek nacrtaj urednu skicu, obeleži dato i proveri zbir uglova (180° / 360°).',
       'U složenim izrazima u Q: ujednači zapis → zagrade i stepeni → množenje/deljenje uz skraćivanje → sabiranje/oduzimanje.',
@@ -221,7 +221,7 @@ register({
       'Da tačno određuješ slike tačaka i figura pri simetriji (x-osa, y-osa, O) i translaciji vektorom v'
     ],
     keyIdea:'Šest stubova 3. pismenog zadatka: (1) zbir uglova 360° i paralelogram, (2) pravougaonik i romb (dijagonale!), (3) trapez i srednja linija m = (a+b)/2, (4) deltoid, (5) simetrije i translacija u koordinatama, (6) konstrukcija četvorougla sa diskusijom!',
-    formula:'α+β+γ+δ = 360° · m = (a+b)/2 · Sx:(x,−y) · Sy:(−x,y) · SO:(−x,−y) · T:(x+vx,y+vy)',
+    formula:'α + β + γ + δ = 360°   |   m = (a+b)/2   |   Sx:(x,−y), Sy:(−x,y), SO:(−x,−y)   |   T:(x+vx, y+vy)',
     keyFacts:[
       'Paralelogram: susedni uglovi = 180°, naspramni = jednaki, a + b = O/2, dijagonale se polove.',
       'Romb: 4 jednake stranice, d₁ ⊥ d₂, dijagonale polove uglove (kod 60°: kraća dijagonala = stranica!).',
@@ -1063,7 +1063,7 @@ H.register({
     title:'Priprema za 4. pismeni zadatak',
     summary:'Kompletna priprema za četvrti školski pismeni zadatak: površina trougla i četvorouglova, koordinatni sistem, direktna/obrnuta proporcionalnost, procenti i dijagrami!',
     analogy:'Četvrti pismeni je „veliko finale“ 6. razreda — spaja geometriju površine sa matematikom svakodnevnog života (karte, popusti, brzine, recepti i dijagrami)!',
-    formula:'P_tr = a·h/2 · P_trap = m·h · P_romb = d₁·d₂/2 · Direktna: y/x = k · Obrnuta: x·y = k · 1% = 1/100 (u krugu: 3,6°)',
+    formula:'P_tr = a·h/2   |   P_trap = m·h   |   P_romb = d₁·d₂/2   |   Direktna: y/x = k   |   Obrnuta: x·y = k   |   1% = 1/100 (3,6°)',
     keyPoints:[
       'Zadatak 1 (Površina): paralelogram (dve visine a·hₐ = b·h_b), pravougli trougao (h_c = a·b/c), trapez (P = m·h) ili romb (P = a·h = d₁·d₂/2).',
       'Zadatak 2 (Složena figura / Koordinate): staza oko pravougaonika (+2d na obe dimenzije!) ili površina trougla u koordinatama.',

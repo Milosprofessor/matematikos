@@ -1677,11 +1677,32 @@ console.log(JSON.stringify({ groups: groups.length, totalFormulas, olympTasks: o
     )
 
 
+def check_formula_separators() -> None:
+    """Proverava da se u formula:'...' poljima tacka za mnozenje (·) nikada ne koristi kao separator formula."""
+    import re
+    bad = []
+    targets = list(ROOT.glob("workbook-data-*.js")) + list((ROOT / "grades").rglob("*.js"))
+    sep_pat = re.compile(r"\s{2,}·|·\s{2,}|°\s*·|·\s*[A-ZČĆŽŠĐ][a-zčćžšđ]+:")
+    for path in sorted(targets):
+        rel = path.relative_to(ROOT).as_posix()
+        for idx, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if "formula:" in line and "·" in line:
+                m = re.search(r"formula:'([^']*)'", line)
+                val = m.group(1) if m else line
+                if sep_pat.search(val):
+                    bad.append(f"{rel}:L{idx}")
+    if bad:
+        fail(f"Pronadjen znak mnozenja (·) kao separator formula umesto '   |   ': {', '.join(bad)}")
+    else:
+        ok("Separatori formula (5–8. razred) provereni: nigde se ne koristi '·' umesto '   |   '")
+
+
 def main() -> None:
     print("=== MatematikOS (МатематикОШ) — QA Verifikacija (5–8. razred) ===")
     check_js_syntax()
     check_dist_sync()
     check_html_and_css_standards()
+    check_formula_separators()
     check_multigrade_and_g6_parser()
     check_grade6_phase1()
     check_grade6_phase2()

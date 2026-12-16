@@ -24,7 +24,7 @@ const SVGS={
     <rect x="194" y="64" width="260" height="44" rx="10" fill="rgba(85,40,201,0.11)" stroke="#5528c9" stroke-width="1.6"/>
     <text x="324" y="91" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.2" font-weight="800" fill="#5528c9">km² → ha → a → m² → dm² → cm² → mm²</text>
     <text x="324" y="138" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#e11d48">${s==='cyrl'?'Сваки корак: × 100 или : 100 !':'Svaki korak: × 100 ili : 100 !'}</text>
-    <text x="324" y="168" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.2" font-weight="700" fill="var(--ppt-svg-ink)">1 a = 100 m² · 1 ha = 100 a = 10 000 m²</text>
+    <text x="324" y="168" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.2" font-weight="700" fill="var(--ppt-svg-ink)">1 a = 100 m²;  1 ha = 100 a = 10 000 m²</text>
     <text x="240" y="256" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#059669">${s==='cyrl'?'Подударне фигуре увек имају једнаке површине!':'Podudarne figure uvek imaju jednake površine!'}</text>
   `,'Jedinice površine'),
 
@@ -50,7 +50,7 @@ const SVGS={
     <text x="80" y="216" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="var(--ppt-svg-ink)">A</text>
     <text x="342" y="218" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="var(--ppt-svg-ink)">B</text>
     <text x="250" y="66" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="var(--ppt-svg-ink)">C</text>
-    <text x="240" y="262" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="#0d6e7a">P = (a · h<tspan dy="3" font-size="9">a</tspan><tspan dy="-3">) / 2 · ${s==='cyrl'?'правоугли':'pravougli'}: P = (a · b) / 2 = (c · h</tspan><tspan dy="3" font-size="9">c</tspan><tspan dy="-3">) / 2</tspan></text>
+    <text x="240" y="262" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="#0d6e7a">P = (a · h<tspan dy="3" font-size="9">a</tspan><tspan dy="-3">) / 2;  ${s==='cyrl'?'правоугли':'pravougli'}: P = (a · b) / 2 = (c · h</tspan><tspan dy="3" font-size="9">c</tspan><tspan dy="-3">) / 2</tspan></text>
   `,'Površina trougla'),
 
   'g6-povrsina-trapeza':s=>svgBase(`
@@ -107,7 +107,7 @@ R({
     title:'Merenje površine i jedinice',
     summary:'Površina meri koliko jediničnih kvadrata stane u figuru — pri pretvaranju susednih kvadratnih jedinica pomeramo za faktor 100!',
     analogy:'Zamisli popločavanje poda u sobi: obim je dužina lajsni uz zidove (u metrima), a površina je broj pločica 1 m × 1 m koje pokrivaju ceo pod (u m²)!',
-    formula:'1 km² = 100 ha · 1 ha = 100 a · 1 a = 100 m² · 1 m² = 100 dm² · 1 dm² = 100 cm² · 1 cm² = 100 mm²',
+    formula:'1 km² = 100 ha   |   1 ha = 100 a   |   1 a = 100 m²   |   1 m² = 100 dm²   |   1 dm² = 100 cm²   |   1 cm² = 100 mm²',
     keyPoints:[
       'Svojstva površine: 1) P > 0 za svaku figuru; 2) Podudarne figure imaju jednake površine (obrnuto NE mora da važi — jednakopovršinske figure mogu imati različit oblik!); 3) Ako je figura podeljena na delove koji se ne preklapaju, P = P₁ + P₂ + …',
       'Zašto je faktor 100, a ne 10? Jer u kvadrat stranice 1 dm = 10 cm stane 10 redova po 10 kvadratića od 1 cm², što je 10 · 10 = 100 cm²!',
@@ -185,7 +185,7 @@ R({
     title:'Površina pravougaonika, kvadrata i paralelograma',
     summary:'Svaki paralelogram se jednim rezom duž visine preslaže u pravougaonik iste osnovice i visine: P = a · hₐ = b · h_b!',
     analogy:'Zamisli špil karata naslagan pravo (pravougaonik): ako špil malo nakriviš u stranu (paralelogram), površina bočnog preseka ostaje POTPUNO ISTA — zavisi samo od širine i visine!',
-    formula:'Pravougaonik: P = a · b · Kvadrat: P = a² = d² / 2 · Paralelogram: P = a · hₐ = b · h_b',
+    formula:'Pravougaonik: P = a · b   |   Kvadrat: P = a² = d² / 2   |   Paralelogram: P = a · hₐ = b · h_b',
     keyPoints:[
       'Pravougaonik ima površinu P = a · b, a kvadrat P = a² (i pošto je kvadrat i romb sa d₁ = d₂ = d, važi i P = d² / 2!).',
       'Paralelogram ima DVE visine: hₐ (normalna na stranicu a) i h_b (normalna na stranicu b). Površina je P = a · hₐ = b · h_b.',
@@ -262,7 +262,7 @@ R({
     title:'Površina trougla',
     summary:'Svaki trougao je tačno polovina paralelograma iste osnovice i visine: P = (a · hₐ) / 2, a za pravougli trougao P = (a · b) / 2 = (c · h_c) / 2!',
     analogy:'Ako presaviješ pravougaoni list papira po dijagonali i presečeš ga, dobijaš dva potpuno podudarna trougla — zato svaki ima TAČNO polovinu površine!',
-    formula:'P = (a · hₐ) / 2 = (b · h_b) / 2 = (c · h_c) / 2 · Pravougli: P = (a · b) / 2 ⇒ h_c = (a · b) / c',
+    formula:'P = (a · hₐ) / 2 = (b · h_b) / 2 = (c · h_c) / 2   |   Pravougli: P = (a · b) / 2 ⇒ h_c = (a · b) / c',
     keyPoints:[
       'Površina bilo kog trougla jednaka je polovini proizvoda stranice i NJENE odgovarajuće visine: P = (a · hₐ) / 2.',
       'Kod tupouglog trougla dve visine padaju SPOLJA (na produžetak stranice), ali formula P = (a · hₐ) / 2 važi POTPUNO ISTO!',
@@ -411,7 +411,7 @@ R({
     title:'Površina romba i deltoida',
     summary:'Svaki četvorougao čije su dijagonale uzajamno normalne (d₁ ⊥ d₂) — romb, kvadrat i deltoid — ima površinu P = (d₁ · d₂) / 2!',
     analogy:'Upiši romb ili deltoid u pravougaonik čije su stranice jednake dijagonalama d₁ i d₂: dijagonale dele pravougaonik na 4 mala pravougaonika, a tvoja figura zauzima TAČNO polovinu svakog od njih!',
-    formula:'Svaki četvorougao sa d₁ ⊥ d₂: P = (d₁ · d₂) / 2 · Romb ima DVE formule: P = a · h = (d₁ · d₂) / 2',
+    formula:'Svaki četvorougao sa d₁ ⊥ d₂: P = (d₁ · d₂) / 2   |   Romb ima DVE formule: P = a · h = (d₁ · d₂) / 2',
     keyPoints:[
       'Opšta teorema: ako su dijagonale BILO KOG četvorougla normalne (d₁ ⊥ d₂), njegova površina je P = (d₁ · d₂) / 2.',
       'Ovo važi za ROMB, DELTOID, KVADRAT (P = d² / 2), pa čak i za ortodijagonalni trapez (trapez sa d₁ ⊥ d₂)!',
@@ -486,7 +486,7 @@ R({
     title:'Površina složenih figura',
     summary:'Svaka složena figura rešava se na jedan od dva načina: RAZLAGANJEM na poznate figure (P = P₁ + P₂ + …) ili DOPUNJAVANJEM do velikog pravougaonika (P = P_vel − P_isečci)!',
     analogy:'Kao kad računaš površinu stana u obliku slova L: možeš ga podeliti na dve sobe i sabrati ih, ILI izračunati ceo pravougaonik pa oduzeti terasu koja nedostaje!',
-    formula:'Razlaganje: P = P₁ + P₂ + …   ·   Dopunjavanje (uokvirivanje): P = P_okvir − (P₁ + P₂ + …)',
+    formula:'Razlaganje: P = P₁ + P₂ + …   |   Dopunjavanje (uokvirivanje): P = P_okvir − (P₁ + P₂ + …)',
     keyPoints:[
       'Metoda razlaganja (aditivnost): podeli figuru pomoćnim dužima na pravougaonike, trouglove i trapeze koji se ne preklapaju, pa saberi njihove površine.',
       'Metoda dopunjavanja (uokvirivanja): upiši kosu figuru (npr. trougao ili četvorougao na kvadratnoj mreži) u najmanji pravougaonik i oduzmi pravougle trouglove po uglovima!',

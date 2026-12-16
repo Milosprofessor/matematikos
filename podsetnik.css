@@ -387,12 +387,12 @@
 
 .formula-box .formula-sep {
   display: inline-block;
-  width: 2px;
-  height: 1.3em;
-  margin: 0 12px;
+  width: 0;
+  height: 1.35em;
+  margin: 0 14px;
   vertical-align: middle;
+  border-left: 2px solid rgba(85, 40, 201, 0.36);
   border-radius: 2px;
-  background: rgba(85, 40, 201, 0.3);
 }
 
 .formula-idea {
@@ -605,7 +605,7 @@ html[data-theme="dark"] .formula-box {
 }
 
 html[data-theme="dark"] .formula-box .formula-sep {
-  background: rgba(196, 181, 253, 0.44);
+  border-left-color: rgba(196, 181, 253, 0.5);
 }
 
 html[data-theme="dark"] .formula-idea {
@@ -762,6 +762,11 @@ html[data-theme="dark"] .podsetnik-empty {
     color: #111111 !important;
     padding: 7px 9px !important;
     font-size: 10pt !important;
+  }
+
+  .formula-box .formula-sep {
+    border-left-color: #666666 !important;
+    margin: 0 10px !important;
   }
 
   .formula-idea,

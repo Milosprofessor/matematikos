@@ -830,13 +830,13 @@ a.ppt-next-tile:hover {
 
 .formula-sep {
   display: inline-block;
-  width: 2px;
+  width: 0;
   height: 1.55em;
-  margin: 0 14px;
+  margin: 0 16px;
   vertical-align: middle;
+  border-left: 2px solid currentColor;
   border-radius: 99px;
-  background: currentColor;
-  opacity: 0.25;
+  opacity: 0.3;
 }
 
 .formula-cond {

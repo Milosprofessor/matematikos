@@ -97,7 +97,7 @@ R({
       'Da pravilno koristiš oznake pripadnosti (∈, ∉) i podskupa (N ⊂ N₀ ⊂ Z)'
     ],
     keyIdea:'Skup celih brojeva Z sastoji se od pozitivnih celih brojeva, nule i negativnih celih brojeva. Nula nije ni pozitivan ni negativan broj!',
-    formula:'Z = {…, −3, −2, −1, 0, 1, 2, 3, …}   ·   N ⊂ N₀ ⊂ Z',
+    formula:'Z = {…, −3, −2, −1, 0, 1, 2, 3, …}   |   N ⊂ N₀ ⊂ Z',
     keyFacts:[
       'Z = Z⁻ ∪ {0} ∪ Z⁺ — tri međusobno odvojena dela skupa celih brojeva.',
       'Skup Z nema ni najmanji ni najveći element — beskonačan je u oba smera.',
@@ -183,7 +183,7 @@ R({
       'Da rešiš osnovne jednačine i nejednačine sa apsolutnom vrednošću (|x| = k, |x| < k)'
     ],
     keyIdea:'Brojevi a i −a su suprotni — jednako su udaljeni od nule sa suprotnih strana. Apsolutna vrednost |a| je rastojanje tačke A(a) od nule O(0), zato je uvek nenegativna.',
-    formula:'−(−a) = a   ·   |a| = a (a ≥ 0),  |a| = −a (a < 0)   ·   |−a| = |a|',
+    formula:'−(−a) = a   |   |a| = a (a ≥ 0),  |a| = −a (a < 0)   |   |−a| = |a|',
     keyFacts:[
       'Suprotan broj od 0 je sama 0 (jedini broj jednak svom suprotnom broju).',
       'Zbir dva suprotna broja uvek je nula: a + (−a) = 0.',
@@ -269,7 +269,7 @@ R({
       'Da odrediš prethodnik, sledbenik i skup celih brojeva u zadatom intervalu'
     ],
     keyIdea:'Svaki pozitivan broj je veći od nule, nula je veća od svakog negativnog broja, a od dva negativna broja VEĆI je onaj koji je bliži nuli (ima MANJU apsolutnu vrednost).',
-    formula:'a < b  ⇔  A(a) je levo od B(b)   ·   a, b < 0:  |a| < |b| ⇒ a > b',
+    formula:'a < b  ⇔  A(a) je levo od B(b)   |   a, b < 0:  |a| < |b| ⇒ a > b',
     keyFacts:[
       'Svaki negativan broj je manji od 0 i manji od svakog pozitivnog broja.',
       'Između −15 i −3 veći je −3, jer je |−3| = 3 < 15 = |−15|.',
@@ -357,7 +357,7 @@ R({
       'Da koristiš komutativnost, asocijativnost i suprotne parove za brže sabiranje više sabiraka'
     ],
     keyIdea:'Isti znaci → SABERI apsolutne vrednosti i zadrži taj znak. Različiti znaci → ODUZMI manju apsolutnu vrednost od veće i uzmi znak broja sa većom apsolutnom vrednošću.',
-    formula:'a + b = b + a   ·   (a + b) + c = a + (b + c)   ·   a + (−a) = 0',
+    formula:'a + b = b + a   |   (a + b) + c = a + (b + c)   |   a + (−a) = 0',
     keyFacts:[
       'Zbir dva pozitivna broja je pozitivan; zbir dva negativna broja je uvek NEGATIVAN.',
       'Nula je neutralni element za sabiranje: a + 0 = 0 + a = a.',
@@ -444,7 +444,7 @@ R({
       'Da izračunaš rastojanje d(A, B) = |a − b| između dve tačke na brojevnoj pravoj'
     ],
     keyIdea:'Oduzeti broj b znači sabrati sa suprotnim brojem (−b). Rastojanje tačaka A(a) i B(b) na brojevnoj pravoj je d(A, B) = |a − b| = |b − a| i uvek je nenegativno.',
-    formula:'a − b = a + (−b)   ·   a − (−b) = a + b   ·   d(A, B) = |a − b|',
+    formula:'a − b = a + (−b)   |   a − (−b) = a + b   |   d(A, B) = |a − b|',
     keyFacts:[
       'U skupu Z oduzimanje je UVEK moguće — čak i kad oduzimamo veći broj od manjeg (npr. 5 − 12 = −7).',
       'Oduzimanje NIJE komutativno: a − b i b − a su suprotni brojevi!',
@@ -530,7 +530,7 @@ R({
       'Da računaš algebarske zbirove sa ugnježdenim zagradama [ … ( … ) … ]'
     ],
     keyIdea:'Znak + ispred zagrade ne menja znake članova u zagradi. Znak − ispred zagrade menja znak SVAKOG člana unutar zagrade u suprotan!',
-    formula:'+(a − b + c) = a − b + c   ·   −(a − b + c) = −a + b − c',
+    formula:'+(a − b + c) = a − b + c   |   −(a − b + c) = −a + b − c',
     keyFacts:[
       'U algebarskom zbiru svaki broj „nosi“ svoj znak ispred sebe (npr. 5 − 9 + 3 = (+5) + (−9) + (+3)).',
       'Kada oslobađamo zagradu sa minusom ispred, nestaju i taj minus i sama zagrada, a SVI znaci unutra se menjaju.',
@@ -617,7 +617,7 @@ R({
       'Da koristiš distributivnost a · (b + c) = a · b + a · c za pametno računanje'
     ],
     keyIdea:'Proizvod dva broja ISTIH znakova je pozitivan (+), a RAZLIČITIH znakova je negativan (−). Kod više činilaca: paran broj minusa daje +, neparan broj minusa daje −!',
-    formula:'(+)·(+)=(+)  ·  (−)·(−)=(+)  ·  (+)·(−)=(−)  ·  (−)·(+)=(−)',
+    formula:'(+)·(+)=(+)   |   (−)·(−)=(+)   |   (+)·(−)=(−)   |   (−)·(+)=(−)',
     keyFacts:[
       'Množenje sa 0 uvek daje 0: a · 0 = 0 (bez obzira na znak i broj ostalih činilaca!).',
       'Množenje sa −1 daje suprotan broj: (−1) · a = −a.',
@@ -703,7 +703,7 @@ R({
       'Da koristiš vezu deljenja i množenja (a : b = c ⇔ a = b · c) za proveru i nepoznate'
     ],
     keyIdea:'Količnik dva cela broja ISTIH znakova je pozitivan (+), a RAZLIČITIH znakova je negativan (−). Delilac nikada ne sme biti nula (b ≠ 0)!',
-    formula:'a : b = c  ⇔  a = b · c  (b ≠ 0)   ·   0 : a = 0 (a ≠ 0)',
+    formula:'a : b = c  ⇔  a = b · c  (b ≠ 0)   |   0 : a = 0 (a ≠ 0)',
     keyFacts:[
       'Isti znaci → količnik je pozitivan: (−24) : (−6) = +4.',
       'Različiti znaci → količnik je negativan: (−24) : 6 = −4 i 24 : (−6) = −4.',
@@ -789,7 +789,7 @@ R({
       'Da uredno zapisuješ složene izraze red po red u svesci bez preskakanja koraka'
     ],
     keyIdea:'Redosled operacija u Z je: 1) zagrade ( ), [ ] i apsolutne vrednosti | |; 2) stepeni; 3) množenje i deljenje sleva nadesno; 4) sabiranje i oduzimanje sleva nadesno.',
-    formula:'(−a)² = +a² ≠ −a² = −(a²) (a ≠ 0)   ·   (−a)³ = −a³',
+    formula:'(−a)² = +a² ≠ −a² = −(a²) (a ≠ 0)   |   (−a)³ = −a³',
     keyFacts:[
       'Paran stepen negativnog broja u zagradi je pozitivan: (−2)⁴ = +16.',
       'Neparan stepen negativnog broja je negativan: (−2)³ = −8.',
@@ -877,7 +877,7 @@ R({
       'Da zapamtiš zlatno pravilo: množenje/deljenje nejednačine negativnim brojem MENJA SMER znaka'
     ],
     keyIdea:'U jednačini član koji prelazi na drugu stranu menja znak. U nejednačini važi isto, ALI ako obe strane množimo ili delimo NEGATIVNIM brojem, znak < prelazi u > (i ≤ u ≥)!',
-    formula:'a·x + b = c ⇒ x = (c − b) : a   ·   −a·x < b (a > 0) ⇒ x > −b : a',
+    formula:'a·x + b = c ⇒ x = (c − b) : a   |   −a·x < b (a > 0) ⇒ x > −b : a',
     keyFacts:[
       'Jednačina u skupu Z ima rešenje samo ako je količnik (c − b) : a ceo broj; inače je S = ∅!',
       'Sabiranje ili oduzimanje istog broja sa obe strane NE menja smer nejednačine.',

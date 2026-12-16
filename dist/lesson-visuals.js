@@ -142,7 +142,7 @@ function getSvg(key){
       <text x="160" y="42" text-anchor="middle" fill="var(--ppt-svg-muted)" font-size="14" font-weight="800">${tx('Gledaj POSLEDNJU cifru!','Гледај ПОСЛЕДЊУ цифру!')}</text>
       ${[['44','3',false],['104','4',false],['164','7',false],['224','0',true]].map(([x,d,hi])=>`<rect x="${x}" y="60" width="50" height="58" rx="14" fill="${hi?'#10b981':'var(--ppt-svg-card)'}" stroke="${hi?'#059669':'#7c4dff'}" stroke-width="3"/><text x="${Number(x)+25}" y="98" text-anchor="middle" fill="${hi?'#fff':'var(--ppt-svg-ink)'}" font-size="26" font-weight="800">${d}</text>`).join('')}
       <rect x="36" y="142" width="248" height="38" rx="12" fill="var(--ppt-svg-card)" stroke="#10b981" stroke-width="2.5"/>
-      <text x="160" y="166" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="14" font-weight="800">2 ✓ · 5 ✓ · 10 ✓</text>
+      <text x="160" y="166" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="14" font-weight="800">2 ✓,  5 ✓,  10 ✓</text>
     `);
     case 'kriterijumi-kraj2':return svgBox(`
       <text x="160" y="42" text-anchor="middle" fill="var(--ppt-svg-muted)" font-size="14" font-weight="800">${tx('Gledaj poslednje DVE cifre!','Гледај последње ДВЕ цифре!')}</text>
@@ -160,7 +160,7 @@ function getSvg(key){
       <text x="260" y="95" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="22" font-weight="800">=</text>
       <text x="286" y="96" text-anchor="middle" fill="#10b981" font-size="26" font-weight="800">9</text>
       <rect x="44" y="136" width="232" height="42" rx="14" fill="var(--ppt-svg-card)" stroke="#10b981" stroke-width="2.5"/>
-      <text x="160" y="162" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="16" font-weight="800">3 | 9 ✓   ·   9 | 9 ✓</text>
+      <text x="160" y="162" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="16" font-weight="800">3 | 9 ✓;   9 | 9 ✓</text>
     `);
     case 'kriterijumi-slozeni':return svgBox(`
       ${[['28','6','2 · 3','#7c4dff'],['118','12','3 · 4','#10b981'],['208','15','3 · 5','#f59e0b']].map(([x,n,f,c])=>`
@@ -245,7 +245,7 @@ function getSvg(key){
       <circle cx="152" cy="92" r="4.8" fill="#7c4dff"/><text x="163" y="98" fill="var(--ppt-svg-ink)" font-size="17" font-weight="800">7</text>
       <circle cx="144" cy="144" r="4.8" fill="#7c4dff"/><text x="155" y="150" fill="var(--ppt-svg-ink)" font-size="17" font-weight="800">9</text>
       <circle cx="264" cy="112" r="4.8" fill="#ec4899"/><text x="275" y="118" fill="#ec4899" font-size="17" font-weight="800">4</text>
-      <text x="160" y="30" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="14" font-weight="800">5 ∈ A   ·   4 ∉ A</text>
+      <text x="160" y="30" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="14" font-weight="800">5 ∈ A;   4 ∉ A</text>
     `);
     case 'podskup':return svgBox(`
       <ellipse cx="166" cy="114" rx="116" ry="70" fill="rgba(124,77,255,0.16)" stroke="#7c4dff" stroke-width="3"/>
@@ -270,7 +270,7 @@ function getSvg(key){
       <circle cx="212" cy="96" r="4.2" fill="#14b8a6"/><text x="222" y="102" fill="var(--ppt-svg-ink)" font-size="16" font-weight="800">7</text>
       <circle cx="218" cy="138" r="4.2" fill="#14b8a6"/><text x="228" y="144" fill="var(--ppt-svg-ink)" font-size="16" font-weight="800">9</text>
       <text x="160" y="196" text-anchor="middle" fill="#f59e0b" font-size="13" font-weight="800">A ∩ B = {3, 5}</text>
-      <rect x="92" y="16" width="136" height="28" rx="14" fill="#5b32d6"/><text x="160" y="35" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">A ∪ B  ·  A ∩ B</text>
+      <rect x="92" y="16" width="136" height="28" rx="14" fill="#5b32d6"/><text x="160" y="35" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">A ∪ B;  A ∩ B</text>
     `);
     case 'razlika-skupova':return svgBox(`
       <circle cx="122" cy="114" r="62" fill="rgba(236,72,153,0.34)" stroke="#ec4899" stroke-width="3"/>
@@ -573,7 +573,7 @@ function getSvg(key){
       <path d="M190,102 A52,52 0 0,1 212,142" fill="none" stroke="#10b981" stroke-width="4"/>
       <text x="122" y="114" fill="#f59e0b" font-size="19" font-weight="800">α</text>
       <text x="208" y="128" fill="#10b981" font-size="19" font-weight="800">β</text>
-      <rect x="52" y="158" width="216" height="32" rx="14" fill="#5b32d6"/><text x="160" y="179" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">α + β = 180° · 1° = 60′</text>
+      <rect x="52" y="158" width="216" height="32" rx="14" fill="#5b32d6"/><text x="160" y="179" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">α + β = 180°;  1° = 60′</text>
     `);
     case 'mnogougaona':return svgBox(`
       <polyline points="42,150 94,64 164,126 226,54 278,142" fill="none" stroke="#7c4dff" stroke-width="4" stroke-linejoin="round"/>

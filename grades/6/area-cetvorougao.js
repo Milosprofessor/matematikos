@@ -39,7 +39,7 @@ const SVGS={
     <text x="352" y="106" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#e11d48">α</text>
     <text x="300" y="194" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#059669">β</text>
     <text x="172" y="108" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#059669">β</text>
-    <text x="240" y="262" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#5528c9">α + β = 180° · O = 2(a + b) · AO = OC, BO = OD</text>
+    <text x="240" y="262" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#5528c9">α + β = 180°;  O = 2(a + b);  AO = OC, BO = OD</text>
   `,'Osobine paralelograma'),
 
   'g6-pravougaonik-romb-kvadrat':s=>svgBase(`
@@ -47,17 +47,17 @@ const SVGS={
     <rect x="38" y="88" width="116" height="82" fill="rgba(13,110,122,0.14)" stroke="#0d6e7a" stroke-width="2.5"/>
     <line x1="38" y1="88" x2="154" y2="170" stroke="#0d6e7a" stroke-width="1.6" stroke-dasharray="4 3"/><line x1="154" y1="88" x2="38" y2="170" stroke="#0d6e7a" stroke-width="1.6" stroke-dasharray="4 3"/>
     <text x="96" y="198" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#0d6e7a">${s==='latn'?'Pravougaonik':'Правоугаоник'}</text>
-    <text x="96" y="216" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="700" fill="var(--ppt-svg-muted)">90° · d₁ = d₂</text>
+    <text x="96" y="216" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="700" fill="var(--ppt-svg-muted)">90°;  d₁ = d₂</text>
 
     <polygon points="240,74 300,129 240,184 180,129" fill="rgba(85,40,201,0.14)" stroke="#5528c9" stroke-width="2.5"/>
     <line x1="240" y1="74" x2="240" y2="184" stroke="#5528c9" stroke-width="1.6" stroke-dasharray="4 3"/><line x1="180" y1="129" x2="300" y2="129" stroke="#5528c9" stroke-width="1.6" stroke-dasharray="4 3"/>
     <text x="240" y="198" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#5528c9">${s==='latn'?'Romb':'Ромб'}</text>
-    <text x="240" y="216" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="700" fill="var(--ppt-svg-muted)">4a · d₁ ⊥ d₂</text>
+    <text x="240" y="216" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="700" fill="var(--ppt-svg-muted)">4a;  d₁ ⊥ d₂</text>
 
     <rect x="336" y="84" width="90" height="90" fill="rgba(5,150,105,0.14)" stroke="#059669" stroke-width="2.5"/>
     <line x1="336" y1="84" x2="426" y2="174" stroke="#059669" stroke-width="1.6" stroke-dasharray="4 3"/><line x1="426" y1="84" x2="336" y2="174" stroke="#059669" stroke-width="1.6" stroke-dasharray="4 3"/>
     <text x="381" y="198" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#059669">${s==='latn'?'Kvadrat':'Квадрат'}</text>
-    <text x="381" y="216" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="700" fill="var(--ppt-svg-muted)">90° · 4a · d₁=d₂, ⊥</text>
+    <text x="381" y="216" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="700" fill="var(--ppt-svg-muted)">90°;  4a;  d₁=d₂, ⊥</text>
     <text x="240" y="260" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#059669">${s==='latn'?'Kvadrat je istovremeno i pravougaonik i romb!':'Квадрат је истовремено и правоугаоник и ромб!'}</text>
   `,'Pravougaonik romb kvadrat'),
 
@@ -66,11 +66,11 @@ const SVGS={
     <line x1="110" y1="147" x2="370" y2="147" stroke="#e11d48" stroke-width="3.2"/>
     <circle cx="110" cy="147" r="4.5" fill="#e11d48"/><circle cx="370" cy="147" r="4.5" fill="#e11d48"/>
     <text x="240" y="74" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14.5" font-weight="800" fill="#0d6e7a">b (${s==='latn'?'manja osnovica':'мања основица'})</text>
-    <text x="240" y="232" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14.5" font-weight="800" fill="#0d6e7a">a (${s==='latn'?'veća osnovica':'већа основица'}) · a ∥ b</text>
+    <text x="240" y="232" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14.5" font-weight="800" fill="#0d6e7a">a (${s==='latn'?'veća osnovica':'већа основица'});  a ∥ b</text>
     <text x="240" y="138" text-anchor="middle" font-family="Manrope,sans-serif" font-size="15" font-weight="800" fill="#e11d48">m = (a + b) / 2</text>
     <text x="92" y="152" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#e11d48">M</text>
     <text x="380" y="152" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#e11d48">N</text>
-    <text x="240" y="264" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#5528c9">α + δ = 180°   ·   β + γ = 180°   ·   m ∥ a ∥ b</text>
+    <text x="240" y="264" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#5528c9">α + δ = 180°;   β + γ = 180°;   m ∥ a ∥ b</text>
   `,'Trapez i srednja linija'),
 
   'g6-deltoid':s=>svgBase(`
@@ -84,7 +84,7 @@ const SVGS={
     <text x="298" y="194" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#0d6e7a">b</text>
     <text x="112" y="128" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#059669">β</text>
     <text x="356" y="128" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#059669">δ = β</text>
-    <text x="240" y="268" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#e11d48">d₁ ⊥ d₂ · O = 2(a + b) · ${s==='latn'?'Osa simetrije polovi d₂':'Оса симетрије полови d₂'}</text>
+    <text x="240" y="268" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#e11d48">d₁ ⊥ d₂;  O = 2(a + b);  ${s==='latn'?'Osa simetrije polovi d₂':'Оса симетрије полови d₂'}</text>
   `,'Deltoid'),
 
   'g6-osna-centralna-simetrija':s=>svgBase(`
@@ -96,7 +96,7 @@ const SVGS={
     <line x1="184" y1="196" x2="296" y2="196" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="3 3"/>
     <text x="148" y="86" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#0d6e7a">A</text>
     <text x="332" y="86" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#5528c9">A₁</text>
-    <text x="240" y="264" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#5528c9">x-osa: (x, −y)  ·  y-osa: (−x, y)  ·  O(0,0): (−x, −y)</text>
+    <text x="240" y="264" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#5528c9">x-osa: (x, −y);  y-osa: (−x, y);  O(0,0): (−x, −y)</text>
   `,'Osna i centralna simetrija'),
 
   'g6-vektori-translacija':s=>svgBase(`
@@ -138,7 +138,7 @@ R({
       'Da računaš nepoznate unutrašnje i spoljašnje uglove četvorougla pomoću jednačina i razmera'
     ],
     keyIdea:'Jedna dijagonala deli svaki konveksan četvorougao na TAČNO DVA trougla! Pošto svaki trougao ima zbir uglova 180°, za svaki četvorougao važi α + β + γ + δ = 2 · 180° = 360°!',
-    formula:'α + β + γ + δ = 360°   ·   α₁ + β₁ + γ₁ + δ₁ = 360°   ·   O = a + b + c + d',
+    formula:'α + β + γ + δ = 360°   |   α₁ + β₁ + γ₁ + δ₁ = 360°   |   O = a + b + c + d',
     keyFacts:[
       'Četvorougao ima tačno 2 dijagonale (AC i BD); kod konveksnog se seku unutar četvorougla.',
       'Kod konveksnog četvorougla svaki unutrašnji ugao je manji od 180°; kod nekonveksnog jedan ugao je veći od 180°.',
@@ -221,7 +221,7 @@ R({
       'Da koristiš činjenicu da se dijagonale polove u zadacima sa obimom trouglova'
     ],
     keyIdea:'Kod paralelograma dovoljan je JEDAN poznat ugao da odmah znaš SVA ČETIRI ugla (dva jednaka po α i dva po 180° − α), i dovoljno je znati poluobim a + b = O : 2!',
-    formula:'a = c, b = d   ·   α = γ, β = δ, α + β = 180°   ·   O = 2(a + b)',
+    formula:'a = c, b = d   |   α = γ, β = δ, α + β = 180°   |   O = 2(a + b)',
     keyFacts:[
       'Naspramne stranice paralelograma su paralelne i jednake (AB ∥ CD, AB = CD; BC ∥ AD, BC = AD).',
       'Naspramni uglovi su jednaki (α = γ, β = δ), a svaka dva susedna ugla su suplementna (α + β = 180°).',
@@ -307,7 +307,7 @@ R({
       'Da razumeš odnose skupova: svaki kvadrat je i pravougaonik i romb, i svi su paralelogrami'
     ],
     keyIdea:'Pravougaonik je paralelogram sa pravim uglovima (⇒ jednake dijagonale!), romb je paralelogram sa jednakim stranicama (⇒ normalne dijagonale koje polove uglove!), a kvadrat je presek oba!',
-    formula:'Pravougaonik: d₁=d₂  ·  Romb: O=4a, d₁⊥d₂  ·  Kvadrat: O=4a, 90°, d₁=d₂, d₁⊥d₂',
+    formula:'Pravougaonik: d₁ = d₂   |   Romb: O = 4a, d₁ ⊥ d₂   |   Kvadrat: O = 4a, 90°, d₁ = d₂, d₁ ⊥ d₂',
     keyFacts:[
       'U pravougaoniku su AO = BO = CO = DO = d/2, pa dijagonale dele pravougaonik na 4 jednakokraka trougla!',
       'U rombu se dijagonale seku pod pravim uglom (90°), polove se i POLOVE unutrašnje uglove romba!',
@@ -392,7 +392,7 @@ R({
       'Da koristiš jednakost dijagonala i uglova na osnovici kod jednakokrakog trapeza'
     ],
     keyIdea:'Kod SVAKOG trapeza uglovi nalegli na ISTI krak su suplementni (α + δ = 180° i β + γ = 180°), a srednja linija MN (koja spaja središta krakova) uvek je m = (a + b) / 2!',
-    formula:'α + δ = 180°, β + γ = 180°   ·   m = (a + b) / 2   ·   a + b = 2m',
+    formula:'α + δ = 180°, β + γ = 180°   |   m = (a + b) / 2   |   a + b = 2m',
     keyFacts:[
       'Jednakokraki trapez ima jednake krake (c = d), jednake uglove na istoj osnovici (α = β i γ = δ) i JEDNAKE dijagonale (d₁ = d₂)!',
       'Pravougli trapez ima jedan krak normalan na obe osnovice — dva prava ugla (90°) i dva ugla čiji je zbir 180°.',
@@ -476,7 +476,7 @@ R({
       'Da računaš obim i uglove deltoida pomoću zbira 360° i jednakokrakih trouglova'
     ],
     keyIdea:'Glavna dijagonala deltoida (osa simetrije) spaja temena u kojima se sastaju jednake stranice — ona deli deltoid na DVA PODUDARNA trougla (SSS), normalna je na drugu dijagonalu i polovi je!',
-    formula:'AB = AD = a, CB = CD = b   ·   O = 2(a + b)   ·   d₁ ⊥ d₂   ·   ∠B = ∠D',
+    formula:'AB = AD = a, CB = CD = b   |   O = 2(a + b)   |   d₁ ⊥ d₂   |   ∠B = ∠D',
     keyFacts:[
       'Deltoid ima dva para jednakih SUSEDNIH stranica (za razliku od paralelograma koji ima jednake NASPRAMNE stranice!).',
       'Uglovi između nejednakih stranica su jednaki (∠B = ∠D), dok uglovi na osi simetrije (∠A i ∠C) u opštem slučaju nisu jednaki.',
@@ -560,7 +560,7 @@ R({
       'Da momentalno odrediš koordinate slike tačke A(x, y) u odnosu na x-osu, y-osu i početak O(0, 0)'
     ],
     keyIdea:'Osna simetrija (preklapanje preko prave s) menja orijentaciju figure, a centralna simetrija (okretanje za 180° oko tačke O) čuva orijentaciju. Obe čuvaju sve dužine i uglove!',
-    formula:'Sx: (x, y) → (x, −y)  ·  Sy: (x, y) → (−x, y)  ·  SO: (x, y) → (−x, −y)',
+    formula:'Sx: (x, y) → (x, −y)   |   Sy: (x, y) → (−x, y)   |   SO: (x, y) → (−x, −y)',
     keyFacts:[
       'Osna simetrija u odnosu na x-osu: x OSTAJE ISTO, a y menja znak → A′(x, −y)!',
       'Osna simetrija u odnosu na y-osu: y OSTAJE ISTO, a x menja znak → A′(−x, y)!',
@@ -645,7 +645,7 @@ R({
       'Da primeniš pravilo nadovezivanja za zbir vektora AB + BC = AC'
     ],
     keyIdea:'Dva vektora su JEDNAKA ako imaju isti pravac (paralelni su), isti smer i isti intenzitet — bez obzira odakle kreću! Translacija za v(vx, vy) dodaje vx na prvu, a vy na drugu koordinatu: A₁(x + vx, y + vy)!',
-    formula:'A(x, y) → A₁(x + vx, y + vy)   ·   AB + BC = AC   ·   BA = −AB',
+    formula:'A(x, y) → A₁(x + vx, y + vy)   |   AB + BC = AC   |   BA = −AB',
     keyFacts:[
       'Vektor je potpuno određen sa 3 elementa: PRAVAC (prava kojoj pripada), SMER (strelica) i INTENZITET (dužina |AB|).',
       'U paralelogramu ABCD naspramne stranice daju jednake vektore: AB = DC i AD = BC (ali CD = −AB je suprotan!).',
@@ -729,7 +729,7 @@ R({
       'Da primeniš zlatni trik za konstrukciju trapeza (a, b, c, d): povlačenje paralele kraku dobija pomoćni trougao (a − b, c, d)!'
     ],
     keyIdea:'Za opšti paralelogram dovoljna su 3 elementa (npr. a, b, α ili a, b, d₁), za romb samo 2 (d₁, d₂ ili a, α), za pravougaonik 2 (a, b ili a, d), a za opšti trapez 4 (a, b, c, d)!',
-    formula:'Paralelogram: 3 el. · Romb / Pravougaonik: 2 el. · Kvadrat: 1 el. · Trapez: 4 el.',
+    formula:'Paralelogram: 3 el.   |   Romb / Pravougaonik: 2 el.   |   Kvadrat: 1 el.   |   Trapez: 4 el.',
     keyFacts:[
       'Paralelogram iz a, b, d₁: najpre konstruišemo △ABD po SSS (stranice a, b, d₁), zatim presek k(B, b) i k(D, a) daje teme C! Diskusija: |a − b| < d₁ < a + b.',
       'Romb iz d₁ i d₂: naneseš AC = d₁, konstruišeš simetralu (normalu kroz središte O), pa na njoj levo i desno naneseš po d₂/2 da dobiješ B i D!',

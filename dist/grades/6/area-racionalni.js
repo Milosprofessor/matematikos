@@ -40,8 +40,8 @@ const SVGS={
     <text x="296" y="138" text-anchor="middle" font-family="Manrope,sans-serif" font-size="16" font-weight="800" fill="#5528c9">Z</text>
     <text x="296" y="162" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="700" fill="var(--ppt-svg-ink)">0, −1, −5</text>
     <text x="392" y="132" text-anchor="middle" font-family="Manrope,sans-serif" font-size="17" font-weight="800" fill="#0d6e7a">Q</text>
-    <text x="386" y="158" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="var(--ppt-svg-ink)">−3/4 · 0,5</text>
-    <text x="240" y="264" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#0d6e7a">N ⊂ Z ⊂ Q   ·   q = a/b  (a ∈ Z, b ∈ N)</text>
+    <text x="386" y="158" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="var(--ppt-svg-ink)">−3/4,  0,5</text>
+    <text x="240" y="264" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#0d6e7a">N ⊂ Z ⊂ Q;   q = a/b  (a ∈ Z, b ∈ N)</text>
   `,'Skup racionalnih brojeva Q'),
 
   'g6-suprotni-apsolutna-q':s=>qLineSvg(-2,2,[{v:-1.25,c:'#e11d48',lbl:'−5/4 = −1,25',dy:-36},{v:1.25,c:'#059669',lbl:'+5/4 = +1,25',dy:-36}],s==='latn'?'Suprotni racionalni brojevi: |−5/4| = |+5/4| = 5/4':'Супротни рационални бројеви: |−5/4| = |+5/4| = 5/4'),
@@ -53,7 +53,7 @@ const SVGS={
     <text x="240" y="134" text-anchor="middle" font-family="Manrope,sans-serif" font-size="15" font-weight="800" fill="var(--ppt-svg-ink)">−18/24  =  −(18:6)/(24:6)  =  −3/4  =  −0,75</text>
     <rect x="26" y="168" width="428" height="86" rx="14" fill="rgba(85,40,201,0.12)" stroke="#5528c9" stroke-width="1.5"/>
     <text x="240" y="198" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#5528c9">${s==='latn'?'Konačan vs Periodičan decimalni zapis':'Коначан vs Периодичан децимални запис'}</text>
-    <text x="240" y="228" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="var(--ppt-svg-ink)">−3/8 = −0,375 (${s==='latn'?'samo 2 i 5':'само 2 и 5'})   ·   −1/3 = −0,333… = −0,(3)</text>
+    <text x="240" y="228" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="var(--ppt-svg-ink)">−3/8 = −0,375 (${s==='latn'?'samo 2 i 5':'само 2 и 5'});   −1/3 = −0,333… = −0,(3)</text>
   `,'Ekvivalentni razlomci i decimalni zapis'),
 
   'g6-uporedjivanje-q':s=>qLineSvg(-2,1,[{v:-1.5,c:'#e11d48',lbl:'−3/2',dy:-28},{v:-0.75,c:'#d97706',lbl:'−3/4',dy:-54},{v:-0.25,c:'#5528c9',lbl:'−1/4',dy:-28},{v:0.5,c:'#059669',lbl:'+1/2',dy:-36}],s==='latn'?'−3/2 &lt; −3/4 &lt; −1/4 &lt; 0 &lt; 1/2 (desnije = veći!)':'−3/2 &lt; −3/4 &lt; −1/4 &lt; 0 &lt; 1/2 (десније = већи!)'),
@@ -65,7 +65,7 @@ const SVGS={
     <rect x="26" y="148" width="428" height="54" rx="13" fill="rgba(5,150,105,0.12)" stroke="#059669"/>
     <text x="240" y="181" text-anchor="middle" font-family="Manrope,sans-serif" font-size="17" font-weight="800" fill="#059669">2. (−9 + 10) / 12  =  +1/12</text>
     <rect x="26" y="216" width="428" height="44" rx="12" fill="rgba(225,29,72,0.11)" stroke="#e11d48"/>
-    <text x="240" y="244" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#e11d48">${s==='latn'?'Oduzimanje: a − (−b) = a + b · Na kraju UVEK skrati!':'Одузимање: a − (−b) = a + b · На крају УВЕК скрати!'}</text>
+    <text x="240" y="244" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#e11d48">${s==='latn'?'Oduzimanje: a − (−b) = a + b;  Na kraju UVEK skrati!':'Одузимање: a − (−b) = a + b;  На крају УВЕК скрати!'}</text>
   `,'Sabiranje i oduzimanje u Q'),
 
   'g6-mnozenje-q':s=>svgBase(`
@@ -81,7 +81,7 @@ const SVGS={
   'g6-deljenje-q':s=>svgBase(`
     <text x="240" y="48" text-anchor="middle" font-family="Manrope,sans-serif" font-size="16" font-weight="800" fill="var(--ppt-svg-ink)">${s==='latn'?'Deljenje = množenje recipročnim brojem':'Дељење = множење реципрочним бројем'}</text>
     <rect x="26" y="74" width="428" height="84" rx="14" fill="rgba(13,110,122,0.12)" stroke="#0d6e7a" stroke-width="1.5"/>
-    <text x="240" y="106" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.2" font-weight="800" fill="#0d6e7a">${s==='latn'?'Prvi OSTAVI · (:) promeni u (·) · Drugi OKRENI!':'Први ОСТАВИ · (:) промени у (·) · Други ОКРЕНИ!'}</text>
+    <text x="240" y="106" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.2" font-weight="800" fill="#0d6e7a">${s==='latn'?'Prvi OSTAVI  →  (:) promeni u (·)  →  Drugi OKRENI!':'Први ОСТАВИ  →  (:) промени у (·)  →  Други ОКРЕНИ!'}</text>
     <text x="240" y="138" text-anchor="middle" font-family="Manrope,sans-serif" font-size="16" font-weight="800" fill="var(--ppt-svg-ink)">(−5/6) : (10/9) = (−5/6) · (9/10) = −3/4</text>
     <rect x="26" y="176" width="428" height="80" rx="14" fill="rgba(225,29,72,0.11)" stroke="#e11d48" stroke-width="1.5"/>
     <text x="240" y="206" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#e11d48">${s==='latn'?'Dvojni razlomak: spoljašnji gore, unutrašnji dole':'Двојни разломак: спољашњи горе, унутрашњи доле'}</text>
@@ -110,7 +110,7 @@ const SVGS={
     <text x="240" y="48" text-anchor="middle" font-family="Manrope,sans-serif" font-size="16" font-weight="800" fill="var(--ppt-svg-ink)">${s==='latn'?'Nejednačine u Q i prikaz na brojevnoj pravoj':'Неједначине у Q и приказ на бројевној правој'}</text>
     <rect x="24" y="68" width="432" height="62" rx="12" fill="rgba(225,29,72,0.12)" stroke="#e11d48"/>
     <text x="240" y="96" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.2" font-weight="800" fill="#e11d48">−(2/3)x ≤ 4   |  · (−3/2)  ⇒  x ≥ −6  (${s==='latn'?'SMER SE OKREĆE!':'СМЕР СЕ ОКРЕЋЕ!'})</text>
-    <text x="240" y="118" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="700" fill="var(--ppt-svg-muted)">${s==='latn'?'Pun kružić ● za ≤, ≥ · Prazan kružić ○ za &lt;, &gt;':'Пун кружић ● за ≤, ≥ · Празан кружић ○ за &lt;, &gt;'}</text>
+    <text x="240" y="118" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="700" fill="var(--ppt-svg-muted)">${s==='latn'?'Pun kružić ● za ≤, ≥;   Prazan kružić ○ za &lt;, &gt;':'Пун кружић ● за ≤, ≥;   Празан кружић ○ за &lt;, &gt;'}</text>
     <line x1="48" y1="198" x2="432" y2="198" stroke="var(--ppt-svg-ink)" stroke-width="2.6"/>
     <line x1="168" y1="198" x2="424" y2="198" stroke="#059669" stroke-width="6" opacity="0.55"/>
     <polygon points="436,198 424,192 424,204" fill="#059669"/>
@@ -135,7 +135,7 @@ R({
       'Da precizno predstaviš pozitivne i negativne racionalne brojeve na brojevnoj pravoj'
     ],
     keyIdea:'Svaki ceo broj n jeste racionalan (jer je n = n/1), ali racionalni brojevi popunjavaju i sav prostor između celih brojeva — uključujući i negativne razlomke levo od nule!',
-    formula:'Q = { a/b | a ∈ Z, b ∈ N }   ·   N ⊂ Z ⊂ Q   ·   Q = Q⁻ ∪ {0} ∪ Q⁺',
+    formula:'Q = { a/b | a ∈ Z, b ∈ N }   |   N ⊂ Z ⊂ Q   |   Q = Q⁻ ∪ {0} ∪ Q⁺',
     keyFacts:[
       'Slovo Q potiče od latinske reči „Quotient“ (količnik) — svaki racionalan broj je količnik dva cela broja (b ≠ 0).',
       'Svaki ceo broj je racionalan: −4 = −4/1 ∈ Q, 0 = 0/1 ∈ Q.',
@@ -221,7 +221,7 @@ R({
       'Da rešavaš jednačine oblika |x| = q i |x − a| = b u skupu Q'
     ],
     keyIdea:'Jedan znak minus u razlomku može stajati ispred razlomačke crte, u brojiocu ili u imeniocu — to je UVEK isti broj; dva minusa se poništavaju: (−a)/(−b) = +(a/b)!',
-    formula:'−(a/b) = (−a)/b = a/(−b)   ·   (−a)/(−b) = a/b   ·   |−q| = |q| ≥ 0',
+    formula:'−(a/b) = (−a)/b = a/(−b)   |   (−a)/(−b) = a/b   |   |−q| = |q| ≥ 0',
     keyFacts:[
       'Zbir dva suprotna racionalna broja uvek je nula: (−3/7) + (+3/7) = 0.',
       'Suprotan broj od −(−2/5) je −2/5 (jer je −(−2/5) = +2/5!).',
@@ -305,7 +305,7 @@ R({
       'Da brzo pretvaraš decimalne brojeve u neskrative razlomke i obrnuto'
     ],
     keyIdea:'Neskrativi razlomak a/b ima KONAČAN decimalni zapis ako i samo ako njegov imenilac b među prostim činiocima ima SAMO brojeve 2 i/ili 5; u suprotnom zapis je BESKONAČAN PERIODIČAN!',
-    formula:'a/b = (a·m)/(b·m)   ·   Konačan decimalni ⇔ prosti činioci od b ∈ {2, 5}',
+    formula:'a/b = (a·m)/(b·m)   |   Konačan decimalni ⇔ prosti činioci od b ∈ {2, 5}',
     keyFacts:[
       'Zapamti napamet zlatne parove: 1/2 = 0,5 · 1/4 = 0,25 · 3/4 = 0,75 · 1/5 = 0,2 · 1/8 = 0,125 · 3/8 = 0,375.',
       'Periodični primeri: 1/3 = 0,(3), 2/3 = 0,(6), 1/6 = 0,1(6), 1/9 = 0,(1).',
@@ -387,7 +387,7 @@ R({
       'Da pronađeš racionalne brojeve između bilo koja dva data racionalna broja (gustina Q)'
     ],
     keyIdea:'Svaki negativan racionalan broj je manji od 0 i svakog pozitivnog. Za dva negativna broja a i b: uporedi |a| i |b|, pa OBRNI znak nejednakosti!',
-    formula:'a, b < 0:  |a| < |b| ⇒ a > b   ·   (−a)/b > (−c)/d ⇔ a·d < b·c (a,b,c,d > 0)',
+    formula:'a, b < 0:  |a| < |b| ⇒ a > b   |   (−a)/b > (−c)/d ⇔ a·d < b·c (a,b,c,d > 0)',
     keyFacts:[
       'Od dva negativna razlomka sa istim brojiocem (−1/3 i −1/5), VEĆI je onaj sa VEĆIM imeniocem: −1/5 > −1/3 (jer je 1/5 < 1/3)!',
       'Najbrži metod za dva razlomka sa različitim imeniocima je svođenje na zajednički imenilac (NZS) ili unakrsno množenje (minus uvek drži u brojiocu!).',
@@ -471,7 +471,7 @@ R({
       'Da pravilno skidaš zagrade i grupišeš brojeve sa istim imeniocem radi bržeg računa'
     ],
     keyIdea:'Pravilo znakova iz celih brojeva važi 100% IDENTIČNO u skupu Q: isti znaci → saberemo apsolutne vrednosti i prepišemo znak; različiti znaci → oduzmemo manju apsolutnu od veće i uzmemo znak „jačeg“!',
-    formula:'a/c + b/c = (a + b)/c   ·   p − q = p + (−q)   ·   p − (−q) = p + q',
+    formula:'a/c + b/c = (a + b)/c   |   p − q = p + (−q)   |   p − (−q) = p + q',
     keyFacts:[
       'Kod različitih imenilaca uvek nađi najmanji zajednički sadržalac (NZS) — izbegavaj nepotrebno velike imenioce.',
       'Kod negativnih mešovitih brojeva najbezbednije je pretvoriti ih u neprave razlomke: −2 1/3 = −7/3 (minus važi i za ceo deo i za razlomak!).',
@@ -556,7 +556,7 @@ R({
       'Da primeniš zakon distributivnosti u skupu Q radi skraćivanja računa'
     ],
     keyIdea:'Nikada ne množi velike brojeve pa tek onda skraćuj! Uvek PRVO odredi znak rezultata, zatim unakrsno skrati brojioce sa imeniocima, i tek na kraju pomnoži male preostale brojeve!',
-    formula:'(a/b) · (c/d) = (a · c) / (b · d)   ·   Recipročan od a/b je b/a (isti znak!)',
+    formula:'(a/b) · (c/d) = (a · c) / (b · d)   |   Recipročan od a/b je b/a (isti znak!)',
     keyFacts:[
       'Pravilo znakova: paran broj negativnih činilaca daje (+), neparan broj negativnih činilaca daje (−).',
       'Mešoviti brojevi se pri množenju OBAVEZNO pretvaraju u neprave razlomke!',
@@ -641,7 +641,7 @@ R({
       'Da pojednostaviš dvojne razlomke oblika (a/b) / (c/d)'
     ],
     keyIdea:'Deljenje u Q je zapravo množenje: prvi broj ostaviš kakav jeste, znak (:) zameniš sa (·), a DRUGI broj okreneš u recipročan (sa istim znakom!) — onda skratiš i pomnožiš!',
-    formula:'(a/b) : (c/d) = (a/b) · (d/c)   ·   (a/b)/(c/d) = (a·d)/(b·c)   (b, c, d ≠ 0)',
+    formula:'(a/b) : (c/d) = (a/b) · (d/c)   |   (a/b)/(c/d) = (a·d)/(b·c)   (b, c, d ≠ 0)',
     keyFacts:[
       'Pravilo znakova je isto kao kod množenja: isti znaci → (+), različiti znaci → (−).',
       'Deljenje NULOM (q : 0) je ZABRANJENO (nema rešenja), dok je 0 : q = 0 za svako q ≠ 0.',
@@ -726,7 +726,7 @@ R({
       'Da precizno računaš kvadrate i kubove negativnih racionalnih brojeva'
     ],
     keyIdea:'Kod složenih izraza u Q radi mirno red po red: (1) ujednači zapis (mešovite u neprave, periodične/trećine u razlomke), (2) sredi zagrade i stepene, (3) množenje/deljenje uz skraćivanje, (4) sabiranje/oduzimanje!',
-    formula:'(−a/b)² = +a²/b²   ·   −(a/b)² = −a²/b²   ·   (−a/b)³ = −a³/b³',
+    formula:'(−a/b)² = +a²/b²   |   −(a/b)² = −a²/b²   |   (−a/b)³ = −a³/b³',
     keyFacts:[
       'Kvadrat negativnog razlomka u zagradi je pozitivan: (−2/3)² = +4/9, ali bez zagrade −(2/3)² = −4/9!',
       'Kub negativnog razlomka ostaje negativan: (−1/2)³ = −1/8.',
@@ -812,7 +812,7 @@ R({
       'Da postaviš i rešiš tekstualni zadatak pomoću linearne jednačine u Q'
     ],
     keyIdea:'Pomnožiš li SVAKI član (i levo i desno!) jednačine sa NZS svih imenilaca, svi razlomci nestaju u jednom jedinom potezu i ostaje jednostavna jednačina sa celim brojevima!',
-    formula:'a·x = b ⇒ x = b : a = b · (1/a)   ·   Množenje cele jednačine sa NZS čuva rešenje!',
+    formula:'a·x = b ⇒ x = b : a = b · (1/a)   |   Množenje cele jednačine sa NZS čuva rešenje!',
     keyFacts:[
       'Prilikom prebacivanja člana sa jedne strane znaka = na drugu, menja mu se znak (+ ↔ −).',
       'Kada je (a/b) · x = c, najbrže dobijaš x tako što pomnožiš obe strane sa recipročnim brojem (b/a)!',
@@ -898,7 +898,7 @@ R({
       'Da prikažeš rešenja na brojevnoj pravoj (pun ● vs prazan ○ kružić) i izdvojiš granični ceo broj'
     ],
     keyIdea:'U skupu Q nejednačina (npr. x < 3/2) ima BESKONAČNO MNOGO rešenja koja čine celu polupravu na brojevnoj pravoj! Zato rešenje zapisujemo kao nejednakost (npr. x ≥ −6) i crtamo šrafiranu polupravu.',
-    formula:'a < 0:   a·x < b  ⇒  x > b/a   ·   ≤, ≥ → pun kružić ●   ·   <, > → prazan ○',
+    formula:'a < 0:   a·x < b  ⇒  x > b/a   |   ≤, ≥ → pun kružić ●   |   <, > → prazan ○',
     keyFacts:[
       'Sabiranje i oduzimanje bilo kog broja (pa i negativnog!) NE menja smer znaka nejednakosti.',
       'Množenje ili deljenje POZITIVNIM brojem (npr. NZS > 0) NE menja smer znaka.',

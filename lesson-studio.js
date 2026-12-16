@@ -472,7 +472,7 @@ function slideXml(slide,idx,total,meta={}){
   else if(kind==='theory'){
     if(slide.formula){
       add(pptBox(sid,'FormulaHero',480000,1540000,11230000,1040000,[
-        pptPara(slide.formula,{sz:1850,bold:true,color:'271563',align:'ctr',spcAft:0})
+        pptPara(String(slide.formula).replace(/\s{2,}\|\s{2,}/g,'   ;   '),{sz:1850,bold:true,color:'271563',align:'ctr',spcAft:0})
       ],{fill:'EFEAFF',stroke:pal.main,strokeW:22225,anchor:'ctr'}));
     }
     if(slide.lead){
@@ -554,7 +554,7 @@ function slideXml(slide,idx,total,meta={}){
     add(pptBox(sid,'ExBoard',7420000,2820000,4290000,3660000,[],{fill:isAdv?'FDF2F8':'F4F1FE',stroke:isAdv?'F3C4DC':'D5CBF5',strokeW:15875}));
     add(pptBox(sid,'ExRule',7640000,3020000,3850000,1780000,[
       pptPara('📐 '+tx('PRAVILO KOJE PRIMENJUJEMO','ПРАВИЛО КОЈЕ ПРИМЕЊУЈЕМО'),{sz:1200,bold:true,color:pal.main,spcAft:60000}),
-      pptPara(meta.formula||'',{sz:1450,bold:true,color:'1F1747',align:'ctr',spcAft:0})
+      pptPara(String(meta.formula||'').replace(/\s{2,}\|\s{2,}/g,'   ;   '),{sz:1450,bold:true,color:'1F1747',align:'ctr',spcAft:0})
     ],{fill:'FFFFFF',stroke:'DCD5F2',strokeW:12700,anchor:'ctr'}));
     add(pptBox(sid,'ExTip',7640000,4960000,3850000,1320000,[
       pptPara('📓 '+(isAdv?tx('Izazov za šampione!','Изазов за шампионе!'):tx('Uredan zapis u svesci','Уредан запис у свесци')),{sz:1380,bold:true,color:'211942',spcAft:45000}),
@@ -589,7 +589,7 @@ function slideXml(slide,idx,total,meta={}){
   else{
     if(slide.formula){
       add(pptBox(sid,'SumFormula',480000,1560000,6650000,1120000,[
-        pptPara(slide.formula,{sz:1600,bold:true,color:'271563',align:'ctr',spcAft:0})
+        pptPara(String(slide.formula).replace(/\s{2,}\|\s{2,}/g,'   ;   '),{sz:1600,bold:true,color:'271563',align:'ctr',spcAft:0})
       ],{fill:'EFEAFF',stroke:pal.main,strokeW:19050,anchor:'ctr'}));
     }
     add(pptBox(sid,'GoldenRule',480000,2860000,6650000,1740000,[

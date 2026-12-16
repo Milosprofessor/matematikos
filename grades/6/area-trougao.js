@@ -65,7 +65,7 @@ const SVGS={
     <text x="238" y="124" text-anchor="middle" font-family="Manrope,sans-serif" font-size="15" font-weight="800" fill="#5528c9">γ</text>
     <text x="282" y="202" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="var(--ppt-svg-muted)">β</text>
     <text x="358" y="196" font-family="Manrope,sans-serif" font-size="16" font-weight="800" fill="#e11d48">β₁ = α + γ</text>
-    <text x="240" y="264" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#e11d48">${s==='latn'?'β + β₁ = 180°   ·   α₁ + β₁ + γ₁ = 360°':'β + β₁ = 180°   ·   α₁ + β₁ + γ₁ = 360°'}</text>
+    <text x="240" y="264" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#e11d48">${s==='latn'?'β + β₁ = 180°;   α₁ + β₁ + γ₁ = 360°':'β + β₁ = 180°;   α₁ + β₁ + γ₁ = 360°'}</text>
   `,'Spoljašnji ugao trougla'),
 
   'g6-uglovi-transverzala':s=>svgBase(`
@@ -83,7 +83,7 @@ const SVGS={
     <text x="312" y="194" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#e11d48">α₁</text>
     <text x="174" y="132" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#e11d48">α₂</text>
     <text x="234" y="192" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#059669">β</text>
-    <text x="240" y="264" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.2" font-weight="800" fill="var(--ppt-svg-ink)">${s==='latn'?'Saglasni: α = α₁ · Naizmenični: α₂ = α₁ · Suprotni: α₂ + β = 180°':'Сагласни: α = α₁ · Наизменични: α₂ = α₁ · Супротни: α₂ + β = 180°'}</text>
+    <text x="240" y="264" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.2" font-weight="800" fill="var(--ppt-svg-ink)">${s==='latn'?'Saglasni: α = α₁;  Naizmenični: α₂ = α₁;  Suprotni: α₂ + β = 180°':'Сагласни: α = α₁;  Наизменични: α₂ = α₁;  Супротни: α₂ + β = 180°'}</text>
   `,'Uglovi na transverzali'),
 
   'g6-odnos-stranica-nejednakost':s=>svgBase(`
@@ -94,7 +94,7 @@ const SVGS={
     <text x="308" y="136" font-family="Manrope,sans-serif" font-size="14.5" font-weight="800" fill="#5528c9">a</text>
     <path d="M 164 102 A 28 28 0 0 0 207 95" fill="none" stroke="#e11d48" stroke-width="3.4"/>
     <text x="184" y="66" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#e11d48">${s==='latn'?'Najveći ugao γ':'Највећи угао γ'}</text>
-    <text x="240" y="264" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#5528c9">|a − b| &lt; c &lt; a + b   ·   a &gt; b ⇔ α &gt; β</text>
+    <text x="240" y="264" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#5528c9">|a − b| &lt; c &lt; a + b;   a &gt; b ⇔ α &gt; β</text>
   `,'Nejednakost trougla'),
 
   'g6-podudarnost-trouglova':s=>svgBase(`
@@ -156,7 +156,7 @@ R({
       'Da računaš obim i nepoznate stranice jednakokrakog i jednakostraničnog trougla'
     ],
     keyIdea:'Svaki trougao opisujemo na DVA nezavisna načina: prema dužini stranica i prema veličini najvećeg ugla. Naspram temena A uvek leži stranica a, naspram B stranica b, a naspram C stranica c.',
-    formula:'O = a + b + c   ·   Jednakokraki: O = a + 2b   ·   Jednakostranični: O = 3a',
+    formula:'O = a + b + c   |   Jednakokraki: O = a + 2b   |   Jednakostranični: O = 3a',
     keyFacts:[
       'Prema stranicama: raznostranični (sve različite), jednakokraki (dva jednaka kraka b = c i osnovica a), jednakostranični (a = b = c).',
       'Prema uglovima: oštrougli (sva tri oštra < 90°), pravougli (jedan prav = 90°), tupougli (jedan tup > 90°).',
@@ -242,7 +242,7 @@ R({
       'Da rešiš zadatke gde su uglovi zadati razlikom, umnoškom ili razmerom (npr. 2 : 3 : 4)'
     ],
     keyIdea:'Kroz teme C povučemo pravu p ∥ AB: naizmenični uglovi prenesu α i β pored ugla γ u jedno opruženo polje od 180°, odakle sledi α + β + γ = 180°!',
-    formula:'α + β + γ = 180°   ·   Pravougli: α + β = 90°   ·   Jednakokraki: α + 2β = 180°',
+    formula:'α + β + γ = 180°   |   Pravougli: α + β = 90°   |   Jednakokraki: α + 2β = 180°',
     keyFacts:[
       'U svakom pravouglom trouglu zbir dva oštra ugla je tačno 90° (oni su komplementni).',
       'U jednakostraničnom trouglu sva tri ugla su jednaka: 180° : 3 = 60°.',
@@ -328,7 +328,7 @@ R({
       'Da primeniš zbir spoljašnjih uglova α₁ + β₁ + γ₁ = 360° u jednačinama i razmerama'
     ],
     keyIdea:'Produživanjem jedne stranice trougla dobijamo spoljašnji ugao. Pošto je α + α₁ = 180° i α + β + γ = 180°, odmah sledi najkorisnija prečica u geometriji: α₁ = β + γ!',
-    formula:'α + α₁ = 180°   ·   α₁ = β + γ   ·   α₁ + β₁ + γ₁ = 360°',
+    formula:'α + α₁ = 180°   |   α₁ = β + γ   |   α₁ + β₁ + γ₁ = 360°',
     keyFacts:[
       'Spoljašnji ugao je UVEK strogo veći od svakog od dva nesusedna unutrašnja ugla (α₁ > β i α₁ > γ).',
       'Spoljašnji ugao jednakostraničnog trougla je 180° − 60° = 120° (3 · 120° = 360°).',
@@ -413,7 +413,7 @@ R({
       'Da primeniš pravilo za uglove sa paralelnim i normalnim kracima'
     ],
     keyIdea:'Kod dve paralelne prave p ∥ q presečene transverzalom t, bilo koja dva od 8 uglova su ili JEDNAKA (ako su oba oštra ili oba tupa) ili SUPLEMENTNA — zbir im je 180° (ako je jedan oštar a drugi tup)!',
-    formula:'p ∥ q:  Saglasni: α = α₁  ·  Naizmenični: α₂ = α₁  ·  Suprotni: α₂ + β = 180°',
+    formula:'p ∥ q:  Saglasni: α = α₁   |   Naizmenični: α₂ = α₁   |   Suprotni: α₂ + β = 180°',
     keyFacts:[
       'Saglasni uglovi (slovo F) leže na istoj strani transverzale i istog su položaja — jednaki su kada je p ∥ q.',
       'Naizmenični uglovi (slovo Z) leže sa različitih strana transverzale — jednaki su kada je p ∥ q.',
@@ -500,7 +500,7 @@ R({
       'Da odrediš sve moguće (celobrojne) vrednosti za treću stranicu trougla: |a − b| < c < a + b'
     ],
     keyIdea:'Da bi tri duži a, b, c mogle formirati trougao, dovoljno je proveriti JEDAN uslov: zbir dve KRAĆE stranice mora biti STROGO VEĆI od najduže stranice!',
-    formula:'a > b ⇔ α > β   ·   |a − b| < c < a + b',
+    formula:'a > b ⇔ α > β   |   |a − b| < c < a + b',
     keyFacts:[
       'Naspram najvećeg ugla uvek leži najduža stranica; u pravouglom trouglu hipotenuza je najduža, a u tupouglom stranica naspram tupog ugla.',
       'Ako je a + b = c (jednako!), tri tačke leže na istoj pravoj — trougao NE postoji!',
@@ -673,7 +673,7 @@ R({
       'Da računaš delove težišne duži pomoću odnosa 2 : 1 i poluprečnik opisane kružnice pravouglog trougla (R = c/2)'
     ],
     keyIdea:'Četiri familije pravih (simetrale stranica, simetrale uglova, težišne duži i visine) seku se svaka u po jednoj zajedničkoj tački — O, S, T i H.',
-    formula:'AT : TA₁ = 2 : 1   ·   Pravougli trougao: R = c / 2 (O je središte hipotenuze!)',
+    formula:'AT : TA₁ = 2 : 1   |   Pravougli trougao: R = c / 2 (O je središte hipotenuze!)',
     keyFacts:[
       'O (centar opisane kružnice) = presek simetrala STRANICA (jednako udaljena od sva 3 temena: OA = OB = OC = R).',
       'S (centar upisane kružnice) = presek simetrala UGLOVA (uvek UNUTAR trougla; jednako udaljena od sve 3 stranice na rastojanju r).',

@@ -36,7 +36,7 @@ const SVGS={
     <path d="M 200 74 Q 240 42 280 74" fill="none" stroke="#0d6e7a" stroke-width="2.6"/>
     <text x="240" y="160" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#e11d48">${s==='cyrl'?'Спољашњи чланови: a · d':'Spoljašnji članovi: a · d'}</text>
     <text x="240" y="198" text-anchor="middle" font-family="Manrope,sans-serif" font-size="16" font-weight="800" fill="#0d6e7a">a · d  =  b · c</text>
-    <text x="240" y="226" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="700" fill="var(--ppt-svg-ink)">${s==='cyrl'?'Унутрашњи чланови: b · c  ·  Размера на карти 1 : R':'Unutrašnji članovi: b · c  ·  Razmera na karti 1 : R'}</text>
+    <text x="240" y="226" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="700" fill="var(--ppt-svg-ink)">${s==='cyrl'?'Унутрашњи чланови: b · c;  Размера на карти 1 : R':'Unutrašnji članovi: b · c;  Razmera na karti 1 : R'}</text>
     <text x="240" y="262" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#5528c9">3 : 4 = 15 : x   ⇒   3x = 60   ⇒   x = 20</text>
   `,'Razmera i proporcija'),
 
@@ -54,7 +54,7 @@ const SVGS={
     <text x="122" y="232" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#e11d48">O(0,0)</text>
     <text x="410" y="206" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="var(--ppt-svg-ink)">x</text>
     <text x="122" y="56" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="var(--ppt-svg-ink)">y</text>
-    <text x="240" y="264" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#059669">y = k · x   ·   y / x = k = const   (↑ x ⇒ ↑ y)</text>
+    <text x="240" y="264" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#059669">y = k · x;   y / x = k = const   (↑ x ⇒ ↑ y)</text>
   `,'Direktna proporcionalnost'),
 
   'g6-obrnuta-proporcionalnost':s=>svgBase(`
@@ -68,7 +68,7 @@ const SVGS={
     <text x="216" y="150" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#e11d48">(4, 6)</text>
     <text x="308" y="176" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#e11d48">(8, 3)</text>
     <text x="304" y="96" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#5528c9">2·12 = 4·6 = 8·3 = 24</text>
-    <text x="240" y="264" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#e11d48">x · y = k = const   ·   y = k / x   (↑ x ⇒ ↓ y)</text>
+    <text x="240" y="264" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#e11d48">x · y = k = const;   y = k / x   (↑ x ⇒ ↓ y)</text>
   `,'Obrnuta proporcionalnost'),
 
   'g6-procenti-primena':s=>svgBase(`
@@ -97,7 +97,7 @@ const SVGS={
     <path d="M 344 136 L 412 136 A 68 68 0 0 1 296 184 Z" fill="rgba(5,150,105,0.4)" stroke="#059669" stroke-width="2"/>
     <text x="374" y="114" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#5528c9">25% (90°)</text>
     <text x="344" y="232" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#5528c9">${s==='cyrl'?'Кружни: 1% = 3,6°':'Kružni: 1% = 3,6°'}</text>
-    <text x="240" y="266" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#e11d48">${s==='cyrl'?'Угао исечка: α = (p / 100) · 360°  ·  Просек = збир / број':'Ugao isečka: α = (p / 100) · 360°  ·  Prosek = zbir / broj'}</text>
+    <text x="240" y="266" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#e11d48">${s==='cyrl'?'Угао исечка: α = (p / 100) · 360°;  Просек = збир / број':'Ugao isečka: α = (p / 100) · 360°;  Prosek = zbir / broj'}</text>
   `,'Tabele i dijagrami')
 };
 
@@ -112,7 +112,7 @@ R({
     title:'Pravougli koordinatni sistem (4 kvadranta)',
     summary:'Svaka tačka u ravni ima jedinstvenu „adresu“ A(x, y) — prvo čitamo x (apscisa, levo/desno), a zatim y (ordinata, dole/gore)!',
     analogy:'Zamisli lift u zgradi sa podzemnim garažama: prvo prošetaš do ulaza x (levo negativno, desno pozitivno), a zatim se liftom popneš ili spustiš na sprat y!',
-    formula:'A(x, y) · I(+, +) · II(−, +) · III(−, −) · IV(+, −) · na x-osi: (x, 0) · na y-osi: (0, y)',
+    formula:'A(x, y)   |   I(+, +), II(−, +), III(−, −), IV(+, −)   |   na x-osi: (x, 0)   |   na y-osi: (0, y)',
     keyPoints:[
       'Koordinatni sistem čine dve normalne brojevne prave: horizontalna x-osa (apscisna) i vertikalna y-osa (ordinatna) koje se seku u koordinatnom početku O(0, 0).',
       'Ose dele ravan na 4 kvadranta koji se broje SUPROTNO OD KAZALJKE NA SATU: I (+, +), II (−, +), III (−, −), IV (+, −).',
@@ -188,7 +188,7 @@ R({
     title:'Razmera i proporcija',
     summary:'Proporcija je jednakost dve razmere (a : b = c : d) u kojoj uvek važi osnovno pravilo: proizvod spoljašnjih članova jednak je proizvodu unutrašnjih (a · d = b · c)!',
     analogy:'Recept za palačinke je čista proporcija: ako na 2 jaja ide 300 ml mleka, onda na 4 jaja ide 600 ml — razmera 2 : 300 = 4 : 600 čuva potpuno isti ukus!',
-    formula:'a : b = c : d  ⇔  a · d = b · c   ·   Razmera na karti: d_karta : d_priroda = 1 : R',
+    formula:'a : b = c : d  ⇔  a · d = b · c   |   Razmera na karti: d_karta : d_priroda = 1 : R',
     keyPoints:[
       'Razmera dva broja a i b (b ≠ 0) je njihov količnik a : b = a / b. Razmera pokazuje koliko puta je prvi broj veći (ili manji) od drugog.',
       'Proporcija a : b = c : d je jednakost dve razmere. Članovi a i d su SPOLJAŠNJI, a b i c su UNUTRAŠNJI članovi.',
@@ -262,7 +262,7 @@ R({
     title:'Direktna proporcionalnost',
     summary:'Dve veličine su direktno proporcionalne kada koliko puta poraste jedna, TOLIKO ISTO puta poraste i druga: y / x = k = const (y = k · x)!',
     analogy:'Kupovina jabuka po ceni od 120 din/kg: 2 kg košta 240 din, 3 kg košta 360 din, 5 kg košta 600 din — uvek važi (cena) / (masa) = 120 = const!',
-    formula:'y = k · x   ⇔   y / x = k = const   ·   Pravilo trojno: x₁ : x₂ = y₁ : y₂ (strelice u ISTOM smeru ↑↑)',
+    formula:'y = k · x   ⇔   y / x = k = const   |   Pravilo trojno: x₁ : x₂ = y₁ : y₂ (strelice u ISTOM smeru ↑↑)',
     keyPoints:[
       'Dve promenljive veličine x i y su direktno proporcionalne ako je njihov KOLIČNIK uvek isti broj k (koeficijent proporcionalnosti): y / x = k, tj. y = k · x.',
       'Ako x povećamo n puta, i y se povećava n puta (ako x smanjimo n puta, i y se smanjuje n puta).',
@@ -337,7 +337,7 @@ R({
     title:'Obrnuta proporcionalnost',
     summary:'Dve veličine su obrnuto proporcionalne kada koliko puta poraste jedna, TOLIKO ISTO puta se SMANJI druga: x · y = k = const (y = k / x)!',
     analogy:'Zamisli krečenje učionice: ako 1 moler kreči 12 sati, onda 2 molera kreče 6 sati, 3 molera 4 sata, a 4 molera 3 sata — ukupan rad (moleri × sati = 12) ostaje UVEK ISTI!',
-    formula:'x · y = k = const   ⇔   y = k / x   ·   Pravilo trojno: x₁ · y₁ = x₂ · y₂  (strelice SUPROTNO ↑↓)',
+    formula:'x · y = k = const   ⇔   y = k / x   |   Pravilo trojno: x₁ · y₁ = x₂ · y₂  (strelice SUPROTNO ↑↓)',
     keyPoints:[
       'Dve veličine x i y su obrnuto proporcionalne ako je njihov PROIZVOD uvek isti broj k ≠ 0: x · y = k, tj. y = k / x.',
       'Kada x poraste n puta, y se SMANJI n puta (i obrnuto). Zato se u pravilu trojnom strelice crtaju u SUPROTNIM smerovima (↑↓)!',
@@ -412,7 +412,7 @@ R({
     title:'Procenti i primena u praksi',
     summary:'Procenat je samo drugačiji zapis za stoti deo (1% = 1/100 = 0,01) — a kod uzastopnih poskupljenja i popusta osnova se MENJA u svakom koraku!',
     analogy:'Znak % znači „od 100“ (lat. per centum): 25% popusta znači da od svakih 100 dinara cene skidaš 25 dinara i plaćaš samo 75 dinara!',
-    formula:'p% od A = (p / 100) · A · Poskupljenje +p%: A · (1 + p/100) · Popust −p%: A · (1 − p/100)',
+    formula:'p% od A = (p / 100) · A   |   Poskupljenje +p%: A · (1 + p/100)   |   Popust −p%: A · (1 − p/100)',
     keyPoints:[
       '1% = 1/100 = 0,01. Ključni napamet: 50% = 1/2, 25% = 1/4, 75% = 3/4, 20% = 1/5, 10% = 1/10, 5% = 1/20, 100% = 1.',
       'Tri osnovna tipa zadataka: 1) Nađi p% od broja A: (p/100)·A; 2) Koliko je procenata B od A: (B/A)·100%; 3) Ako je p% nekog broja jednako B, ceo broj je A = B : (p/100)!',
@@ -488,7 +488,7 @@ R({
     title:'Tabele, dijagrami i tumačenje podataka',
     summary:'Podatke sređujemo u tabele i prikazujemo stubičastim, linijskim i kružnim dijagramima — u kružnom dijagramu 1% iznosi tačno 3,6°, a prosek je zbir svih vrednosti podeljen njihovim brojem!',
     analogy:'Dijagram je „fotografija brojeva“: umesto da čitaš 30 redova tabele, jednim pogledom na stubiće ili kružni grafikon odmah vidiš šta je najveće, šta najmanje i kako se menja!',
-    formula:'Kružni dijagram: α = (f / N) · 360° = p · 3,6°  ·  Aritmetička sredina (prosek): x̄ = (x₁ + … + xₙ) / n',
+    formula:'Kružni dijagram: α = (f / N) · 360° = p · 3,6°   |   Aritmetička sredina (prosek): x̄ = (x₁ + … + xₙ) / n',
     keyPoints:[
       'Stubičasti dijagram (trakasti) idealan je za poređenje kategorija (ocene, sportovi, glasovi); linijski dijagram za promene kroz vreme (temperatura po satima).',
       'Kružni dijagram (pita) prikazuje udeo delova u celini (100% = 360°): svaki 1% odgovara centralnom uglu od 3,6° (pa je 25% = 90°, 50% = 180°, 10% = 36°!).',
