@@ -46,7 +46,7 @@ async function ensureGradeAreaLoaded(g,areaKey){
     if(window.MatematikONWorkbookHelpers===undefined){
       try{await G.loadModuleScript('/workbook-helpers.js?v=20261216f')}catch(e){}
     }
-    await G.loadModuleScript(areaObj.script);
+    try{await G.loadModuleScript(areaObj.script)}catch(e){}
   }
   if(areaObj?.practiceScript&&!window.MatematikONPracticeAreas?.[areaKey]){
     try{await G.loadModuleScript(areaObj.practiceScript)}catch(e){}
@@ -57,8 +57,9 @@ async function ensureGradeAreaLoaded(g,areaKey){
 function renderComingSoonArea(g,areaKey,data){
   activeHeader(areaKey);
   const planned=(data?.plannedLessons||[]).map((item,i)=>`<div class="lesson-card soon-lesson"><span>${String(i+1).padStart(2,'0')}</span><div><small>${tx('PLANIRANA LEKCIJA','ПЛАНИРАНА ЛЕКЦИЈА')}</small><h2 data-planned="${i}"></h2></div><b>⏳</b></div>`).join('');
-  main.innerHTML=`<section class="area-overview"><div class="wrap"><nav class="breadcrumbs"><a href="${homeUrl(g)}" data-route="home">Почетна</a><span>›</span><strong data-route="area"></strong></nav><div class="area-overview-head"><p class="eyebrow" data-route="eyebrow"></p><h1 data-route="title"></h1><p data-route="intro"></p></div><div class="grade-soon-banner"><strong data-route="soonTitle"></strong><p data-route="soonText"></p><div class="grade-soon-actions"><a class="cta" href="${homeUrl(g)}" data-route="backGrade"></a><a class="cta-secondary" href="/index.html" data-route="goFive"></a></div></div><div class="lesson-card-grid">${planned}</div></div></section>`;
+  main.innerHTML=`<section class="area-overview"><div class="wrap"><nav class="breadcrumbs"><a href="${homeUrl(g)}" data-route="home">Почетна</a><span>›</span><strong data-route="area"></strong></nav><div class="area-overview-head"><p class="eyebrow" data-route="eyebrow"></p><h1 data-route="title"></h1><p data-route="intro"></p></div><div class="grade-soon-banner"><strong data-route="soonTitle"></strong><p data-route="soonText"></p><div class="grade-soon-actions"><a class="cta" href="${homeUrl(g)}" data-route="backGrade"></a><a class="cta-secondary" href="/index.html?razred=5" data-route="goFive"></a></div></div><div class="lesson-card-grid">${planned}</div></div></section>`;
   window.renderRouteText=function(script){
+    activeHeader(areaKey);
     document.querySelector('[data-route="home"]').textContent=tx('Početna','Почетна',script);
     document.querySelector('[data-route="eyebrow"]').textContent=tx(`MATEMATIKA ZA ${g}. RAZRED · FAZA ${data?.phase||1}`,`МАТЕМАТИКА ЗА ${g}. РАЗРЕД · ФАЗА ${data?.phase||1}`,script);
     document.querySelector('[data-route="area"]').textContent=t(data.title,script);
@@ -93,6 +94,7 @@ async function overview(area){
     activeHeader(actualArea);
     main.innerHTML=`<section class="area-overview"><div class="wrap"><nav class="breadcrumbs"><a href="${homeUrl(grade)}" data-route="home">Почетна</a><span>›</span><strong data-route="area"></strong></nav><div class="area-overview-head"><p class="eyebrow" data-route="eyebrow"></p><h1 data-route="title"></h1><p data-route="intro"></p></div><div data-progress-area></div><div data-smart-practice-area></div><div class="lesson-card-grid">${data.items.map((x,i)=>`<a class="lesson-card ${x[3]||''}" data-lesson-id="${x[0]}" href="${lessonUrl(x[0],grade)}"><span>${x[3]==='test'?'★':x[3]==='practice'?'✓':String(i+1).padStart(2,'0')}</span><div><small>${x[3]==='test'?'ТЕСТ':x[3]==='practice'?'ВЕЖБАЊЕ':'ЛЕКЦИЈА'}</small><h2 data-item="${i}"></h2><em class="completion-badge" hidden></em></div><b>→</b></a>`).join('')}</div></div></section>`;
     window.renderRouteText=function(script){
+      activeHeader(actualArea);
       document.querySelector('[data-route="home"]').textContent=tx('Početna','Почетна',script);
       document.querySelector('[data-route="eyebrow"]').textContent=tx(`MATEMATIKA ZA ${grade}. RAZRED`,`МАТЕМАТИКА ЗА ${grade}. РАЗРЕД`,script);
       document.querySelector('[data-route="area"]').textContent=t(data.title,script);
@@ -140,9 +142,11 @@ async function renderModularLesson(id){
     for(const key of Object.keys(cat.areas)){
       if(cat.areas[key].script&&!cat.areas[key].loaded){
         try{await G.loadModuleScript(cat.areas[key].script)}catch(e){}
+        entry=cat.allEntries.find(x=>x.item[0]===id);
+        if(entry)break;
       }
     }
-    entry=cat.allEntries.find(x=>x.item[0]===id);
+    if(!entry)entry=cat.allEntries.find(x=>x.item[0]===id);
   }
   if(!entry){location.replace(homeUrl(grade));return}
   if(entry.area&&cat.areas[entry.area]?.script&&!cat.areas[entry.area].loaded){
@@ -155,6 +159,7 @@ async function renderModularLesson(id){
   const nav=navMarkup(entry,cat.areas,grade);
 
   function paint(script){
+    activeHeader(entry.area);
     stage.innerHTML=nav+renderModularLessonMarkup(entry,lessonData,script)+nav;
     document.querySelectorAll('.lesson-nav').forEach(el=>el.setAttribute('aria-label',tx('Navigacija kroz lekcije','Навигација кроз лекције',script)));
     document.querySelectorAll('[data-ln="prev"]').forEach(el=>el.textContent=tx('← Prethodna lekcija','← Претходна лекција',script));
@@ -164,11 +169,11 @@ async function renderModularLesson(id){
     document.title=`${t(entry.item[2],script)} — ${tx('MatematikOS','МатематикОШ',script)}`;
     window.MatematikONLessonStudio?.mount(entry,stage);
     window.MatematikONProgress?.refreshLesson?.();
-    window.MatematikONProgress?.bindLessonPage?.(entry);
   }
 
   window.renderRouteText=function(script){paint(script)};
   paint(currentScript());
+  window.MatematikONProgress?.bindLessonPage?.(entry);
   if(!location.hash)window.scrollTo(0,0);
 }
 

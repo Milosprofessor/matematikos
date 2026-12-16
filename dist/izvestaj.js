@@ -66,6 +66,7 @@ let statusBanner=null;
 function script(){return window.getSiteScript&&window.getSiteScript()==='latn'?'latn':'cyrl'}
 function tx(l,c){return script()==='latn'?l:c}
 function pick(p){return Array.isArray(p)?p[script()==='latn'?0:1]:(p||'')}
+function escHtml(str){return String(str||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function readJson(key,fallback){try{const v=JSON.parse(localStorage.getItem(key));return v&&typeof v==='object'?v:fallback}catch(e){return fallback}}
 
 function summarizeExamMap(m){
@@ -97,7 +98,8 @@ function collectReportData(grade=5){
   const olympiad=readJson(KEYS.olympiad,{done:{}});
   const mistakesRaw=readJson(KEYS.mistakes,[]);
   const mistakes=Array.isArray(mistakesRaw)?mistakesRaw:[];
-  const studentName=localStorage.getItem(KEYS.student)||'';
+  let studentName='';
+  try{studentName=localStorage.getItem(KEYS.student)||''}catch(e){}
   const cat=g===5?window.MatematikONCatalog:(window.MatematikONGrades?.getCatalogFor(g)||window.MatematikONG6Catalog);
   const AREAS=AREAS_BY_GRADE[g];
   const EXAM_LIST=EXAM_LIST_BY_GRADE[g];
@@ -155,7 +157,7 @@ function collectReportData(grade=5){
     if(best){examsComplete++;gradeSum+=best.grade}
     return {id:e.id,title:e.title,a,b,best};
   });
-  const avgGrade=examsComplete?(gradeSum/examsComplete).toFixed(2):null;
+  const avgGrade=examsComplete?(gradeSum/examsComplete).toFixed(2).replace('.',','):null;
   const olympDone=Object.keys(olympiad.done||{}).length;
 
   return {grade:g,studentName,totalLessons,doneLessons,totalNbTasks,doneNbTasks,prepNbTotal,prepNbDone,areaRows,examRows,examsComplete,examsTotal:EXAM_LIST.length,avgGrade,olympDone,mistakesCount:mistakes.length};
@@ -170,8 +172,10 @@ function exportBackup(){
     data:{}
   };
   ALL_BACKUP_KEYS.forEach(k=>{
-    const raw=localStorage.getItem(k);
-    if(raw!==null)payload.data[k]=raw;
+    try{
+      const raw=localStorage.getItem(k);
+      if(raw!==null)payload.data[k]=raw;
+    }catch(e){}
   });
   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob);
@@ -197,13 +201,21 @@ function importBackup(file){
         throw new Error('invalid');
       }
       const allowed=new Set(ALL_BACKUP_KEYS);
-      let restored=0;
+      const validEntries=[];
       Object.entries(parsed.data).forEach(([k,val])=>{
-        if(allowed.has(k)&&typeof val==='string'){
-          localStorage.setItem(k,val);
-          restored++;
+        if(!allowed.has(k)||typeof val!=='string')return;
+        if(k!=='matematikon-student-name'){
+          try{const obj=JSON.parse(val);if(obj===null||typeof obj!=='object')return}catch(e){return}
         }
+        validEntries.push([k,val]);
       });
+      if(!validEntries.length){
+        statusBanner={ok:false,msg:tx('Izabrani fajl ne sadrži nijedan ispravan zapis napretka.','Изабрани фајл не садржи ниједан исправан запис напретка.')};
+        render();
+        return;
+      }
+      validEntries.forEach(([k,val])=>{try{localStorage.setItem(k,val)}catch(e){}});
+      const restored=validEntries.length;
       statusBanner={ok:true,msg:tx(`Napredak je uspešno učitan (${restored} sačuvanih celina). Svi rezultati su osveženi!`,`Напредак је успешно учитан (${restored} сачуваних целина). Сви резултати су освежени!`)};
     }catch(e){
       statusBanner={ok:false,msg:tx('Izabrani fajl nije ispravna kopija napretka sa MatematikOS platforme.','Изабрани фајл није исправна копија напретка са МатематикОШ платформе.')};
@@ -235,7 +247,7 @@ function render(){
   root.innerHTML=`
     <div class="report-print-head">
       <strong>${tx('MatematikOS','МатематикОШ')} (${grade}.) — ${tx(`Izveštaj napretka učenika (${grade}. razred)`,`Извештај напретка ученика (${grade}. разред)`)}</strong>
-      <p>${tx('Učenik:','Ученик:')} <b>${d.studentName||tx('____________________________','____________________________')}</b> · ${tx('Datum:','Датум:')} ${todayStr}</p>
+      <p>${tx('Učenik:','Ученик:')} <b>${d.studentName?escHtml(d.studentName):tx('____________________________','____________________________')}</b> · ${tx('Datum:','Датум:')} ${todayStr}</p>
     </div>
 
     <nav class="breadcrumbs" aria-label="${tx('Putanja stranice','Путања странице')}">
@@ -250,7 +262,7 @@ function render(){
       </div>
       <div class="report-student-box">
         <label for="report-student-name">${tx('Ime učenika (za A4 štampu)','Име ученика (за А4 штампу)')}</label>
-        <input id="report-student-name" type="text" maxlength="60" value="${d.studentName.replace(/"/g,'&quot;')}" placeholder="${grade===6?tx('Npr. Ana Nikolić, VI-2','Нпр. Ана Николић, VI-2'):tx('Npr. Marko Petrović, V-2','Нпр. Марко Петровић, V-2')}">
+        <input id="report-student-name" type="text" maxlength="60" value="${escHtml(d.studentName)}" placeholder="${grade===6?tx('Npr. Ana Nikolić, VI-2','Нпр. Ана Николић, VI-2'):tx('Npr. Marko Petrović, V-2','Нпр. Марко Петровић, V-2')}">
       </div>
     </section>
 

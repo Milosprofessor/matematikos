@@ -120,7 +120,7 @@ const areas={
     status:'ready',
     phase:5,
     script:'/grades/6/area-proporcionalnost.js?v=20261216c',
-    practiceScript:'/grades/6/practice-proporcionalnost.js?v=20261215l',
+    practiceScript:'/grades/6/practice-proporcionalnost.js?v=20261216g',
     title:L('Koordinate, proporcionalnost i procenti','Координате, пропорционалност и проценти'),
     intro:L('Pravougli koordinatni sistem (4 kvadranta), razmera, direktna i obrnuta proporcionalnost, procenti i podaci.','Правоугли координатни систем (4 квадранта), размера, директна и обрнута пропорционалност, проценти и подаци.'),
     short:L('Koordinatni sistem, razmera, proporcija, procenti, tabele i dijagrami.','Координатни систем, размера, пропорција, проценти, табеле и дијаграми.'),

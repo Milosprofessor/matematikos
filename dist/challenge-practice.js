@@ -57,7 +57,7 @@ function segmentOrderDiagram(u,v){
  const positions=[start,start+x*scale,start+(x+y)*scale,start+(x+y+z)*scale,start+total*scale];
  return `<svg viewBox="0 0 245 100" role="img" aria-label="Tačke A, C, D, E i B tim redom na duži AB"><line x1="${positions[0]}" y1="45" x2="${positions[4]}" y2="45"/>${positions.map((px,i)=>`<circle cx="${px}" cy="45" r="4"/><text x="${px-4}" y="70">${['A','C','D','E','B'][i]}</text>`).join('')}</svg>`;
 }
-function vennThreeDiagram(){return `<svg viewBox="0 0 250 160" role="img" aria-label="Venov dijagram za skupove A, B i C"><circle cx="92" cy="72" r="52"/><circle cx="158" cy="72" r="52"/><circle cx="125" cy="112" r="52"/><text x="52" y="35">A</text><text x="190" y="35">B</text><text x="121" y="156">C</text></svg>`}
+function vennThreeDiagram(){return `<svg viewBox="0 0 250 185" role="img" aria-label="Venov dijagram za skupove A, B i C"><circle cx="92" cy="72" r="52"/><circle cx="158" cy="72" r="52"/><circle cx="125" cy="112" r="52"/><text x="52" y="35">A</text><text x="190" y="35">B</text><text x="121" y="178">C</text></svg>`}
 
 add('prirodni',[
  T('ml-p-a-remainder-sum','advanced','ostatak','number',[
@@ -88,7 +88,7 @@ add('skupovi',[
   [10,25,3],[15,36,5],[20,50,7],[8,30,4],[25,60,6]
  ],v=>{const result=[];for(let n=v[0]+1;n<v[1];n++)if(n%v[2]===0)result.push(n);const wrong1=result.slice(1),wrong2=[v[0],...result];return{
   prompt:L(`B = {x ∈ N | ${v[0]} &lt; x &lt; ${v[1]} i ${v[2]} | x}. Odredi B.`,`B = {x ∈ N | ${v[0]} &lt; x &lt; ${v[1]} и ${v[2]} | x}. Одреди B.`),answer:'ok',
-  choices:[ch('ok',setText(result)),ch('a',setText(wrong1)),ch('b',setText(wrong2))],
+  choices:rotate([ch('ok',setText(result)),ch('a',setText(wrong1)),ch('b',setText(wrong2))],(v[0]+v[2])%3),
   hint:L('Nabroj brojeve u intervalu, pa zadrži sadržaoce datog broja.','Наброј бројеве у интервалу, па задржи садржаоце датог броја.'),
   steps:[L(`Sadržaoci broja ${v[2]} u datom intervalu su ${result.join(', ')}.`,`Садржаоци броја ${v[2]} у датом интервалу су ${result.join(', ')}.`),L(`B = ${setText(result)}.`,`B = ${setText(result)}.`)]
  }}),
@@ -96,7 +96,7 @@ add('skupovi',[
   [['a','b'],['a','c'],[3,8]],[['m','n'],['m','p'],[2,7]],[['x','y'],['x','z'],[4,9]],[['p','q'],['p','r'],[1,6]],[['u','v'],['u','w'],[5,8]]
  ],v=>{const result=[...new Set(v.flat())];return{
   prompt:L(`Skup A ima pet elemenata. Njegovi podskupovi su ${v.map(setText).join(', ')}. Odredi A.`,`Скуп A има пет елемената. Његови подскупови су ${v.map(setText).join(', ')}. Одреди A.`),answer:'ok',
-  choices:[ch('ok',setText(result)),ch('a',setText(result.slice(0,4))),ch('b',setText([...result.slice(0,3),'k',result[4]]))],
+  choices:rotate([ch('ok',setText(result)),ch('a',setText(result.slice(0,4))),ch('b',setText([...result.slice(0,3),'k',result[4]]))],v[2][0]%3),
   hint:L('Svaki element navedenih podskupova mora pripadati skupu A.','Сваки елемент наведених подскупова мора припадати скупу A.'),
   steps:[L(`Zajedno se pojavljuju elementi ${result.join(', ')}.`,`Заједно се појављују елементи ${result.join(', ')}.`),L(`To je pet različitih elemenata, pa je A = ${setText(result)}.`,`То је пет различитих елемената, па је A = ${setText(result)}.`)]
  }}),
@@ -104,7 +104,7 @@ add('skupovi',[
   [[1,3,5,7],[3,4,7,8]],[[2,4,6,8],[1,2,6,9]],[[1,2,5,9],[2,4,5,8]],[[3,6,9,12],[6,8,9,14]],[[2,5,7,10],[1,5,8,10]]
  ],v=>{const [a,b]=v,inter=a.filter(x=>b.includes(x)),union=[...new Set([...a,...b])],ab=a.filter(x=>!b.includes(x)),ba=b.filter(x=>!a.includes(x));const correct=`A ∩ B = ${setText(inter)}; A ∪ B = ${setText(union)}; A ∖ B = ${setText(ab)}; B ∖ A = ${setText(ba)}`;return{
   prompt:L(`A = ${setText(a)}, B = ${setText(b)}. Koji zapis je tačan?`,`A = ${setText(a)}, B = ${setText(b)}. Који запис је тачан?`),answer:'ok',
-  choices:[ch('ok',correct),ch('a',`A ∩ B = ${setText(union)}; A ∪ B = ${setText(inter)}`),ch('b',`A ∖ B = ${setText(ba)}; B ∖ A = ${setText(ab)}`)],
+  choices:rotate([ch('ok',correct),ch('a',`A ∩ B = ${setText(union)}; A ∪ B = ${setText(inter)}`),ch('b',`A ∖ B = ${setText(ba)}; B ∖ A = ${setText(ab)}`)],(a[0]+b[0])%3),
   hint:L('Odredi redom zajedničke, sve, samo A i samo B elemente.','Одреди редом заједничке, све, само A и само B елементе.'),
   steps:[L(`A ∩ B = ${setText(inter)}, a A ∪ B = ${setText(union)}.`,`A ∩ B = ${setText(inter)}, а A ∪ B = ${setText(union)}.`),L(`A ∖ B = ${setText(ab)}, a B ∖ A = ${setText(ba)}.`,`A ∖ B = ${setText(ab)}, а B ∖ A = ${setText(ba)}.`)]
  }}),
@@ -119,7 +119,7 @@ add('skupovi',[
   [[1,2,4],[1,2,3,4]],[['a','b'],['a','b','c']],[[2,6,10],[2,4,6,8,10]],[[3,5],[1,3,5,7]],[[4,8,12],[2,4,6,8,10,12]]
  ],v=>{const [a,b]=v,element=a[0];return{
   prompt:L(`A = ${setText(a)}, B = ${setText(b)}. Koje tvrđenje je tačno?`,`A = ${setText(a)}, B = ${setText(b)}. Које тврђење је тачно?`),answer:'subset',
-  choices:[ch('subset','A ⊆ B'),ch('member','A ∈ B'),ch('notmember',`${element} ∉ B`)],
+  choices:rotate([ch('subset','A ⊆ B'),ch('member','A ∈ B'),ch('notmember',`${element} ∉ B`)],b.length%3),
   hint:L('A je skup. Proveri da li svaki njegov element pripada skupu B.','A је скуп. Провери да ли сваки његов елемент припада скупу B.'),
   steps:[L('Svaki element skupa A pripada skupu B.','Сваки елемент скупа A припада скупу B.'),L('Zato je A ⊆ B. Oznaka ∈ povezuje element i skup, ne dva skupa.','Зато је A ⊆ B. Ознака ∈ повезује елемент и скуп, не два скупа.')]
  }})
@@ -129,8 +129,8 @@ add('deljivost',[
  T('ml-d-a-divisible-quotient','advanced','kriterijumi-pregled','choice',[
   [[468,734,1020],3],[[544,875,1260],4],[[625,972,1450],5],[[738,999,1236],9],[[1248,1575,2025],25]
  ],v=>{const [numbers,divisor]=v,valid=numbers.filter(n=>n%divisor===0),correct=valid.map(n=>`${n} : ${divisor} = ${n/divisor}`).join('; ');const wrongA=numbers.map(n=>`${n} : ${divisor} = ${Math.floor(n/divisor)}`).join('; '),wrongB=numbers.filter(n=>n%divisor!==0).map(n=>`${n} : ${divisor} = ${Math.floor(n/divisor)}`).join('; ')||'nijedan broj';return{
-  prompt:L(`Koji zapis tačno navodi brojeve deljive sa ${divisor} i njihove količnike?`,`Који запис тачно наводи бројеве дељиве са ${divisor} и њихове количнике?`),answer:'ok',
-  choices:[ch('ok',correct),ch('a',wrongA),ch('b',wrongB,wrongB==='nijedan broj'?'ниједан број':wrongB)],
+  prompt:L(`Od brojeva ${numbers.join(', ')}, koji zapis tačno navodi brojeve deljive sa ${divisor} i njihove količnike?`,`Од бројева ${numbers.join(', ')}, који запис тачно наводи бројеве дељиве са ${divisor} и њихове количнике?`),answer:'ok',
+  choices:rotate([ch('ok',correct),ch('a',wrongA),ch('b',wrongB,wrongB==='nijedan broj'?'ниједан број':wrongB)],divisor%3),
   hint:L('Najpre primeni pravilo deljivosti. Deli samo brojeve koji prolaze proveru.','Најпре примени правило дељивости. Дели само бројеве који пролазе проверу.'),
   steps:[L(`Deljivi su: ${valid.join(', ')}.`,`Дељиви су: ${valid.join(', ')}.`),L(`Količnici su: ${valid.map(n=>`${n} : ${divisor} = ${n/divisor}`).join('; ')}.`,`Количници су: ${valid.map(n=>`${n} : ${divisor} = ${n/divisor}`).join('; ')}.`)]
  }}),
@@ -145,7 +145,7 @@ add('deljivost',[
   ['53□4',[9,4],[]],['7□20',[9,4],[]],['4□50',[9,25],[]],['12□6',[9,2],[]],['□215',[3,5],[]]
  ],v=>{const digits=validDigits(...v),wrong1=digits.length>1?[digits[0]]:[(digits[0]+3)%10],wrong2=[...new Set(digits.map(d=>(d+1)%10))];return{
   prompt:L(`Koje cifre mogu zameniti □ u broju <b>${v[0]}</b> da bude deljiv sa ${v[1].join(' i ')}?`,`Које цифре могу заменити □ у броју <b>${v[0]}</b> да буде дељив са ${v[1].join(' и ')}?`),answer:'ok',
-  choices:[ch('ok',setText(digits)),ch('a',setText(wrong1)),ch('b',setText(wrong2))],
+  choices:rotate([ch('ok',setText(digits)),ch('a',setText(wrong1)),ch('b',setText(wrong2))],(v[1][0]+v[1][1])%3),
   hint:L('Primeni oba uslova. Cifra mora zadovoljiti oba istovremeno.','Примени оба услова. Цифра мора задовољити оба истовремено.'),
   steps:[L(`Provera svih cifara daje ${setText(digits)}.`,`Провера свих цифара даје ${setText(digits)}.`),L(`Samo te cifre zadovoljavaju oba uslova.`,`Само те цифре задовољавају оба услова.`)]
  }}),
@@ -172,13 +172,13 @@ add('geometrija',[
  T('ml-g-a-all-lines','advanced','polozaj-pravih','choice',pointVariants,v=>({
   prompt:L(`${v.text[0]} Koliko različitih pravih određuju parovi tačaka?`,`${v.text[1]} Колико различитих правих одређују парови тачака?`),diagram:pointDiagram(v),answer:String(v.answer),choices:chooseNumbers(v.answer,v.labels.length),
   hint:L('Svaki par određuje pravu, ali parovi kolinearnih tačaka mogu određivati istu pravu.','Сваки пар одређује праву, али парови колинеарних тачака могу одређивати исту праву.'),
-  steps:[L(v.answer===6?'Četiri tačke daju šest parova i nijedne tri nisu na istoj pravoj.':`Prebrojimo različite prave i zajedničku pravu kolinearnih tačaka računamo samo jednom.`,`Пребројимо различите праве и заједничку праву колинеарних тачака рачунамо само једном.`),L(`Ukupno je ${v.answer} različitih pravih.`,`Укупно је ${v.answer} различитих правих.`)]
+  steps:[v.guides.length===0?L(`Nijedne tri od ${v.labels.length} tačaka nisu kolinearne, pa svaki par određuje različitu pravu.`,`Ниједне три од ${v.labels.length} тачака нису колинеарне, па сваки пар одређује различиту праву.`):L(`Prebrojimo različite prave i zajedničku pravu kolinearnih tačaka računamo samo jednom.`,`Пребројимо различите праве и заједничку праву колинеарних тачака рачунамо само једном.`),L(`Ukupno je ${v.answer} različitih pravih.`,`Укупно је ${v.answer} различитих правих.`)]
  })),
  T('ml-g-m-opposite-rays','medium','osnovni-geometrijski-pojmovi','choice',[
   ['A','D','B','C'],['M','N','P','Q'],['R','S','T','U'],['K','L','M','N'],['P','Q','R','S']
  ],v=>{const diagramVariant={labels:v,points:[[28,88],[112,88],[198,88],[112,26]],guides:[[0,2]],aria:'Tri kolinearne tačke i jedna tačka van prave'};return{
   prompt:L(`${v[0]}–${v[1]}–${v[2]} su tim redom na pravoj. Koje poluprave sa početkom ${v[1]} su suprotne?`,`${v[0]}–${v[1]}–${v[2]} су тим редом на правој. Које полуправе са почетком ${v[1]} су супротне?`),diagram:pointDiagram(diagramVariant),answer:'ok',
-  choices:[ch('ok',`[${v[1]}${v[0]}) i [${v[1]}${v[2]})`,`[${v[1]}${v[0]}) и [${v[1]}${v[2]})`),ch('a',`[${v[0]}${v[1]}) i [${v[1]}${v[2]})`,`[${v[0]}${v[1]}) и [${v[1]}${v[2]})`),ch('b',`[${v[1]}${v[0]}) i [${v[1]}${v[3]})`,`[${v[1]}${v[0]}) и [${v[1]}${v[3]})`)],
+  choices:rotate([ch('ok',`[${v[1]}${v[0]}) i [${v[1]}${v[2]})`,`[${v[1]}${v[0]}) и [${v[1]}${v[2]})`),ch('a',`[${v[0]}${v[1]}) i [${v[1]}${v[2]})`,`[${v[0]}${v[1]}) и [${v[1]}${v[2]})`),ch('b',`[${v[1]}${v[0]}) i [${v[1]}${v[3]})`,`[${v[1]}${v[0]}) и [${v[1]}${v[3]})`)],v[0].charCodeAt(0)%3),
   hint:L('Suprotne poluprave imaju isti početak i pružaju se u suprotnim smerovima iste prave.','Супротне полуправе имају исти почетак и пружају се у супротним смеровима исте праве.'),
   steps:[L(`Početak je ${v[1]}, a tačke ${v[0]} i ${v[2]} su sa različitih strana.`,`Почетак је ${v[1]}, а тачке ${v[0]} и ${v[2]} су са различитих страна.`),L(`Suprotne su [${v[1]}${v[0]}) i [${v[1]}${v[2]}).`,`Супротне су [${v[1]}${v[0]}) и [${v[1]}${v[2]}).`)]
  }}),
@@ -186,7 +186,7 @@ add('geometrija',[
   {points:[[40,38],[72,96],[30,108]],o:[130,82]},{points:[[54,30],[90,72],[38,98]],o:[132,86]},{points:[[42,52],[76,104],[22,114]],o:[128,80]},{points:[[62,34],[92,92],[44,112]],o:[138,82]},{points:[[46,26],[84,74],[30,102]],o:[130,88]}
  ],v=>({
   prompt:L('Trougao A′B′C′ je centralno simetrična slika trougla ABC sa centrom O. Koje tvrđenje je tačno?','Троугао A′B′C′ је централно симетрична слика троугла ABC са центром O. Које тврђење је тачно?'),diagram:centralTriangleDiagram(v),answer:'mid',
-  choices:[ch('mid','O je središte duži AA′, BB′ i CC′.','O је средиште дужи AA′, BB′ и CC′.'),ch('double','AO = 2 · OA′.'),ch('side','O pripada stranici AB.','O припада страници AB.')],
+  choices:rotate([ch('mid','O je središte duži AA′, BB′ i CC′.','O је средиште дужи AA′, BB′ и CC′.'),ch('double','AO = 2 · OA′.'),ch('side','O pripada stranici AB.','O припада страници AB.')],v.points[0][0]%3),
   hint:L('Spoji svako teme sa njegovom slikom. Gde se nalazi O?','Споји свако теме са његовом сликом. Где се налази O?'),
   steps:[L('Tačke A, O, A′ su kolinearne i AO = OA′. Isto važi za B i C.','Тачке A, O, A′ су колинеарне и AO = OA′. Исто важи за B и C.'),L('Zato je O središte sve tri duži.','Зато је O средиште све три дужи.')]
  })),

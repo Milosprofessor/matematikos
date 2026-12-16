@@ -218,6 +218,12 @@ function buildZip(files){
   return out;
 }
 
+function autoCompleteModular(id,reason){
+  const g=G?G.getActiveGrade():5;
+  if(g<6||!id||/test|priprema/.test(id))return;
+  try{window.MatematikONProgress?.markComplete?.(id)}catch(e){}
+}
+
 function buildSlidesData(data,lessonTitle,areaTitle){
   const s=script();
   const tr=pair=>Array.isArray(pair)?pair[s==='latn'?0:1]:(pair||'');
@@ -1565,6 +1571,7 @@ function render(){
     const nextBtn=container.querySelector('[data-ppt-next]');
     if(prevBtn)prevBtn.disabled=currentSlide===0;
     if(nextBtn)nextBtn.disabled=currentSlide===slides.length-1;
+    if(currentSlide===slides.length-1)autoCompleteModular(id,'slides');
     container.querySelectorAll('[data-ppt-goto]').forEach(btn=>{
       const active=Number(btn.dataset.pptGoto)===currentSlide;
       btn.classList.toggle('active',active);
@@ -1646,6 +1653,7 @@ function render(){
     if(cb.checked)st.done[k]=new Date().toISOString();
     else delete st.done[k];
     writeNotebook(st);
+    if(tasks.length&&tasks.every((_,i)=>st.done[`${id}:${i}`]))autoCompleteModular(id,'notebook');
     render();
   }));
   container.querySelectorAll('[data-nb-hint]').forEach(btn=>btn.addEventListener('click',()=>{

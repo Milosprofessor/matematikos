@@ -28,20 +28,20 @@ push('geometrija',[
     ]
   })),
   select('lv-geom-polozaj-med','medium','polozaj-pravih',[
-    ['a ∥ b i b ∥ c','parallel','Paralelne su (a ∥ c)','Паралелне су (a ∥ c)'],
-    ['a ⊥ c i b ⊥ c (različite prave u istoj ravni)','parallel','Paralelne su (a ∥ b)','Паралелне су (a ∥ b)'],
-    ['a ∥ b i c ⊥ a','perpendicular','Normalne su (c ⊥ b)','Нормалне су (c ⊥ b)'],
-    ['a i b se seku pod uglom od 90°','perpendicular','Normalne su (a ⊥ b)','Нормалне су (a ⊥ b)']
+    [L('a ∥ b i b ∥ c','a ∥ b и b ∥ c'),L('a i c','a и c'),'parallel','Paralelne su (a ∥ c)','Паралелне су (a ∥ c)'],
+    [L('a ⊥ c i b ⊥ c (različite prave u istoj ravni)','a ⊥ c и b ⊥ c (различите праве у истој равни)'),L('a i b','a и b'),'parallel','Paralelne su (a ∥ b)','Паралелне су (a ∥ b)'],
+    [L('a ∥ b i c ⊥ a','a ∥ b и c ⊥ a'),L('c i b','c и b'),'perpendicular','Normalne su (c ⊥ b)','Нормалне су (c ⊥ b)'],
+    [L('a i b se seku pod uglom od 90°','a и b се секу под углом од 90°'),L('a i b','a и b'),'perpendicular','Normalne su (a ⊥ b)','Нормалне су (a ⊥ b)']
   ],v=>({
-    prompt:L(`U istoj ravni važi: <b>${v[0]}</b>. Kakav je odnos traženih pravih?`,`У истој равни важи: <b>${v[0]}</b>. Какав је однос тражених правих?`),
-    answer:v[1],
+    prompt:L(`U istoj ravni važi: <b>${v[0][0]}</b>. Kakav je odnos pravih <b>${v[1][0]}</b>?`,`У истој равни важи: <b>${v[0][1]}</b>. Какав је однос правих <b>${v[1][1]}</b>?`),
+    answer:v[2],
     choices:[
       choice('parallel','Paralelne su','Паралелне су'),
       choice('perpendicular','Normalne su','Нормалне су'),
       choice('skew','Mimoilazne su','Мимоилазне су')
     ],
     hint:L('Priseti se tranzitivnosti paralelnosti i pravila: dve prave normalne na treću u istoj ravni su paralelne.','Присети се транзитивности паралелности и правила: две праве нормалне на трећу у истој равни су паралелне.'),
-    steps:[L(`Na osnovu datog uslova važi zaključak: ${v[2]}.`,`На основу датог услова важи закључак: ${v[3]}.`)]
+    steps:[L(`Na osnovu datog uslova važi zaključak: ${v[3]}.`,`На основу датог услова важи закључак: ${v[4]}.`)]
   })),
   select('lv-geom-ugao-med','medium','ugao-vrste-uglova',[
     [40,55,'obtuse'],[35,55,'right'],[28,44,'acute'],[110,70,'straight']
@@ -169,7 +169,7 @@ push('deljivost',[
     prompt:L(`Koliko ima prostih brojeva između <b>${v[0]}</b> i <b>${v[1]}</b>?`,`Колико има простих бројева између <b>${v[0]}</b> и <b>${v[1]}</b>?`),
     answer:v[2],
     hint:L('Ispiši brojeve u tom intervalu i proveri koji imaju tačno dva delioca: 1 i samog sebe.','Испиши бројеве у том интервалу и провери који имају тачно два делиоца: 1 и самог себе.'),
-    steps:[L(`U intervalu između ${v[0]} i ${v[1]} ima tačno ${v[2]} prosta broja.`,`У интервалу између ${v[0]} и ${v[1]} има тачно ${v[2]} проста броја.`)]
+    steps:[L(`U intervalu između ${v[0]} i ${v[1]} ima tačno ${v[2]} ${v[2]>=5?'prostih brojeva':'prosta broja'}.`,`У интервалу између ${v[0]} и ${v[1]} има тачно ${v[2]} ${v[2]>=5?'простих бројева':'проста броја'}.`)]
   })),
   numeric('lv-delj-sito-med','medium','sito',[
     [5,25],[7,49],[3,9],[2,4]
@@ -184,17 +184,13 @@ push('deljivost',[
     [18,'2·3·3','2·9','3·6'],
     [20,'2·2·5','4·5','2·10'],
     [28,'2·2·7','4·7','2·14']
-  ],v=>({
+  ],v=>{const opts=[choice(v[1],v[1],v[1]),choice(v[2],v[2],v[2]),choice(v[3],v[3],v[3])],sh=v[0]%3;return{
     prompt:L(`Koji zapis predstavlja rastavljanje broja <b>${v[0]}</b> na proste činioce?`,`Који запис представља растављање броја <b>${v[0]}</b> на просте чиниоце?`),
     answer:v[1],
-    choices:[
-      choice(v[1],v[1],v[1]),
-      choice(v[2],v[2],v[2]),
-      choice(v[3],v[3],v[3])
-    ],
+    choices:opts.slice(sh).concat(opts.slice(0,sh)),
     hint:L('Svi činioci u proizvodu moraju biti prosti brojevi.','Сви чиниоци у производу морају бити прости бројеви.'),
     steps:[L(`Samo zapis ${v[1]} sadrži isključivo proste brojeve čiji je proizvod ${v[0]}.`,`Само запис ${v[1]} садржи искључиво просте бројеве чији је производ ${v[0]}.`)]
-  })),
+  }}),
   numeric('lv-delj-cinioci-adv','advanced','cinioci',[
     [72,5],[96,6],[108,5],[120,5]
   ],v=>({
@@ -240,12 +236,12 @@ push('deljivost',[
 /* ==================== SKUPOVI (4 slota) ==================== */
 push('skupovi',[
   numeric('lv-skup-osn-adv','advanced','skupovi',[
-    ['A = {x ∈ N | 5 ≤ x < 12}',7],
-    ['A = {x ∈ N | 3 < x ≤ 10}',7],
-    ['A = {x ∈ N | x je paran i 2 ≤ x ≤ 12}',6],
-    ['A = {x ∈ N | x je delilac broja 18}',6]
+    [L('A = {x ∈ N | 5 ≤ x < 12}','A = {x ∈ N | 5 ≤ x < 12}'),7],
+    [L('A = {x ∈ N | 3 < x ≤ 10}','A = {x ∈ N | 3 < x ≤ 10}'),7],
+    [L('A = {x ∈ N | x je paran i 2 ≤ x ≤ 12}','A = {x ∈ N | x је паран и 2 ≤ x ≤ 12}'),6],
+    [L('A = {x ∈ N | x je delilac broja 18}','A = {x ∈ N | x је делилац броја 18}'),6]
   ],v=>({
-    prompt:L(`Koliko elemenata ima skup <b>${v[0]}</b>?`,`Колико елемената има скуп <b>${v[0]}</b>?`),
+    prompt:L(`Koliko elemenata ima skup <b>${v[0][0]}</b>?`,`Колико елемената има скуп <b>${v[0][1]}</b>?`),
     answer:v[1],
     hint:L('Pažljivo obrati pažnju na znakove < i ≤ i ispiši sve elemente skupa.','Пажљиво обрати пажњу на знакове < и ≤ и испиши све елементе скупа.'),
     steps:[L(`Ispisivanjem svih elemenata koji ispunjavaju uslov dobija se tačno ${v[1]} elemenata.`,`Исписивањем свих елемената који испуњавају услов добија се тачно ${v[1]} елемената.`)]

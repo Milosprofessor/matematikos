@@ -99,7 +99,10 @@ function getActiveGrade(){
   try{
     const params=new URLSearchParams(location.search);
     const fromUrl=parseGrade(params.get('razred'));
-    if(fromUrl)return fromUrl;
+    if(fromUrl){
+      try{localStorage.setItem(ACTIVE_GRADE_KEY,String(fromUrl))}catch(e){}
+      return fromUrl;
+    }
     const page=document.body?.dataset?.page;
     if(page==='home'){
       const stored=parseGrade(localStorage.getItem(ACTIVE_GRADE_KEY));

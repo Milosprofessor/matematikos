@@ -107,6 +107,7 @@ function renderSiteMenuForGrade(){
     }
     return;
   }
+  const prevActiveArea=siteMenu.querySelector('.active')?.dataset?.areaNav||'';
   siteMenu.dataset.gradeMenu=String(activeGrade);
   const homeHref=activeGrade===5?'/index.html':G.buildUrl('/index.html',{},activeGrade);
   const formulasHref=G.buildUrl('/podsetnik.html',{},activeGrade);
@@ -121,13 +122,13 @@ function renderSiteMenuForGrade(){
       {key:'testovi',lbl:tx('Testovi','Тестови')}
     ];
     siteMenu.innerHTML=`<a href="${homeHref}" data-shell="home"${pageKind==='home'?' class="active"':''}>${tx('Početna','Почетна')}</a>`+
-      shortLinks.map(x=>`<a href="${G.areaUrl(x.key,6)}" data-area-nav="${x.key}">${x.lbl}</a>`).join('')+
+      shortLinks.map(x=>`<a href="${G.areaUrl(x.key,6)}" data-area-nav="${x.key}"${prevActiveArea===x.key?' class="active"':''}>${x.lbl}</a>`).join('')+
       `<a href="${formulasHref}" data-shell="formulas"${pageKind==='podsetnik'?' class="active"':''}>${tx('Formule','Формуле')}</a>`;
   }else{
     siteMenu.innerHTML=`<a href="${homeHref}" data-shell="home"${pageKind==='home'?' class="active"':''}>${tx('Početna','Почетна')}</a>`+
-      `<a href="/index.html">${tx('5. razred','5. разред')}</a>`+
+      `<a href="/index.html?razred=5">${tx('5. razred','5. разред')}</a>`+
       `<a href="${G.buildUrl('/index.html',{},6)}">${tx('6. razred','6. разред')}</a>`+
-      `<a href="/podsetnik.html" data-shell="formulas">${tx('Formule','Формуле')}</a>`;
+      `<a href="${formulasHref}" data-shell="formulas"${pageKind==='podsetnik'?' class="active"':''}>${tx('Formule','Формуле')}</a>`;
   }
   bindMobileMenuClose();
 }
@@ -226,9 +227,11 @@ function renderHomeForGrade(){
 function renderBrand(){
   const html=script==='latn'?'<span aria-hidden="true">π</span>Matematik<span>OS</span>':'<span aria-hidden="true">π</span>Математик<span>ОШ</span>';
   const aria=script==='latn'?'MatematikOS — Početna':'МатематикОШ — Почетна';
+  const brandHref=G?G.buildUrl('/index.html',{},activeGrade):'/index.html';
   document.querySelectorAll('.brand').forEach(el=>{
     el.innerHTML=html;
     el.setAttribute('aria-label',aria);
+    if(el.tagName==='A')el.setAttribute('href',brandHref);
   });
 }
 

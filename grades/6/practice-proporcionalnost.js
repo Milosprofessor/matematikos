@@ -149,7 +149,7 @@ const templates=[
       hint:L('Prvo oduzmi protekle dane da nađeš preostali broj dana za staru grupu, pa primeni x₁·y₁ = x₂·y₂!','Прво одузми протекле дане да нађеш преостали број дана за стару групу, па примени x₁·y₁ = x₂·y₂!'),
       steps:[
         L(`Preostali dani za ${v[0]} planinara: ${v[1]} − ${v[2]} = ${remDays}; novi broj planinara: ${newCnt}.`,`Преостали дани за ${v[0]} планинара: ${v[1]} − ${v[2]} = ${remDays}; нови број планинара: ${newCnt}.`),
-        L(`${v[0]} · ${remDays} = ${newCnt} · x ⇒ x = ${ans} dana.`,`${v[0]} · ${remDays} = ${newCnt} · x ⇒ x = ${ans} дана.`)
+        L(`${v[0]} · ${remDays} = ${newCnt} · x ⇒ x = ${String(ans).replace('.',',')} dana.`,`${v[0]} · ${remDays} = ${newCnt} · x ⇒ x = ${String(ans).replace('.',',')} дана.`)
       ]
     };
   }),

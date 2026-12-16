@@ -62,6 +62,7 @@ function matchesQuery(lesson,qNorm){
     lesson.wb.formula?.[0],lesson.wb.formula?.[1],
     lesson.wb.keyIdea?.[0],lesson.wb.keyIdea?.[1],
     lesson.wb.remember?.[0],lesson.wb.remember?.[1],
+    lesson.wb.pitfall?.[0],lesson.wb.pitfall?.[1],
     ...(lesson.wb.keyFacts||[]).flat()
   ];
   const hay=norm(parts.join(' '));
@@ -232,6 +233,8 @@ function bindControls(main,groups,totalAll,grade=5,gradeMod=null){
     const shown=fg.reduce((s,g)=>s+g.lessons.length,0);
     if(sectionsWrap)sectionsWrap.innerHTML=renderSectionsHtml(fg,grade,gradeMod);
     if(countEl)countEl.innerHTML=`${tx('Prikazano','Приказано')}: <b>${shown}</b> / ${totalAll}`;
+    const printMeta=main.querySelector('.podsetnik-print-head p');
+    if(printMeta)printMeta.textContent=`${tx('Oblast','Област')}: ${printScope} · ${tx('Ukupno formula','Укупно формула')}: ${shown}`;
     let clr=main.querySelector('[data-podsetnik-clear]');
     if(query&&!clr){
       clr=document.createElement('button');

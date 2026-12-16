@@ -1,4 +1,4 @@
-const CACHE_NAME='matematikos-v9';
+const CACHE_NAME='matematikos-v10';
 const CORE_URLS=[
   './',
   './index.html',
@@ -8,8 +8,8 @@ const CORE_URLS=[
   './podsetnik.html',
   './takmicenje.html',
   './izvestaj.html',
-  './grades-registry.js?v=20261216e',
-  './grades/6/catalog.js?v=20261216f',
+  './grades-registry.js?v=20261216g',
+  './grades/6/catalog.js?v=20261216g',
   './content.html?v=20261216f',
   './manifest.webmanifest',
   './favicon.svg',

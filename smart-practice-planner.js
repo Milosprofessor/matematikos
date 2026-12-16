@@ -10,12 +10,15 @@ function recentTypeOrder(history=[]){
  for(const item of history)if(!seen.has(item.templateId)){seen.add(item.templateId);result.push(item.templateId)}
  return result;
 }
-function chooseVariant(template,history,usedKeys,random=Math.random){
+function chooseVariant(template,history,usedKeys,random=Math.random,excludeIndex=-1){
  const recentIndex=new Map();
  history.slice(0,80).forEach((item,index)=>{const key=item.contentKey||item.key;if(!recentIndex.has(key))recentIndex.set(key,index)});
  const score=index=>{const position=recentIndex.get(sourceId(template)+':'+index);return position===undefined?0:Math.max(1,500-position*5)};
- const available=shuffled(template.variants.map((_,index)=>index),random).filter(index=>!usedKeys.has(template.id+':'+index)&&!usedKeys.has(sourceId(template)+':'+index));
- return available.sort((a,b)=>score(a)-score(b))[0]??0;
+ const allIdx=shuffled(template.variants.map((_,index)=>index),random);
+ const available=allIdx.filter(index=>!usedKeys.has(template.id+':'+index)&&!usedKeys.has(sourceId(template)+':'+index));
+ if(available.length)return available.sort((a,b)=>score(a)-score(b))[0];
+ const fallback=template.variants.length>1?allIdx.filter(index=>index!==excludeIndex):allIdx;
+ return fallback.sort((a,b)=>score(a)-score(b))[0]??0;
 }
 function chooseTemplate(pool,{usedTypes=new Set(),usedSources=new Set(),usedKeys=new Set(),recentTypes=[],recentContent=new Set(),topicCounts={},lastSource='',preferredTopics=null,random=Math.random}={}){
  const recentIndex=new Map(recentTypes.map((id,index)=>[id,index]));
@@ -54,15 +57,17 @@ function buildPlan({config,level,mode='normal',history=[],weakTopics=[],count=10
 function alternate({config,current,items=[],history=[],random=Math.random}){
  const original=config.templates.find(template=>template.id===current.templateId);
  if(!original)return current;
- const usedTypes=new Set(items.map(item=>item.templateId)),usedKeys=new Set([...items.flatMap(item=>[item.key,item.contentKey].filter(Boolean)),current.key,current.contentKey].filter(Boolean)),recentTypes=recentTypeOrder(history),sameTopic=config.templates.filter(template=>template.topic===original.topic&&template.level===original.level&&template.id!==original.id);
+ const tplMap=new Map(config.templates.map(t=>[t.id,t]));
+ const itemKeys=item=>{const k=item.key||`${item.templateId}:${item.variantIndex}`;const t=tplMap.get(item.templateId);const ck=item.contentKey||(t?`${sourceId(t)}:${item.variantIndex}`:k);return [k,ck]};
+ const usedTypes=new Set(items.map(item=>item.templateId)),usedKeys=new Set([...items.flatMap(itemKeys),...itemKeys(current)]),recentTypes=recentTypeOrder(history),sameTopic=config.templates.filter(template=>template.topic===original.topic&&template.level===original.level&&template.id!==original.id);
  const differentSource=sameTopic.filter(template=>sourceId(template)!==sourceId(original)&&!usedTypes.has(template.id));
  const unusedSameTopic=sameTopic.filter(template=>!usedTypes.has(template.id));
  const pool=differentSource.length?differentSource:unusedSameTopic.length?unusedSameTopic:sameTopic;
  if(pool.length){
-  const chosen=chooseTemplate(pool,{usedTypes:new Set(),usedSources:new Set(),topicCounts:{},recentTypes,lastSource:sourceId(original),random}),variantIndex=chooseVariant(chosen,history,usedKeys,random);
+  const chosen=chooseTemplate(pool,{usedTypes:new Set(),usedSources:new Set(),usedKeys,topicCounts:{},recentTypes,lastSource:sourceId(original),random}),variantIndex=chooseVariant(chosen,history,usedKeys,random);
   return{templateId:chosen.id,variantIndex,key:chosen.id+':'+variantIndex,contentKey:sourceId(chosen)+':'+variantIndex};
  }
- const variantIndex=chooseVariant(original,history,usedKeys,random);
+ const variantIndex=chooseVariant(original,history,usedKeys,random,current.variantIndex);
  return{templateId:original.id,variantIndex,key:original.id+':'+variantIndex,contentKey:sourceId(original)+':'+variantIndex};
 }
 window.MatematikONPracticePlanner={buildPlan,alternate,chooseVariant,recentTypeOrder,sourceId};
