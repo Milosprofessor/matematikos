@@ -1,0 +1,165 @@
+(function(){
+const REAL_LAB_LESSONS=new Set([
+  'g7-kvadrat-broja',
+  'g7-kvadratni-koren',
+  'g7-iracionalni-realni',
+  'g7-priblizne-vrednosti',
+  'g7-mnozenje-deljenje-korena',
+  'g7-delimicno-korenovanje',
+  'g7-racionalisanje-izrazi',
+  'g7-jednacine-koren'
+]);
+
+function sc(){return window.getSiteScript?.()==='latn'?'latn':'cyrl'}
+function tx(l,c){return sc()==='latn'?l:c}
+
+function simplifyRadical(n){
+  let out=1,rem=n;
+  for(let k=Math.floor(Math.sqrt(n));k>=2;k--){
+    if(rem%(k*k)===0){out=k;rem=n/(k*k);break}
+  }
+  return {out,rem};
+}
+
+function fmtDec(x,digits=2){
+  return Number(x).toFixed(digits).replace('.',',');
+}
+
+function mountRealRootLab(lessonId,slot){
+  if(!slot)return;
+  let mode=lessonId==='g7-delimicno-korenovanje'||lessonId==='g7-racionalisanje-izrazi'?'simplify':'estimate';
+  let n=lessonId==='g7-delimicno-korenovanje'?72:lessonId==='g7-priblizne-vrednosti'?10:50;
+  let challenge=null,streak=0,chFeedback='';
+
+  function nextChallenge(){
+    const pool=[
+      {q:tx('Izračunaj (−13)²:','Израчунај (−13)²:'),ans:169},
+      {q:tx('Izračunaj √225:','Израчунај √225:'),ans:15},
+      {q:tx('Izračunaj √((−8)²):','Израчунај √((−8)²):'),ans:8},
+      {q:tx('Izračunaj √2 · √18:','Израчунај √2 · √18:'),ans:6},
+      {q:tx('Izračunaj √75 : √3:','Израчунај √75 : √3:'),ans:5},
+      {q:tx('Koji ceo broj k zadovoljava k < √53 < k + 1?','Који цео број k задовољава k < √53 < k + 1?'),ans:7},
+      {q:tx('Koji ceo broj k zadovoljava k < √30 < k + 1?','Који цео број k задовољава k < √30 < k + 1?'),ans:5},
+      {q:tx('Ako je √72 = a√2, koliko je a?','Ако је √72 = a√2, колико је a?'),ans:6},
+      {q:tx('Ako je √45 = a√5, koliko je a?','Ако је √45 = a√5, колико је a?'),ans:3},
+      {q:tx('Ako je √x = 7, koliko je x?','Ако је √x = 7, колико је x?'),ans:49},
+      {q:tx('Ako je 12 / √3 = a√3, koliko je a?','Ако је 12 / √3 = a√3, колико је a?'),ans:4}
+    ];
+    challenge=pool[Math.floor(Math.random()*pool.length)];
+    chFeedback='';
+  }
+  nextChallenge();
+
+  function buildLineSvg(valN){
+    const r=Math.sqrt(valN);
+    const lo=Math.floor(r),hi=lo===r?lo+1:lo+1;
+    const min=Math.max(0,lo-1),max=Math.min(11,hi+1);
+    const span=Math.max(2,max-min);
+    const x0=44,x1=596,y=118;
+    const px=v=>Math.round(x0+((v-min)/span)*(x1-x0));
+    let ticks='';
+    for(let v=min;v<=max;v++){
+      const x=px(v);
+      const isBound=v===lo||v===Math.ceil(r);
+      ticks+=`<line x1="${x}" y1="${y-10}" x2="${x}" y2="${y+10}" stroke="${isBound?'#5528c9':'currentColor'}" stroke-width="${isBound?2.8:1.5}" opacity="${isBound?1:0.6}"/>`;
+      ticks+=`<text x="${x}" y="${y+30}" text-anchor="middle" font-size="13" font-weight="${isBound?800:700}" fill="${isBound?'#5528c9':'currentColor'}">${v}</text>`;
+      ticks+=`<text x="${x}" y="${y+48}" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor" opacity="0.65">(√${v*v})</text>`;
+    }
+    const rx=px(r);
+    const exact=lo*lo===valN;
+    return `<svg viewBox="0 0 640 205" class="lab-svg" role="img" aria-label="${tx('Brojevna prava za kvadratni koren','Бројевна права за квадратни корен')}">
+      <line x1="26" y1="${y}" x2="614" y2="${y}" stroke="currentColor" stroke-width="2.4"/>
+      <polygon points="622,${y} 610,${y-6} 610,${y+6}" fill="currentColor"/>
+      ${ticks}
+      ${!exact?`<line x1="${px(lo)}" y1="${y}" x2="${px(lo+1)}" y2="${y}" stroke="#5528c9" stroke-width="6" opacity="0.22"/>`:''}
+      <circle cx="${rx}" cy="${y}" r="8.5" fill="${exact?'#059669':'#e11d48'}" stroke="#fff" stroke-width="2.4"/>
+      <text x="${rx}" y="${y-22}" text-anchor="middle" font-size="15" font-weight="800" fill="${exact?'#059669':'#e11d48'}">√${valN} ${exact?'= '+lo:'≈ '+fmtDec(r,2)}</text>
+      <text x="320" y="34" text-anchor="middle" font-size="14" font-weight="800" fill="#0d6e7a">${exact?tx(`√${valN} = ${lo} — RACIONALAN (potpun kvadrat!)`,`√${valN} = ${lo} — РАЦИОНАЛАН (потпун квадрат!)`):`${lo}² (${lo*lo}) < ${valN} < ${lo+1}² (${(lo+1)*(lo+1)})   ⇒   ${lo} < √${valN} < ${lo+1}`}</text>
+    </svg>`;
+  }
+
+  function paint(){
+    const r=Math.sqrt(n);
+    const {out,rem}=simplifyRadical(n);
+    const exact=rem===1;
+    const simpText=exact?String(out):(out===1?`√${rem}`:`${out}√${rem}`);
+    const ratText=exact?tx(`Racionalan broj (${out} ∈ N ⊂ Q)`,`Рационалан број (${out} ∈ N ⊂ Q)`):tx(`Iracionalan broj (√${n} ∈ I ⊂ R)`,`Ирационалан број (√${n} ∈ I ⊂ R)`);
+    const factorDetail=exact?`√${n} = √(${out}²) = ${out}`:(out===1?tx(`Nema potpunih kvadrata > 1 koji dele ${n} — √${n} je već uprošćen!`,`Нема потпуних квадрата > 1 који деле ${n} — √${n} је већ упрошћен!`):`√${n} = √(${out*out} · ${rem}) = √${out*out} · √${rem} = ${out}√${rem}`);
+
+    slot.innerHTML=`
+      <section class="interactive-lab">
+        <div class="lab-head">
+          <div>
+            <p class="lab-kicker">🧪 ${tx('INTERAKTIVNA LABORATORIJA · 7. RAZRED','ИНТЕРАКТИВНА ЛАБОРАТОРИЈА · 7. РАЗРЕД')}</p>
+            <h3>${tx('Kvadratni koren, brojevna prava i delimično korenovanje','Квадратни корен, бројевна права и делимично кореновање')}</h3>
+          </div>
+          <div class="lab-tabs" role="tablist">
+            <button type="button" class="${mode==='estimate'?'active':''}" data-r7-mode="estimate">${tx('Brojevna prava √n','Бројевна права √n')}</button>
+            <button type="button" class="${mode==='simplify'?'active':''}" data-r7-mode="simplify">${tx('Izvlačenje ispred √','Извлачење испред √')}</button>
+            <button type="button" class="${mode==='challenge'?'active':''}" data-r7-mode="challenge">🎯 ${tx('Brzi izazov','Брзи изазов')}</button>
+          </div>
+        </div>
+        ${mode==='challenge'?`
+          <div class="lab-challenge-box">
+            <p class="lab-ch-streak">🔥 ${tx('Niz tačnih','Низ тачних')}: <b>${streak}</b></p>
+            <p class="lab-ch-q">${challenge.q}</p>
+            <form class="lab-ch-form" data-r7-form>
+              <input type="text" inputmode="decimal" data-r7-input placeholder="${tx('Unesi broj…','Унеси број…')}" autocomplete="off">
+              <button type="submit">${tx('Proveri','Провери')}</button>
+              <button type="button" class="lab-secondary" data-r7-next>↻ ${tx('Sledeći','Следећи')}</button>
+            </form>
+            ${chFeedback?`<p class="lab-ch-feedback">${chFeedback}</p>`:''}
+          </div>
+        `:`
+          <div class="lab-controls">
+            <label>${tx('Izaberi broj pod korenom','Изабери број под кореном')} <b>n = ${n}</b>:
+              <input type="range" min="1" max="100" value="${n}" data-r7-n>
+            </label>
+            <div class="lab-presets">
+              ${[2,8,10,18,25,45,50,72,98].map(p=>`<button type="button" class="${n===p?'active':''}" data-r7-preset="${p}">√${p}</button>`).join('')}
+            </div>
+          </div>
+          ${buildLineSvg(n)}
+          <div class="lab-readout-grid">
+            <div class="lab-stat"><span>${tx('Uprošćen oblik','Упрошћен облик')}</span><strong>√${n} = ${simpText}</strong></div>
+            <div class="lab-stat"><span>${tx('Približna vrednost','Приближна вредност')}</span><strong>≈ ${fmtDec(r,3)}</strong></div>
+            <div class="lab-stat"><span>${tx('Pripadnost skupu','Припадност скупу')}</span><strong>${ratText}</strong></div>
+          </div>
+          <p class="lab-explain">💡 <b>${tx('Korak delimičnog korenovanja','Корак делимичног кореновања')}:</b> ${factorDetail}</p>
+        `}
+      </section>
+    `;
+
+    slot.querySelectorAll('[data-r7-mode]').forEach(btn=>btn.addEventListener('click',()=>{mode=btn.dataset.r7Mode;paint()}));
+    slot.querySelector('[data-r7-n]')?.addEventListener('input',e=>{n=Number(e.target.value);paint()});
+    slot.querySelectorAll('[data-r7-preset]').forEach(btn=>btn.addEventListener('click',()=>{n=Number(btn.dataset.r7Preset);paint()}));
+    slot.querySelector('[data-r7-next]')?.addEventListener('click',()=>{nextChallenge();paint()});
+    slot.querySelector('[data-r7-form]')?.addEventListener('submit',e=>{
+      e.preventDefault();
+      const raw=(slot.querySelector('[data-r7-input]')?.value||'').trim().replace(',','.');
+      const val=Number(raw);
+      if(!raw||!Number.isFinite(val)){
+        chFeedback=tx('Unesi broj (npr. 15).','Унеси број (нпр. 15).');
+      }else if(Math.abs(val-challenge.ans)<1e-6){
+        streak++;
+        chFeedback=tx(`✅ Tačno! Odgovor je ${challenge.ans} · Niz: ${streak}`,`✅ Тачно! Одговор је ${challenge.ans} · Низ: ${streak}`);
+        nextChallenge();
+      }else{
+        streak=0;
+        chFeedback=tx('❌ Pokušaj ponovo! Proveri kvadrat ili najveći potpun kvadrat pod korenom.','❌ Покушај поново! Провери квадрат или највећи потпун квадрат под кореном.');
+      }
+      paint();
+    });
+  }
+  paint();
+}
+
+const g7LabsApi={
+  hasLab(id){return REAL_LAB_LESSONS.has(id)},
+  mount(id,slot){
+    if(REAL_LAB_LESSONS.has(id))mountRealRootLab(id,slot);
+  }
+};
+if(window.MatematikONGrades?.registerGradeLabs)window.MatematikONGrades.registerGradeLabs(7,g7LabsApi);
+else window.MatematikONGradeLabs=g7LabsApi;
+})();

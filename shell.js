@@ -54,11 +54,14 @@ function renderGradeBar(){
   ];
   const g6Cat=G.getCatalogFor(6);
   const g6Ready=g6Cat&&g6Cat.areaOrder&&g6Cat.areaOrder.some(k=>g6Cat.areas[k]?.status==='ready');
-  if(g6Ready)grades[1].tag=tx('novo','ново');
+  const g7Cat=G.getCatalogFor(7);
+  const g7Ready=g7Cat&&g7Cat.areaOrder&&g7Cat.areaOrder.some(k=>g7Cat.areas[k]?.status==='ready');
+  if(g6Ready)grades[1].tag=g7Ready?null:tx('novo','ново');
+  if(g7Ready)grades[2].tag=tx('novo','ново');
 
   gradeBar.innerHTML=`<div class="grade-bar-inner" role="navigation" aria-label="${tx('Izbor razreda','Избор разреда')}"><span class="grade-bar-label">${tx('Razred:','Разред:')}</span><div class="grade-pills">${grades.map(g=>{
     const active=g.id===activeGrade;
-    const isSoon=g.id>=7;
+    const isSoon=(g.id===7&&!g7Ready)||g.id>=8;
     return `<button type="button" class="grade-pill${active?' active':''}${isSoon?' is-soon':''}" data-grade-pick="${g.id}" aria-pressed="${active}"><b>${g.id}.</b> <span>${tx('razred','разред')}</span>${g.tag?`<em class="grade-tag">${g.tag}</em>`:''}</button>`;
   }).join('')}</div></div>`;
 

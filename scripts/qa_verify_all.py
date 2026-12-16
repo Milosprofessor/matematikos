@@ -1697,6 +1697,130 @@ def check_formula_separators() -> None:
         ok("Separatori formula (5–8. razred) provereni: nigde se ne koristi '·' umesto '   |   '")
 
 
+def check_grade7_phase1() -> None:
+    """Proverava kompletan 7. razred Faza 1: 8 lekcija (72 bogatih slajdova), laboratoriju, 120 varijanti vezbanja, 2 pismena testa (A+B · 100p), 16 SVG-ova i PPTX."""
+    node_code = r"""
+const fs = require('fs');
+const vm = require('vm');
+const path = require('path');
+const root = process.argv[1];
+
+const sandbox = {
+  console, Math, Date, JSON, Array, Object, Number, String, Boolean, RegExp, Set, Map, Promise, Error,
+  window: null,
+  document: { querySelector: () => null, querySelectorAll: () => [], documentElement: { getAttribute: () => null }, body: { dataset: {} } },
+  location: { search: '?razred=7', pathname: '/lekcija.html', href: 'https://milosprofessor.github.io/matematikos/lekcija.html?razred=7' },
+  localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} },
+  getSiteScript: () => 'cyrl',
+  atob: s => Buffer.from(s, 'base64').toString('binary'),
+  btoa: s => Buffer.from(s, 'binary').toString('base64'),
+  Uint8Array, DataView, ArrayBuffer, TextEncoder
+};
+sandbox.window = sandbox;
+vm.createContext(sandbox);
+
+for (const rel of [
+  'grades-registry.js',
+  'workbook-helpers.js',
+  'smart-practice-core.js',
+  'lesson-studio.js',
+  'grades/7/catalog.js',
+  'grades/7/area-realni.js',
+  'grades/7/practice-realni.js',
+  'grades/7/exams.js',
+  'grades/7/labs.js'
+]) {
+  vm.runInContext(fs.readFileSync(path.join(root, rel), 'utf8'), sandbox, { filename: rel });
+}
+
+const errs = [];
+const cat = sandbox.MatematikONG7Catalog;
+const wbs = sandbox.MatematikONWorkbooks || {};
+const exams = sandbox.MatematikONWrittenExams || {};
+const prac = sandbox.MatematikONPracticeAreas?.['realni-brojevi'];
+const labs = sandbox.MatematikONGradeLabs;
+const studio = sandbox.MatematikONLessonStudio;
+
+if (!cat) errs.push('Nedostaje MatematikONG7Catalog');
+const expectedLessons = [
+  'g7-kvadrat-broja', 'g7-kvadratni-koren', 'g7-iracionalni-realni', 'g7-priblizne-vrednosti',
+  'g7-mnozenje-deljenje-korena', 'g7-delimicno-korenovanje', 'g7-racionalisanje-izrazi', 'g7-jednacine-koren'
+];
+
+let totalSlides = 0, totalExamples = 0, totalTasks = 0;
+const svgs = [];
+for (const id of expectedLessons) {
+  const wb = wbs[id];
+  if (!wb) { errs.push(`Nedostaje workbook: ${id}`); continue; }
+  const slides = studio.buildSlidesData(wb, id, 'Realni brojevi i kvadratni koren');
+  if (slides.length !== 9) errs.push(`${id}: ocekivano 9 slajdova, dobijeno ${slides.length}`);
+  totalSlides += slides.length;
+  if ((wb.examples || []).length !== 3) errs.push(`${id}: ocekivano 3 primera, dobijeno ${(wb.examples||[]).length}`);
+  totalExamples += (wb.examples || []).length;
+  if ((wb.tasks || []).length !== 6) errs.push(`${id}: ocekivano 6 zadataka, dobijeno ${(wb.tasks||[]).length}`);
+  totalTasks += (wb.tasks || []).length;
+  const svgFn = sandbox.MatematikONLessonVisuals?.[id] || wb.svg;
+  if (typeof svgFn !== 'function') errs.push(`${id}: nedostaje SVG funkcija`);
+  else {
+    for (const sc of ['latn', 'cyrl']) {
+      svgs.push({ id: `${id}:${sc}`, xml: svgFn(sc) });
+    }
+  }
+  if (!labs || !labs.hasLab(id)) errs.push(`${id}: nedostaje laboratorija`);
+}
+
+for (const tid of ['g7-inicijalni-test', 'g7-test-realni']) {
+  const ex = exams[tid];
+  if (!ex) { errs.push(`Nedostaje test: ${tid}`); continue; }
+  for (const grp of ['A', 'B']) {
+    const list = ex.groups?.[grp] || [];
+    if (list.length !== 6) errs.push(`${tid} grupa ${grp}: ocekivano 6 zadataka, dobijeno ${list.length}`);
+    const pts = list.reduce((a, b) => a + (b.points || 0), 0);
+    if (pts !== 100) errs.push(`${tid} grupa ${grp}: zbir poena ${pts} != 100`);
+  }
+}
+
+let variants = 0;
+if (!prac || !prac.templates?.length) errs.push('Nedostaje practice-realni.js');
+else {
+  for (const t of prac.templates) {
+    for (let i = 0; i < t.variants.length; i++) {
+      const q = prac.build(t, i);
+      if (!prac.validate(q)) errs.push(`Nevalidna varijanta ${t.id}#${i}`);
+      const ansStr = q.kind === 'number' ? String(q.answer).replace('.', ',') : String(q.answer);
+      if (!sandbox.MatematikONSmartPractice.answerIsCorrect(q, ansStr)) {
+        errs.push(`Parser odbio odgovor u realni-brojevi/${t.id}:${i} -> ${ansStr}`);
+      }
+      variants++;
+    }
+  }
+}
+
+const pptBytes = studio.buildPptxBytes(wbs['g7-kvadratni-koren'], 'Kvadratni koren', 'Realni brojevi i kvadratni koren', { area: 'realni-brojevi' });
+if (!pptBytes || pptBytes.length < 4000) errs.push('Neuspesan PPTX izvoz za 7. razred');
+
+if (errs.length) { console.error(errs.join('\n')); process.exit(1); }
+console.log(JSON.stringify({ lessons: expectedLessons.length, totalSlides, totalExamples, totalTasks, variants, svgs }));
+"""
+    res = subprocess.run(["node", "-e", node_code, str(ROOT)], capture_output=True, text=True)
+    if res.returncode != 0:
+        fail(f"Grade 7 Faza 1 QA pao: {res.stderr.strip() or res.stdout.strip()}")
+        return
+    import json, xml.etree.ElementTree as ET
+    d = json.loads(res.stdout)
+    for item in d["svgs"]:
+        try:
+            ET.fromstring(item["xml"])
+        except Exception as exc:
+            fail(f"Nevalidan SVG XML u 7. razredu ({item['id']}): {exc}")
+            return
+    ok(
+        f"7. RAZRED FAZA 1 (REALNI BROJEVI) OK: {d['lessons']} lekcija sa {d['totalSlides']} bogatih slajdova (9/lekciji), "
+        f"{d['totalExamples']} rešenih primera, {d['totalTasks']} zadataka za svesku, 2 pismena testa (A+B · 100p), "
+        f"{d['variants']} varijanti Pametnog vežbanja, {len(d['svgs'])} SVG dijagrama i 9-slajdni PPTX 100% validni"
+    )
+
+
 def main() -> None:
     print("=== MatematikOS (МатематикОШ) — QA Verifikacija (5–8. razred) ===")
     check_js_syntax()
@@ -1710,6 +1834,7 @@ def main() -> None:
     check_grade6_phase4()
     check_grade6_phase5()
     check_grade6_phase6()
+    check_grade7_phase1()
     check_math_and_studio_runtime()
     check_build_pages()
     if errors:

@@ -54,21 +54,23 @@ const registry={
   },
   7:{
     id:7,
-    status:'soon',
+    status:'ready',
     short:L('7. razred','7. разред'),
-    eyebrow:L('MATEMATIKA ZA 7. RAZRED · U PRIPREMI','МАТЕМАТИКА ЗА 7. РАЗРЕД · У ПРИПРЕМИ'),
-    heroTitle:L('Sedmi razred.<br><em>Dolazi uskoro.</em>','Седми разред.<br><em>Долази ускоро.</em>'),
-    heroLead:L('Pripremamo kompletno gradivo 7. razreda od nule: realni brojevi, Pitagorina teorema, stepeni, polinomi, mnogougao, krug i obrada podataka.','Припремамо комплетно градиво 7. разреда од нуле: реални бројеви, Питагорина теорема, степени, полиноми, многоугао, круг и обрада података.'),
-    plannedAreas:[
-      L('Realni brojevi i kvadratni koren','Реални бројеви и квадратни корен'),
-      L('Pitagorina teorema i primene','Питагорина теорема и примене'),
-      L('Stepeni i standardni zapis','Степени и стандардни запис'),
-      L('Mnogougao i značajne tačke','Многоугао и значајне тачке'),
-      L('Celi algebarski izrazi i polinomi','Цели алгебарски изрази и полиноми'),
-      L('Krug, kružni isečak, rotacija i podaci','Круг, кружни исечак, ротација и подаци')
-    ],
+    eyebrow:L('MATEMATIKA ZA 7. RAZRED','МАТЕМАТИКА ЗА 7. РАЗРЕД'),
+    heroTitle:L('Sedmi razred.<br><em>Korak po korak.</em>','Седми разред.<br><em>Корак по корак.</em>'),
+    heroLead:L('Realni brojevi i kvadratni koren, Pitagorina teorema, stepeni, mnogougao, polinomi, krug, rotacija i obrada podataka — po standardu platforme MatematikOS.','Реални бројеви и квадратни корен, Питагорина теорема, степени, многоугао, полиноми, круг, ротација и обрада података — по стандарду платформе МатематикОШ.'),
+    heroCta:L('Pregledaj oblasti 7. razreda <span>↓</span>','Прегледај области 7. разреда <span>↓</span>'),
+    heroCtaHref:'#oblasti',
     symbols:['√','x²','π','7.'],
-    navAreas:[]
+    navAreas:[
+      {key:'realni-brojevi',shell:'g7-realni',label:L('Realni brojevi','Реални бројеви')},
+      {key:'pitagora',shell:'g7-pitagora',label:L('Pitagora','Питагора')},
+      {key:'stepeni',shell:'g7-stepeni',label:L('Stepeni','Степени')},
+      {key:'mnogougao',shell:'g7-mnogougao',label:L('Mnogougao','Многоугао')},
+      {key:'polinomi',shell:'g7-polinomi',label:L('Polinomi','Полиноми')},
+      {key:'krug-podaci',shell:'g7-krug',label:L('Krug i podaci','Круг и подаци')},
+      {key:'testovi',shell:'tests',label:L('Testovi','Тестови')}
+    ]
   },
   8:{
     id:8,
@@ -188,6 +190,17 @@ function loadModuleScript(src){
   return promise;
 }
 
+const gradeLabsByGrade={};
+function registerGradeLabs(grade,api){
+  const g=parseGrade(grade);
+  if(!g||!api)return;
+  gradeLabsByGrade[g]=api;
+  window.MatematikONGradeLabs={
+    hasLab(id){return Object.values(gradeLabsByGrade).some(a=>Boolean(a?.hasLab?.(id)))},
+    mount(id,slot){const a=Object.values(gradeLabsByGrade).find(x=>x?.hasLab?.(id));if(a)a.mount(id,slot)}
+  };
+}
+
 window.MatematikONGrades={
   VALID_GRADES,
   registry,
@@ -201,6 +214,7 @@ window.MatematikONGrades={
   lessonUrl,
   practiceUrl,
   registerGradeCatalog,
+  registerGradeLabs,
   getGrade,
   getCatalogFor,
   loadModuleScript

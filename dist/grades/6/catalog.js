@@ -161,7 +161,7 @@ const catalog={
   status:'ready',
   heroCta:L('Započni 1. oblast: Celi brojevi <span>→</span>','Започни 1. област: Цели бројеви <span>→</span>'),
   heroCtaHref:'/oblast.html?razred=6&oblast=celi-brojevi',
-  labsScript:'/grades/6/labs.js?v=20261216f',
+  labsScript:'/grades/6/labs.js?v=20261216m',
   examsScript:'/grades/6/exams.js?v=20261216l',
   areaOrder,
   areas,

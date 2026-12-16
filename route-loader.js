@@ -131,8 +131,8 @@ function renderModularLessonMarkup(entry,lessonData,script){
 async function renderModularLesson(id){
   const cat=G?.getCatalogFor(grade);
   if(!cat){location.replace(homeUrl(grade));return}
-  if(cat.labsScript&&!window.MatematikONGradeLabs){
-    try{await G.loadModuleScript(cat.labsScript)}catch(e){}
+  if(cat.labsScript&&!cat._labsLoaded){
+    try{await G.loadModuleScript(cat.labsScript);cat._labsLoaded=true}catch(e){}
   }
   if(cat.examsScript&&!window.MatematikONWrittenExams?.[id]){
     try{await G.loadModuleScript(cat.examsScript)}catch(e){}

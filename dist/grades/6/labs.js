@@ -1046,7 +1046,7 @@ function mountPropPercentLab(lessonId,slot){
   paint();
 }
 
-window.MatematikONGradeLabs={
+const g6LabsApi={
   hasLab(id){return INTEGER_LAB_LESSONS.has(id)||TRIANGLE_LAB_LESSONS.has(id)||RATIONAL_LAB_LESSONS.has(id)||QUAD_LAB_LESSONS.has(id)||AREA_LAB_LESSONS.has(id)||PROP_LAB_LESSONS.has(id)},
   mount(id,slot){
     if(INTEGER_LAB_LESSONS.has(id))mountIntegerLineLab(id,slot);
@@ -1057,4 +1057,6 @@ window.MatematikONGradeLabs={
     else if(PROP_LAB_LESSONS.has(id))mountPropPercentLab(id,slot);
   }
 };
+if(window.MatematikONGrades?.registerGradeLabs)window.MatematikONGrades.registerGradeLabs(6,g6LabsApi);
+else window.MatematikONGradeLabs=g6LabsApi;
 })();
