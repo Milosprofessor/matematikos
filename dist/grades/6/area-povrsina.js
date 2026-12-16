@@ -21,10 +21,10 @@ const SVGS={
     <line x1="44" y1="147" x2="168" y2="147" stroke="#0d6e7a" stroke-width="1" opacity=".45"/>
     <rect x="44" y="54" width="31" height="31" fill="rgba(85,40,201,0.32)" stroke="#5528c9" stroke-width="2"/>
     <text x="106" y="198" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#0d6e7a">1 dm² = 100 cm²</text>
-    <rect x="206" y="64" width="234" height="44" rx="10" fill="rgba(85,40,201,0.11)" stroke="#5528c9" stroke-width="1.6"/>
-    <text x="323" y="91" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#5528c9">km² → ha → a → m² → dm² → cm² → mm²</text>
-    <text x="323" y="138" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#e11d48">${s==='cyrl'?'Сваки корак: × 100 или : 100 !':'Svaki korak: × 100 ili : 100 !'}</text>
-    <text x="323" y="168" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="700" fill="var(--ppt-svg-ink)">1 a = 100 m²   ·   1 ha = 100 a = 10 000 m²</text>
+    <rect x="194" y="64" width="260" height="44" rx="10" fill="rgba(85,40,201,0.11)" stroke="#5528c9" stroke-width="1.6"/>
+    <text x="324" y="91" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.2" font-weight="800" fill="#5528c9">km² → ha → a → m² → dm² → cm² → mm²</text>
+    <text x="324" y="138" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#e11d48">${s==='cyrl'?'Сваки корак: × 100 или : 100 !':'Svaki korak: × 100 ili : 100 !'}</text>
+    <text x="324" y="168" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.2" font-weight="700" fill="var(--ppt-svg-ink)">1 a = 100 m² · 1 ha = 100 a = 10 000 m²</text>
     <text x="240" y="256" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#059669">${s==='cyrl'?'Подударне фигуре увек имају једнаке површине!':'Podudarne figure uvek imaju jednake površine!'}</text>
   `,'Jedinice površine'),
 
@@ -50,7 +50,7 @@ const SVGS={
     <text x="80" y="216" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="var(--ppt-svg-ink)">A</text>
     <text x="342" y="218" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="var(--ppt-svg-ink)">B</text>
     <text x="250" y="66" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="var(--ppt-svg-ink)">C</text>
-    <text x="240" y="262" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#0d6e7a">P = (a · h<tspan dy="3" font-size="10.5">a</tspan><tspan dy="-3">) / 2   ·   ${s==='cyrl'?'правоугли':'pravougli'}: P = (a · b) / 2 = (c · h</tspan><tspan dy="3" font-size="10.5">c</tspan><tspan dy="-3">) / 2</tspan></text>
+    <text x="240" y="262" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="#0d6e7a">P = (a · h<tspan dy="3" font-size="9">a</tspan><tspan dy="-3">) / 2 · ${s==='cyrl'?'правоугли':'pravougli'}: P = (a · b) / 2 = (c · h</tspan><tspan dy="3" font-size="9">c</tspan><tspan dy="-3">) / 2</tspan></text>
   `,'Površina trougla'),
 
   'g6-povrsina-trapeza':s=>svgBase(`

@@ -90,8 +90,8 @@ function getSvg(key){
       <text x="137" y="102" text-anchor="middle" fill="#0ea5e9" font-size="11" font-weight="800">b</text>
       <text x="207" y="102" text-anchor="middle" fill="#10b981" font-size="11" font-weight="800">q</text>
       <text x="275" y="102" text-anchor="middle" fill="#f59e0b" font-size="11" font-weight="800">r</text>
-      <rect x="44" y="128" width="232" height="44" rx="14" fill="var(--ppt-svg-card)" stroke="#f59e0b" stroke-width="2.5"/>
-      <text x="160" y="156" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="17" font-weight="800">0 ≤ r &lt; b   (1 &lt; 4 ✓)</text>
+      <rect x="34" y="128" width="252" height="44" rx="14" fill="var(--ppt-svg-card)" stroke="#f59e0b" stroke-width="2.5"/>
+      <text x="160" y="156" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="14.5" font-weight="800">0 ≤ r &lt; b  (1 &lt; 4 ✓)</text>
     `);
     case 'jednacine':return svgBox(`
       <polygon points="160,96 134,174 186,174" fill="#5b32d6"/>
@@ -406,7 +406,7 @@ function getSvg(key){
       <text x="160" y="176" text-anchor="middle" fill="var(--ppt-svg-muted)" font-size="12" font-weight="800">${tx('Skrati unakrsno pre množenja!','Скрати унакрсно пре множења!')}</text>
     `);
     case 'deljenje-razlomaka':return svgBox(`
-      <text x="160" y="34" text-anchor="middle" fill="var(--ppt-svg-muted)" font-size="13" font-weight="800">${tx('Znak : postaje · , a drugi razlomak se OKREĆE!','Знак : постаје · , а други разломак се ОКРЕЋЕ!')}</text>
+      <text x="160" y="34" text-anchor="middle" fill="var(--ppt-svg-muted)" font-size="10.8" font-weight="800">${tx('Znak : postaje · , a drugi razlomak se OKREĆE!','Знак : постаје · , а други разломак се ОКРЕЋЕ!')}</text>
       <rect x="24" y="54" width="54" height="74" rx="12" fill="var(--ppt-svg-card)" stroke="#7c4dff" stroke-width="2.5"/>
       <text x="51" y="84" text-anchor="middle" fill="var(--ppt-svg-ink)" font-size="20" font-weight="800">a</text>
       <line x1="36" y1="92" x2="66" y2="92" stroke="#7c4dff" stroke-width="3"/>
@@ -573,7 +573,7 @@ function getSvg(key){
       <path d="M190,102 A52,52 0 0,1 212,142" fill="none" stroke="#10b981" stroke-width="4"/>
       <text x="122" y="114" fill="#f59e0b" font-size="19" font-weight="800">α</text>
       <text x="208" y="128" fill="#10b981" font-size="19" font-weight="800">β</text>
-      <rect x="66" y="158" width="188" height="32" rx="14" fill="#5b32d6"/><text x="160" y="179" text-anchor="middle" fill="#fff" font-size="14" font-weight="800">α + β = 180° · 1° = 60′</text>
+      <rect x="52" y="158" width="216" height="32" rx="14" fill="#5b32d6"/><text x="160" y="179" text-anchor="middle" fill="#fff" font-size="13" font-weight="800">α + β = 180° · 1° = 60′</text>
     `);
     case 'mnogougaona':return svgBox(`
       <polyline points="42,150 94,64 164,126 226,54 278,142" fill="none" stroke="#7c4dff" stroke-width="4" stroke-linejoin="round"/>

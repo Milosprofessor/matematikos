@@ -48,56 +48,56 @@ const SVGS={
 
   'g6-ekvivalentni-decimalni':s=>svgBase(`
     <text x="240" y="48" text-anchor="middle" font-family="Manrope,sans-serif" font-size="16" font-weight="800" fill="var(--ppt-svg-ink)">${s==='latn'?'Skraćivanje i decimalni zapis':'Скраћивање и децимални запис'}</text>
-    <rect x="38" y="72" width="404" height="78" rx="14" fill="rgba(13,110,122,0.12)" stroke="#0d6e7a" stroke-width="1.5"/>
-    <text x="240" y="102" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#0d6e7a">${s==='latn'?'Skraćivanje sa NZD (vrednost ostaje ista!)':'Скраћивање са НЗД (вредност остаје иста!)'}</text>
-    <text x="240" y="134" text-anchor="middle" font-family="Manrope,sans-serif" font-size="19" font-weight="800" fill="var(--ppt-svg-ink)">−18/24  =  −(18:6)/(24:6)  =  −3/4  =  −0,75</text>
-    <rect x="38" y="168" width="404" height="86" rx="14" fill="rgba(85,40,201,0.12)" stroke="#5528c9" stroke-width="1.5"/>
-    <text x="240" y="198" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#5528c9">${s==='latn'?'Konačan vs Periodičan decimalni zapis':'Коначан vs Периодичан децимални запис'}</text>
-    <text x="240" y="228" text-anchor="middle" font-family="Manrope,sans-serif" font-size="15.5" font-weight="800" fill="var(--ppt-svg-ink)">−3/8 = −0,375 (${s==='latn'?'samo 2 i 5':'само 2 и 5'})   ·   −1/3 = −0,333… = −0,(3)</text>
+    <rect x="26" y="72" width="428" height="78" rx="14" fill="rgba(13,110,122,0.12)" stroke="#0d6e7a" stroke-width="1.5"/>
+    <text x="240" y="102" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#0d6e7a">${s==='latn'?'Skraćivanje sa NZD (vrednost ostaje ista!)':'Скраћивање са НЗД (вредност остаје иста!)'}</text>
+    <text x="240" y="134" text-anchor="middle" font-family="Manrope,sans-serif" font-size="15" font-weight="800" fill="var(--ppt-svg-ink)">−18/24  =  −(18:6)/(24:6)  =  −3/4  =  −0,75</text>
+    <rect x="26" y="168" width="428" height="86" rx="14" fill="rgba(85,40,201,0.12)" stroke="#5528c9" stroke-width="1.5"/>
+    <text x="240" y="198" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#5528c9">${s==='latn'?'Konačan vs Periodičan decimalni zapis':'Коначан vs Периодичан децимални запис'}</text>
+    <text x="240" y="228" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="var(--ppt-svg-ink)">−3/8 = −0,375 (${s==='latn'?'samo 2 i 5':'само 2 и 5'})   ·   −1/3 = −0,333… = −0,(3)</text>
   `,'Ekvivalentni razlomci i decimalni zapis'),
 
   'g6-uporedjivanje-q':s=>qLineSvg(-2,1,[{v:-1.5,c:'#e11d48',lbl:'−3/2',dy:-28},{v:-0.75,c:'#d97706',lbl:'−3/4',dy:-54},{v:-0.25,c:'#5528c9',lbl:'−1/4',dy:-28},{v:0.5,c:'#059669',lbl:'+1/2',dy:-36}],s==='latn'?'−3/2 &lt; −3/4 &lt; −1/4 &lt; 0 &lt; 1/2 (desnije = veći!)':'−3/2 &lt; −3/4 &lt; −1/4 &lt; 0 &lt; 1/2 (десније = већи!)'),
 
   'g6-sabiranje-oduzimanje-q':s=>svgBase(`
     <text x="240" y="48" text-anchor="middle" font-family="Manrope,sans-serif" font-size="16" font-weight="800" fill="var(--ppt-svg-ink)">${s==='latn'?'Sabiranje i oduzimanje u skupu Q':'Сабирање и одузимање у скупу Q'}</text>
-    <rect x="38" y="72" width="404" height="62" rx="13" fill="rgba(13,110,122,0.12)" stroke="#0d6e7a"/>
-    <text x="240" y="109" text-anchor="middle" font-family="Manrope,sans-serif" font-size="18" font-weight="800" fill="var(--ppt-svg-ink)">1. NZS(4, 6) = 12  →  −3/4 + 5/6 = −9/12 + 10/12</text>
-    <rect x="38" y="148" width="404" height="54" rx="13" fill="rgba(5,150,105,0.12)" stroke="#059669"/>
-    <text x="240" y="181" text-anchor="middle" font-family="Manrope,sans-serif" font-size="18" font-weight="800" fill="#059669">2. (−9 + 10) / 12  =  +1/12</text>
-    <rect x="38" y="216" width="404" height="44" rx="12" fill="rgba(225,29,72,0.11)" stroke="#e11d48"/>
-    <text x="240" y="244" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#e11d48">${s==='latn'?'Oduzimanje: a − (−b) = a + b · Na kraju UVEK skrati!':'Одузимање: a − (−b) = a + b · На крају УВЕК скрати!'}</text>
+    <rect x="26" y="72" width="428" height="62" rx="13" fill="rgba(13,110,122,0.12)" stroke="#0d6e7a"/>
+    <text x="240" y="109" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.8" font-weight="800" fill="var(--ppt-svg-ink)">1. NZS(4, 6) = 12  →  −3/4 + 5/6 = −9/12 + 10/12</text>
+    <rect x="26" y="148" width="428" height="54" rx="13" fill="rgba(5,150,105,0.12)" stroke="#059669"/>
+    <text x="240" y="181" text-anchor="middle" font-family="Manrope,sans-serif" font-size="17" font-weight="800" fill="#059669">2. (−9 + 10) / 12  =  +1/12</text>
+    <rect x="26" y="216" width="428" height="44" rx="12" fill="rgba(225,29,72,0.11)" stroke="#e11d48"/>
+    <text x="240" y="244" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#e11d48">${s==='latn'?'Oduzimanje: a − (−b) = a + b · Na kraju UVEK skrati!':'Одузимање: a − (−b) = a + b · На крају УВЕК скрати!'}</text>
   `,'Sabiranje i oduzimanje u Q'),
 
   'g6-mnozenje-q':s=>svgBase(`
     <text x="240" y="48" text-anchor="middle" font-family="Manrope,sans-serif" font-size="16" font-weight="800" fill="var(--ppt-svg-ink)">${s==='latn'?'Unakrsno skraćivanje PRE množenja':'Унакрсно скраћивање ПРЕ множења'}</text>
-    <rect x="38" y="74" width="404" height="86" rx="14" fill="rgba(85,40,201,0.12)" stroke="#5528c9" stroke-width="1.5"/>
-    <text x="240" y="106" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#5528c9">${s==='latn'?'1. Prvo odredi ZNAK: (−) · (−) = (+)':'1. Прво одреди ЗНАК: (−) · (−) = (+)'}</text>
-    <text x="240" y="140" text-anchor="middle" font-family="Manrope,sans-serif" font-size="19" font-weight="800" fill="var(--ppt-svg-ink)">(−4/9) · (−3/8) = +(4·3)/(9·8) = +(1·1)/(3·2) = 1/6</text>
-    <rect x="38" y="178" width="404" height="78" rx="14" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="1.5"/>
-    <text x="240" y="208" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#059669">${s==='latn'?'Recipročan broj (proizvod je uvek +1)':'Реципрочан број (производ је увек +1)'}</text>
-    <text x="240" y="238" text-anchor="middle" font-family="Manrope,sans-serif" font-size="17" font-weight="800" fill="var(--ppt-svg-ink)">(−3/5) · (−5/3) = +1   (${s==='latn'?'isti znak!':'исти знак!'})</text>
+    <rect x="26" y="74" width="428" height="86" rx="14" fill="rgba(85,40,201,0.12)" stroke="#5528c9" stroke-width="1.5"/>
+    <text x="240" y="106" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#5528c9">${s==='latn'?'1. Prvo odredi ZNAK: (−) · (−) = (+)':'1. Прво одреди ЗНАК: (−) · (−) = (+)'}</text>
+    <text x="240" y="140" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.2" font-weight="800" fill="var(--ppt-svg-ink)">(−4/9) · (−3/8) = +(4·3)/(9·8) = +(1·1)/(3·2) = 1/6</text>
+    <rect x="26" y="178" width="428" height="78" rx="14" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="1.5"/>
+    <text x="240" y="208" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#059669">${s==='latn'?'Recipročan broj (proizvod je uvek +1)':'Реципрочан број (производ је увек +1)'}</text>
+    <text x="240" y="238" text-anchor="middle" font-family="Manrope,sans-serif" font-size="16" font-weight="800" fill="var(--ppt-svg-ink)">(−3/5) · (−5/3) = +1   (${s==='latn'?'isti znak!':'исти знак!'})</text>
   `,'Množenje racionalnih brojeva'),
 
   'g6-deljenje-q':s=>svgBase(`
     <text x="240" y="48" text-anchor="middle" font-family="Manrope,sans-serif" font-size="16" font-weight="800" fill="var(--ppt-svg-ink)">${s==='latn'?'Deljenje = množenje recipročnim brojem':'Дељење = множење реципрочним бројем'}</text>
-    <rect x="38" y="74" width="404" height="84" rx="14" fill="rgba(13,110,122,0.12)" stroke="#0d6e7a" stroke-width="1.5"/>
-    <text x="240" y="106" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14.5" font-weight="800" fill="#0d6e7a">${s==='latn'?'Prvi OSTAVI · (:) promeni u (·) · Drugi OKRENI!':'Први ОСТАВИ · (:) промени у (·) · Други ОКРЕНИ!'}</text>
-    <text x="240" y="138" text-anchor="middle" font-family="Manrope,sans-serif" font-size="19" font-weight="800" fill="var(--ppt-svg-ink)">(−5/6) : (10/9) = (−5/6) · (9/10) = −3/4</text>
-    <rect x="38" y="176" width="404" height="80" rx="14" fill="rgba(225,29,72,0.11)" stroke="#e11d48" stroke-width="1.5"/>
-    <text x="240" y="206" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#e11d48">${s==='latn'?'Dvojni razlomak: spoljašnji gore, unutrašnji dole':'Двојни разломак: спољашњи горе, унутрашњи доле'}</text>
-    <text x="240" y="236" text-anchor="middle" font-family="Manrope,sans-serif" font-size="17" font-weight="800" fill="var(--ppt-svg-ink)">(a/b) / (c/d) = (a · d) / (b · c)   (b, c, d ≠ 0)</text>
+    <rect x="26" y="74" width="428" height="84" rx="14" fill="rgba(13,110,122,0.12)" stroke="#0d6e7a" stroke-width="1.5"/>
+    <text x="240" y="106" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.2" font-weight="800" fill="#0d6e7a">${s==='latn'?'Prvi OSTAVI · (:) promeni u (·) · Drugi OKRENI!':'Први ОСТАВИ · (:) промени у (·) · Други ОКРЕНИ!'}</text>
+    <text x="240" y="138" text-anchor="middle" font-family="Manrope,sans-serif" font-size="16" font-weight="800" fill="var(--ppt-svg-ink)">(−5/6) : (10/9) = (−5/6) · (9/10) = −3/4</text>
+    <rect x="26" y="176" width="428" height="80" rx="14" fill="rgba(225,29,72,0.11)" stroke="#e11d48" stroke-width="1.5"/>
+    <text x="240" y="206" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#e11d48">${s==='latn'?'Dvojni razlomak: spoljašnji gore, unutrašnji dole':'Двојни разломак: спољашњи горе, унутрашњи доле'}</text>
+    <text x="240" y="236" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="var(--ppt-svg-ink)">(a/b) / (c/d) = (a · d) / (b · c)   (b, c, d ≠ 0)</text>
   `,'Deljenje racionalnih brojeva'),
 
   'g6-izrazi-q':s=>svgBase(`
     <text x="240" y="48" text-anchor="middle" font-family="Manrope,sans-serif" font-size="16" font-weight="800" fill="var(--ppt-svg-ink)">${s==='latn'?'Strategija za složene izraze u Q':'Стратегија за сложене изразе у Q'}</text>
-    <rect x="40" y="68" width="400" height="44" rx="11" fill="rgba(13,110,122,0.14)" stroke="#0d6e7a"/><text x="240" y="96" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14.5" font-weight="800" fill="#0d6e7a">1. ${s==='latn'?'Ujednači zapis (sve u razlomke, mešovite u neprave)':'Уједначи запис (све у разломке, мешовите у неправе)'}</text>
-    <rect x="40" y="122" width="400" height="44" rx="11" fill="rgba(85,40,201,0.14)" stroke="#5528c9"/><text x="240" y="150" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14.5" font-weight="800" fill="#5528c9">2. ${s==='latn'?'Zagrade ( ) pa [ ], apsolutne | | i stepeni (−1/2)² = +1/4':'Заграде ( ) па [ ], апсолутне | | и степени (−1/2)² = +1/4'}</text>
-    <rect x="40" y="176" width="400" height="44" rx="11" fill="rgba(5,150,105,0.14)" stroke="#059669"/><text x="240" y="204" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14.5" font-weight="800" fill="#059669">3. ${s==='latn'?'Množenje i deljenje (uz skraćivanje!)':'Множење и дељење (уз скраћивање!)'}</text>
-    <rect x="40" y="230" width="400" height="40" rx="11" fill="rgba(217,119,6,0.14)" stroke="#d97706"/><text x="240" y="256" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14.5" font-weight="800" fill="#b45309">4. ${s==='latn'?'Sabiranje i oduzimanje → konačan neskrativ oblik':'Сабирање и одузимање → коначан нескратив облик'}</text>
+    <rect x="24" y="68" width="432" height="44" rx="11" fill="rgba(13,110,122,0.14)" stroke="#0d6e7a"/><text x="240" y="96" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#0d6e7a">1. ${s==='latn'?'Ujednači zapis (sve u razlomke, mešovite u neprave)':'Уједначи запис (све у разломке, мешовите у неправе)'}</text>
+    <rect x="24" y="122" width="432" height="44" rx="11" fill="rgba(85,40,201,0.14)" stroke="#5528c9"/><text x="240" y="150" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.2" font-weight="800" fill="#5528c9">2. ${s==='latn'?'Zagrade ( ) pa [ ], apsolutne | | i stepeni (−1/2)² = +1/4':'Заграде ( ) па [ ], апсолутне | | и степени (−1/2)² = +1/4'}</text>
+    <rect x="24" y="176" width="432" height="44" rx="11" fill="rgba(5,150,105,0.14)" stroke="#059669"/><text x="240" y="204" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.2" font-weight="800" fill="#059669">3. ${s==='latn'?'Množenje i deljenje (uz skraćivanje!)':'Множење и дељење (уз скраћивање!)'}</text>
+    <rect x="24" y="230" width="432" height="40" rx="11" fill="rgba(217,119,6,0.14)" stroke="#d97706"/><text x="240" y="256" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#b45309">4. ${s==='latn'?'Sabiranje i oduzimanje → konačan neskrativ oblik':'Сабирање и одузимање → коначан нескратив облик'}</text>
   `,'Složeni izrazi u Q'),
 
   'g6-jednacine-q':s=>svgBase(`
-    <text x="240" y="48" text-anchor="middle" font-family="Manrope,sans-serif" font-size="16" font-weight="800" fill="var(--ppt-svg-ink)">${s==='latn'?'Trik za jednačine sa razlomcima: množenje sa NZS!':'Трик за једначине са разломцима: множење са НЗС!'}</text>
+    <text x="240" y="48" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14.5" font-weight="800" fill="var(--ppt-svg-ink)">${s==='latn'?'Trik za jednačine sa razlomcima: množenje sa NZS!':'Трик за једначине са разломцима: множење са НЗС!'}</text>
     <rect x="38" y="72" width="404" height="54" rx="12" fill="rgba(85,40,201,0.12)" stroke="#5528c9"/>
     <text x="240" y="105" text-anchor="middle" font-family="Manrope,sans-serif" font-size="17" font-weight="800" fill="var(--ppt-svg-ink)">x/2 − 1/3 = 5/6    |  · 6  (NZS = 6)</text>
     <rect x="38" y="140" width="404" height="54" rx="12" fill="rgba(13,110,122,0.12)" stroke="#0d6e7a"/>
@@ -108,8 +108,8 @@ const SVGS={
 
   'g6-nejednacine-q':s=>svgBase(`
     <text x="240" y="48" text-anchor="middle" font-family="Manrope,sans-serif" font-size="16" font-weight="800" fill="var(--ppt-svg-ink)">${s==='latn'?'Nejednačine u Q i prikaz na brojevnoj pravoj':'Неједначине у Q и приказ на бројевној правој'}</text>
-    <rect x="38" y="68" width="404" height="62" rx="12" fill="rgba(225,29,72,0.12)" stroke="#e11d48"/>
-    <text x="240" y="96" text-anchor="middle" font-family="Manrope,sans-serif" font-size="15" font-weight="800" fill="#e11d48">−(2/3)x ≤ 4   |  · (−3/2)  ⇒  x ≥ −6  (${s==='latn'?'SMER SE OKREĆE!':'СМЕР СЕ ОКРЕЋЕ!'})</text>
+    <rect x="24" y="68" width="432" height="62" rx="12" fill="rgba(225,29,72,0.12)" stroke="#e11d48"/>
+    <text x="240" y="96" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.2" font-weight="800" fill="#e11d48">−(2/3)x ≤ 4   |  · (−3/2)  ⇒  x ≥ −6  (${s==='latn'?'SMER SE OKREĆE!':'СМЕР СЕ ОКРЕЋЕ!'})</text>
     <text x="240" y="118" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="700" fill="var(--ppt-svg-muted)">${s==='latn'?'Pun kružić ● za ≤, ≥ · Prazan kružić ○ za &lt;, &gt;':'Пун кружић ● за ≤, ≥ · Празан кружић ○ за &lt;, &gt;'}</text>
     <line x1="48" y1="198" x2="432" y2="198" stroke="var(--ppt-svg-ink)" stroke-width="2.6"/>
     <line x1="168" y1="198" x2="424" y2="198" stroke="#059669" stroke-width="6" opacity="0.55"/>

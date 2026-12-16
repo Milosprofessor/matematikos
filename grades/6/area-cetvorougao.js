@@ -43,7 +43,7 @@ const SVGS={
   `,'Osobine paralelograma'),
 
   'g6-pravougaonik-romb-kvadrat':s=>svgBase(`
-    <text x="240" y="42" text-anchor="middle" font-family="Manrope,sans-serif" font-size="15.5" font-weight="800" fill="var(--ppt-svg-ink)">${s==='latn'?'Posebni paralelogrami: Pravougaonik, Romb i Kvadrat':'Посебни паралелограми: Правоугаоник, Ромб и Квадрат'}</text>
+    <text x="240" y="42" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="var(--ppt-svg-ink)">${s==='latn'?'Posebni paralelogrami: Pravougaonik, Romb i Kvadrat':'Посебни паралелограми: Правоугаоник, Ромб и Квадрат'}</text>
     <rect x="38" y="88" width="116" height="82" fill="rgba(13,110,122,0.14)" stroke="#0d6e7a" stroke-width="2.5"/>
     <line x1="38" y1="88" x2="154" y2="170" stroke="#0d6e7a" stroke-width="1.6" stroke-dasharray="4 3"/><line x1="154" y1="88" x2="38" y2="170" stroke="#0d6e7a" stroke-width="1.6" stroke-dasharray="4 3"/>
     <text x="96" y="198" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#0d6e7a">${s==='latn'?'Pravougaonik':'Правоугаоник'}</text>

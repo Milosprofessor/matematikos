@@ -97,7 +97,7 @@ const SVGS={
     <path d="M 344 136 L 412 136 A 68 68 0 0 1 296 184 Z" fill="rgba(5,150,105,0.4)" stroke="#059669" stroke-width="2"/>
     <text x="374" y="114" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#5528c9">25% (90°)</text>
     <text x="344" y="232" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#5528c9">${s==='cyrl'?'Кружни: 1% = 3,6°':'Kružni: 1% = 3,6°'}</text>
-    <text x="240" y="266" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#e11d48">${s==='cyrl'?'Угао исечка: α = (p / 100) · 360°  ·  Просек = збир / број':'Ugao isečka: α = (p / 100) · 360°  ·  Prosek = zbir / broj'}</text>
+    <text x="240" y="266" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#e11d48">${s==='cyrl'?'Угао исечка: α = (p / 100) · 360°  ·  Просек = збир / број':'Ugao isečka: α = (p / 100) · 360°  ·  Prosek = zbir / broj'}</text>
   `,'Tabele i dijagrami')
 };
 

@@ -83,7 +83,7 @@ const SVGS={
     <text x="312" y="194" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#e11d48">α₁</text>
     <text x="174" y="132" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#e11d48">α₂</text>
     <text x="234" y="192" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#059669">β</text>
-    <text x="240" y="264" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="var(--ppt-svg-ink)">${s==='latn'?'Saglasni: α = α₁ · Naizmenični: α₂ = α₁ · Suprotni: α₂ + β = 180°':'Сагласни: α = α₁ · Наизменични: α₂ = α₁ · Супротни: α₂ + β = 180°'}</text>
+    <text x="240" y="264" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.2" font-weight="800" fill="var(--ppt-svg-ink)">${s==='latn'?'Saglasni: α = α₁ · Naizmenični: α₂ = α₁ · Suprotni: α₂ + β = 180°':'Сагласни: α = α₁ · Наизменични: α₂ = α₁ · Супротни: α₂ + β = 180°'}</text>
   `,'Uglovi na transverzali'),
 
   'g6-odnos-stranica-nejednakost':s=>svgBase(`

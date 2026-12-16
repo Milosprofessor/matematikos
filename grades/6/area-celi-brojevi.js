@@ -57,30 +57,30 @@ const SVGS={
   'g6-oduzimanje-celih':s=>numberLineSvg(-5,5,[{v:-3,c:'#e11d48',lbl:'A(−3)'},{v:4,c:'#059669',lbl:'B(+4)'}],[{from:-3,to:4,c:'#5528c9',lbl:'d(A,B) = |4 − (−3)| = 7',y:86}],s==='latn'?'Oduzeti b znači dodati suprotan broj (−b)':'Одузети b значи додати супротан број (−b)'),
   'g6-zagrade-celi':s=>svgBase(`
     <text x="240" y="54" text-anchor="middle" font-family="Manrope,sans-serif" font-size="17" font-weight="800" fill="var(--ppt-svg-ink)">${s==='latn'?'Oslobađanje od zagrada':'Ослобађање од заграда'}</text>
-    <rect x="34" y="78" width="412" height="82" rx="14" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="1.5"/>
-    <text x="240" y="108" text-anchor="middle" font-family="Manrope,sans-serif" font-size="15" font-weight="800" fill="#059669">${s==='latn'?'PLUS ispred zagrade — znaci OSTAJU ISTI':'ПЛУС испред заграде — знаци ОСТАЈУ ИСТИ'}</text>
-    <text x="240" y="140" text-anchor="middle" font-family="Manrope,sans-serif" font-size="19" font-weight="800" fill="var(--ppt-svg-ink)">a + (b − c) = a + b − c</text>
-    <rect x="34" y="178" width="412" height="82" rx="14" fill="rgba(225,29,72,0.12)" stroke="#e11d48" stroke-width="1.5"/>
-    <text x="240" y="208" text-anchor="middle" font-family="Manrope,sans-serif" font-size="15" font-weight="800" fill="#e11d48">${s==='latn'?'MINUS ispred zagrade — SVAKI znak se MENJA':'МИНУС испред заграде — СВАКИ знак се МЕЊА'}</text>
-    <text x="240" y="240" text-anchor="middle" font-family="Manrope,sans-serif" font-size="19" font-weight="800" fill="var(--ppt-svg-ink)">a − (b − c) = a − b + c</text>
+    <rect x="26" y="78" width="428" height="82" rx="14" fill="rgba(5,150,105,0.12)" stroke="#059669" stroke-width="1.5"/>
+    <text x="240" y="108" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#059669">${s==='latn'?'PLUS ispred zagrade — znaci OSTAJU ISTI':'ПЛУС испред заграде — знаци ОСТАЈУ ИСТИ'}</text>
+    <text x="240" y="140" text-anchor="middle" font-family="Manrope,sans-serif" font-size="18.5" font-weight="800" fill="var(--ppt-svg-ink)">a + (b − c) = a + b − c</text>
+    <rect x="26" y="178" width="428" height="82" rx="14" fill="rgba(225,29,72,0.12)" stroke="#e11d48" stroke-width="1.5"/>
+    <text x="240" y="208" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#e11d48">${s==='latn'?'MINUS ispred zagrade — SVAKI znak se MENJA':'МИНУС испред заграде — СВАКИ знак се МЕЊА'}</text>
+    <text x="240" y="240" text-anchor="middle" font-family="Manrope,sans-serif" font-size="18.5" font-weight="800" fill="var(--ppt-svg-ink)">a − (b − c) = a − b + c</text>
   `,'Oslobađanje zagrada'),
   'g6-mnozenje-celih':s=>signTableSvg('·',s==='latn'?'Pravilo znakova pri množenju':'Правило знакова при множењу'),
   'g6-deljenje-celih':s=>signTableSvg(':',s==='latn'?'Pravilo znakova pri deljenju (b ≠ 0)':'Правило знакова при дељењу (b ≠ 0)'),
   'g6-izrazi-celi':s=>svgBase(`
     <text x="240" y="52" text-anchor="middle" font-family="Manrope,sans-serif" font-size="17" font-weight="800" fill="var(--ppt-svg-ink)">${s==='latn'?'Redosled računskih operacija u Z':'Редослед рачунских операција у Z'}</text>
-    <rect x="44" y="72" width="392" height="44" rx="11" fill="rgba(85,40,201,0.14)" stroke="#5528c9"/><text x="240" y="100" text-anchor="middle" font-family="Manrope,sans-serif" font-size="15" font-weight="800" fill="#5528c9">1. ${s==='latn'?'Zagrade ( ) pa [ ] i apsolutne vrednosti | |':'Заграде ( ) па [ ] и апсолутне вредности | |'}</text>
-    <rect x="44" y="128" width="392" height="44" rx="11" fill="rgba(14,165,233,0.14)" stroke="#0284c7"/><text x="240" y="156" text-anchor="middle" font-family="Manrope,sans-serif" font-size="15" font-weight="800" fill="#0284c7">2. ${s==='latn'?'Stepeni: (−3)² = +9, ali −3² = −9':'Степени: (−3)² = +9, али −3² = −9'}</text>
-    <rect x="44" y="184" width="392" height="44" rx="11" fill="rgba(5,150,105,0.14)" stroke="#059669"/><text x="240" y="212" text-anchor="middle" font-family="Manrope,sans-serif" font-size="15" font-weight="800" fill="#059669">3. ${s==='latn'?'Množenje i deljenje (sleva nadesno)':'Множење и дељење (слева надесно)'}</text>
-    <rect x="44" y="236" width="392" height="38" rx="11" fill="rgba(217,119,6,0.14)" stroke="#d97706"/><text x="240" y="260" text-anchor="middle" font-family="Manrope,sans-serif" font-size="15" font-weight="800" fill="#b45309">4. ${s==='latn'?'Sabiranje i oduzimanje (sleva nadesno)':'Сабирање и одузимање (слева надесно)'}</text>
+    <rect x="30" y="72" width="420" height="44" rx="11" fill="rgba(85,40,201,0.14)" stroke="#5528c9"/><text x="240" y="100" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#5528c9">1. ${s==='latn'?'Zagrade ( ) pa [ ] i apsolutne vrednosti | |':'Заграде ( ) па [ ] и апсолутне вредности | |'}</text>
+    <rect x="30" y="128" width="420" height="44" rx="11" fill="rgba(14,165,233,0.14)" stroke="#0284c7"/><text x="240" y="156" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#0284c7">2. ${s==='latn'?'Stepeni: (−3)² = +9, ali −3² = −9':'Степени: (−3)² = +9, али −3² = −9'}</text>
+    <rect x="30" y="184" width="420" height="44" rx="11" fill="rgba(5,150,105,0.14)" stroke="#059669"/><text x="240" y="212" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#059669">3. ${s==='latn'?'Množenje i deljenje (sleva nadesno)':'Множење и дељење (слева надесно)'}</text>
+    <rect x="30" y="236" width="420" height="38" rx="11" fill="rgba(217,119,6,0.14)" stroke="#d97706"/><text x="240" y="260" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#b45309">4. ${s==='latn'?'Sabiranje i oduzimanje (sleva nadesno)':'Сабирање и одузимање (слева надесно)'}</text>
   `,'Redosled operacija'),
   'g6-jednacine-celi':s=>svgBase(`
     <text x="240" y="52" text-anchor="middle" font-family="Manrope,sans-serif" font-size="17" font-weight="800" fill="var(--ppt-svg-ink)">${s==='latn'?'Zlatno pravilo nejednačina u Z':'Златно правило неједначина у Z'}</text>
-    <rect x="34" y="76" width="412" height="84" rx="14" fill="rgba(5,150,105,0.12)" stroke="#059669"/>
-    <text x="240" y="106" text-anchor="middle" font-family="Manrope,sans-serif" font-size="15" font-weight="800" fill="#059669">${s==='latn'?'Sabiranje/oduzimanje ili deljenje POZITIVNIM brojem':'Сабирање/одузимање или дељење ПОЗИТИВНИМ бројем'}</text>
-    <text x="240" y="140" text-anchor="middle" font-family="Manrope,sans-serif" font-size="18" font-weight="800" fill="var(--ppt-svg-ink)">2x &lt; −8  ⇒  x &lt; −4  (${s==='latn'?'smer isti':'смер исти'})</text>
-    <rect x="34" y="178" width="412" height="84" rx="14" fill="rgba(225,29,72,0.12)" stroke="#e11d48"/>
-    <text x="240" y="208" text-anchor="middle" font-family="Manrope,sans-serif" font-size="15" font-weight="800" fill="#e11d48">${s==='latn'?'Množenje ili deljenje NEGATIVNIM brojem MENJA SMER!':'Множење или дељење НЕГАТИВНИМ бројем МЕЊА СМЕР!'}</text>
-    <text x="240" y="242" text-anchor="middle" font-family="Manrope,sans-serif" font-size="18" font-weight="800" fill="var(--ppt-svg-ink)">−2x &lt; 8  ⇒  x &gt; −4  (${s==='latn'?'smer se okreće!':'смер се окреће!'})</text>
+    <rect x="24" y="76" width="432" height="84" rx="14" fill="rgba(5,150,105,0.12)" stroke="#059669"/>
+    <text x="240" y="106" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#059669">${s==='latn'?'Sabiranje/oduzimanje ili deljenje POZITIVNIM brojem':'Сабирање/одузимање или дељење ПОЗИТИВНИМ бројем'}</text>
+    <text x="240" y="140" text-anchor="middle" font-family="Manrope,sans-serif" font-size="16" font-weight="800" fill="var(--ppt-svg-ink)">2x &lt; −8  ⇒  x &lt; −4  (${s==='latn'?'smer isti':'смер исти'})</text>
+    <rect x="24" y="178" width="432" height="84" rx="14" fill="rgba(225,29,72,0.12)" stroke="#e11d48"/>
+    <text x="240" y="208" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#e11d48">${s==='latn'?'Množenje ili deljenje NEGATIVNIM brojem MENJA SMER!':'Множење или дељење НЕГАТИВНИМ бројем МЕЊА СМЕР!'}</text>
+    <text x="240" y="242" text-anchor="middle" font-family="Manrope,sans-serif" font-size="16" font-weight="800" fill="var(--ppt-svg-ink)">−2x &lt; 8  ⇒  x &gt; −4  (${s==='latn'?'smer se okreće!':'смер се окреће!'})</text>
   `,'Pravilo nejednačina')
 };
 
