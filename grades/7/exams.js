@@ -359,6 +359,114 @@ registerExams({
         answer:'a) d(A, B) = 13;  b) katete 3 i 2, šestarom iz 0.'
       }
     ]
+  },
+
+  'g7-test-stepeni':{
+    title:'Završni test — Stepeni i standardni zapis (7. razred)',
+    subtitle:'Pravi školski pismeni test (Grupa A i Grupa B · 100 poena · ocena 1–5): stepen sa prirodnim i celim izložiocem, pravila stepenovanja, standardni zapis i složeni izrazi.',
+    durationMin:45,
+    tools:'Sveska u kvadratiće i olovka (bez digitrona)',
+    advice:'Pre svakog računanja proveri zagrade oko minusa, primeni pravila stepena (sabiraj/oduzimaj/množi izložioce) pre dizanja na velike brojeve, a kod standardnog zapisa proveri da važi 1 ≤ a < 10!',
+    tasks:[
+      {
+        level:'basic',points:12,topic:'Stepen sa prirodnim izložiocem i znak',
+        prompt:'Izračunaj vrednost izraza: (−2)⁴ − 2⁴ + (−3)³ + (−1)²⁰²⁶ − (−5)⁰.',
+        hint:'Pazi na zagrade: (−2)⁴ = 16, dok je −2⁴ = −16, a (−5)⁰ = 1!',
+        steps:['(−2)⁴ = 16;  2⁴ = 16;  (−3)³ = −27;  (−1)²⁰²⁶ = 1;  (−5)⁰ = 1.','16 − 16 + (−27) + 1 − 1 = −27.'],
+        rubric:'6p pojedinačni stepeni + 6p tačan rezultat.',
+        answer:'−27.'
+      },
+      {
+        level:'basic',points:14,topic:'Pravila množenja, deljenja i stepenovanja',
+        prompt:'Uprosti koristeći pravila stepena i izračunaj:<br>a) (2⁷ · 2⁴) : 2⁸;<br>b) (3²)³ : 3⁴ + 14³ : 7³.',
+        hint:'a) Saberi pa oduzmi izložioce;  b) (3²)³ = 3⁶, a 14³ : 7³ = (14 : 7)³!',
+        steps:['a) 2¹¹ : 2⁸ = 2³ = 8.','b) 3⁶ : 3⁴ + 2³ = 3² + 8 = 9 + 8 = 17.'],
+        rubric:'6p za a) + 8p za b).',
+        answer:'a) 8;  b) 17.'
+      },
+      {
+        level:'medium',points:16,topic:'Stepen sa celim izložiocem (a⁰ i a⁻ⁿ)',
+        prompt:'Izračunaj vrednost izraza:<br>a) 2⁻³ + (1/2)⁻³ − 7⁰;<br>b) (3/4)⁻² : (4/3)³ + (−2)⁻² · 12.',
+        hint:'a) 2⁻³ = 1/8, (1/2)⁻³ = 8;  b) (3/4)⁻² = (4/3)²!',
+        steps:['a) 1/8 + 8 − 1 = 7 1/8 (ili 7,125).','b) (4/3)² : (4/3)³ + (1/4) · 12 = (4/3)⁻¹ + 3 = 3/4 + 3 = 3,75 (ili 15/4).'],
+        rubric:'7p za a) + 9p za b).',
+        answer:'a) 7 1/8 (7,125);  b) 15/4 (3,75).'
+      },
+      {
+        level:'medium',points:18,topic:'Standardni (naučni) zapis broja',
+        prompt:'a) Zapiši u standardnom zapisu: 64 000 000 i 0,000048.<br>b) Izračunaj i rezultat napiši u standardnom zapisu: (4 · 10⁵) · (6 · 10⁻²) : (2 · 10⁶).',
+        hint:'a) 1 ≤ a < 10;  b) grupiši (4 · 6 : 2) i stepene desetke, pa normalizuj 12 = 1,2 · 10¹!',
+        steps:['a) 64 000 000 = 6,4 · 10⁷;  0,000048 = 4,8 · 10⁻⁵.','b) (24 : 2) · 10⁵⁻²⁻⁶ = 12 · 10⁻³ = 1,2 · 10⁻².'],
+        rubric:'8p za a) + 10p za b).',
+        answer:'a) 6,4 · 10⁷ i 4,8 · 10⁻⁵;  b) 1,2 · 10⁻².'
+      },
+      {
+        level:'advanced',points:20,topic:'Proste osnove i izvlačenje zajedničkog stepena',
+        prompt:'Izračunaj vrednost izraza:<br>a) (4⁶ · 9⁴) : (6⁶ · 2⁴);<br>b) (3¹⁰ − 3⁸) : (3⁹ + 3⁸).',
+        hint:'a) Svedi sve na proste osnove 2 i 3;  b) izvuci 3⁸ u brojiocu i imeniocu!',
+        steps:['a) (2¹² · 3⁸) : (2⁶ · 3⁶ · 2⁴) = (2¹² · 3⁸) : (2¹⁰ · 3⁶) = 2² · 3² = 36.','b) [3⁸ · (3² − 1)] : [3⁸ · (3 + 1)] = (9 − 1) : (3 + 1) = 8 : 4 = 2.'],
+        rubric:'10p za a) + 10p za b).',
+        answer:'a) 36;  b) 2.'
+      },
+      {
+        level:'advanced',points:20,topic:'Složeni izrazi i broj cifara stepena',
+        prompt:'a) Izračunaj: (2⁻¹ + 3⁻¹)⁻¹ + (5⁻¹ − 10⁻¹)⁻¹.<br>b) Koliko cifara ima broj 2¹⁴ · 5¹¹?',
+        hint:'a) Prvo saberi/oduzmi razlomke u zagradama pa okreni;  b) odvoji 2³ · (2¹¹ · 5¹¹)!',
+        steps:['a) (5/6)⁻¹ + (1/10)⁻¹ = 6/5 + 10 = 1,2 + 10 = 11,2 (ili 56/5).','b) 2¹⁴ · 5¹¹ = 2³ · 10¹¹ = 8 · 10¹¹ ⇒ cifra 8 i 11 nula = 12 cifara!'],
+        rubric:'10p za a) + 10p za b).',
+        answer:'a) 11,2 (56/5);  b) 12 cifara.'
+      }
+    ],
+    tasksB:[
+      {
+        level:'basic',points:12,topic:'Stepen sa prirodnim izložiocem i znak',
+        prompt:'Izračunaj vrednost izraza: (−3)⁴ − 3⁴ + (−2)⁵ − (−1)²⁰²⁵ + (−8)⁰.',
+        hint:'Pazi na zagrade: (−3)⁴ = 81, dok je −3⁴ = −81, a (−1)²⁰²⁵ = −1!',
+        steps:['(−3)⁴ = 81;  3⁴ = 81;  (−2)⁵ = −32;  (−1)²⁰²⁵ = −1;  (−8)⁰ = 1.','81 − 81 + (−32) − (−1) + 1 = −32 + 1 + 1 = −30.'],
+        rubric:'6p pojedinačni stepeni + 6p tačan rezultat.',
+        answer:'−30.'
+      },
+      {
+        level:'basic',points:14,topic:'Pravila množenja, deljenja i stepenovanja',
+        prompt:'Uprosti koristeći pravila stepena i izračunaj:<br>a) (5⁸ · 5³) : 5⁹;<br>b) (2³)² : 2⁴ + 18³ : 6³.',
+        hint:'a) Saberi pa oduzmi izložioce;  b) (2³)² = 2⁶, a 18³ : 6³ = (18 : 6)³!',
+        steps:['a) 5¹¹ : 5⁹ = 5² = 25.','b) 2⁶ : 2⁴ + 3³ = 4 + 27 = 31.'],
+        rubric:'6p za a) + 8p za b).',
+        answer:'a) 25;  b) 31.'
+      },
+      {
+        level:'medium',points:16,topic:'Stepen sa celim izložiocem (a⁰ i a⁻ⁿ)',
+        prompt:'Izračunaj vrednost izraza:<br>a) 3⁻² + (1/3)⁻² − 9⁰;<br>b) (2/5)⁻² : (5/2)³ + (−3)⁻² · 18.',
+        hint:'a) 3⁻² = 1/9, (1/3)⁻² = 9;  b) (2/5)⁻² = (5/2)²!',
+        steps:['a) 1/9 + 9 − 1 = 8 1/9 (ili 73/9).','b) (5/2)² : (5/2)³ + (1/9) · 18 = (5/2)⁻¹ + 2 = 2/5 + 2 = 2,4 (ili 12/5).'],
+        rubric:'7p za a) + 9p za b).',
+        answer:'a) 8 1/9 (73/9);  b) 12/5 (2,4).'
+      },
+      {
+        level:'medium',points:18,topic:'Standardni (naučni) zapis broja',
+        prompt:'a) Zapiši u standardnom zapisu: 82 500 000 i 0,000037.<br>b) Izračunaj i rezultat napiši u standardnom zapisu: (5 · 10⁶) · (6 · 10⁻³) : (2 · 10⁷).',
+        hint:'a) 1 ≤ a < 10;  b) grupiši (5 · 6 : 2) i stepene desetke, pa normalizuj 15 = 1,5 · 10¹!',
+        steps:['a) 82 500 000 = 8,25 · 10⁷;  0,000037 = 3,7 · 10⁻⁵.','b) (30 : 2) · 10⁶⁻³⁻⁷ = 15 · 10⁻⁴ = 1,5 · 10⁻³.'],
+        rubric:'8p za a) + 10p za b).',
+        answer:'a) 8,25 · 10⁷ i 3,7 · 10⁻⁵;  b) 1,5 · 10⁻³.'
+      },
+      {
+        level:'advanced',points:20,topic:'Proste osnove i izvlačenje zajedničkog stepena',
+        prompt:'Izračunaj vrednost izraza:<br>a) (8⁴ · 9³) : (6⁶ · 2⁴);<br>b) (2¹¹ − 2⁹) : (2¹⁰ + 2⁹).',
+        hint:'a) Svedi sve na proste osnove 2 i 3;  b) izvuci 2⁹ u brojiocu i imeniocu!',
+        steps:['a) (2¹² · 3⁶) : (2⁶ · 3⁶ · 2⁴) = (2¹² · 3⁶) : (2¹⁰ · 3⁶) = 2² = 4.','b) [2⁹ · (2² − 1)] : [2⁹ · (2 + 1)] = (4 − 1) : (2 + 1) = 3 : 3 = 1.'],
+        rubric:'10p za a) + 10p za b).',
+        answer:'a) 4;  b) 1.'
+      },
+      {
+        level:'advanced',points:20,topic:'Složeni izrazi i broj cifara stepena',
+        prompt:'a) Izračunaj: (3⁻¹ + 6⁻¹)⁻¹ + (2⁻¹ − 4⁻¹)⁻¹.<br>b) Koliko cifara ima broj 4⁶ · 5⁹?',
+        hint:'a) Prvo saberi/oduzmi razlomke u zagradama pa okreni;  b) 4⁶ = 2¹² = 2³ · 2⁹!',
+        steps:['a) (3/6)⁻¹ + (1/4)⁻¹ = 2 + 4 = 6.','b) 4⁶ · 5⁹ = 2¹² · 5⁹ = 2³ · 10⁹ = 8 · 10⁹ ⇒ cifra 8 i 9 nula = 10 cifara!'],
+        rubric:'10p za a) + 10p za b).',
+        answer:'a) 6;  b) 10 cifara.'
+      }
+    ]
   }
 });
 
@@ -452,7 +560,8 @@ const testItems=[
   ['g7-inicijalni-test',null,L('Inicijalni test — 7. razred (obnova 6. razreda)','Иницијални тест — 7. разред (обнова 6. разреда)'),'test'],
   ['g7-test-realni',null,L('Završni test — Realni brojevi i kvadratni koren (Grupa A i B)','Завршни тест — Реални бројеви и квадратни корен (Група А и Б)'),'test'],
   ['g7-priprema-pismeni-1',null,L('Priprema za 1. pismeni zadatak (Realni brojevi i Pitagora)','Припрема за 1. писмени задатак (Реални бројеви и Питагора)'),'practice'],
-  ['g7-test-pitagora',null,L('Završni test — Pitagorina teorema (Grupa A i B)','Завршни тест — Питагорина теорема (Група А и Б)'),'test']
+  ['g7-test-pitagora',null,L('Završni test — Pitagorina teorema (Grupa A i B)','Завршни тест — Питагорина теорема (Група А и Б)'),'test'],
+  ['g7-test-stepeni',null,L('Završni test — Stepeni i standardni zapis (Grupa A i B)','Завршни тест — Степени и стандардни запис (Група А и Б)'),'test']
 ];
 const testLessons={};
 testItems.forEach(([id,,,kind])=>{

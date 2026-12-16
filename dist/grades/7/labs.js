@@ -21,6 +21,15 @@ const PYTH_LAB_LESSONS=new Set([
   'g7-pitagora-koordinate'
 ]);
 
+const POW_LAB_LESSONS=new Set([
+  'g7-stepen-prirodni',
+  'g7-mnozenje-deljenje-stepena',
+  'g7-stepenovanje-stepena',
+  'g7-stepen-celi',
+  'g7-standardni-zapis',
+  'g7-izrazi-stepeni'
+]);
+
 function sc(){return window.getSiteScript?.()==='latn'?'latn':'cyrl'}
 function tx(l,c){return sc()==='latn'?l:c}
 
@@ -313,11 +322,190 @@ function mountPythagorasLab(lessonId,slot){
   paint();
 }
 
+function sup(n){
+  return String(n).replace(/-/g,'⁻').replace(/[0-9]/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)]);
+}
+
+function fmtPowVal(base,exp){
+  if(exp===0)return '1';
+  if(exp>0){
+    const val=Math.pow(base,exp);
+    if(Math.abs(val)>1e9)return `${base<0?`(${base})`:base}${sup(exp)}`;
+    return val<0?`−${Math.abs(val).toLocaleString('sr-RS')}`:val.toLocaleString('sr-RS');
+  }
+  const denom=Math.pow(Math.abs(base),-exp);
+  const neg=base<0&&((-exp)%2===1);
+  if(denom>1e7)return `${neg?'−':''}1 / ${Math.abs(base)}${sup(-exp)}`;
+  return `${neg?'−':''}1 / ${denom.toLocaleString('sr-RS')}`;
+}
+
+function expandSci(aTenths,n){
+  const a=aTenths/10;
+  const aStr=a.toFixed(1).replace('.',',');
+  if(n>=0){
+    const digits=String(aTenths);
+    if(n===0)return aStr;
+    if(n===1)return digits;
+    const raw=digits+'0'.repeat(n-1);
+    return raw.replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+  }
+  const zeros=-n-1;
+  const digits=String(aTenths).replace(/0$/,'');
+  return '0,'+'0'.repeat(zeros)+digits;
+}
+
+function mountPowersLab(lessonId,slot){
+  if(!slot)return;
+  let mode=lessonId==='g7-standardni-zapis'?'sci':'rules';
+  let base=2,m=3,n=2,op='mul';
+  let sciA=45,sciN=5;
+  let streak=0,challenge=null,chFeedback='';
+
+  function nextPowCh(){
+    const pool=[
+      {q:tx('Izračunaj: (−2)⁴ − 2³','Израчунај: (−2)⁴ − 2³'),ans:8},
+      {q:tx('Koliko je 2⁵ · 2³ : 2⁶?','Колико је 2⁵ · 2³ : 2⁶?'),ans:4},
+      {q:tx('Izračunaj: (3²)³ : 3⁴','Израчунај: (3²)³ : 3⁴'),ans:9},
+      {q:tx('Koliko je (1/3)⁻² + (−5)⁰?','Колико је (1/3)⁻² + (−5)⁰?'),ans:10},
+      {q:tx('Izračunaj: 2⁻³ : 2⁻⁶','Израчунај: 2⁻³ : 2⁻⁶'),ans:8},
+      {q:tx('U standardnom zapisu 450 000 = 4,5 · 10ⁿ, koliko je n?','У стандардном запису 450 000 = 4,5 · 10ⁿ, колико је n?'),ans:5},
+      {q:tx('U standardnom zapisu 0,0007 = 7 · 10ⁿ, koliko je n?','У стандардном запису 0,0007 = 7 · 10ⁿ, колико је n?'),ans:-4},
+      {q:tx('Izračunaj: (2¹⁰ + 2¹⁰) : 2⁹','Израчунај: (2¹⁰ + 2¹⁰) : 2⁹'),ans:4}
+    ];
+    challenge=pool[Math.floor(Math.random()*pool.length)];
+    chFeedback='';
+  }
+  nextPowCh();
+
+  function buildRulesSvg(){
+    const bTxt=base<0?`(−${Math.abs(base)})`:String(base);
+    const resExp=op==='mul'?m+n:(op==='div'?m-n:m*n);
+    const leftExpr=op==='mul'?`${bTxt}${sup(m)} · ${bTxt}${sup(n)}`:(op==='div'?`${bTxt}${sup(m)} : ${bTxt}${sup(n)}`:`(${bTxt}${sup(m)})${sup(n)}`);
+    const expRule=op==='mul'?`${m} + (${n}) = ${resExp}`:(op==='div'?`${m} − (${n}) = ${resExp}`:`${m} · (${n}) = ${resExp}`);
+    const ruleLabel=op==='mul'?tx('MNOŽENJE → SABERI IZLOŽIOCE','МНОЖЕЊЕ → САБЕРИ ИЗЛОЖИОЦЕ'):(op==='div'?tx('DELJENJE → ODUZMI IZLOŽIOCE','ДЕЉЕЊЕ → ОДУЗМИ ИЗЛОЖИОЦЕ'):tx('STEPEN STEPENA → MNOŽI IZLOŽIOCE','СТЕПЕН СТЕПЕНА → МНОЖИ ИЗЛОЖИОЦЕ'));
+    const exactVal=fmtPowVal(base,resExp);
+    return `<svg class="g6-lab-svg" viewBox="0 0 640 210" role="img" aria-label="${tx('Simulator pravila stepenovanja','Симулатор правила степеновања')}">
+      <rect x="24" y="20" width="592" height="170" rx="16" fill="rgba(85,40,201,0.08)" stroke="#5528c9" stroke-width="1.6"/>
+      <text x="320" y="50" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5528c9">${ruleLabel}</text>
+      <text x="320" y="96" text-anchor="middle" font-size="25" font-weight="800" fill="currentColor">${leftExpr}  =  ${bTxt}${sup(resExp)}</text>
+      <text x="320" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#0d6e7a">${tx('Izložilac','Изложилац')}: ${expRule}</text>
+      <text x="320" y="166" text-anchor="middle" font-size="17" font-weight="800" fill="#059669">${tx('Tačna vrednost','Тачна вредност')}:  ${exactVal}</text>
+    </svg>`;
+  }
+
+  function buildSciSvg(){
+    const aStr=(sciA/10).toFixed(1).replace('.',',');
+    const expanded=expandSci(sciA,sciN);
+    const dirTxt=sciN>0
+      ? tx(`Zarez se pomera ${sciN} mesta UDESNO (veliki broj)`, `Зарез се помера ${sciN} места УДЕСНО (велики број)`)
+      : sciN<0
+        ? tx(`Zarez se pomera ${-sciN} mesta ULEVO (mali broj &lt; 1)`, `Зарез се помера ${-sciN} места УЛЕВО (мали број &lt; 1)`)
+        : tx('Izložilac 0 ⇒ broj ostaje nepromenjen (10⁰ = 1)','Изложилац 0 ⇒ број остаје непромењен (10⁰ = 1)');
+    return `<svg class="g6-lab-svg" viewBox="0 0 640 210" role="img" aria-label="${tx('Pretvarač standardnog zapisa broja','Претварач стандардног записа броја')}">
+      <rect x="24" y="20" width="592" height="170" rx="16" fill="rgba(13,110,122,0.08)" stroke="#0d6e7a" stroke-width="1.6"/>
+      <text x="320" y="48" text-anchor="middle" font-size="13" font-weight="800" fill="#0d6e7a">${tx('STANDARDNI ZAPIS (1 ≤ a &lt; 10)  ⇄  OBIČAN DECIMALNI ZAPIS','СТАНДАРДНИ ЗАПИС (1 ≤ a &lt; 10)  ⇄  ОБИЧАН ДЕЦИМАЛНИ ЗАПИС')}</text>
+      <text x="320" y="96" text-anchor="middle" font-size="26" font-weight="800" fill="#5528c9">${aStr} · 10${sup(sciN)}</text>
+      <text x="320" y="138" text-anchor="middle" font-size="22" font-weight="800" fill="#059669">=  ${expanded}</text>
+      <text x="320" y="170" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">${dirTxt}</text>
+    </svg>`;
+  }
+
+  function paint(){
+    slot.innerHTML=`
+      <section id="lekcija-lab" class="studio-section" aria-label="${tx('Interaktivna laboratorija: Stepeni i standardni zapis','Интерактивна лабораторија: Степени и стандардни запис')}">
+        <div class="wrap">
+          <div class="g6-lab-card">
+            <div class="g6-lab-head">
+              <div>
+                <p class="eyebrow">🧪 ${tx('INTERAKTIVNA LABORATORIJA · 7. RAZRED','ИНТЕРАКТИВНА ЛАБОРАТОРИЈА · 7. РАЗРЕД')}</p>
+                <h2>${tx('Stepeni i standardni (naučni) zapis','Степени и стандардни (научни) запис')}</h2>
+              </div>
+              <div class="g6-lab-tabs" role="tablist">
+                <button type="button" class="g6-lab-btn ${mode==='rules'?'active':''}" data-s7-mode="rules">${tx('Pravila stepena','Правила степена')}</button>
+                <button type="button" class="g6-lab-btn ${mode==='sci'?'active':''}" data-s7-mode="sci">${tx('Standardni zapis','Стандардни запис')}</button>
+                <button type="button" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-s7-mode="challenge">🎯 ${tx('Mini-izazov','Мини-изазов')}</button>
+              </div>
+            </div>
+            ${mode==='challenge'?`
+              <div class="g6-lab-challenge">
+                <p class="g6-lab-ch-q">${challenge.q}</p>
+                <form class="g6-lab-ch-form" data-s7-form>
+                  <input type="text" inputmode="decimal" data-s7-input placeholder="${tx('Upiši ceo broj…','Упиши цео број…')}" autocomplete="off">
+                  <button type="submit" class="g6-lab-btn active">${tx('Proveri','Провери')}</button>
+                  <button type="button" class="g6-lab-btn" data-s7-next>↻ ${tx('Novi zadatak','Нови задатак')}</button>
+                </form>
+                <p class="g6-lab-readout">${chFeedback||tx(`Niz tačnih pogodaka: ${streak}`,`Низ тачних погодака: ${streak}`)}</p>
+              </div>
+            `:mode==='rules'?`
+              ${buildRulesSvg()}
+              <div class="g6-lab-tabs" style="margin-bottom:8px">
+                <button type="button" class="g6-lab-btn ${op==='mul'?'active':''}" data-s7-op="mul">aᵐ · aⁿ</button>
+                <button type="button" class="g6-lab-btn ${op==='div'?'active':''}" data-s7-op="div">aᵐ : aⁿ</button>
+                <button type="button" class="g6-lab-btn ${op==='pow'?'active':''}" data-s7-op="pow">(aᵐ)ⁿ</button>
+                ${[2,3,5,-2,-3].map(b=>`<button type="button" class="g6-lab-btn ${base===b?'active':''}" data-s7-base="${b}">a = ${b<0?`−${-b}`:b}</button>`).join('')}
+              </div>
+              <div class="g6-lab-controls">
+                <label><span>m = <b>${m<0?`−${-m}`:m}</b></span><input type="range" min="-3" max="5" value="${m}" data-s7-m></label>
+                <label><span>n = <b>${n<0?`−${-n}`:n}</b></span><input type="range" min="-3" max="4" value="${n}" data-s7-n></label>
+              </div>
+              <p class="g6-lab-readout">${tx('Primetite: osnova a ostaje ISTA, a menjamo samo izložilac prema izabranom pravilu!','Приметите: основа a остаје ИСТА, а мењамо само изложилац према изабраном правилу!')}</p>
+            `:`
+              ${buildSciSvg()}
+              <div class="g6-lab-controls">
+                <label><span>a = <b>${(sciA/10).toFixed(1).replace('.',',')}</b></span><input type="range" min="10" max="99" value="${sciA}" data-s7-scia></label>
+                <label><span>n = <b>${sciN<0?`−${-sciN}`:sciN}</b></span><input type="range" min="-6" max="8" value="${sciN}" data-s7-scin></label>
+              </div>
+              <div class="g6-lab-tabs" style="margin-top:8px">
+                ${[
+                  [30,8,tx('Brzina svetlosti (m/s)','Брзина светлости (m/s)')],
+                  [15,8,tx('Zemlja–Sunce (km)','Земља–Сунце (km)')],
+                  [45,5,'450 000'],
+                  [32,-4,'0,00032'],
+                  [25,-6,tx('Ćelija (m)','Ћелија (m)')]
+                ].map(([pa,pn,lbl])=>`<button type="button" class="g6-lab-btn ${sciA===pa&&sciN===pn?'active':''}" data-s7-preset="${pa},${pn}">${lbl}</button>`).join('')}
+              </div>
+              <p class="g6-lab-readout">${tx('Standardni zapis uvek drži mantisu a u intervalu 1 ≤ a < 10!','Стандардни запис увек држи мантису a у интервалу 1 ≤ a < 10!')}</p>
+            `}
+          </div>
+        </div>
+      </section>
+    `;
+
+    slot.querySelectorAll('[data-s7-mode]').forEach(btn=>btn.addEventListener('click',()=>{mode=btn.dataset.s7Mode;paint()}));
+    slot.querySelectorAll('[data-s7-op]').forEach(btn=>btn.addEventListener('click',()=>{op=btn.dataset.s7Op;paint()}));
+    slot.querySelectorAll('[data-s7-base]').forEach(btn=>btn.addEventListener('click',()=>{base=Number(btn.dataset.s7Base);paint()}));
+    slot.querySelector('[data-s7-m]')?.addEventListener('input',e=>{m=Number(e.target.value);paint()});
+    slot.querySelector('[data-s7-n]')?.addEventListener('input',e=>{n=Number(e.target.value);paint()});
+    slot.querySelector('[data-s7-scia]')?.addEventListener('input',e=>{sciA=Number(e.target.value);paint()});
+    slot.querySelector('[data-s7-scin]')?.addEventListener('input',e=>{sciN=Number(e.target.value);paint()});
+    slot.querySelectorAll('[data-s7-preset]').forEach(btn=>btn.addEventListener('click',()=>{const [pa,pn]=btn.dataset.s7Preset.split(',').map(Number);sciA=pa;sciN=pn;paint()}));
+    slot.querySelector('[data-s7-next]')?.addEventListener('click',()=>{nextPowCh();paint()});
+    slot.querySelector('[data-s7-form]')?.addEventListener('submit',e=>{
+      e.preventDefault();
+      const raw=(slot.querySelector('[data-s7-input]')?.value||'').trim().replace(',','.').replace('−','-');
+      const val=Number(raw);
+      if(!raw||!Number.isFinite(val)){
+        chFeedback=tx('Unesi ceo broj (npr. 8 ili -4).','Унеси цео број (нпр. 8 или -4).');
+      }else if(Math.abs(val-challenge.ans)<1e-6){
+        streak++;
+        chFeedback=tx(`✅ Tačno! Odgovor je ${challenge.ans} · Niz: ${streak}`,`✅ Тачно! Одговор је ${challenge.ans} · Низ: ${streak}`);
+        nextPowCh();
+      }else{
+        streak=0;
+        chFeedback=tx('❌ Pokušaj ponovo! Proveri znak i pravilo za izložioce.','❌ Покушај поново! Провери знак и правило за изложиоце.');
+      }
+      paint();
+    });
+  }
+  paint();
+}
+
 const g7LabsApi={
-  hasLab(id){return REAL_LAB_LESSONS.has(id)||PYTH_LAB_LESSONS.has(id)},
+  hasLab(id){return REAL_LAB_LESSONS.has(id)||PYTH_LAB_LESSONS.has(id)||POW_LAB_LESSONS.has(id)},
   mount(id,slot){
     if(REAL_LAB_LESSONS.has(id))mountRealRootLab(id,slot);
     else if(PYTH_LAB_LESSONS.has(id))mountPythagorasLab(id,slot);
+    else if(POW_LAB_LESSONS.has(id))mountPowersLab(id,slot);
   }
 };
 if(window.MatematikONGrades?.registerGradeLabs)window.MatematikONGrades.registerGradeLabs(7,g7LabsApi);
