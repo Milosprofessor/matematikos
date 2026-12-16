@@ -940,9 +940,9 @@ function buildPrimeVennSvg(a,b){
   const dotCol=dark?'#e9edff':'#1f1745';
   const textCol=dark?'#f4f6ff':'#1f1745';
 
-  const slotsA=[[130,104],[164,132],[124,158],[162,184],[116,126]];
-  const slotsAB=[[258,104],[258,136],[258,168],[258,198],[242,152]];
-  const slotsB=[[364,104],[340,132],[380,158],[344,184],[388,126]];
+  const slotsA=[[130,96],[164,122],[122,148],[164,174],[122,196],[164,96],[122,122]];
+  const slotsAB=[[258,96],[258,124],[258,152],[258,180],[258,204],[238,138],[276,138]];
+  const slotsB=[[364,96],[340,122],[384,148],[344,174],[384,196],[340,96],[384,122]];
   const drawGroup=(list,slots)=>list.map((p,i)=>{
     const pos=slots[i%slots.length];
     return `<g class="venn-dot"><circle cx="${pos[0]}" cy="${pos[1]}" r="3.4" fill="${dotCol}"/><text x="${pos[0]+8}" y="${pos[1]+4.5}" font-size="14" font-weight="800" fill="${textCol}">${p}</text></g>`;

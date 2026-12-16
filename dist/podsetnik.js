@@ -77,7 +77,7 @@ function render(){
   if(grade!==5&&!gradeMod){
     document.title=tx(`Podsetnik formula ${grade}. razreda — MatematikOS`,`Подсетник формула ${grade}. разреда — МатематикОШ`);
     document.querySelectorAll('.site-menu a').forEach(a=>a.classList.toggle('active',a.dataset.shell==='formulas'));
-    main.innerHTML=`<section class="area-overview"><nav class="breadcrumbs"><a href="${G.buildUrl('/index.html',{},grade)}">${tx('Početna','Почетна')}</a><span>›</span><strong>${tx('Podsetnik formula','Подсетник формула')} (${grade}. ${tx('razred','разред')})</strong></nav><div class="grade-soon-panel"><p class="eyebrow">${tx(`MATEMATIKA ZA ${grade}. RAZRED`,`МАТЕМАТИКА ЗА ${grade}. РАЗРЕД`)}</p><h1>${tx(`Podsetnik svih formula ${grade}. razreda`,`Подсетник свих формула ${grade}. разреда`)}</h1><p>${tx(`Gradivo i podsetnik formula za ${grade}. razred su u pripremi.`, `Градиво и подсетник формула за ${grade}. разред су у припреми.`)}</p><div class="grade-soon-actions"><a class="cta" href="/podsetnik.html">${tx('Otvori podsetnik za 5. razred →','Отвори подсетник за 5. разред →')}</a><a class="cta-secondary" href="${G.buildUrl('/index.html',{},grade)}">${tx(`← Nazad na ${grade}. razred`,`← Назад на ${grade}. разред`)}</a></div></div></section>`;
+    main.innerHTML=`<section class="area-overview"><nav class="breadcrumbs"><a href="${G.buildUrl('/index.html',{},grade)}">${tx('Početna','Почетна')}</a><span>›</span><strong>${tx('Podsetnik formula','Подсетник формула')} (${grade}. ${tx('razred','разред')})</strong></nav><div class="grade-soon-panel"><p class="eyebrow">${tx(`MATEMATIKA ZA ${grade}. RAZRED`,`МАТЕМАТИКА ЗА ${grade}. РАЗРЕД`)}</p><h1>${tx(`Podsetnik svih formula ${grade}. razreda`,`Подсетник свих формула ${grade}. разреда`)}</h1><p>${tx(`Gradivo i podsetnik formula za ${grade}. razred su u pripremi.`, `Градиво и подсетник формула за ${grade}. разред су у припреми.`)}</p><div class="grade-soon-actions"><a class="cta" href="/podsetnik.html?razred=6">${tx('Podsetnik za 6. razred →','Подсетник за 6. разред →')}</a><a class="cta-secondary" href="/podsetnik.html">${tx('Podsetnik za 5. razred →','Подсетник за 5. разред →')}</a><a class="cta-secondary" href="${G.buildUrl('/index.html',{},grade)}">${tx(`← Nazad na ${grade}. razred`,`← Назад на ${grade}. разред`)}</a></div></div></section>`;
     return;
   }
   if(gradeMod&&!gradeMod.isLoaded()){
@@ -102,7 +102,7 @@ function render(){
 
   const activeGroupObj=groups.find(g=>g.key===activeArea);
   const printScope=activeGroupObj?pick(activeGroupObj.title):tx(`Sve oblasti (${grade}. razred)`,`Све области (${grade}. разред)`);
-  const homeUrl=G?G.buildUrl('/index.html',{},grade):'/';
+  const homeUrl=G?G.buildUrl('/index.html',{},grade):'/index.html';
   const eyebrowText=gradeMod?pick(gradeMod.eyebrow):tx('PODSETNIK ZA 5. RAZRED · SVE NA JEDNOM MESTU','ПОДСЕТНИК ЗА 5. РАЗРЕД · СВЕ НА ЈЕДНОМ МЕСТУ');
   const leadText=gradeMod?pick(gradeMod.lead):tx('Pregled najvažnijih formula, pravila i čestih zamki za sve oblasti matematike u 5. razredu — idealno za brzo ponavljanje pred kontrolni i pismeni zadatak ili štampu u PDF.','Преглед најважнијих формула, правила и честих замки за све области математике у 5. разреду — идеално за брзо понављање пред контролни и писмени задатак или штампу у PDF.');
   const searchPlaceholder=gradeMod?pick(gradeMod.searchPlaceholder):tx('Filtriraj formulu ili pojam (npr. NZS, recipročan, simetrala, razlomak)...','Филтрирај формулу или појам (нпр. НЗС, реципрочан, симетрала, разломак)...');

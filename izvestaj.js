@@ -223,7 +223,7 @@ function render(){
   }
   const d=collectReportData(grade);
   const todayStr=new Date().toLocaleDateString(script()==='latn'?'sr-Latn-RS':'sr-Cyrl-RS');
-  const homeUrl=G?G.buildUrl('/index.html',{},grade):'/';
+  const homeUrl=G?G.buildUrl('/index.html',{},grade):'/index.html';
   const olympUrl=G?G.buildUrl('/takmicenje.html',{},grade):'/takmicenje.html';
   const rep5Url=G?G.buildUrl('/izvestaj.html',{},5):'/izvestaj.html';
   const rep6Url=G?G.buildUrl('/izvestaj.html',{},6):'/izvestaj.html?razred=6';

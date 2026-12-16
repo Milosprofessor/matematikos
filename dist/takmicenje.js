@@ -266,7 +266,7 @@ function render(){
   const gMod=grade!==5?window.MatematikONOlympiadByGrade?.[grade]:null;
   if(grade!==5&&!gMod){
     document.title=tx(`Takmičarski kutak — ${grade}. razred — MatematikOS`,`Такмичарски кутак — ${grade}. разред — МатематикОШ`);
-    root.innerHTML=`<section class="area-overview"><nav class="breadcrumbs"><a href="${G.buildUrl('/index.html',{},grade)}">${tx('Početna','Почетна')}</a><span>›</span><strong>${tx('Takmičarski kutak','Такмичарски кутак')} (${grade}. ${tx('razred','разред')})</strong></nav><div class="grade-soon-panel"><p class="eyebrow">${tx(`MATEMATIKA ZA ${grade}. RAZRED`,`МАТЕМАТИКА ЗА ${grade}. РАЗРЕД`)}</p><h1>🏆 ${tx(`Takmičarski kutak — ${grade}. razred`,`Такмичарски кутак — ${grade}. разред`)}</h1><p>${tx(`Takmičarski kutak za ${grade}. razred je u pripremi.`,`Такмичарски кутак за ${grade}. разред је у припреми.`)}</p><div class="grade-soon-actions"><a class="cta" href="/takmicenje.html">${tx('Otvori Takmičarski kutak 5. razreda →','Отвори Такмичарски кутак 5. разреда →')}</a><a class="cta-secondary" href="${G.buildUrl('/index.html',{},grade)}">${tx(`← Nazad na ${grade}. razred`,`← Назад на ${grade}. разред`)}</a></div></div></section>`;
+    root.innerHTML=`<section class="area-overview"><nav class="breadcrumbs"><a href="${G.buildUrl('/index.html',{},grade)}">${tx('Početna','Почетна')}</a><span>›</span><strong>${tx('Takmičarski kutak','Такмичарски кутак')} (${grade}. ${tx('razred','разред')})</strong></nav><div class="grade-soon-panel"><p class="eyebrow">${tx(`MATEMATIKA ZA ${grade}. RAZRED`,`МАТЕМАТИКА ЗА ${grade}. РАЗРЕД`)}</p><h1>🏆 ${tx(`Takmičarski kutak — ${grade}. razred`,`Такмичарски кутак — ${grade}. разред`)}</h1><p>${tx(`Takmičarski kutak za ${grade}. razred je u pripremi.`,`Такмичарски кутак за ${grade}. разред је у припреми.`)}</p><div class="grade-soon-actions"><a class="cta" href="/takmicenje.html?razred=6">${tx('Takmičarski kutak 6. razreda →','Такмичарски кутак 6. разреда →')}</a><a class="cta-secondary" href="/takmicenje.html">${tx('Takmičarski kutak 5. razreda →','Такмичарски кутак 5. разреда →')}</a><a class="cta-secondary" href="${G.buildUrl('/index.html',{},grade)}">${tx(`← Nazad na ${grade}. razred`,`← Назад на ${grade}. разред`)}</a></div></div></section>`;
     return;
   }
   const activeStoreKey=gMod?gMod.storeKey:STORE_KEY;
@@ -278,7 +278,7 @@ function render(){
   const pct=Math.round(doneCount/activeTasks.length*100);
   const shown=activeTasks.filter(t=>(activeArea==='all'||t.area===activeArea)&&(activeRank==='all'||t.rank===activeRank));
   const areaCount=Object.keys(activeLabels).length;
-  const homeUrl=G?G.buildUrl('/index.html',{},grade):'/';
+  const homeUrl=G?G.buildUrl('/index.html',{},grade):'/index.html';
 
   document.title=tx(`Takmičarski kutak — ${grade}. razred — MatematikOS`,`Такмичарски кутак — ${grade}. разред — МатематикОШ`);
 

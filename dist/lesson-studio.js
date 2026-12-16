@@ -320,10 +320,11 @@ function buildSlidesData(data,lessonTitle,areaTitle){
       }
     ];
   }
+  const g=G?G.getActiveGrade():5;
   return [
     {
       kind:'hero',
-      kicker:tx('MATEMATIKON 5 · PREZENTACIJA LEKCIJE','MATEMATIKON 5 · ПРЕЗЕНТАЦИЈА ЛЕКЦИЈЕ'),
+      kicker:tx(`MATEMATIKOS · ${g}. RAZRED · PREZENTACIJA`,`МАТЕМАТИКОШ · ${g}. РАЗРЕД · ПРЕЗЕНТАЦИЈА`),
       title:lessonTitle,
       subtitle:areaTitle,
       lead:tr(data.summary),

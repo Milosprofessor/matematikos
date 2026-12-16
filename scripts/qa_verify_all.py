@@ -190,9 +190,17 @@ def check_html_and_css_standards() -> None:
     studio_js = (ROOT / "lesson-studio.js").read_text(encoding="utf-8")
     if "addEventListener('fullscreenchange',render)" in studio_js or 'addEventListener("fullscreenchange",render)' in studio_js:
         fail("lesson-studio.js: fullscreenchange ne sme pozivati render() (uništava .ppt-window i odmah izlazi iz celog ekrana)")
+    if "MATEMATIKON 5" in studio_js:
+        fail("lesson-studio.js: sadrži zastareli naslov MATEMATIKON 5 umesto MATEMATIKOS / МАТЕМАТИКОШ")
     for token in ["updateSlideInPlace", "svgToPngBytes", "ppt/media/", "data-nb-print", "print-worksheet"]:
         if token not in studio_js:
             fail(f"lesson-studio.js: nedostaje {token}")
+    for nav_file, bad_tok in [
+        ("grades-registry.js", "return g===5?'/'"),
+        ("smart-practice-core.js", "homeHref=g===5?'/'"),
+    ]:
+        if bad_tok in (ROOT / nav_file).read_text(encoding="utf-8"):
+            fail(f"{nav_file}: koristi goli '/' umesto '/index.html' (lomi navigaciju na GitHub Pages podputanji)")
 
     podsetnik_css = (ROOT / "podsetnik.css").read_text(encoding="utf-8")
     for token in [

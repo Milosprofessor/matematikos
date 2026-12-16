@@ -697,16 +697,16 @@ registerExams({
         level:'advanced',
         points:20,
         topic:'Paralelogram — stranice, uglovi i dijagonale',
-        prompt:'Obim paralelograma ABCD je 52 cm, a stranica a je za 4 cm duža od stranice b. Jedan ugao paralelograma je 68°, a presek dijagonala je tačka O, pri čemu je |AO| = 5,5 cm i |BO| = 4 cm.<br>Odredi: a) stranice a i b;  b) sve uglove paralelograma;  c) dužine dijagonala |AC| i |BD|.',
+        prompt:'Obim paralelograma ABCD je 52 cm, a stranica a je za 4 cm duža od stranice b. Jedan njegov ugao iznosi 68°.<br>Odredi: a) stranice a i b;  b) sve uglove paralelograma ABCD;<br>c) U drugom paralelogramu PQRS dijagonale se seku u tački O, pri čemu je |PO| = 5,5 cm i |QO| = 4 cm. Odredi dužine dijagonala |PR| i |QS|.',
         hint:'Poluobim je a + b = O : 2; susedni uglovi su suplementni (180°); dijagonale paralelograma se međusobno polove!',
         steps:[
           'a) Poluobim: a + b = 52 : 2 = 26 cm. Zamenimo a = b + 4: (b + 4) + b = 26 ⇒ 2 · b = 22 ⇒ b = 11 cm, pa je a = 11 + 4 = 15 cm.',
           'a) Provera obima: 2 · (15 + 11) = 2 · 26 = 52 cm.',
           'b) Susedni uglovi paralelograma u zbiru daju 180°: β = 180° − 68° = 112°, a naspramni su jednaki ⇒ uglovi su 68°, 112°, 68°, 112°.',
-          'c) Dijagonale se polove u tački O: |AC| = 2 · |AO| = 2 · 5,5 = 11 cm;  |BD| = 2 · |BO| = 2 · 4 = 8 cm.'
+          'c) Dijagonale paralelograma PQRS polove se u tački O: |PR| = 2 · |PO| = 2 · 5,5 = 11 cm;  |QS| = 2 · |QO| = 2 · 4 = 8 cm.'
         ],
         rubric:'8 poena stranice a i b + 6 poena sva četiri ugla + 6 poena obe dijagonale.',
-        answer:'a) a = 15 cm, b = 11 cm;  b) 68°, 112°, 68°, 112°;  c) |AC| = 11 cm, |BD| = 8 cm.'
+        answer:'a) a = 15 cm, b = 11 cm;  b) 68°, 112°, 68°, 112°;  c) |PR| = 11 cm, |QS| = 8 cm.'
       }
     ],
     tasksB:[
@@ -789,16 +789,16 @@ registerExams({
         level:'advanced',
         points:20,
         topic:'Paralelogram — stranice, uglovi i dijagonale',
-        prompt:'Obim paralelograma ABCD je 60 cm, a stranica a je za 6 cm duža od stranice b. Jedan ugao paralelograma je 118°, a presek dijagonala je tačka O, pri čemu je |AO| = 6,5 cm i |BO| = 4,5 cm.<br>Odredi: a) stranice a i b;  b) sve uglove paralelograma;  c) dužine dijagonala |AC| i |BD|.',
+        prompt:'Obim paralelograma ABCD je 60 cm, a stranica a je za 6 cm duža od stranice b. Jedan njegov ugao iznosi 118°.<br>Odredi: a) stranice a i b;  b) sve uglove paralelograma ABCD;<br>c) U drugom paralelogramu PQRS dijagonale se seku u tački O, pri čemu je |PO| = 6,5 cm i |QO| = 4,5 cm. Odredi dužine dijagonala |PR| i |QS|.',
         hint:'Poluobim je a + b = O : 2; susedni uglovi daju 180°; dijagonale paralelograma se međusobno polove!',
         steps:[
           'a) Poluobim: a + b = 60 : 2 = 30 cm. Zamenimo a = b + 6: (b + 6) + b = 30 ⇒ 2 · b = 24 ⇒ b = 12 cm, pa je a = 12 + 6 = 18 cm.',
           'a) Provera obima: 2 · (18 + 12) = 2 · 30 = 60 cm.',
           'b) Susedni uglovi su suplementni: α = 180° − 118° = 62°, a naspramni su jednaki ⇒ uglovi su 118°, 62°, 118°, 62°.',
-          'c) Dijagonale se polove u tački O: |AC| = 2 · |AO| = 2 · 6,5 = 13 cm;  |BD| = 2 · |BO| = 2 · 4,5 = 9 cm.'
+          'c) Dijagonale paralelograma PQRS polove se u tački O: |PR| = 2 · |PO| = 2 · 6,5 = 13 cm;  |QS| = 2 · |QO| = 2 · 4,5 = 9 cm.'
         ],
         rubric:'8 poena stranice a i b + 6 poena sva četiri ugla + 6 poena obe dijagonale.',
-        answer:'a) a = 18 cm, b = 12 cm;  b) 118°, 62°, 118°, 62°;  c) |AC| = 13 cm, |BD| = 9 cm.'
+        answer:'a) a = 18 cm, b = 12 cm;  b) 118°, 62°, 118°, 62°;  c) |PR| = 13 cm, |QS| = 9 cm.'
       }
     ]
   },

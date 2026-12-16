@@ -137,7 +137,7 @@ function buildUrl(path,paramsObj,grade=getActiveGrade()){
 
 function homeUrl(grade=getActiveGrade()){
   const g=parseGrade(grade)||5;
-  return g===5?'/':`/index.html?razred=${g}`;
+  return g===5?'/index.html':`/index.html?razred=${g}`;
 }
 
 function areaUrl(areaId,grade=getActiveGrade()){
