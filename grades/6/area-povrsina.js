@@ -37,7 +37,7 @@ const SVGS={
     <text x="156" y="150" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#e11d48">hₐ</text>
     <text x="214" y="224" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14.5" font-weight="800" fill="var(--ppt-svg-ink)">a</text>
     <text x="108" y="140" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#5528c9">b</text>
-    <text x="240" y="262" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#5528c9">P = a · hₐ = b · h_b   (${s==='cyrl'?'преслагањем у правоугаоник':'preslaganjem u pravougaonik'})</text>
+    <text x="240" y="262" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#5528c9">P = a · h<tspan dy="3" font-size="10.5">a</tspan><tspan dy="-3"> = b · h</tspan><tspan dy="3" font-size="10.5">b</tspan><tspan dy="-3">   (${s==='cyrl'?'преслагањем у правоугаоник':'preslaganjem u pravougaonik'})</tspan></text>
   `,'Površina paralelograma'),
 
   'g6-povrsina-trougla':s=>svgBase(`
@@ -50,7 +50,7 @@ const SVGS={
     <text x="80" y="216" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="var(--ppt-svg-ink)">A</text>
     <text x="342" y="218" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="var(--ppt-svg-ink)">B</text>
     <text x="250" y="66" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="var(--ppt-svg-ink)">C</text>
-    <text x="240" y="262" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#0d6e7a">P = (a · hₐ) / 2   ·   ${s==='cyrl'?'правоугли':'pravougli'}: P = (a · b) / 2 = (c · h_c) / 2</text>
+    <text x="240" y="262" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#0d6e7a">P = (a · h<tspan dy="3" font-size="10.5">a</tspan><tspan dy="-3">) / 2   ·   ${s==='cyrl'?'правоугли':'pravougli'}: P = (a · b) / 2 = (c · h</tspan><tspan dy="3" font-size="10.5">c</tspan><tspan dy="-3">) / 2</tspan></text>
   `,'Površina trougla'),
 
   'g6-povrsina-trapeza':s=>svgBase(`
@@ -91,7 +91,7 @@ const SVGS={
     <rect x="274" y="74" width="154" height="136" fill="rgba(85,40,201,0.12)" stroke="#5528c9" stroke-width="2.6"/>
     <rect x="348" y="74" width="80" height="68" fill="rgba(225,29,72,0.18)" stroke="#e11d48" stroke-width="2" stroke-dasharray="5 4"/>
     <text x="388" y="114" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#e11d48">− Pᵢ</text>
-    <text x="351" y="230" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#5528c9">${s==='cyrl'?'Допуњавање: P = P_vel − Pᵢ':'Dopunjavanje: P = P_vel − Pᵢ'}</text>
+    <text x="351" y="230" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#5528c9">${s==='cyrl'?'Допуњавање: P = P':'Dopunjavanje: P = P'}<tspan dy="3" font-size="9.5">${s==='cyrl'?'вел':'vel'}</tspan><tspan dy="-3"> − Pᵢ</tspan></text>
     <text x="240" y="264" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="var(--ppt-svg-ink)">${s==='cyrl'?'Подели на познате фигуре или одузми празан исечак!':'Podeli na poznate figure ili oduzmi prazan isečak!'}</text>
   `,'Površina složenih figura')
 };

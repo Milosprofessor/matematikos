@@ -99,7 +99,7 @@ const areas={
     accent:'divisibility',
     status:'ready',
     phase:5,
-    script:'/grades/6/area-povrsina.js?v=20261215l',
+    script:'/grades/6/area-povrsina.js?v=20261216d',
     practiceScript:'/grades/6/practice-povrsina.js?v=20261215l',
     title:L('Površina trougla i četvorouglova','Површина троугла и четвороуглова'),
     intro:L('Merenje površine, formule za pravougaonik, paralelogram, trougao, trapez, romb, deltoid i složene figure.','Мерење површине, формуле за правоугаоник, паралелограм, троугао, трапез, ромб, делтоид и сложене фигуре.'),
