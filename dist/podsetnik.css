@@ -203,6 +203,12 @@
   background: #ffffff;
 }
 
+.podsetnik-search-input::-webkit-search-cancel-button,
+.podsetnik-search-input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
 .podsetnik-search-clear {
   position: absolute;
   right: 8px;

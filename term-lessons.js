@@ -144,8 +144,8 @@ const lessonData=[
  visual:`<div class="rounding-visual"><span>7,<b>4</b><i>6</i></span><strong>→ 7,5</strong><small>cifra 6 podiže desetinku 4 na 5</small></div>`,
  rules:P(['podvuci cifru na mestu na koje zaokružuješ','pogledaj prvu cifru desno od nje','0–4: ostaje; 5–9: povećaj za 1'],['подвуци цифру на месту на које заокружујеш','погледај прву цифру десно од ње','0–4: остаје; 5–9: повећај за 1']),
  examples:P([
-  ['4,27 na desetine','Gledamo stotinku 7, pa dobijamo 4,3.'],['8,43 na desetine','Gledamo stotinku 3, pa dobijamo 8,4.'],['12,586 na stotine','Gledamo hiljaditinku 6, pa dobijamo 12,59.'],['19,5 na jedinice','Gledamo desetinku 5, pa dobijamo 20.']],
-  [['4,27 на десетине','Гледамо стотинку 7, па добијамо 4,3.'],['8,43 на десетине','Гледамо стотинку 3, па добијамо 8,4.'],['12,586 на стотине','Гледамо хиљадитинку 6, па добијамо 12,59.'],['19,5 на јединице','Гледамо десетинку 5, па добијамо 20.']]),
+  ['4,27 na desetinke','Gledamo stotinku 7, pa dobijamo 4,3.'],['8,43 na desetinke','Gledamo stotinku 3, pa dobijamo 8,4.'],['12,586 na stotinke','Gledamo hiljaditinku 6, pa dobijamo 12,59.'],['19,5 na jedinice','Gledamo desetinku 5, pa dobijamo 20.']],
+  [['4,27 на десетинке','Гледамо стотинку 7, па добијамо 4,3.'],['8,43 на десетинке','Гледамо стотинку 3, па добијамо 8,4.'],['12,586 на стотинке','Гледамо хиљадитинку 6, па добијамо 12,59.'],['19,5 на јединице','Гледамо десетинку 5, па добијамо 20.']]),
  questions:[
   {t:'desetine',p:P('Zaokruži 6,27 na jednu decimalu.','Заокружи 6,27 на једну децималу.'),a:['6,2','6,3','6,27'],c:1,e:P('Stotinka je 7, pa desetinku povećavamo.','Стотинка је 7, па десетинку повећавамо.')},
   {t:'desetine',p:P('Zaokruži 3,84 na jednu decimalu.','Заокружи 3,84 на једну децималу.'),a:['3,8','3,9','4,0'],c:0,e:P('Stotinka je 4, pa desetinka ostaje 8.','Стотинка је 4, па десетинка остаје 8.')},

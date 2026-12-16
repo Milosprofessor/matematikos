@@ -153,6 +153,13 @@ function stemWord(w){
   if(w.startsWith('skrat')||w.startsWith('skrac'))return 'skrac';
   if(w.startsWith('prosir'))return 'prosir';
   if(w.startsWith('jednac'))return 'jednac';
+  if(w.startsWith('nejednac'))return 'nejednac';
+  if(w.startsWith('procen'))return 'procen';
+  if(w.startsWith('razlom'))return 'razlom';
+  if(w.startsWith('troug'))return 'troug';
+  if(w.startsWith('cetvoroug'))return 'cetvoroug';
+  if(w.startsWith('proporc'))return 'proporc';
+  if(w.startsWith('koord'))return 'koord';
   if(w.startsWith('ugao')||w.startsWith('ugla')||w.startsWith('uglo'))return 'ugl';
   if(w.startsWith('povrsin'))return 'povrsin';
   if(w.startsWith('takmic'))return 'takmic';

@@ -248,9 +248,12 @@ function applyTheme(){
 
 if(themeBtn){
   themeBtn.addEventListener('click',()=>{
+    document.documentElement.classList.add('theme-switching');
     theme=theme==='dark'?'light':'dark';
     try{localStorage.setItem(THEME_KEY,theme)}catch(e){}
     applyTheme();
+    void document.documentElement.offsetHeight;
+    requestAnimationFrame(()=>document.documentElement.classList.remove('theme-switching'));
   });
 }
 

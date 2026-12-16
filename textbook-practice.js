@@ -38,8 +38,11 @@ function twoCircles(r1,r2,d){
 }
 function circleRelation(r1,r2,d){if(d>r1+r2)return'none';if(d===r1+r2||d===Math.abs(r1-r2))return'one';if(d<Math.abs(r1-r2))return'none';return'two'}
 function vectorDiagram(v){
- const arrow=(x,y,dx,dy,label,cls='')=>`<line x1="${x}" y1="${y}" x2="${x+dx}" y2="${y+dy}" marker-end="url(#tb-vector-arrow)" class="${cls}"/><text x="${x+dx/2}" y="${y+dy/2-10}" text-anchor="middle">${label}</text>`;
- return `<svg viewBox="0 0 350 190" role="img" aria-label="Tri vektora u, v i w"><defs><marker id="tb-vector-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z"/></marker></defs>${arrow(35,45,v.u[0],v.u[1],'u')}${arrow(55,115,v.v[0],v.v[1],'v')}${arrow(215,150,v.w[0],v.w[1],'w')}</svg>`;
+ const arrow=(cx,cy,dx,dy,label,cls='')=>{
+  const x1=cx-dx/2,y1=cy-dy/2,x2=cx+dx/2,y2=cy+dy/2;
+  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="url(#tb-vector-arrow)" class="${cls}"/><text x="${cx}" y="${cy-12}" text-anchor="middle">${label}</text>`;
+ };
+ return `<svg viewBox="0 0 350 190" role="img" aria-label="Tri vektora u, v i w"><defs><marker id="tb-vector-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z"/></marker></defs>${arrow(85,62,v.u[0],v.u[1],'u')}${arrow(175,134,v.v[0],v.v[1],'v')}${arrow(270,88,v.w[0],v.w[1],'w')}</svg>`;
 }
 function translationDiagram(v){
  const unit=30,ox=35,oy=160,toPx=p=>[ox+p[0]*unit,oy-p[1]*unit],p=toPx(v.p),end=toPx([v.p[0]+v.delta[0],v.p[1]+v.delta[1]]),candidates=v.candidates.map(toPx);

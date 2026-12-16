@@ -519,7 +519,7 @@ function mountRationalLab(lessonId,slot){
   function paint(){
     const isChallenge=mode==='challenge';
     const termA=isTerminatingDec(numA,denA);
-    const decA=(numA/denA).toFixed(4).replace(/\.?0+$/,'').replace('.',',').replace('-','−')+(termA?'':'…');
+    const decA=(numA/denA).toFixed(4).replace(/\.?0+$/,'').replace('.',',').replace('-','−');
     const nzs=lcm(cDen1,cDen2),ln1=cNum1*(nzs/cDen1),ln2=cNum2*(nzs/cDen2);
     const cmpSym=ln1<ln2?'<':(ln1>ln2?'>':'=');
     const [bn,bd]=bases[redBase];
@@ -676,7 +676,7 @@ function mountQuadTransformLab(lessonId,slot){
       <polygon points="${poly2}" fill="rgba(85,40,201,0.2)" stroke="#5528c9" stroke-width="2.6"/>
       ${arrows}
       <text x="${px(-2)}" y="${py(2)-10}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0d6e7a">△ABC</text>
-      <text x="${px(-2+vx)}" y="${py(2+vy)-10}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5528c9">△A₁B₁C₁</text>
+      <text x="${px(-2+vx)}" y="${Math.max(16,py(2+vy)-10)}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5528c9">△A₁B₁C₁</text>
     `;
     return gridBase(inner,tx('Translacija figure vektorom','Транслација фигуре вектором'));
   }

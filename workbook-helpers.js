@@ -104,7 +104,8 @@ function register(entries){
     const rawStrategy=raw.strategy||raw.tricks||[];
     const rawWrongRight=raw.wrongRight||raw.pitfalls;
     const rawQuick=raw.quickChecks||(raw.quickCheck?[raw.quickCheck]:null);
-    const rawPitfall=raw.pitfall||(Array.isArray(rawWrongRight)&&rawWrongRight[0]?rawWrongRight[0].why:'');
+    const firstWr=Array.isArray(rawWrongRight)&&rawWrongRight[0]?rawWrongRight[0]:null;
+    const rawPitfall=raw.pitfall||(firstWr?(firstWr.wrong&&firstWr.right?`Ne: ${firstWr.wrong} → Da: ${firstWr.right} (${firstWr.why||''})`:firstWr.why||''):'');
     const entry={
       summary:pair(raw.summary),
       goals:pairs(rawGoals),

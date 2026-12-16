@@ -121,7 +121,7 @@ const RAW_TASKS=[
     hint2:'Iz 2 / (3 − 4/x) = 2 dobijaš da imenilac mora biti jednak 1!',
     steps:[
       'Prebacimo 1 na desnu stranu (ili uočimo): 2 / (3 − 4/x) = 1 − (−1) = 2.',
-      'Pošto je 2 podeljeno imeniteljem jednako 2, sam imenilac mora biti 1: 3 − 4/x = 1.',
+      'Pošto je 2 podeljeno imeniocem jednako 2, sam imenilac mora biti 1: 3 − 4/x = 1.',
       'Odavde je 4/x = 3 − 1 = 2.',
       'Zato je x = 4 : 2 = 2. Provera: 4/2 = 2 ⇒ 3 − 2 = 1 ⇒ 2/1 = 2 ⇒ 1 − 2 = −1 ✓.'
     ],

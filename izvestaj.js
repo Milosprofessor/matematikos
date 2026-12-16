@@ -140,9 +140,11 @@ function collectReportData(grade=5){
     };
   });
 
+  let prepNbTotal=0,prepNbDone=0;
   (PREP_IDS_BY_GRADE[g]||[]).forEach(pid=>{
+    prepNbTotal+=6;
     totalNbTasks+=6;
-    for(let i=0;i<6;i++)if(notebook.done?.[`${pid}:${i}`])doneNbTasks++;
+    for(let i=0;i<6;i++)if(notebook.done?.[`${pid}:${i}`]){doneNbTasks++;prepNbDone++}
   });
 
   let examsComplete=0,gradeSum=0;
@@ -156,7 +158,7 @@ function collectReportData(grade=5){
   const avgGrade=examsComplete?(gradeSum/examsComplete).toFixed(2):null;
   const olympDone=Object.keys(olympiad.done||{}).length;
 
-  return {grade:g,studentName,totalLessons,doneLessons,totalNbTasks,doneNbTasks,areaRows,examRows,examsComplete,examsTotal:EXAM_LIST.length,avgGrade,olympDone,mistakesCount:mistakes.length};
+  return {grade:g,studentName,totalLessons,doneLessons,totalNbTasks,doneNbTasks,prepNbTotal,prepNbDone,areaRows,examRows,examsComplete,examsTotal:EXAM_LIST.length,avgGrade,olympDone,mistakesCount:mistakes.length};
 }
 
 function exportBackup(){
@@ -277,7 +279,7 @@ function render(){
       <article class="report-kpi">
         <span>📓 ${tx('Zadaci u svesci','Задаци у свесци')}</span>
         <strong>${d.doneNbTasks}/${d.totalNbTasks}</strong>
-        <small>${d.totalNbTasks?Math.round((d.doneNbTasks/d.totalNbTasks)*100):0}% ${tx('samostalnog rada','самосталног рада')}</small>
+        <small>${d.totalNbTasks?Math.round((d.doneNbTasks/d.totalNbTasks)*100):0}% · ${tx(`uklj. ${d.prepNbDone}/${d.prepNbTotal} iz priprema`,`укљ. ${d.prepNbDone}/${d.prepNbTotal} из припрема`)}</small>
       </article>
       <article class="report-kpi">
         <span>📝 ${tx('Pismeni testovi','Писмени тестови')}</span>

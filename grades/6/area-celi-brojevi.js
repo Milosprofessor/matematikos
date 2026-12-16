@@ -789,7 +789,7 @@ R({
       'Da uredno zapisuješ složene izraze red po red u svesci bez preskakanja koraka'
     ],
     keyIdea:'Redosled operacija u Z je: 1) zagrade ( ), [ ] i apsolutne vrednosti | |; 2) stepeni; 3) množenje i deljenje sleva nadesno; 4) sabiranje i oduzimanje sleva nadesno.',
-    formula:'(−a)² = +a²   ≠   −a² = −(a²)   ·   (−a)³ = −a³',
+    formula:'(−a)² = +a² ≠ −a² = −(a²) (a ≠ 0)   ·   (−a)³ = −a³',
     keyFacts:[
       'Paran stepen negativnog broja u zagradi je pozitivan: (−2)⁴ = +16.',
       'Neparan stepen negativnog broja je negativan: (−2)³ = −8.',

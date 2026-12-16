@@ -42,6 +42,13 @@ summary:focus-visible,
 }
 
 /* 2. Poštovanje sistemskog smanjenja pokreta */
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

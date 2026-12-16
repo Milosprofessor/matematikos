@@ -5,7 +5,7 @@ function exKey(){return G?G.storageKey('exams',G.getActiveGrade()):'matematikon-
 const NOTEBOOK_KEY='matematikon-notebook-v1';
 const EXAM_KEY='matematikon-exams-v1';
 let activeEntry=null,activeStage=null,currentSlide=0,activeFilter='all',mountedId=null,fsBound=false,pseudoFullscreen=false;
-let openHints=new Set(),openSols=new Set();
+let openHints=new Set(),openSols=new Set(),openQuickChecks=new Set();
 let examSecondsLeft=45*60,examTimerId=null,examTimerRunning=false,examTimerForId=null,activeExamGroup='A',examTimerMode=45;
 
 function script(){return window.getSiteScript&&window.getSiteScript()==='latn'?'latn':'cyrl'}
@@ -948,13 +948,13 @@ function renderSlideHtml(slide,idx,total,ctx){
         <aside class="ppt-visual-card ppt-qc-card">
           <div class="ppt-qc-head"><strong>⚡ ${tx('Brza samoprovera (pre sveske)','Брза самопровера (пре свеске)')}</strong><small>${tx('Razmisli, pa klikni da proveriš odgovor.','Размисли, па кликни да провериш одговор.')}</small></div>
           <div class="ppt-qc-list">
-            ${(slide.quickChecks||[]).map((q,i)=>`
+            ${(slide.quickChecks||[]).map((q,i)=>{const qcOpen=openQuickChecks.has(i);return`
               <div class="ppt-qc-item">
                 <p><b>${i+1}.</b> ${formatMath(q.q)}</p>
-                <button type="button" class="ppt-qc-btn" data-ppt-reveal="${i}" aria-expanded="false">${tx('Prikaži odgovor','Прикажи одговор')}</button>
-                <div class="ppt-qc-ans" data-ppt-reveal-ans="${i}" hidden>✓ ${formatMath(q.a)}</div>
+                <button type="button" class="ppt-qc-btn" data-ppt-reveal="${i}" aria-expanded="${qcOpen}">${qcOpen?tx('Sakrij odgovor','Сакриј одговор'):tx('Prikaži odgovor','Прикажи одговор')}</button>
+                <div class="ppt-qc-ans" data-ppt-reveal-ans="${i}"${qcOpen?'':' hidden'}>✓ ${formatMath(q.a)}</div>
               </div>
-            `).join('')}
+            `}).join('')}
           </div>
         </aside>
       </div>
@@ -1524,11 +1524,12 @@ function render(){
   function bindSlideInteractive(){
     container.querySelectorAll('[data-ppt-reveal]').forEach(btn=>{
       btn.addEventListener('click',()=>{
-        const i=btn.dataset.pptReveal;
+        const i=Number(btn.dataset.pptReveal);
         const ans=container.querySelector(`[data-ppt-reveal-ans="${i}"]`);
         if(!ans)return;
         const next=ans.hidden;
         ans.hidden=!next;
+        if(next)openQuickChecks.add(i);else openQuickChecks.delete(i);
         btn.setAttribute('aria-expanded',String(next));
         btn.textContent=next?tx('Sakrij odgovor','Сакриј одговор'):tx('Prikaži odgovor','Прикажи одговор');
       });
@@ -1679,7 +1680,7 @@ function mount(entry,stage){
   }else if(!window.MatematikONWorkbooks?.[id]){
     return;
   }
-  if(mountedId!==id){stopExamTimer();currentSlide=0;activeFilter='all';activeExamGroup='A';openHints=new Set();openSols=new Set();mountedId=id}
+  if(mountedId!==id){stopExamTimer();currentSlide=0;activeFilter='all';activeExamGroup='A';openHints=new Set();openSols=new Set();openQuickChecks=new Set();mountedId=id}
 
   const lessonEl=stage.querySelector(`#${CSS.escape(id)}`);
   if(!lessonEl)return;
