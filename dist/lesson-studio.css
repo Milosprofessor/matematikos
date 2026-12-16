@@ -402,8 +402,8 @@
 .ppt-visual-card {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: center;
+  gap: 14px;
   padding: 14px;
   border-radius: 18px;
   background: linear-gradient(160deg, #f6f3ff 0%, #eef7ff 100%);
@@ -880,7 +880,7 @@ a.ppt-next-tile:hover {
 }
 
 .ppt-slide-note {
-  margin-top: auto;
+  margin-top: 4px;
   padding: 12px 16px;
   border-radius: 12px;
   background: #fff9e6;
@@ -1025,9 +1025,9 @@ a.ppt-next-tile:hover {
   min-height: 0;
   overflow-y: auto;
   display: flex;
-  align-items: stretch;
+  align-items: flex-start;
   justify-content: center;
-  padding: clamp(10px, 1.4vh, 18px) clamp(14px, 1.8vw, 26px);
+  padding: clamp(10px, 1.3vh, 18px) clamp(14px, 1.8vw, 26px);
   background: radial-gradient(circle at 20% 20%, rgba(111, 70, 232, 0.25), transparent 45%), #141831;
 }
 
@@ -1036,14 +1036,16 @@ a.ppt-next-tile:hover {
   width: 100%;
   max-width: 1860px;
   min-height: 100%;
+  height: auto;
+  overflow: visible;
   margin: 0 auto;
-  padding: clamp(22px, 3vh, 46px) clamp(28px, 3.6vw, 62px);
-  gap: clamp(14px, 2vh, 26px);
+  padding: clamp(16px, 2.2vh, 36px) clamp(24px, 3vw, 54px);
+  gap: clamp(10px, 1.4vh, 20px);
   border-radius: 16px;
 }
 
 :is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-grid {
-  gap: clamp(22px, 2.8vw, 48px);
+  gap: clamp(20px, 2.5vw, 44px);
 }
 
 @media (min-width: 861px) {
@@ -1053,76 +1055,77 @@ a.ppt-next-tile:hover {
 }
 
 :is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-col-main {
-  gap: clamp(12px, 1.6vh, 22px);
+  gap: clamp(10px, 1.35vh, 18px);
   justify-content: center;
 }
 
 :is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-slide-kicker {
-  font-size: clamp(0.9rem, 1.05vw, 1.24rem);
+  font-size: clamp(0.86rem, 1vw, 1.18rem);
 }
 
 :is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-slide-badge,
 :is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-area-chip {
-  font-size: clamp(0.92rem, 1.05vw, 1.24rem);
-  padding: 6px 16px;
+  font-size: clamp(0.88rem, 1vw, 1.18rem);
+  padding: 5px 14px;
 }
 
 :is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-slide-title {
-  font-size: clamp(1.85rem, 2.65vw, 3.1rem);
-  line-height: 1.18;
+  font-size: clamp(1.7rem, 2.45vw, 2.9rem);
+  line-height: 1.16;
 }
 
 :is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-title-xl {
-  font-size: clamp(2.15rem, 3.3vw, 3.85rem);
-  line-height: 1.14;
+  font-size: clamp(1.85rem, 2.75vw, 3.25rem);
+  line-height: 1.13;
 }
 
 :is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-slide-lead {
-  font-size: clamp(1.14rem, 1.48vw, 1.72rem);
-  line-height: 1.55;
-}
-
-:is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-slide-list-head {
-  font-size: clamp(1.06rem, 1.35vw, 1.56rem);
-}
-
-:is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-goals-wrap {
-  gap: clamp(10px, 1.3vh, 16px);
-}
-
-:is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-goal-cards {
-  gap: clamp(10px, 1.3vh, 18px);
-}
-
-:is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-goal-card {
-  padding: clamp(13px, 1.6vh, 22px) clamp(16px, 1.7vw, 26px);
-  gap: clamp(12px, 1.2vw, 18px);
-  border-radius: 16px;
-}
-
-:is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-goal-card span {
-  width: clamp(36px, 2.6vw, 48px);
-  height: clamp(36px, 2.6vw, 48px);
-  font-size: clamp(0.98rem, 1.15vw, 1.35rem);
-  border-radius: 12px;
-}
-
-:is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-goal-card p {
-  font-size: clamp(1.06rem, 1.34vw, 1.58rem);
+  font-size: clamp(1.02rem, 1.32vw, 1.56rem);
   line-height: 1.48;
 }
 
+:is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-slide-list-head {
+  font-size: clamp(0.98rem, 1.24vw, 1.44rem);
+}
+
+:is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-goals-wrap {
+  gap: clamp(8px, 1vh, 14px);
+}
+
+:is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-goal-cards {
+  gap: clamp(8px, 1.05vh, 14px);
+}
+
+:is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-goal-card {
+  padding: clamp(9px, 1.15vh, 17px) clamp(14px, 1.5vw, 22px);
+  gap: clamp(10px, 1.1vw, 16px);
+  border-radius: 15px;
+}
+
+:is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-goal-card span {
+  width: clamp(32px, 2.3vw, 44px);
+  height: clamp(32px, 2.3vw, 44px);
+  font-size: clamp(0.92rem, 1.08vw, 1.26rem);
+  border-radius: 11px;
+}
+
+:is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-goal-card p {
+  font-size: clamp(0.98rem, 1.22vw, 1.44rem);
+  line-height: 1.42;
+}
+
 :is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-visual-card {
-  padding: clamp(18px, 2.2vh, 32px);
-  gap: clamp(14px, 1.8vh, 24px);
+  padding: clamp(16px, 2vh, 28px);
+  gap: clamp(14px, 1.8vh, 22px);
   border-radius: 20px;
+  justify-content: center;
 }
 
 :is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-svg {
-  max-height: clamp(270px, 46vh, 540px);
+  max-height: clamp(230px, 42vh, 480px);
   width: 100%;
   height: auto;
-  margin: auto 0;
+  margin: 0;
 }
 
 :is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-visual-card.compact .ppt-svg,
@@ -1283,6 +1286,124 @@ a.ppt-next-tile:hover {
 
 :is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-next-tile small {
   font-size: clamp(0.94rem, 1.1vw, 1.28rem);
+}
+
+/* Pun ekran — opširni 9-slajdni elementi (Motivacija, Slučajevi, Zamke, Brza provera) */
+:is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-reallife-box {
+  margin: 2px 0 4px;
+  padding: clamp(10px, 1.25vh, 16px) clamp(14px, 1.5vw, 20px);
+  font-size: clamp(0.94rem, 1.12vw, 1.3rem);
+  line-height: 1.45;
+}
+
+:is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-reallife-box strong {
+  font-size: clamp(0.8rem, 0.94vw, 1.08rem);
+  margin-bottom: 4px;
+}
+
+:is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-cases-list {
+  gap: clamp(9px, 1.25vh, 16px);
+}
+
+:is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-case-card {
+  padding: clamp(11px, 1.4vh, 18px) clamp(15px, 1.6vw, 22px);
+  border-radius: 15px;
+}
+
+:is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-case-head {
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+:is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-case-head > span:first-child {
+  width: clamp(28px, 2vw, 36px);
+  height: clamp(28px, 2vw, 36px);
+  border-radius: 9px;
+  font-size: clamp(0.84rem, 0.96vw, 1.1rem);
+}
+
+:is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-case-head strong {
+  font-size: clamp(1.04rem, 1.28vw, 1.52rem);
+}
+
+:is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-case-rule {
+  margin: 0 0 8px;
+  font-size: clamp(0.96rem, 1.16vw, 1.36rem);
+  line-height: 1.42;
+}
+
+:is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-case-ex {
+  padding: 6px 12px;
+  border-radius: 9px;
+  font-size: clamp(0.98rem, 1.18vw, 1.38rem);
+}
+
+:is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-wr-list {
+  gap: clamp(12px, 1.6vh, 20px);
+  margin-bottom: 6px;
+}
+
+:is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-wr-card {
+  padding: clamp(14px, 1.7vh, 22px) clamp(16px, 1.8vw, 24px);
+  border-radius: 16px;
+}
+
+:is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-wr-row {
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+:is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-wr-bad,
+:is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-wr-good {
+  padding: 6px 12px;
+  border-radius: 9px;
+  font-size: clamp(0.96rem, 1.16vw, 1.34rem);
+}
+
+:is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-wr-card p {
+  font-size: clamp(0.96rem, 1.15vw, 1.34rem);
+  line-height: 1.48;
+}
+
+:is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-qc-card {
+  justify-content: center;
+  gap: clamp(14px, 1.8vh, 22px);
+}
+
+:is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-qc-head strong {
+  font-size: clamp(1.12rem, 1.38vw, 1.64rem);
+}
+
+:is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-qc-head small {
+  font-size: clamp(0.92rem, 1.08vw, 1.24rem);
+}
+
+:is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-qc-list {
+  gap: clamp(12px, 1.6vh, 20px);
+}
+
+:is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-qc-item {
+  padding: clamp(14px, 1.7vh, 22px) clamp(16px, 1.7vw, 22px);
+  border-radius: 15px;
+}
+
+:is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-qc-item p {
+  margin: 0 0 10px;
+  font-size: clamp(1.02rem, 1.22vw, 1.44rem);
+  line-height: 1.46;
+}
+
+:is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-qc-btn {
+  padding: 8px 15px;
+  border-radius: 10px;
+  font-size: clamp(0.88rem, 1vw, 1.14rem);
+}
+
+:is(.ppt-window:fullscreen, .ppt-window.is-fullscreen) .ppt-qc-ans {
+  margin-top: 10px;
+  padding: 9px 13px;
+  border-radius: 10px;
+  font-size: clamp(0.98rem, 1.16vw, 1.36rem);
 }
 
 /* Sekcija: Rad u svesci */
@@ -3356,7 +3477,8 @@ html[data-theme="dark"] .nb-print-opt input {
 .ppt-qc-card {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  justify-content: flex-start;
+  gap: 12px;
   text-align: left;
   background: #f5f1ff;
 }

@@ -44,7 +44,7 @@ async function ensureGradeAreaLoaded(g,areaKey){
   const areaObj=cat?.areas?.[areaKey];
   if(areaObj?.script&&!areaObj.loaded){
     if(window.MatematikONWorkbookHelpers===undefined){
-      try{await G.loadModuleScript('/workbook-helpers.js?v=20261216f')}catch(e){}
+      try{await G.loadModuleScript('/workbook-helpers.js?v=20261216i')}catch(e){}
     }
     try{await G.loadModuleScript(areaObj.script)}catch(e){}
   }

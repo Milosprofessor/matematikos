@@ -1,4 +1,4 @@
-const CACHE_NAME='matematikos-v11';
+const CACHE_NAME='matematikos-v12';
 const CORE_URLS=[
   './',
   './index.html',

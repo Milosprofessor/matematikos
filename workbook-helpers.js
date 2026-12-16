@@ -63,7 +63,12 @@ function toCyrl(text){
       const next=orig[i+1]||'';
       const nextWord=next+(orig[i+2]||'');
       const nextFull=nextWord+(orig[i+3]||'');
-      const isGeomContext=/[|∠\[∥⊥]\s*$/.test(prev)||/^\s*[|\]\)∥⊥]/.test(next);
+      const isGeomContext=/[|∠\[∥⊥]\s*$/.test(prev)||/^\s*[|\]∥⊥]/.test(next);
+      /* Srpsko „DA“ (potvrdan odgovor, npr. (DA), ✓ DA, ⇒ DA, a) DA;) — ali ne vektor/duž DA! */
+      if(tok==='DA'&&!isGeomContext&&!/[+−\-=]\s*$/.test(prev)&&!/^\s*[+−\-=]/.test(next)&&!/(?:vektor[au]?|duž[ie]?|stranic[aeu]|ili|b\))\s*$/i.test(prev4)){
+        tokens[i]='ДА';
+        continue;
+      }
       const isSerbianPrep=/^[iuoasUIASOk]$/.test(tok);
       const isSingleMath=/^[A-Za-z][′'₁₂₃]?$/.test(tok)&&!/^[iu]$/.test(tok);
       if(isSingleMath){
