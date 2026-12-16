@@ -131,7 +131,7 @@ const templates=[
     steps:[L(`${v[0]} + (${fmt(v[1]+v[2])}) = ${fmt(v[0]+v[1]+v[2])}.`,`${v[0]} + (${fmt(v[1]+v[2])}) = ${fmt(v[0]+v[1]+v[2])}.`)]
   })),
   N('z6-m-minus','medium','g6-zagrade-celi',[[18,12,7],[25,19,11],[14,22,9],[10,-6,13],[15,-8,-4]],v=>({
-    prompt:L(`Oslobodi se zagrade i izračunaj: <b>${v[0]} − (${fmt(v[1])} − ${v[2]})</b>.`,`Ослободи се заграде и израчунај: <b>${v[0]} − (${fmt(v[1])} − ${v[2]})</b>.`),
+    prompt:L(`Oslobodi se zagrade i izračunaj: <b>${v[0]} − (${fmt(v[1])} − ${par(v[2])})</b>.`,`Ослободи се заграде и израчунај: <b>${v[0]} − (${fmt(v[1])} − ${par(v[2])})</b>.`),
     answer:v[0]-(v[1]-v[2]),
     hint:L('Minus ispred zagrade menja znak SVAKOG člana unutra: a − (b − c) = a − b + c.','Минус испред заграде мења знак СВАКОГ члана унутра: a − (b − c) = a − b + c.'),
     steps:[L(`${v[0]} − (${fmt(v[1]-v[2])}) = ${fmt(v[0]-(v[1]-v[2]))}.`,`${v[0]} − (${fmt(v[1]-v[2])}) = ${fmt(v[0]-(v[1]-v[2]))}.`)]

@@ -276,14 +276,14 @@ R({
       },
       {
         title:'Obim trougla sa presekom dijagonala (Napredni)',
-        statement:'Stranice paralelograma ABCD su AB = 12 cm i BC = 8 cm, a dijagonale AC = 16 cm i BD = 10 cm seku se u tački O. Izračunaj razliku obima trouglova △ABO i △BCO.',
+        statement:'Stranice paralelograma ABCD su AB = 13 cm i BC = 9 cm, a dijagonale AC = 20 cm i BD = 10 cm seku se u tački O. Izračunaj razliku obima trouglova △ABO i △BCO.',
         steps:[
-          'Pošto se dijagonale polove: AO = OC = 8 cm, BO = OD = 5 cm.',
-          'O(△ABO) = AB + BO + AO = 12 + 5 + 8 = 25 cm.',
-          'O(△BCO) = BC + BO + OC = 8 + 5 + 8 = 21 cm.',
-          'Razlika obima je 25 − 21 = 4 cm (uvek jednaka razlici stranica AB − BC = 12 − 8 = 4 cm!).'
+          'Pošto se dijagonale polove: AO = OC = 10 cm, BO = OD = 5 cm.',
+          'O(△ABO) = AB + BO + AO = 13 + 5 + 10 = 28 cm.',
+          'O(△BCO) = BC + BO + OC = 9 + 5 + 10 = 24 cm.',
+          'Razlika obima je 28 − 24 = 4 cm (uvek jednaka razlici stranica AB − BC = 13 − 9 = 4 cm!).'
         ],
-        answer:'O(△ABO) = 25 cm, O(△BCO) = 21 cm; razlika je 4 cm.'
+        answer:'O(△ABO) = 28 cm, O(△BCO) = 24 cm; razlika je 4 cm.'
       }
     ],
     tasks:[

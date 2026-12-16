@@ -87,6 +87,7 @@ function formatMath(input,isFormula=false){
     s=s.replace(new RegExp('('+FRAC_RE+')([.,;:?!])(?!<\\/span>)','g'),'<span class="math-nowrap">$1$2</span>');
     /* 6. Vizuelno precrtavanje pri skraćivanju (~15^1, ~4_1, ~~8^2, ~~4_1) i čuvanje NZS/NZD zapisa u jednoj liniji */
     s=formatCancelTokens(s);
+    s=s.replace(/(?<![A-Za-z0-9_-])([A-Za-z])_([A-Za-zČĆŽŠĐčćžšđА-Яа-яЂђЈјЉљЊњЋћЏџ0-9]{1,10})(?![A-Za-z0-9_])/g,'$1<sub>$2</sub>');
     s=s.replace(/(?<![A-Za-zА-Яа-яЂђЈјЉљЊњЋћЏџ])((?:НЗС|НЗД|NZS|NZD)\([^()]{1,24}\))/g,'<span class="math-nowrap">$1</span>');
     if(isFormula){
       s=s.replace(/\s{2,}\|\s{2,}/g,'<span class="formula-sep" aria-hidden="true"></span>');

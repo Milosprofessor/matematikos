@@ -518,13 +518,13 @@ R({
     examples:[
       {
         title:'Centralni uglovi kružnog dijagrama (Osnovni)',
-        statement:'U anketi od 36 učenika: 15 voli fudbal, 9 košarku, 6 odbojku i 6 plivanje. Odredi procenat i centralni ugao svakog isečka za kružni dijagram.',
+        statement:'U anketi od 40 učenika: 16 voli fudbal, 10 košarku, 8 odbojku i 6 plivanje. Odredi procenat i centralni ugao svakog isečka za kružni dijagram.',
         steps:[
-          'Pošto je ukupan broj N = 36, svaki 1 učenik odgovara uglu od 360° : 36 = 10°!',
-          'Fudbal: 15 · 10° = 150°; Košarka: 9 · 10° = 90° (25%); Odbojka: 60°; Plivanje: 60°.',
-          'Provera zbira uglova: 150° + 90° + 60° + 60° = 360° ✓.'
+          'Pošto je ukupan broj N = 40, svaki 1 učenik čini 100% : 40 = 2,5% i odgovara uglu 360° : 40 = 9°!',
+          'Fudbal: 16 · 2,5% = 40% (144°); Košarka: 10 · 2,5% = 25% (90°); Odbojka: 20% (72°); Plivanje: 15% (54°).',
+          'Provera zbira: 40% + 25% + 20% + 15% = 100% i 144° + 90° + 72° + 54° = 360° ✓.'
         ],
-        answer:'150°, 90°, 60°, 60°.'
+        answer:'40% (144°), 25% (90°), 20% (72°), 15% (54°).'
       },
       {
         title:'Prosek iz tabele učestalosti (Srednji)',

@@ -15,10 +15,10 @@ const HTML_TAG_RE=/(<\/?(?:span|b|strong|i|em|sup|sub|br|code|small)\b[^>]*>)/gi
 /* Srpske reči koje se ponekad pišu VELIKIM SLOVIMA radi isticanja — uvek idu u ćirilicu.
    PAŽNJA: dvoslovne kombinacije koje su geometrijske duži/vektori (OD, PA, DA, DO, PO, SA, KO...)
    NAMERNO nisu ovde kako bi |OD|, |PA|, DA, PO itd. uvek ostali na latinici! */
-const SERBIAN_ALL_CAPS=/^(?:NE|NI|NA|SVI|SVIH|ZNAK|ALI|MORA|NIJE|NISU|SAMO|NEMA|UVEK|OBIM|TEME|SMER|KRAJ|KOJU|KOJA|ISTI|ISTE|ISTU|ISTA|BILO|ROMB|SAME|SATU|ZBIR|NOVU|SUVA|KOG|KROZ|PRVI|PRVU|DVE|OBE|OBA|SVA|PRE|BEZ|TEK|DOK|JESU|ILI|OKO|SVE|OVO|ONA|ONI|STO|DVA|TRI|PET|BROJ|SKUP|UGAO|KRUG|NULA|PAZI|UVOD|RAD|DOM|SEČE|MOŽE|VIŠE|ISTO|PRVO|ČAK|IPAK|KADA|AKO|ONDA|ZATO|VEĆ)$/;
+const SERBIAN_ALL_CAPS=/^(?:NE|NI|NA|SVI|SVIH|ZNAK|ALI|IMA|LEVO|CEO|KOJI|PLUS|SAT|MORA|NIJE|NISU|SAMO|NEMA|UVEK|OBIM|TEME|SMER|KRAJ|KOJU|KOJA|ISTI|ISTE|ISTU|ISTA|BILO|ROMB|SAME|SATU|ZBIR|NOVU|SUVA|KOG|KROZ|PRVI|PRVU|DVE|OBE|OBA|SVA|PRE|BEZ|TEK|DOK|JESU|ILI|OKO|SVE|OVO|ONA|ONI|STO|DVA|TRI|PET|BROJ|SKUP|UGAO|KRUG|NULA|PAZI|UVOD|RAD|DOM|SEČE|MOŽE|VIŠE|ISTO|PRVO|ČAK|IPAK|KADA|AKO|ONDA|ZATO|VEĆ)$/;
 
 /* Jedinice mere, nazivi i česte matematičke oznake koje ostaju na latinici */
-const KEEP_TOKEN=/^(?:mm|cm|dm|km|ha|m|kg|g|l|dl|ml|min|sec|din|rsd|cm²|m²|dm²|mm²|PowerPoint|MatematikOS|MatematikON|pptx|PDF|vx|vy|vz|ax|ay|bx|by|x|y|z|n|k|a|b|c|d|e|f|g|h|p|q|r|s|t|v|w|A|B|C|D|E|F|G|H|K|L|M|N|O|P|Q|R|S|T|V|X|Y|Z|N₀|OTp|ABCDE|ABCDEF)$/;
+const KEEP_TOKEN=/^(?:mm|cm|dm|km|ha|m|kg|g|l|dl|ml|min|sec|din|rsd|const|max|Quotient|Sx|Sy|cm²|m²|dm²|mm²|PowerPoint|MatematikOS|MatematikON|pptx|PDF|vx|vy|vz|ax|ay|bx|by|x|y|z|n|k|a|b|c|d|e|f|g|h|p|q|r|s|t|v|w|A|B|C|D|E|F|G|H|K|L|M|N|O|P|Q|R|S|T|V|X|Y|Z|N₀|OTp|ABCDE|ABCDEF)$/;
 
 function convertWord(word,isGeomContext){
   if(word==='NZD')return 'НЗД';
@@ -74,10 +74,10 @@ function toCyrl(text){
         const isSentenceStart=prev===''||/[.!?]\s+$/.test(prev)||/(?:^|\s)[a-d0-9]\)\s+$/.test(prevWord);
         const isPointPred=/^\s+(?:je|su|leži|pripada|ima|i)\b/i.test(nextWord);
         const isEmphaticI=tok==='I'&&/^\s+(?:u|na|od|iz|za|sa|po|do|kod|[a-zčćžšđ]{2,})\b/i.test(nextWord)&&!isPointPred&&!hasMathLabel&&!hasMathPrev&&!hasMathNext;
-        const isUpperPoint=/^[A-Z][′'₁₂₃]?$/.test(tok)&&!isEmphaticI&&!(isSentenceStart&&/^(?:U|I|O|A|S)$/.test(tok)&&/^\s+(?:[a-zčćžšđ]{2,}|[a-z]\))/i.test(nextFull)&&!isPointPred);
+        const isUpperPoint=/^[A-Z][′'₁₂₃]?$/.test(tok)&&!isEmphaticI&&!(isSentenceStart&&/^(?:U|I|O|A|S)$/.test(tok)&&/^\s+(?:[a-zčćžšđ]{2,}|[a-z]\)|△)/i.test(nextFull)&&!isPointPred);
         if(hasMathNext||hasMathPrev||hasBracketPrev||hasMathLabel||isUpperPoint){
-          /* Reč na početku rečenice (npr. "U odeljenju", "a) U svesci", "A za deljivost") -> ćirilica */
-          if((/^(?:U|I|O|A|S)$/.test(tok)&&isSentenceStart&&/^\s+(?:[a-zčćžšđ]{2,}|[a-z]\))/i.test(nextFull)&&!isPointPred&&!hasMathLabel&&!hasMathPrev)||isEmphaticI){
+          /* Reč na početku rečenice (npr. "U odeljenju", "a) U svesci", "U △ACN") -> ćirilica */
+          if((/^(?:U|I|O|A|S)$/.test(tok)&&isSentenceStart&&/^\s+(?:[a-zčćžšđ]{2,}|[a-z]\)|△)/i.test(nextFull)&&!isPointPred&&!hasMathLabel&&!hasMathPrev)||isEmphaticI){
             tokens[i]=CHAR_MAP[tok];
           }else{
             tokens[i]=tok;

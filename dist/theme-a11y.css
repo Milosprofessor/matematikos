@@ -1698,7 +1698,7 @@ html[data-theme="dark"] .ppt-qc-item {
   background: #1d2340;
   border-color: rgba(186, 198, 240, 0.2);
 }
-html[data-theme="dark"] .ppt-case-head span {
+html[data-theme="dark"] .ppt-case-head > span:first-child {
   background: rgba(177, 151, 255, 0.22);
   color: #e2d8ff;
 }
@@ -1786,4 +1786,24 @@ html[data-theme="dark"] .g6-lab-btn.active {
   background: #c7ff55;
   border-color: #c7ff55;
   color: #141226;
+}
+
+/* Visok kontrast za sve SVG dijagrame i laboratorije u Tamnoj temi (WCAG AA+) */
+html[data-theme="dark"] svg [fill="#5528c9"] { fill: #b8a1ff; }
+html[data-theme="dark"] svg [stroke="#5528c9"] { stroke: #b8a1ff; }
+html[data-theme="dark"] svg [fill="#0d6e7a"] { fill: #4fd1df; }
+html[data-theme="dark"] svg [stroke="#0d6e7a"] { stroke: #4fd1df; }
+html[data-theme="dark"] svg [fill="#059669"] { fill: #4ade80; }
+html[data-theme="dark"] svg [stroke="#059669"] { stroke: #4ade80; }
+html[data-theme="dark"] svg [fill="#e11d48"] { fill: #fb7185; }
+html[data-theme="dark"] svg [stroke="#e11d48"] { stroke: #fb7185; }
+html[data-theme="dark"] svg [fill="#d97706"] { fill: #fbbf24; }
+html[data-theme="dark"] svg [stroke="#d97706"] { stroke: #fbbf24; }
+html[data-theme="dark"] .ppt-dot {
+  color: #e2e8ff;
+}
+html[data-theme="dark"] .ppt-dot.active {
+  background: #6c3ce8;
+  border-color: #b8a1ff;
+  color: #ffffff;
 }

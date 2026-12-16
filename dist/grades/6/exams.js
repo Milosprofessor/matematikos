@@ -134,7 +134,7 @@ register({
       'Da primeniš množenje sa NZS kod jednačina i okretanje znaka kod nejednačina u Q'
     ],
     keyIdea:'Šest tipova koji nose 100 poena na 2. pismenom: (1) uglovi trougla i transverzala, (2) podudarnost/nejednakost trougla, (3) upoređivanje i sabiranje/oduzimanje u Q, (4) složeni izraz u Q, (5) jednačina u Q sa NZS, (6) nejednačina u Q sa negativnim koeficijentom!',
-    formula:'α + β + γ = 180° · β₁ = α + γ · (a/b):(c/d) = (a·d)/(b·c) · a<0: ax<b ⇒ x>b/a',
+    formula:'α + β + γ = 180° · β₁ = α + γ · (a/b):(c/d) = (a·d)/(b·c) · a < 0: ax < b ⇒ x > b/a',
     keyFacts:[
       'U zadacima iz geometrije uvek nacrtaj urednu skicu, obeleži dato i proveri zbir uglova (180° / 360°).',
       'U složenim izrazima u Q: ujednači zapis → zagrade i stepeni → množenje/deljenje uz skraćivanje → sabiranje/oduzimanje.',
@@ -232,7 +232,7 @@ register({
     cases:[
       {label:'Paralelogram & Romb',rule:'Susedni 180°, dijagonale romba normalne i polove uglove.',example:'Dijagonala romba 35° ⇒ α = 70°, β = 110°'},
       {label:'Trapez (m)',rule:'Čim vidiš srednju liniju m, zapiši a + b = 2m!',example:'m = 14 cm, b = 9 cm ⇒ a = 28 − 9 = 19 cm'},
-      {label:'Simetrije',rule:'Sx:(x,−y), Sy:(−x,y), SO:(−x,−y); oko tačke S: (2xS−x, 2yS−y).',example:'A(−3, 5) → Sx(−3, −5), Sy(3, 5), SO(3, −5)'},
+      {label:'Simetrije',rule:'Sx:(x,−y), Sy:(−x,y), SO:(−x,−y); oko tačke S(x₀, y₀): (2x₀ − x, 2y₀ − y).',example:'A(−3, 5) → Sx(−3, −5), Sy(3, 5), SO(3, −5)'},
       {label:'Vektori & Konstrukcija',rule:'Vektor AB = B − A; trapez (a,b,c,d) ima pomoćni △(a−b, c, d).',example:'A(1,2), B(5,2), C(7,5) ⇒ D = A + BC = (3, 5)'}
     ],
     strategy:[

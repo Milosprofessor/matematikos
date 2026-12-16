@@ -5,7 +5,11 @@ const INTEGER_LAB_LESSONS=new Set([
   'g6-uporedjivanje-celih',
   'g6-sabiranje-celih',
   'g6-oduzimanje-celih',
-  'g6-zagrade-celi'
+  'g6-zagrade-celi',
+  'g6-mnozenje-celih',
+  'g6-deljenje-celih',
+  'g6-izrazi-celi',
+  'g6-jednacine-celi'
 ]);
 
 const TRIANGLE_LAB_LESSONS=new Set([
@@ -14,7 +18,9 @@ const TRIANGLE_LAB_LESSONS=new Set([
   'g6-spoljasnji-uglovi-trougla',
   'g6-uglovi-transverzala',
   'g6-odnos-stranica-nejednakost',
-  'g6-znacajne-tacke-trougla'
+  'g6-podudarnost-trouglova',
+  'g6-znacajne-tacke-trougla',
+  'g6-konstrukcije-trouglova'
 ]);
 
 const RATIONAL_LAB_LESSONS=new Set([
@@ -23,16 +29,22 @@ const RATIONAL_LAB_LESSONS=new Set([
   'g6-ekvivalentni-decimalni',
   'g6-uporedjivanje-q',
   'g6-sabiranje-oduzimanje-q',
-  'g6-mnozenje-q'
+  'g6-mnozenje-q',
+  'g6-deljenje-q',
+  'g6-izrazi-q',
+  'g6-jednacine-q',
+  'g6-nejednacine-q'
 ]);
 
 const QUAD_LAB_LESSONS=new Set([
+  'g6-cetvorougao-uglovi',
   'g6-paralelogram-osobine',
   'g6-pravougaonik-romb-kvadrat',
   'g6-trapez-srednja-linija',
   'g6-deltoid',
   'g6-osna-centralna-simetrija',
-  'g6-vektori-translacija'
+  'g6-vektori-translacija',
+  'g6-konstrukcije-cetvorouglova'
 ]);
 
 const AREA_LAB_LESSONS=new Set([
@@ -76,8 +88,10 @@ function mountIntegerLineLab(lessonId,slot){
   nextChallenge();
 
   function buildSvg(a,b,curMode){
-    const min=-12,max=12,x0=32,x1=608,y=124;
-    const px=v=>Math.round(x0+((Math.max(min,Math.min(max,v))-min)/(max-min))*(x1-x0));
+    const rawRes=curMode==='opposite'?-a:(curMode==='add'?a+b:a-b);
+    const lim=Math.max(12,Math.ceil(Math.max(Math.abs(a),Math.abs(rawRes))/2)*2);
+    const min=-lim,max=lim,x0=32,x1=608,y=124;
+    const px=v=>Math.round(x0+((v-min)/(max-min))*(x1-x0));
     let ticks='';
     for(let v=min;v<=max;v++){
       const x=px(v);
@@ -208,29 +222,38 @@ function mountTriangleLab(lessonId,slot){
   function buildAnglesSvg(aDeg,bDeg){
     const gDeg=180-aDeg-bDeg;
     const rad=d=>d*Math.PI/180;
-    const baseLen=260;
-    const ax=130,ay=168,bx=ax+baseLen,by=ay;
+    let baseLen=260;
     const sinG=Math.sin(rad(gDeg));
-    const bSide=baseLen*Math.sin(rad(bDeg))/sinG;
-    let cx=ax+bSide*Math.cos(rad(aDeg));
-    let cy=ay-bSide*Math.sin(rad(aDeg));
-    // Clamp nicely inside viewBox while keeping clean shape
-    const minY=26;
-    if(cy<minY){
-      const scale=(ay-minY)/(ay-cy);
-      cx=ax+(cx-ax)*scale;
-      cy=minY;
+    let bSide=baseLen*Math.sin(rad(bDeg))/sinG;
+    let h=bSide*Math.sin(rad(aDeg));
+    let dxC=bSide*Math.cos(rad(aDeg));
+    const ay=168,minY=26,maxH=ay-minY;
+    if(h>maxH){
+      const sc=maxH/h;
+      baseLen*=sc;
+      bSide*=sc;
+      h*=sc;
+      dxC*=sc;
     }
-    if(cx<36)cx=36;
-    if(cx>540)cx=540;
-    const extLine=`<line x1="${bx}" y1="${by}" x2="${bx+110}" y2="${by}" stroke="#e11d48" stroke-width="2.4" stroke-dasharray="6 4"/>`;
-    const tri=`<polygon points="${ax},${ay} ${bx},${by} ${cx.toFixed(1)},${cy.toFixed(1)}" fill="rgba(13,110,122,0.16)" stroke="#0d6e7a" stroke-width="3" stroke-linejoin="round"/>`;
-    const dots=`<circle cx="${ax}" cy="${ay}" r="5" fill="#0d6e7a"/><circle cx="${bx}" cy="${by}" r="5" fill="#5528c9"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5" fill="#e11d48"/>`;
+    const minRelX=Math.min(0,dxC),maxRelX=Math.max(baseLen,dxC);
+    const spanW=maxRelX-minRelX;
+    if(spanW>440){
+      const sc=440/spanW;
+      baseLen*=sc;
+      h*=sc;
+      dxC*=sc;
+    }
+    const ax=Math.round(280-((Math.min(0,dxC)+Math.max(baseLen,dxC))/2));
+    const bx=ax+baseLen,by=ay;
+    const cx=ax+dxC,cy=ay-h;
+    const extLine=`<line x1="${bx.toFixed(1)}" y1="${by}" x2="${Math.min(620,bx+100).toFixed(1)}" y2="${by}" stroke="#e11d48" stroke-width="2.4" stroke-dasharray="6 4"/>`;
+    const tri=`<polygon points="${ax},${ay} ${bx.toFixed(1)},${by} ${cx.toFixed(1)},${cy.toFixed(1)}" fill="rgba(13,110,122,0.16)" stroke="#0d6e7a" stroke-width="3" stroke-linejoin="round"/>`;
+    const dots=`<circle cx="${ax}" cy="${ay}" r="5" fill="#0d6e7a"/><circle cx="${bx.toFixed(1)}" cy="${by}" r="5" fill="#5528c9"/><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5" fill="#e11d48"/>`;
     const lbls=`
       <text x="${ax-14}" y="${ay+18}" font-size="13" font-weight="800" fill="currentColor">A (α = ${aDeg}°)</text>
-      <text x="${bx-24}" y="${by+18}" font-size="13" font-weight="800" fill="currentColor">B (β = ${bDeg}°)</text>
+      <text x="${(bx-24).toFixed(1)}" y="${by+18}" font-size="13" font-weight="800" fill="currentColor">B (β = ${bDeg}°)</text>
       <text x="${cx.toFixed(1)}" y="${Math.max(18,cy-10).toFixed(1)}" text-anchor="middle" font-size="13.5" font-weight="800" fill="#e11d48">C (γ = ${gDeg}°)</text>
-      <text x="${bx+58}" y="${by-10}" text-anchor="middle" font-size="13" font-weight="800" fill="#e11d48">β₁ = ${180-bDeg}°</text>
+      <text x="${Math.min(585,bx+54).toFixed(1)}" y="${by-10}" text-anchor="middle" font-size="13" font-weight="800" fill="#e11d48">β₁ = ${180-bDeg}°</text>
     `;
     return `<svg class="g6-lab-svg" viewBox="0 0 640 205" role="img" aria-label="${tx('Interaktivni trougao — uglovi','Интерактивни троугао — углови')}">${extLine}${tri}${dots}${lbls}</svg>`;
   }
@@ -238,8 +261,9 @@ function mountTriangleLab(lessonId,slot){
   function buildSidesSvg(a,b,c){
     const valid=(a+b>c)&&(a+c>b)&&(b+c>a);
     const scale=22;
-    const ax=150,ay=166,bx=ax+c*scale,by=ay;
+    const ay=166;
     if(valid){
+      const ax=Math.round(320-(c*scale)/2),bx=ax+c*scale,by=ay;
       const cosA=(b*b+c*c-a*a)/(2*b*c);
       const sinA=Math.sqrt(Math.max(0,1-cosA*cosA));
       const cx=ax+b*scale*cosA;
@@ -253,15 +277,21 @@ function mountTriangleLab(lessonId,slot){
         <text x="530" y="42" text-anchor="middle" font-size="14" font-weight="800" fill="#059669">✓ ${tx('POSTOJI','ПОСТОЈИ')}</text>
       </svg>`;
     }
-    const leftEndX=ax+b*scale*0.92,leftEndY=ay-b*scale*0.35;
-    const rightEndX=bx-a*scale*0.92,rightEndY=by-a*scale*0.35;
+    const sides=[{n:'a',v:a,col:'#e11d48'},{n:'b',v:b,col:'#5528c9'},{n:'c',v:c,col:'#0d6e7a'}].sort((x,y)=>y.v-x.v);
+    const longest=sides[0],s1=sides[1],s2=sides[2];
+    const baseW=longest.v*scale;
+    const ax=Math.round(320-baseW/2),bx=ax+baseW,by=ay;
+    const leftEndX=ax+s1.v*scale*0.92,leftEndY=ay-s1.v*scale*0.35;
+    const rightEndX=bx-s2.v*scale*0.92,rightEndY=by-s2.v*scale*0.35;
     return `<svg class="g6-lab-svg" viewBox="0 0 640 205" role="img" aria-label="${tx('Trougao ne postoji','Троугао не постоји')}">
-      <line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="#0d6e7a" stroke-width="3.4"/>
-      <line x1="${ax}" y1="${ay}" x2="${leftEndX.toFixed(1)}" y2="${leftEndY.toFixed(1)}" stroke="#5528c9" stroke-width="3.2" stroke-dasharray="6 4"/>
-      <line x1="${bx}" y1="${by}" x2="${rightEndX.toFixed(1)}" y2="${rightEndY.toFixed(1)}" stroke="#e11d48" stroke-width="3.2" stroke-dasharray="6 4"/>
-      <circle cx="${leftEndX.toFixed(1)}" cy="${leftEndY.toFixed(1)}" r="5" fill="#5528c9"/>
-      <circle cx="${rightEndX.toFixed(1)}" cy="${rightEndY.toFixed(1)}" r="5" fill="#e11d48"/>
-      <text x="${((ax+bx)/2).toFixed(1)}" y="${ay+20}" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0d6e7a">c = ${c} cm</text>
+      <line x1="${ax}" y1="${ay}" x2="${bx}" y2="${by}" stroke="${longest.col}" stroke-width="3.4"/>
+      <line x1="${ax}" y1="${ay}" x2="${leftEndX.toFixed(1)}" y2="${leftEndY.toFixed(1)}" stroke="${s1.col}" stroke-width="3.2" stroke-dasharray="6 4"/>
+      <line x1="${bx}" y1="${by}" x2="${rightEndX.toFixed(1)}" y2="${rightEndY.toFixed(1)}" stroke="${s2.col}" stroke-width="3.2" stroke-dasharray="6 4"/>
+      <circle cx="${leftEndX.toFixed(1)}" cy="${leftEndY.toFixed(1)}" r="5" fill="${s1.col}"/>
+      <circle cx="${rightEndX.toFixed(1)}" cy="${rightEndY.toFixed(1)}" r="5" fill="${s2.col}"/>
+      <text x="${((ax+bx)/2).toFixed(1)}" y="${ay+20}" text-anchor="middle" font-size="13.5" font-weight="800" fill="${longest.col}">${longest.n} = ${longest.v} cm</text>
+      <text x="${leftEndX.toFixed(1)}" y="${(leftEndY-10).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="800" fill="${s1.col}">${s1.n} = ${s1.v}</text>
+      <text x="${rightEndX.toFixed(1)}" y="${(rightEndY-10).toFixed(1)}" text-anchor="middle" font-size="12.5" font-weight="800" fill="${s2.col}">${s2.n} = ${s2.v}</text>
       <text x="320" y="38" text-anchor="middle" font-size="14" font-weight="800" fill="#e11d48">✕ ${tx('NE POSTOJI — dve kraće stranice ne mogu da se spoje!','НЕ ПОСТОЈИ — две краће странице не могу да се споје!')}</text>
     </svg>`;
   }
@@ -269,10 +299,10 @@ function mountTriangleLab(lessonId,slot){
   function buildTransSvg(aDeg){
     const bDeg=180-aDeg;
     const rad=aDeg*Math.PI/180;
-    const cx=320,y1=68,y2=142;
+    const cx=320,y1=68,y2=142,yMid=105;
     const dx=Math.cos(rad)/Math.sin(rad);
-    const xTop=cx+dx*58,xBot=cx-dx*100;
-    const x1=cx+dx*(105-y1),x2=cx+dx*(105-y2);
+    const xTop=cx+dx*(yMid-22),xBot=cx-dx*(188-yMid);
+    const x1=cx+dx*(yMid-y1),x2=cx+dx*(yMid-y2);
     return `<svg class="g6-lab-svg" viewBox="0 0 640 205" role="img" aria-label="${tx('Uglovi na transverzali','Углови на трансверзали')}">
       <line x1="60" y1="${y1}" x2="580" y2="${y1}" stroke="#0d6e7a" stroke-width="3"/>
       <line x1="60" y1="${y2}" x2="580" y2="${y2}" stroke="#0d6e7a" stroke-width="3"/>
@@ -410,6 +440,14 @@ function mountRationalLab(lessonId,slot){
   }
   nextQChallenge();
 
+  function isTerminatingDec(n,d){
+    const g=gcd(n,d);
+    let r=Math.abs(d/g);
+    while(r%2===0)r/=2;
+    while(r%5===0)r/=5;
+    return r===1;
+  }
+
   function buildLineSvg(n,d){
     const val=n/d;
     const lim=Math.max(3,Math.ceil(Math.abs(val))+1);
@@ -423,9 +461,9 @@ function mountRationalLab(lessonId,slot){
     }
     const xq=px(val),xo=px(-val),xz=px(0);
     const col=val<0?'#e11d48':val>0?'#059669':'#0d6e7a';
-    const arcs=val!==0?`<path d="M ${xz} ${y-8} Q ${Math.round((xz+xq)/2)} 42 ${xq} ${y-8}" fill="none" stroke="${col}" stroke-width="3"/><path d="M ${xz} ${y-8} Q ${Math.round((xz+xo)/2)} 42 ${xo} ${y-8}" fill="none" stroke="#5528c9" stroke-width="2.4" stroke-dasharray="5 4"/>`:'';
-    const dots=`<circle cx="${xq}" cy="${y}" r="8" fill="${col}" stroke="#fff" stroke-width="2.2"/><text x="${xq}" y="30" text-anchor="middle" font-size="13.5" font-weight="800" fill="${col}">q = ${fStr(n,d)}</text>`+
-      (val!==0?`<circle cx="${xo}" cy="${y}" r="6.5" fill="#5528c9" stroke="#fff" stroke-width="2"/><text x="${xo}" y="${y-22}" text-anchor="middle" font-size="12" font-weight="800" fill="#5528c9">−q = ${fStr(-n,d)}</text>`:'');
+    const arcs=val!==0?`<path d="M ${xz} ${y-8} Q ${Math.round((xz+xq)/2)} 48 ${xq} ${y-8}" fill="none" stroke="${col}" stroke-width="3"/><path d="M ${xz} ${y-8} Q ${Math.round((xz+xo)/2)} 48 ${xo} ${y-8}" fill="none" stroke="#5528c9" stroke-width="2.4" stroke-dasharray="5 4"/>`:'';
+    const dots=`<circle cx="${xq}" cy="${y}" r="8" fill="${col}" stroke="#fff" stroke-width="2.2"/><text x="${xq}" y="28" text-anchor="middle" font-size="13.5" font-weight="800" fill="${col}">q = ${fStr(n,d)}</text>`+
+      (val!==0?`<circle cx="${xo}" cy="${y}" r="6.5" fill="#5528c9" stroke="#fff" stroke-width="2"/><text x="${xo}" y="28" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5528c9">−q = ${fStr(-n,d)}</text>`:'');
     return `<svg class="g6-lab-svg" viewBox="0 0 640 175" role="img" aria-label="${tx('Brojevna prava racionalnih brojeva','Бројевна права рационалних бројева')}"><line x1="18" y1="${y}" x2="622" y2="${y}" stroke="currentColor" stroke-width="2.2" opacity=".75"/>${ticks}${arcs}${dots}</svg>`;
   }
 
@@ -445,12 +483,12 @@ function mountRationalLab(lessonId,slot){
     return `<svg class="g6-lab-svg" viewBox="0 0 640 175" role="img" aria-label="${tx('Upoređivanje racionalnih brojeva','Упоређивање рационалних бројева')}">
       <line x1="18" y1="${y}" x2="622" y2="${y}" stroke="currentColor" stroke-width="2.2" opacity=".75"/>${ticks}
       <circle cx="${xA}" cy="${y}" r="8" fill="#5528c9" stroke="#fff" stroke-width="2.2"/>
-      <text x="${xA}" y="42" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5528c9">A = ${n1}/${d1}</text>
+      <text x="${xA}" y="42" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5528c9">A = ${fmt(n1)}/${d1}</text>
       <line x1="${xA}" y1="48" x2="${xA}" y2="${y-10}" stroke="#5528c9" stroke-width="1.6" stroke-dasharray="3 3"/>
       <circle cx="${xB}" cy="${y}" r="8" fill="#0d6e7a" stroke="#fff" stroke-width="2.2"/>
-      <text x="${xB}" y="76" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0d6e7a">B = ${n2}/${d2}</text>
+      <text x="${xB}" y="76" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0d6e7a">B = ${fmt(n2)}/${d2}</text>
       <line x1="${xB}" y1="82" x2="${xB}" y2="${y-10}" stroke="#0d6e7a" stroke-width="1.6" stroke-dasharray="3 3"/>
-      <text x="320" y="24" text-anchor="middle" font-size="15" font-weight="800" fill="#e11d48">${n1}/${d1}  ${cmp}  ${n2}/${d2}</text>
+      <text x="320" y="24" text-anchor="middle" font-size="15" font-weight="800" fill="#e11d48">${fmt(n1)}/${d1}  ${cmp}  ${fmt(n2)}/${d2}</text>
     </svg>`;
   }
 
@@ -458,6 +496,8 @@ function mountRationalLab(lessonId,slot){
     const [bn,bd]=bases[baseIdx];
     const en=bn*k,ed=bd*k;
     const sign=bn<0?'−':'';
+    const term=isTerminatingDec(bn,bd);
+    const decTxt=(term?'':'≈ ')+(bn/bd).toFixed(3).replace(/\.?0+$/,'').replace('.',',').replace('-','−')+(term?'':'…');
     return `<svg class="g6-lab-svg" viewBox="0 0 640 175" role="img" aria-label="${tx('Vizuelno skraćivanje razlomka u dve boje','Визуелно скраћивање разломка у две боје')}">
       <text x="148" y="66" text-anchor="middle" font-size="28" font-weight="800" fill="currentColor">${sign}${Math.abs(en)}</text>
       <line x1="112" y1="78" x2="184" y2="78" stroke="currentColor" stroke-width="3"/>
@@ -471,23 +511,23 @@ function mountRationalLab(lessonId,slot){
       <line x1="334" y1="78" x2="398" y2="78" stroke="currentColor" stroke-width="3"/>
       <text x="366" y="112" text-anchor="middle" font-size="28" font-weight="800" fill="#0d6e7a">${bd}</text>
       <text x="515" y="76" text-anchor="middle" font-size="15" font-weight="800" fill="#059669">NZD = ${k}</text>
-      <text x="515" y="102" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor" opacity=".8">${(bn/bd).toFixed(3).replace(/\.?0+$/,'').replace('.',',')}</text>
+      <text x="515" y="102" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor" opacity=".8">${decTxt}</text>
       <text x="320" y="154" text-anchor="middle" font-size="13.5" font-weight="700" fill="currentColor" opacity=".8">${tx('Precrtavanjem istog faktora k vrednost racionalnog broja ostaje 100% ista!','Прецртавањем истог фактора k вредност рационалног броја остаје 100% иста!')}</text>
     </svg>`;
   }
 
   function paint(){
     const isChallenge=mode==='challenge';
-    const gA=gcd(numA,denA);
-    const decA=(numA/denA).toFixed(4).replace(/\.?0+$/,'').replace('.',',');
+    const termA=isTerminatingDec(numA,denA);
+    const decA=(numA/denA).toFixed(4).replace(/\.?0+$/,'').replace('.',',').replace('-','−')+(termA?'':'…');
     const nzs=lcm(cDen1,cDen2),ln1=cNum1*(nzs/cDen1),ln2=cNum2*(nzs/cDen2);
     const cmpSym=ln1<ln2?'<':(ln1>ln2?'>':'=');
     const [bn,bd]=bases[redBase];
     const readout=mode==='line'
-      ? `q = ${numA}/${denA} = <strong>${fStr(numA,denA)}</strong> = <strong>${decA}</strong> · |q| = <strong>${fStr(Math.abs(numA),denA)}</strong> · ${tx('Suprotan:','Супротан:')} <strong>${fStr(-numA,denA)}</strong>`
+      ? `q = ${fmt(numA)}/${denA} = <strong>${fStr(numA,denA)}</strong> ${termA?'=':'≈'} <strong>${decA}</strong> · |q| = <strong>${fStr(Math.abs(numA),denA)}</strong> · ${tx('Suprotan:','Супротан:')} <strong>${fStr(-numA,denA)}</strong>`
       : mode==='compare'
-        ? `NZS(${cDen1}, ${cDen2}) = ${nzs} ⇒ ${ln1}/${nzs} <strong>${cmpSym}</strong> ${ln2}/${nzs} ⇒ <strong>${cNum1}/${cDen1} ${cmpSym} ${cNum2}/${cDen2}</strong>.`
-        : `${bn*redK}/${bd*redK} = (${bn}·${redK})/(${bd}·${redK}) = <strong>${fStr(bn,bd)}</strong> (${tx('neskrativ oblik, NZD =','нескратив облик, НЗД =')} ${redK}).`;
+        ? `NZS(${cDen1}, ${cDen2}) = ${nzs} ⇒ ${fmt(ln1)}/${nzs} <strong>${cmpSym}</strong> ${fmt(ln2)}/${nzs} ⇒ <strong>${fmt(cNum1)}/${cDen1} ${cmpSym} ${fmt(cNum2)}/${cDen2}</strong>.`
+        : `${fmt(bn*redK)}/${bd*redK} = (${fmt(bn)}·${redK})/(${bd}·${redK}) = <strong>${fStr(bn,bd)}</strong> (${tx('neskrativ oblik, NZD =','нескратив облик, НЗД =')} ${redK}).`;
 
     slot.innerHTML=`
       <section id="lekcija-lab" class="studio-section" aria-label="${tx('Interaktivna laboratorija: Racionalni brojevi','Интерактивна лабораторија: Рационални бројеви')}">

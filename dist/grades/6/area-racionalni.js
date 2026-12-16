@@ -103,7 +103,7 @@ const SVGS={
     <rect x="38" y="140" width="404" height="54" rx="12" fill="rgba(13,110,122,0.12)" stroke="#0d6e7a"/>
     <text x="240" y="173" text-anchor="middle" font-family="Manrope,sans-serif" font-size="17" font-weight="800" fill="#0d6e7a">3x − 2 = 5   ⇒   3x = 7</text>
     <rect x="38" y="208" width="404" height="52" rx="12" fill="rgba(5,150,105,0.14)" stroke="#059669"/>
-    <text x="240" y="240" text-anchor="middle" font-family="Manrope,sans-serif" font-size="18" font-weight="800" fill="#059669">x = 7/3 = 2 1/3   (${s==='latn'?'nema više razlomaka u računu!':'нема више разломака у рачуну!'})</text>
+    <text x="240" y="240" text-anchor="middle" font-family="Manrope,sans-serif" font-size="15.5" font-weight="800" fill="#059669">x = 7/3 = 2 1/3   (${s==='latn'?'nema više razlomaka!':'нема више разломака!'})</text>
   `,'Jednačine u Q'),
 
   'g6-nejednacine-q':s=>svgBase(`
@@ -357,7 +357,7 @@ R({
         answer:'a) −9/25;  b) −17/8 (ili −2 1/8).'
       },
       {
-        title:'Periodičan zapis i 2026. decimala (Napredni)',
+        title:'Periodičan zapis i 50. decimala (Napredni)',
         statement:'Zapiši razlomak −4/11 u periodičnom decimalnom obliku i odredi koja je 50. cifra iza zareza.',
         steps:[
           'Podelimo 4 : 11 = 0,363636… ⇒ −4/11 = −0,(36) (perioda ima 2 cifre: 3 na neparnim, 6 na parnim mestima!).',
@@ -464,7 +464,7 @@ R({
     richMode:true,
     svg:SVGS['g6-sabiranje-oduzimanje-q'],
     summary:'Sabiranje i oduzimanje u Q kombinuje pravilo znakova iz Z sa svođenjem razlomaka na zajednički imenilac (NZS) — a oduzimanje uvek svodimo na sabiranje sa suprotnim brojem!',
-    realLife:'Ako ti je temperatura ujutro bila −2,4 °C, porasla je za +3,7 °C pa pala za −1,9 °C, konačnu temperaturu dobijaš sabiranjem i oduzimanjem racionalnih brojeva: −2,4 + 3,7 − 1,9 = −0,6 °C!',
+    realLife:'Ako ti je temperatura ujutro bila −2,4 °C, porasla je za 3,7 °C pa pala za 1,9 °C, konačnu temperaturu dobijaš sabiranjem i oduzimanjem racionalnih brojeva: −2,4 + 3,7 − 1,9 = −0,6 °C!',
     goals:[
       'Da sabiraš i oduzimaš pozitivne i negativne razlomke sa istim i različitim imeniocima',
       'Da računaš sa mešovitim brojevima i kombinacijom razlomaka i decimalnih brojeva',

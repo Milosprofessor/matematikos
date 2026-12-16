@@ -37,21 +37,26 @@ const templates=[
     hint:L('Prvo skrati razlomak ako može, pa proveri kojem skupu vrednost pripada.','Прво скрати разломак ако може, па провери којем скупу вредност припада.'),
     steps:[L(v[3],v[4])]
   })),
-  N('q1-m-floor','medium','g6-skup-racionalnih',[[-7,2,-4],[-11,4,-3],[-13,5,-3],[-17,4,-5],[-5,6,-1]],v=>({
-    prompt:L(`Koji je NAJVEĆI ceo broj manji od racionalnog broja <b>${v[0]}/${v[1]}</b>?`,`Који је НАЈВЕЋИ цео број мањи од рационалног броја <b>${v[0]}/${v[1]}</b>?`),
-    answer:v[2],
-    hint:L('Pretvori u negativan mešoviti broj i pazi: levo od −2,5 je −3, NE −2!','Претвори у негативан мешовити број и пази: лево од −2,5 је −3, НЕ −2!'),
-    steps:[
-      L(`${v[0]}/${v[1]} = ${(v[0]/v[1]).toFixed(2).replace('.',',')} leži između ${v[2]} i ${v[2]+1}.`,`${v[0]}/${v[1]} = ${(v[0]/v[1]).toFixed(2).replace('.',',')} лежи између ${v[2]} и ${v[2]+1}.`),
-      L(`Najveći ceo broj manji od datog je ${fmt(v[2])}.`,`Највећи цео број мањи од датог је ${fmt(v[2])}.`)
-    ]
-  })),
+  N('q1-m-floor','medium','g6-skup-racionalnih',[[-7,2,-4],[-11,4,-3],[-13,5,-3],[-17,4,-5],[-5,6,-1]],v=>{
+    const isExact=v[1]===2||v[1]===4||v[1]===5;
+    const eq=isExact?'=':'≈';
+    const decStr=fmt(Number((v[0]/v[1]).toFixed(2))).replace('.',',');
+    return{
+      prompt:L(`Koji je NAJVEĆI ceo broj manji od racionalnog broja <b>${fmt(v[0])}/${v[1]}</b>?`,`Који је НАЈВЕЋИ цео број мањи од рационалног броја <b>${fmt(v[0])}/${v[1]}</b>?`),
+      answer:v[2],
+      hint:L('Pretvori u negativan mešoviti broj i pazi: levo od −2,5 je −3, NE −2!','Претвори у негативан мешовити број и пази: лево од −2,5 је −3, НЕ −2!'),
+      steps:[
+        L(`${fmt(v[0])}/${v[1]} ${eq} ${decStr} leži između ${fmt(v[2])} i ${fmt(v[2]+1)}.`,`${fmt(v[0])}/${v[1]} ${eq} ${decStr} лежи између ${fmt(v[2])} и ${fmt(v[2]+1)}.`),
+        L(`Najveći ceo broj manji od datog je ${fmt(v[2])}.`,`Највећи цео број мањи од датог је ${fmt(v[2])}.`)
+      ]
+    };
+  }),
   N('q1-a-intcount','advanced','g6-skup-racionalnih',[[-9,2,5,2,7],[-7,2,7,2,7],[-11,4,9,4,5],[-13,4,5,4,5],[-5,2,9,2,7]],v=>({
-    prompt:L(`Koliko CELIH brojeva leži strogo između <b>${v[0]}/${v[1]}</b> i <b>${v[2]}/${v[3]}</b>?`,`Колико ЦЕЛИХ бројева лежи строго између <b>${v[0]}/${v[1]}</b> и <b>${v[2]}/${v[3]}</b>?`),
+    prompt:L(`Koliko CELIH brojeva leži strogo između <b>${fmt(v[0])}/${v[1]}</b> i <b>${fmt(v[2])}/${v[3]}</b>?`,`Колико ЦЕЛИХ бројева лежи строго између <b>${fmt(v[0])}/${v[1]}</b> и <b>${fmt(v[2])}/${v[3]}</b>?`),
     answer:v[4],
     hint:L('Pretvori obe granice u decimalne brojeve i prebroj cele brojeve strogo između njih.','Претвори обе границе у децималне бројеве и преброј целе бројеве строго између њих.'),
     steps:[
-      L(`Granice su ${(v[0]/v[1]).toString().replace('.',',')} i ${(v[2]/v[3]).toString().replace('.',',')}.`,`Границе су ${(v[0]/v[1]).toString().replace('.',',')} и ${(v[2]/v[3]).toString().replace('.',',')}.`),
+      L(`Granice su ${fmt(v[0]/v[1]).replace('.',',')} i ${fmt(v[2]/v[3]).replace('.',',')}.`,`Границе су ${fmt(v[0]/v[1]).replace('.',',')} и ${fmt(v[2]/v[3]).replace('.',',')}.`),
       L(`Ukupno ima ${v[4]} celih brojeva u tom intervalu.`,`Укупно има ${v[4]} целих бројева у том интервалу.`)
     ]
   })),
@@ -129,30 +134,37 @@ const templates=[
     hint:L('Kod dva negativna broja VEĆI je onaj koji je bliži nuli (manja apsolutna vrednost)!','Код два негативна броја ВЕЋИ је онај који је ближи нули (мања апсолутна вредност)!'),
     steps:[L(v[3],v[3])]
   })),
-  N('q4-m-mid','medium','g6-uporedjivanje-q',[[-5,4,-1,4],[-7,2,-3,2],[-5,6,-1,6],[-3,4,1,4],[-9,5,-1,5]],v=>({
-    prompt:L(`Odredi aritmetičku sredinu (tačnu sredinu na brojevnoj pravoj) brojeva <b>${v[0]}/${v[1]}</b> i <b>${v[2]}/${v[3]}</b>.`,`Одреди аритметичку средину (тачну средину на бројевној правој) бројева <b>${v[0]}/${v[1]}</b> и <b>${v[2]}/${v[3]}</b>.`),
-    answer:(v[0]/v[1]+v[2]/v[3])/2,
-    hint:L('Saberi ova dva broja pa podeli sa 2: (a + b) : 2.','Сабери ова два броја па подели са 2: (a + b) : 2.'),
-    steps:[
-      L(`Zbir: (${fmt(v[0])} + ${fmt(v[2])})/${v[1]} = ${fracStr(v[0]+v[2],v[1])}.`,`Збир: (${fmt(v[0])} + ${fmt(v[2])})/${v[1]} = ${fracStr(v[0]+v[2],v[1])}.`),
-      L(`Sredina: ${fracStr(v[0]+v[2],v[1]*2)}.`,`Средина: ${fracStr(v[0]+v[2],v[1]*2)}.`)
-    ]
-  })),
-  N('q4-a-bound','advanced','g6-uporedjivanje-q',[[-9,4,-1,2,4],[-11,5,-2,5,8],[-7,3,-1,3,5],[-13,4,-3,4,9],[-11,6,-1,6,9]],v=>({
-    prompt:L(`Koliko CELIH brojeva x zadovoljava nejednakost <b>${v[0]}/${v[1]} < x/${v[1]} < ${v[2]}/${v[3]}</b>?`,`Колико ЦЕЛИХ бројева x задовољава неједнакост <b>${v[0]}/${v[1]} < x/${v[1]} < ${v[2]}/${v[3]}</b>?`),
-    answer:v[4],
-    hint:L('Svedi desni razlomak na isti imenilac pa uporedi samo cele brojioce!', 'Сведи десни разломак на исти именилац па упореди само целе бројиоце!'),
-    steps:[
-      L(`Desni razlomak sa imeniocem ${v[1]} ima brojilac ${v[2]*(v[1]/v[3])}.`,`Десни разломак са имениоцем ${v[1]} има бројилац ${v[2]*(v[1]/v[3])}.`),
-      L(`Između ${fmt(v[0])} i ${fmt(v[2]*(v[1]/v[3]))} ima tačno ${v[4]} celih brojeva.`,`Између ${fmt(v[0])} и ${fmt(v[2]*(v[1]/v[3]))} има тачно ${v[4]} целих бројева.`)
-    ]
-  })),
+  N('q4-m-mid','medium','g6-uporedjivanje-q',[[-5,4,-1,4],[-7,2,-3,2],[-5,6,-1,6],[-3,4,1,4],[-9,5,-1,5]],v=>{
+    const b2=v[2]<0?`(${fmt(v[2])})`:String(v[2]);
+    return{
+      prompt:L(`Odredi aritmetičku sredinu (tačnu sredinu na brojevnoj pravoj) brojeva <b>${fmt(v[0])}/${v[1]}</b> i <b>${fmt(v[2])}/${v[3]}</b>.`,`Одреди аритметичку средину (тачну средину на бројевној правој) бројева <b>${fmt(v[0])}/${v[1]}</b> и <b>${fmt(v[2])}/${v[3]}</b>.`),
+      answer:(v[0]/v[1]+v[2]/v[3])/2,
+      hint:L('Saberi ova dva broja pa podeli sa 2: (a + b) : 2.','Сабери ова два броја па подели са 2: (a + b) : 2.'),
+      steps:[
+        L(`Zbir: (${fmt(v[0])} + ${b2})/${v[1]} = ${fracStr(v[0]+v[2],v[1])}.`,`Збир: (${fmt(v[0])} + ${b2})/${v[1]} = ${fracStr(v[0]+v[2],v[1])}.`),
+        L(`Sredina: ${fracStr(v[0]+v[2],v[1]*2)}.`,`Средина: ${fracStr(v[0]+v[2],v[1]*2)}.`)
+      ]
+    };
+  }),
+  N('q4-a-bound','advanced','g6-uporedjivanje-q',[[-9,4,-1,2],[-11,5,-2,5],[-7,3,-1,3],[-13,4,-3,4],[-11,6,-1,6]],v=>{
+    const rightNum=v[2]*(v[1]/v[3]);
+    const cnt=rightNum-v[0]-1;
+    return{
+      prompt:L(`Koliko CELIH brojeva x zadovoljava nejednakost <b>${fmt(v[0])}/${v[1]} < x/${v[1]} < ${fmt(v[2])}/${v[3]}</b>?`,`Колико ЦЕЛИХ бројева x задовољава неједнакост <b>${fmt(v[0])}/${v[1]} < x/${v[1]} < ${fmt(v[2])}/${v[3]}</b>?`),
+      answer:cnt,
+      hint:L('Svedi desni razlomak na isti imenilac pa uporedi samo cele brojioce!', 'Сведи десни разломак на исти именилац па упореди само целе бројиоце!'),
+      steps:[
+        L(`Desni razlomak sa imeniocem ${v[1]} ima brojilac ${fmt(rightNum)}.`,`Десни разломак са имениоцем ${v[1]} има бројилац ${fmt(rightNum)}.`),
+        L(`Između ${fmt(v[0])} i ${fmt(rightNum)} ima tačno ${cnt} celih brojeva.`,`Између ${fmt(v[0])} и ${fmt(rightNum)} има тачно ${cnt} целих бројева.`)
+      ]
+    };
+  }),
 
   /* 5. Sabiranje i oduzimanje u Q */
   N('q5-b-add','basic','g6-sabiranje-oduzimanje-q',[[-3,4,1,2],[-5,6,1,3],[-2,5,-3,10],[1,4,-5,8],[-7,10,2,5]],v=>{
     const num=v[0]*v[3]+v[2]*v[1],den=v[1]*v[3];
     return{
-      prompt:L(`Izračunaj: <b>${v[0]}/${v[1]} ${v[2]>=0?'+':'−'} ${Math.abs(v[2])}/${v[3]}</b> (zapiši kao razlomak ili decimalni broj).`,`Израчунај: <b>${v[0]}/${v[1]} ${v[2]>=0?'+':'−'} ${Math.abs(v[2])}/${v[3]}</b> (запиши као разломак или децимални број).`),
+      prompt:L(`Izračunaj: <b>${fmt(v[0])}/${v[1]} ${v[2]>=0?'+':'−'} ${Math.abs(v[2])}/${v[3]}</b> (zapiši kao razlomak ili decimalni broj).`,`Израчунај: <b>${fmt(v[0])}/${v[1]} ${v[2]>=0?'+':'−'} ${Math.abs(v[2])}/${v[3]}</b> (запиши као разломак или децимални број).`),
       answer:num/den,
       hint:L('Svedi razlomke na NZS imenilaca, pa primeni pravilo znakova na brojioce!','Сведи разломке на НЗС именилаца, па примени правило знакова на бројиоце!'),
       steps:[L(`Rezultat posle svođenja i skraćivanja je ${fracStr(num,den)}.`,`Резултат после свођења и скраћивања је ${fracStr(num,den)}.`)]
@@ -180,10 +192,10 @@ const templates=[
   }),
 
   /* 6. Množenje u Q */
-  N('q6-b-mul','basic','g6-mnozenje-q',[[-3,4,8,9],[-5,6,-3,10],[4,7,-14,5],[-2,9,-3,4],[-5,8,4,15]],v=>{
+  N('q6-b-mul','basic','g6-mnozenje-q',[[-3,4,2,3],[-5,6,-3,10],[4,7,-14,5],[-2,9,-9,4],[-5,8,4,5]],v=>{
     const num=v[0]*v[2],den=v[1]*v[3];
     return{
-      prompt:L(`Izračunaj i skrati: <b>(${v[0]}/${v[1]}) · (${v[2]}/${v[3]})</b>.`,`Израчунај и скрати: <b>(${v[0]}/${v[1]}) · (${v[2]}/${v[3]})</b>.`),
+      prompt:L(`Izračunaj i skrati: <b>(${fmt(v[0])}/${v[1]}) · (${fmt(v[2])}/${v[3]})</b>.`,`Израчунај и скрати: <b>(${fmt(v[0])}/${v[1]}) · (${fmt(v[2])}/${v[3]})</b>.`),
       answer:num/den,
       hint:L('Prvo odredi znak proizvoda, zatim skrati unakrsno pre množenja!','Прво одреди знак производа, затим скрати унакрсно пре множења!'),
       steps:[L(`Znak je ${num>0?'+':'−'}; nakon skraćivanja dobijamo ${fracStr(num,den)}.`,`Знак је ${num>0?'+':'−'}; након скраћивања добијамо ${fracStr(num,den)}.`)]
@@ -209,14 +221,14 @@ const templates=[
   }),
 
   /* 7. Deljenje u Q */
-  N('q7-b-div','basic','g6-deljenje-q',[[-3,4,9,8],[-5,6,-10,9],[4,5,-8,15],[-7,8,-7,4],[-9,10,3,5]],v=>{
+  N('q7-b-div','basic','g6-deljenje-q',[[-3,4,3,8],[-5,6,-10,9],[4,5,-8,15],[-7,8,-7,4],[-9,10,3,5]],v=>{
     const num=v[0]*v[3],den=v[1]*v[2];
     return{
-      prompt:L(`Izračunaj: <b>(${v[0]}/${v[1]}) : (${v[2]}/${v[3]})</b>.`,`Израчунај: <b>(${v[0]}/${v[1]}) : (${v[2]}/${v[3]})</b>.`),
+      prompt:L(`Izračunaj: <b>(${fmt(v[0])}/${v[1]}) : (${fmt(v[2])}/${v[3]})</b>.`,`Израчунај: <b>(${fmt(v[0])}/${v[1]}) : (${fmt(v[2])}/${v[3]})</b>.`),
       answer:num/den,
       hint:L('Prvi razlomak ostavi, znak (:) promeni u (·), a drugi razlomak okreni (recipročan)!','Први разломак остави, знак (:) промени у (·), а други разломак окрени (реципрочан)!'),
       steps:[
-        L(`(${v[0]}/${v[1]}) · (${v[3]}/${v[2]}) = ${fracStr(num,den)}.`,`(${v[0]}/${v[1]}) · (${v[3]}/${v[2]}) = ${fracStr(num,den)}.`)
+        L(`(${fmt(v[0])}/${v[1]}) · (${v[3]}/${fmt(v[2])}) = ${fracStr(num,den)}.`,`(${fmt(v[0])}/${v[1]}) · (${v[3]}/${fmt(v[2])}) = ${fracStr(num,den)}.`)
       ]
     };
   }),
@@ -241,8 +253,8 @@ const templates=[
   }),
 
   /* 8. Složeni izrazi u Q */
-  N('q8-b-order','basic','g6-izrazi-q',[[1,2,3,2,4],[3,4,5,4,2],[1,5,4,5,5],[2,3,5,3,3],[3,2,5,2,2]],v=>{
-    const ans=(v[0]/v[1])-(v[2]/v[3])*v[4];
+  N('q8-b-order','basic','g6-izrazi-q',[[1,2,3,2,4],[3,4,5,4,2],[1,5,4,5,5],[2,5,3,5,5],[3,2,5,2,2]],v=>{
+    const ans=Math.round(((v[0]/v[1])-(v[2]/v[3])*v[4])*10000)/10000;
     return{
       prompt:L(`Pazi na redosled operacija! Izračunaj: <b>${v[0]}/${v[1]} − (${v[2]}/${v[3]}) · ${v[4]}</b>.`,`Пази на редослед операција! Израчунај: <b>${v[0]}/${v[1]} − (${v[2]}/${v[3]}) · ${v[4]}</b>.`),
       answer:ans,
@@ -256,25 +268,27 @@ const templates=[
   N('q8-m-pow','medium','g6-izrazi-q',[[-1,2,4],[-2,3,9],[-3,2,4],[-1,3,9],[-3,4,16]],v=>{
     const ans=(v[0]/v[1])**2*v[2]-2;
     return{
-      prompt:L(`Izračunaj: <b>(${v[0]}/${v[1]})² · ${v[2]} − 2</b>.`,`Израчунај: <b>(${v[0]}/${v[1]})² · ${v[2]} − 2</b>.`),
+      prompt:L(`Izračunaj: <b>(${fmt(v[0])}/${v[1]})² · ${v[2]} − 2</b>.`,`Израчунај: <b>(${fmt(v[0])}/${v[1]})² · ${v[2]} − 2</b>.`),
       answer:ans,
       hint:L('Kvadrat negativnog razlomka u zagradi je POZITIVAN: (−a/b)² = +a²/b²!','Квадрат негативног разломка у загради је ПОЗИТИВАН: (−a/b)² = +a²/b²!'),
       steps:[
-        L(`(${v[0]}/${v[1]})² = ${v[0]*v[0]}/${v[1]*v[1]}.`,`(${v[0]}/${v[1]})² = ${v[0]*v[0]}/${v[1]*v[1]}.`),
+        L(`(${fmt(v[0])}/${v[1]})² = ${v[0]*v[0]}/${v[1]*v[1]}.`,`(${fmt(v[0])}/${v[1]})² = ${v[0]*v[0]}/${v[1]*v[1]}.`),
         L(`(${v[0]*v[0]}/${v[1]*v[1]}) · ${v[2]} − 2 = ${v[0]*v[0]*v[2]/(v[1]*v[1])} − 2 = ${fmt(ans)}.`,`(${v[0]*v[0]}/${v[1]*v[1]}) · ${v[2]} − 2 = ${v[0]*v[0]*v[2]/(v[1]*v[1])} − 2 = ${fmt(ans)}.`)
       ]
     };
   }),
   N('q8-a-mix','advanced','g6-izrazi-q',[[-1.2,0.6,-0.3,-5,8],[-1.5,0.9,-0.3,-2,9],[-0.8,0.6,-0.2,-5,19],[-2.0,1.2,-0.4,-1,5],[-1.0,0.8,-0.4,-1,3]],v=>{
-    const inside=Math.round((v[0]+v[1]/v[2])*1000)/1000;
+    const qVal=Math.round((v[1]/v[2])*1000)/1000;
+    const inside=Math.round((v[0]+qVal)*1000)/1000;
     const ans=Math.round((inside*(v[3]/v[4]))*10000)/10000;
+    const f0=fmt(v[0]).replace('.',','),f1=fmt(v[1]).replace('.',','),f2=fmt(v[2]).replace('.',','),fq=fmt(qVal).replace('.',','),fi=fmt(inside).replace('.',',');
     return{
-      prompt:L(`Izračunaj: <b>[${String(v[0]).replace('.',',')} + ${String(v[1]).replace('.',',')} : (${String(v[2]).replace('.',',')})] · (${v[3]}/${v[4]})</b>.`,`Израчунај: <b>[${String(v[0]).replace('.',',')} + ${String(v[1]).replace('.',',')} : (${String(v[2]).replace('.',',')})] · (${v[3]}/${v[4]})</b>.`),
+      prompt:L(`Izračunaj: <b>[${f0} + ${f1} : (${f2})] · (${fmt(v[3])}/${v[4]})</b>.`,`Израчунај: <b>[${f0} + ${f1} : (${f2})] · (${fmt(v[3])}/${v[4]})</b>.`),
       answer:ans,
       hint:L('U zagradi PRVO uradi deljenje, pa sabiranje, pa tek na kraju množenje razlomkom!','У загради ПРВО уради дељење, па сабирање, па тек на крају множење разломком!'),
       steps:[
-        L(`U zagradi: ${String(v[0]).replace('.',',')} + (${v[1]/v[2]}) = ${String(inside).replace('.',',')}.`,`У загради: ${String(v[0]).replace('.',',')} + (${v[1]/v[2]}) = ${String(inside).replace('.',',')}.`),
-        L(`(${String(inside).replace('.',',')}) · (${v[3]}/${v[4]}) = ${fmt(ans)}.`,`(${String(inside).replace('.',',')}) · (${v[3]}/${v[4]}) = ${fmt(ans)}.`)
+        L(`U zagradi: ${f0} + (${fq}) = ${fi}.`,`У загради: ${f0} + (${fq}) = ${fi}.`),
+        L(`(${fi}) · (${fmt(v[3])}/${v[4]}) = ${fmt(ans).replace('.',',')}.`,`(${fi}) · (${fmt(v[3])}/${v[4]}) = ${fmt(ans).replace('.',',')}.`)
       ]
     };
   }),
@@ -283,15 +297,15 @@ const templates=[
   N('q9-b-eq','basic','g6-jednacine-q',[[-2,3,4],[-3,4,6],[-5,2,-10],[-3,5,9],[-4,3,-8]],v=>{
     const ans=(v[2]*v[1])/v[0];
     return{
-      prompt:L(`Reši jednačinu u skupu Q: <b>(${v[0]}/${v[1]}) · x = ${fmt(v[2])}</b>.`,`Реши једначину у скупу Q: <b>(${v[0]}/${v[1]}) · x = ${fmt(v[2])}</b>.`),
+      prompt:L(`Reši jednačinu u skupu Q: <b>(${fmt(v[0])}/${v[1]}) · x = ${fmt(v[2])}</b>.`,`Реши једначину у скупу Q: <b>(${fmt(v[0])}/${v[1]}) · x = ${fmt(v[2])}</b>.`),
       answer:ans,
       hint:L('Pomnoži obe strane recipročnim brojem koeficijenta uz x!','Помножи обе стране реципрочним бројем коефицијента уз x!'),
       steps:[
-        L(`x = ${fmt(v[2])} · (${v[1]}/${v[0]}) = ${fmt(ans)}.`,`x = ${fmt(v[2])} · (${v[1]}/${v[0]}) = ${fmt(ans)}.`)
+        L(`x = ${fmt(v[2])} · (${v[1]}/${fmt(v[0])}) = ${fmt(ans)}.`,`x = ${fmt(v[2])} · (${v[1]}/${fmt(v[0])}) = ${fmt(ans)}.`)
       ]
     };
   }),
-  N('q9-m-nzs','medium','g6-jednacine-q',[[2,3,5,6,6],[4,6,1,3,12],[3,4,7,12,12],[2,5,3,10,10],[3,2,5,6,6]],v=>{
+  N('q9-m-nzs','medium','g6-jednacine-q',[[2,3,7,6,6],[4,6,1,3,12],[3,4,7,12,12],[2,5,3,10,10],[3,2,5,6,6]],v=>{
     // x/a - 1/b = c/d  (multiply by nzs = v[4]) -> let's use clean integer answers!
     const a=v[0],b=v[1],nzs=v[4];
     // Choose x such that x/a - 1/b = rhs cleanly: let's compute exact answer = a * (c/d + 1/b)
@@ -335,13 +349,13 @@ const templates=[
   }),
   N('q10-m-maxint','medium','g6-nejednacine-q',[[2,3,-2,-3],[2,5,-2,-4],[3,4,-4,-3],[4,5,-5,-3],[2,7,-2,-5]],v=>{
     // ax + b < c -> ax < c - b -> x < (c-b)/a (all negative non-integer)
-    const num=v[2]-v[1],den=v[0],maxInt=v[3];
+    const num=v[2]-v[1],den=v[0],maxInt=v[3],eq=den===3?'≈':'=';
     return{
       prompt:L(`Odredi NAJVEĆI ceo broj x koji zadovoljava nejednačinu <b>${v[0]}x + ${v[1]} < ${fmt(v[2])}</b>.`,`Одреди НАЈВЕЋИ цео број x који задовољава неједначину <b>${v[0]}x + ${v[1]} < ${fmt(v[2])}</b>.`),
       answer:maxInt,
       hint:L('Reši nejednačinu u Q, pa na brojevnoj pravoj pronađi prvi ceo broj strogo LEVO od dobijenog razlomka!','Реши неједначину у Q, па на бројевној правој пронађи први цео број строго ЛЕВО од добијеног разломка!'),
       steps:[
-        L(`${v[0]}x < ${fmt(num)} ⇒ x < ${fracStr(num,den)} (= ${(num/den).toFixed(2).replace('.',',')}).`,`${v[0]}x < ${fmt(num)} ⇒ x < ${fracStr(num,den)} (= ${(num/den).toFixed(2).replace('.',',')}).`),
+        L(`${v[0]}x < ${fmt(num)} ⇒ x < ${fracStr(num,den)} (${eq} ${fmt(Number((num/den).toFixed(2))).replace('.',',')}).`,`${v[0]}x < ${fmt(num)} ⇒ x < ${fracStr(num,den)} (${eq} ${fmt(Number((num/den).toFixed(2))).replace('.',',')}).`),
         L(`Najveći ceo broj strogo manji od toga je ${fmt(maxInt)}.`,`Највећи цео број строго мањи од тога је ${fmt(maxInt)}.`)
       ]
     };

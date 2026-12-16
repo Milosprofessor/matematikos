@@ -505,7 +505,7 @@ R({
       'Naspram najvećeg ugla uvek leži najduža stranica; u pravouglom trouglu hipotenuza je najduža, a u tupouglom stranica naspram tupog ugla.',
       'Ako je a + b = c (jednako!), tri tačke leže na istoj pravoj — trougao NE postoji!',
       'Za dve poznate stranice a i b, treća stranica c leži strogo između njihove razlike i zbira: |a − b| < c < a + b.',
-      'Broj celobrojnih vrednosti za treću stranicu c jednak je 2 · min(a, b) − 1!'
+      'Za celobrojne stranice a i b, broj celobrojnih vrednosti za treću stranicu c jednak je 2 · min(a, b) − 1!'
     ],
     visualTitle:'Četiri pravila odnosa stranica i uglova',
     visualLead:'Od upoređivanja uglova do granica treće stranice:',
@@ -622,13 +622,13 @@ R({
     examples:[
       {
         title:'Čitanje elemenata iz zapisa podudarnosti (Osnovni)',
-        statement:'Dato je △ABC ≅ △DEF, gde je AB = 7 cm, BC = 9 cm, DF = 11 cm i ∠E = 54°. Odredi AC, DE, EF i ∠B.',
+        statement:'Dato je △ABC ≅ △DEF, gde je AB = 6 cm, BC = 8 cm, DF = 10 cm i ∠E = 90°. Odredi AC, DE, EF i ∠B.',
         steps:[
           'Redosled temena je A ↔ D, B ↔ E, C ↔ F.',
-          'Zato je DE = AB = 7 cm, EF = BC = 9 cm i AC = DF = 11 cm.',
-          'Odgovarajući uglovi su jednaki: ∠B = ∠E = 54°.'
+          'Zato je DE = AB = 6 cm, EF = BC = 8 cm i AC = DF = 10 cm (pravougli trougao 6–8–10!).',
+          'Odgovarajući uglovi su jednaki: ∠B = ∠E = 90°.'
         ],
-        answer:'AC = 11 cm, DE = 7 cm, EF = 9 cm, ∠B = 54°.'
+        answer:'AC = 10 cm, DE = 6 cm, EF = 8 cm, ∠B = 90°.'
       },
       {
         title:'Dokaz pomoću zajedničke stranice (Srednji)',
@@ -697,12 +697,12 @@ R({
     checkTip:'Kod težišta T uvek proveri da je duži deo (2/3) onaj OD TEMENA, a kraći deo (1/3) onaj DO STRANICE!',
     pitfall:'Najčešća greška: učenici pomešaju simetrale stranica (daju O — opisanu) i simetrale uglova (daju S — upisanu), ili obrnu odnos 2 : 1 kod težišta!',
     wrongRight:[
-      {wrong:'Težišna duž AA₁ = 15 cm ⇒ AT = 5 cm, TA₁ = 10 cm.',right:'AT = 10 cm (2 dela od temena!), TA₁ = 5 cm (1 deo do stranice).',why:'Duži deo (2/3) uvek je okrenut ka temenu A!'},
+      {wrong:'Težišna duž AA₁ = 15 cm ⇒ AT = 5 cm, TA₁ = 10 cm.',right:'AT = 10 cm (2 dela od temena!), TA₁ = 5 cm (1 deo do središta stranice).',why:'Duži deo (2/3) uvek je okrenut ka temenu A!'},
       {wrong:'Centar opisane kružnice je uvek unutar trougla.',right:'Kod pravouglog je na hipotenuzi, a kod tupouglog IZVAN trougla!',why:'Samo S (upisana) i T (težište) su UVEK unutar svakog trougla.'}
     ],
     quickChecks:[
       {q:'Hipotenuza pravouglog trougla je 18 cm. Koliki je poluprečnik njegove opisane kružnice?',a:'R = c : 2 = 18 : 2 = 9 cm (i težišna duž na hipotenuzu je takođe 9 cm!).'},
-      {q:'Težišna duž je 21 cm. Kolika je udaljenost težišta T od temena?',a:'2/3 od 21 cm = 14 cm (a do stranice je 7 cm).'}
+      {q:'Težišna duž je 21 cm. Kolika je udaljenost težišta T od temena?',a:'2/3 od 21 cm = 14 cm (a do središta stranice je 7 cm).'}
     ],
     remember:'S i T su uvek unutra; O je na hipotenuzi (R = c/2) kod pravouglog, a H je u pravom uglu; u jednakostraničnom se O = S = T = H poklapaju!',
     examples:[
@@ -740,7 +740,7 @@ R({
       {level:'basic',prompt:'Težišna duž CC₁ ima dužinu 24 cm. Izračunaj dužine delova CT i TC₁.',hint:'Podeli na 3 dela: CT = 2 dela, TC₁ = 1 deo.',steps:['TC₁ = 24 : 3 = 8 cm.','CT = 2 · 8 = 16 cm.'],answer:'CT = 16 cm,  TC₁ = 8 cm.'},
       {level:'basic',prompt:'Koje dve značajne tačke UVEK leže u unutrašnjosti svakog trougla (i oštrouglog, i pravouglog, i tupouglog)?',hint:'Razmisli o upisanoj kružnici i ravnoteži trougla.',steps:['Centar upisane kružnice S i težište T uvek su unutar trougla.'],answer:'Centar upisane kružnice S i težište T.'},
       {level:'medium',prompt:'Hipotenuza pravouglog trougla je 26 cm. Izračunaj poluprečnik opisane kružnice R i dužinu težišne duži na hipotenuzu.',hint:'O je središte hipotenuze, pa su OA = OB = OC = R.',steps:['R = c : 2 = 26 : 2 = 13 cm.','Težišna duž na hipotenuzu jednaka je R = 13 cm.'],answer:'R = 13 cm,  t_c = 13 cm.'},
-      {level:'medium',prompt:'Rastojanje težišta T od stranice BC (tj. od njenog središta A₁) je 4,5 cm. Izračunaj AT i celu težišnu duž AA₁.',hint:'TA₁ je 1 deo, AT je 2 dela, a cela duž 3 dela.',steps:['AT = 2 · 4,5 = 9 cm.','AA₁ = 3 · 4,5 = 13,5 cm.'],answer:'AT = 9 cm,  AA₁ = 13,5 cm.'},
+      {level:'medium',prompt:'Rastojanje težišta T od središta A₁ stranice BC je 4,5 cm. Izračunaj AT i celu težišnu duž AA₁.',hint:'TA₁ je 1 deo, AT je 2 dela, a cela duž 3 dela.',steps:['AT = 2 · 4,5 = 9 cm.','AA₁ = 3 · 4,5 = 13,5 cm.'],answer:'AT = 9 cm,  AA₁ = 13,5 cm.'},
       {level:'advanced',prompt:'U jednakostraničnom trouglu dužina visine je 18 cm. Odredi poluprečnik opisane kružnice R i poluprečnik upisane kružnice r.',hint:'U jednakostraničnom trouglu visina je i težišna duž, a O = S = T deli je u odnosu 2 : 1!',steps:['R = (2/3) · 18 = 12 cm (od temena do centra).','r = (1/3) · 18 = 6 cm (od centra do stranice).'],answer:'R = 12 cm,  r = 6 cm.'},
       {level:'advanced',prompt:'U trouglu ABC tačka O je centar opisane kružnice. Ako je OA = 9 cm, a obim trougla ABO iznosi 32 cm, izračunaj dužinu stranice AB.',hint:'OA i OB su poluprečnici iste kružnice (OA = OB = 9 cm)!',steps:['OA = OB = 9 cm.','AB = 32 − (9 + 9) = 32 − 18 = 14 cm.'],answer:'AB = 14 cm.'}
     ]
