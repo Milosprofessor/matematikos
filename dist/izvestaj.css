@@ -95,7 +95,7 @@
   font: 800 13.5px Manrope, sans-serif;
   cursor: pointer;
   text-decoration: none;
-  transition: background 0.15s ease, transform 0.15s ease;
+  transition: transform 0.15s ease;
 }
 .report-btn:hover {
   background: #e9e0ff;
