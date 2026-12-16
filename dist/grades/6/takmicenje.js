@@ -129,17 +129,17 @@ const RAW_TASKS=[
   },
   {
     id:'g6-ol-09',area:'racionalni-brojevi',rank:'okruzno',
-    title:'Olimpijska jednačina sa velikim imeniocima',
-    prompt:'Reši jednačinu u skupu racionalnih brojeva bez traženja NZS za imenioce:<br>(x + 1)/2024 + (x + 2)/2023 + (x + 3)/2022 = −3.',
-    hint1:'Prebaci −3 na levu stranu i podeli ga kao +1 + 1 + 1 (po jedno +1 za svaki razlomak!).',
-    hint2:'Saberi svaki razlomak sa 1: npr. (x + 1)/2024 + 1 = (x + 2025)/2024 — isti brojilac u sva tri razlomka!',
+    title:'Teleskopski zbir 99 razlomaka',
+    prompt:'Izračunaj tačnu vrednost zbira:<br>1/(1 · 2) + 1/(2 · 3) + 1/(3 · 4) + ... + 1/(99 · 100).',
+    hint1:'Proveri čemu je jednaka razlika 1/1 − 1/2, zatim 1/2 − 1/3 i 1/3 − 1/4!',
+    hint2:'Svaki razlomak oblika 1/(n · (n + 1)) možeš rastaviti kao 1/n − 1/(n + 1), pa se susedni članovi poništavaju!',
     steps:[
-      'Prebacimo −3 na levu stranu kao 1 + 1 + 1: ((x + 1)/2024 + 1) + ((x + 2)/2023 + 1) + ((x + 3)/2022 + 1) = 0.',
-      'Svaku zagradu svedemo na jedan razlomak: (x + 2025)/2024 + (x + 2025)/2023 + (x + 2025)/2022 = 0.',
-      'Izvučemo zajednički činilac ispred zagrade: (x + 2025) · (1/2024 + 1/2023 + 1/2022) = 0.',
-      'Pošto je zbir u drugoj zagradi strogo pozitivan (različit od 0), mora biti x + 2025 = 0 ⇒ x = −2025!'
+      'Uočimo identitet: 1/(1 · 2) = 1 − 1/2, 1/(2 · 3) = 1/2 − 1/3, 1/(3 · 4) = 1/3 − 1/4, ..., 1/(99 · 100) = 1/99 − 1/100.',
+      'Zamenimo svaki sabirak u zbiru: (1 − 1/2) + (1/2 − 1/3) + (1/3 − 1/4) + ... + (1/99 − 1/100).',
+      'Svi srednji razlomci se poništavaju u suprotnim parovima (−1/2 + 1/2 = 0, −1/3 + 1/3 = 0, ..., −1/99 + 1/99 = 0).',
+      'Ostaju samo prvi i poslednji član: 1 − 1/100 = 99/100 (= 0,99)!'
     ],
-    answer:'x = −2025.'
+    answer:'99/100 (ili 0,99).'
   },
   {
     id:'g6-ol-10',area:'cetvorougao',rank:'opstinsko',

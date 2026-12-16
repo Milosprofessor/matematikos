@@ -93,13 +93,13 @@ register({
         answer:'−39.'
       },
       {
-        title:'Jednačina sa zagradama i proverom',
-        statement:'Reši u skupu Z: 3 · (2 · x + 5) − 4 · (x − 2) = 13.',
+        title:'Dvostepena jednačina sa zagradom i proverom',
+        statement:'Reši u skupu Z i proveri: 17 − 3 · (2 · x + 5) = 32.',
         steps:[
-          'Oslobodimo se zagrada: 6 · x + 15 − 4 · x + 8 = 13.',
-          'Sredimo levu stranu: 2 · x + 23 = 13.',
-          '2 · x = 13 − 23 = −10 ⇒ x = −5.',
-          'Provera: 3 · (−10 + 5) − 4 · (−5 − 2) = 3 · (−5) − 4 · (−7) = −15 + 28 = 13 ✓.'
+          'Posmatramo proizvod 3 · (2 · x + 5) kao nepoznati umanjilac: 3 · (2 · x + 5) = 17 − 32 = −15.',
+          'Podelimo obe strane sa 3: 2 · x + 5 = (−15) : 3 = −5.',
+          'Odvojimo 2 · x: 2 · x = −5 − 5 = −10 ⇒ x = −5.',
+          'Provera: 17 − 3 · (2 · (−5) + 5) = 17 − 3 · (−5) = 17 + 15 = 32 ✓.'
         ],
         answer:'x = −5.'
       },
@@ -119,8 +119,8 @@ register({
       {level:'basic',prompt:'Izračunaj rastojanje tačaka A(−9) i B(6), a zatim odredi koordinatu središta duži AB (ako postoji u Z).',hint:'d(A, B) = |6 − (−9)| = 15; za središte u Z rastojanje mora biti paran broj!',steps:['d(A, B) = |6 − (−9)| = 15.','Pošto je 15 neparan broj, središte leži na −1,5 — nije ceo broj (ne postoji u Z).'],answer:'d(A, B) = 15; središte nije u skupu Z.'},
       {level:'medium',prompt:'Izračunaj: −3² + (−3)² − 4 · (6 − 11) + (−56) : 8.',hint:'Pazi: −3² = −9, a (−3)² = +9 — oni se odmah poništavaju!',steps:['−9 + 9 = 0.','4 · (6 − 11) = 4 · (−5) = −20;  (−56) : 8 = −7.','0 − (−20) + (−7) = 20 − 7 = 13.'],answer:'13.'},
       {level:'medium',prompt:'Primenom distributivnosti izračunaj: (−34) · 73 + (−34) · 27 − (−34) · 100.',hint:'Izvuci (−34) ispred zagrade i pažljivo saberi brojeve u zagradi!',steps:['(−34) · (73 + 27 − 100) = (−34) · (100 − 100) = (−34) · 0 = 0.'],answer:'0.'},
-      {level:'advanced',prompt:'Reši u skupu Z jednačinu: 5 · (x − 3) − 2 · (3 · x + 1) = −9.',hint:'Oslobodi se zagrada i sredi 5x − 6x = −x.',steps:['5x − 15 − 6x − 2 = −9 ⇒ −x − 17 = −9.','−x = −9 + 17 = 8 ⇒ x = −8.','Provera: 5·(−11) − 2·(−23) = −55 + 46 = −9 ✓.'],answer:'x = −8.'},
-      {level:'advanced',prompt:'Odredi najveće celobrojno rešenje nejednačine: 11 − 3 · (x − 2) ≥ 29.',hint:'Oslobodi zagradu: 11 − 3x + 6 ≥ 29, pa pazi na okretanje znaka pri deljenju sa −3!',steps:['17 − 3x ≥ 29 ⇒ −3x ≥ 12.','Delimo sa −3 i okrećemo znak: x ≤ −4.','Najveće celobrojno rešenje je −4.'],answer:'x ≤ −4; najveće rešenje je −4.'}
+      {level:'advanced',prompt:'Reši u skupu Z jednačinu i proveri: −4 · (3 · x + 7) + 9 = 29.',hint:'Prvo prebaci +9 na desnu stranu, podeli sa −4, pa tek onda odvoji x.',steps:['−4 · (3 · x + 7) = 29 − 9 = 20 ⇒ 3 · x + 7 = 20 : (−4) = −5.','3 · x = −5 − 7 = −12 ⇒ x = −4.','Provera: −4 · (3 · (−4) + 7) + 9 = −4 · (−5) + 9 = 20 + 9 = 29 ✓.'],answer:'x = −4.'},
+      {level:'advanced',prompt:'Odredi najveće celobrojno rešenje nejednačine: 11 − 3 · (x − 2) ≥ 29.',hint:'Prebaci 11 desno: −3 · (x − 2) ≥ 18, pa pri deljenju sa −3 OBAVEZNO okreni znak ≥ u ≤!',steps:['−3 · (x − 2) ≥ 29 − 11 = 18.','Delimo sa −3 i okrećemo znak: x − 2 ≤ −6 ⇒ x ≤ −4.','Najveće celobrojno rešenje je −4.'],answer:'x ≤ −4; najveće rešenje je −4.'}
     ]
   },
 
@@ -155,10 +155,10 @@ register({
       'Kod jednačina i nejednačina uvek uradi brzu proveru rešenja.',
       'U dokazu podudarnosti jasno navedi 3 jednaka elementa + stav (SSS, SUS, USU, SSU)!'
     ],
-    checkTip:'Poslednjih 5 minuta na pismenom proveri samo 3 stvari: (1) zbir uglova = 180°, (2) sve minuse ispred zagrada i razlomačkih crta, (3) okretanje znaka nejednačine!',
-    pitfall:'Najčešći gubitak poena na 2. pismenom: minus ispred razlomačke crte −(x − 2)/4 koji promeni samo prvi znak (−x − 2 umesto −x + 2) i zaboravljeno okretanje znaka nejednačine!',
+    checkTip:'Poslednjih 5 minuta na pismenom proveri samo 3 stvari: (1) zbir uglova = 180°, (2) sve minuse ispred zagrada i razlomaka, (3) okretanje znaka nejednačine!',
+    pitfall:'Najčešći gubitak poena na 2. pismenom: zaboravljanje da se pri množenju sa NZS pomnoži i ceo broj u jednačini (npr. +3 u x/2 + 3 = 5/4) i zaboravljeno okretanje znaka nejednačine!',
     wrongRight:[
-      {wrong:'(x + 1)/2 − (x − 3)/4 = 1 |·4 ⇒ 2x + 2 − x − 3 = 4',right:'2(x + 1) − (x − 3) = 4 ⇒ 2x + 2 − x + 3 = 4 ⇒ x = −1',why:'Minus ispred (x − 3) menja oba znaka u −x + 3!'},
+      {wrong:'x/2 + 3 = 5/4 |·4 ⇒ 2x + 3 = 5',right:'x/2 + 3 = 5/4 |·4 ⇒ 2x + 12 = 5 ⇒ x = −7/2',why:'Pri množenju sa NZS = 4 mora se pomnožiti SVAKI član, uključujući i ceo broj +3!'},
       {wrong:'−(3/5)x > 6 ⇒ x > −10',right:'−(3/5)x > 6 |·(−5/3) ⇒ x < −10',why:'Množenje negativnim brojem −5/3 okreće > u <!'}
     ],
     quickChecks:[
@@ -179,14 +179,15 @@ register({
         answer:'1.'
       },
       {
-        title:'Tip 2: Jednačina sa razlomačkim crtama (Srednji)',
-        statement:'Reši u skupu Q jednačinu: (2x − 1)/4 − (x − 3)/6 = 1/2.',
+        title:'Tip 2: Jednačina u Q sa razlomcima i NZS (Srednji)',
+        statement:'Reši u skupu Q jednačinu i proveri: (3/4) · x − 5/6 = −1/3.',
         steps:[
-          'Pomnožimo celu jednačinu sa NZS(4, 6, 2) = 12: 3(2x − 1) − 2(x − 3) = 6.',
-          'Oslobodimo se zagrada (pazi −2 · (−3) = +6!): 6x − 3 − 2x + 6 = 6.',
-          '4x + 3 = 6 ⇒ 4x = 3 ⇒ x = 3/4 (= 0,75).'
+          'Pomnožimo celu jednačinu sa NZS(4, 6, 3) = 12: 9x − 10 = −4.',
+          'Prebacimo −10 na desnu stranu: 9x = −4 + 10 = 6.',
+          'Podelimo sa 9 i skratimo razlomak: x = 6/9 = 2/3.',
+          'Provera: (3/4) · (2/3) − 5/6 = 1/2 − 5/6 = 3/6 − 5/6 = −2/6 = −1/3 ✓.'
         ],
-        answer:'x = 3/4 (ili 0,75).'
+        answer:'x = 2/3.'
       },
       {
         title:'Tip 3: Geometrija trougla + transverzala (Napredni)',
@@ -205,7 +206,7 @@ register({
       {level:'basic',prompt:'Dva unutrašnja suprotna ugla na paralelnim pravama p ∥ q razlikuju se za 34°. Odredi oba ugla.',hint:'α + β = 180° i α − β = 34°.',steps:['2α = 214° ⇒ α = 107°;  β = 73°.'],answer:'107° i 73°.'},
       {level:'medium',prompt:'Izračunaj: [−1 1/3 + 0,5 · (−4/3)] : (−2/3).',hint:'Prvo množenje u zagradi: (1/2)·(−4/3) = −2/3!',steps:['[−4/3 − 2/3] : (−2/3) = (−2) : (−2/3) = (−2) · (−3/2) = +3.'],answer:'3.'},
       {level:'medium',prompt:'Dve stranice trougla su 8 cm i 13 cm. Koliko celobrojnih vrednosti može imati treća stranica c?',hint:'13 − 8 < c < 13 + 8 ⇒ 5 < c < 21.',steps:['c ∈ {6, 7, …, 20} ⇒ 20 − 6 + 1 = 15 vrednosti.'],answer:'15 celobrojnih vrednosti (od 6 cm do 20 cm).'},
-      {level:'advanced',prompt:'Reši u Q jednačinu: (x + 2)/3 − (2x − 1)/5 = 1.',hint:'Pomnoži sve sa NZS(3, 5) = 15.',steps:['5(x + 2) − 3(2x − 1) = 15 ⇒ 5x + 10 − 6x + 3 = 15.','−x + 13 = 15 ⇒ −x = 2 ⇒ x = −2.'],answer:'x = −2.'},
+      {level:'advanced',prompt:'Reši u Q jednačinu i proveri rešenje: 3/5 − (2/3) · (x + 1/2) = 1 3/5.',hint:'Posmatraj (2/3) · (x + 1/2) kao nepoznati umanjilac (1 3/5 = 8/5), pa pomnoži sa recipročnim 3/2!',steps:['(2/3) · (x + 1/2) = 3/5 − 8/5 = −5/5 = −1.','x + 1/2 = (−1) · (3/2) = −3/2 ⇒ x = −3/2 − 1/2 = −2.','Provera: 3/5 − (2/3) · (−3/2) = 3/5 − (−1) = 1 3/5 ✓.'],answer:'x = −2.'},
       {level:'advanced',prompt:'Reši u Q nejednačinu i odredi najveći ceo broj u rešenju: 1/2 − (3/4) · x > 2.',hint:'Prebaci 1/2 desno i pazi na okretanje znaka pri množenju sa −4/3!',steps:['−(3/4)x > 3/2 ⇒ x < (3/2)·(−4/3) = −2.','Najveći ceo broj strogo manji od −2 je −3.'],answer:'x < −2; najveći ceo broj je −3.'}
     ]
   },
@@ -443,11 +444,11 @@ registerExams({
         answer:'36.'
       },
       {
-        level:'advanced',points:20,topic:'Jednačina sa zagradama u Z',
-        prompt:'Reši jednačinu u skupu Z i uradi proveru: 4 · (2 · x − 3) − 3 · (3 · x − 5) = 10.',
-        hint:'Pažljivo oslobodi drugu zagradu: −3 · (−5) = +15!',
-        steps:['8x − 12 − 9x + 15 = 10.','Sredimo levu stranu: −x + 3 = 10.','−x = 7 ⇒ x = −7.','Provera: 4 · (−14 − 3) − 3 · (−21 − 5) = 4 · (−17) − 3 · (−26) = −68 + 78 = 10 ✓.'],
-        rubric:'6p oslobađanje zagrada + 6p sređivanje + 4p x = −7 + 4p provera.',
+        level:'advanced',points:20,topic:'Jednačina sa zagradom u Z',
+        prompt:'Reši jednačinu u skupu Z i uradi proveru: 15 − 3 · (2 · x + 7) = 36.',
+        hint:'Posmatraj proizvod 3 · (2 · x + 7) kao nepoznati umanjilac, pa rešavaj korak po korak spolja ka unutra!',
+        steps:['3 · (2 · x + 7) = 15 − 36 = −21.','Podelimo sa 3: 2 · x + 7 = (−21) : 3 = −7.','2 · x = −7 − 7 = −14 ⇒ x = −7.','Provera: 15 − 3 · (2 · (−7) + 7) = 15 − 3 · (−7) = 15 + 21 = 36 ✓.'],
+        rubric:'6p izdvajanje zagrade + 6p deljenje i 2x + 4p x = −7 + 4p provera.',
         answer:'x = −7.'
       },
       {
@@ -493,11 +494,11 @@ registerExams({
         answer:'24.'
       },
       {
-        level:'advanced',points:20,topic:'Jednačina sa zagradama u Z',
-        prompt:'Reši jednačinu u skupu Z i uradi proveru: 5 · (2 · x − 1) − 3 · (3 · x − 4) = 1.',
-        hint:'Oslobodi se zagrada: −3 · (−4) = +12.',
-        steps:['10x − 5 − 9x + 12 = 1.','x + 7 = 1 ⇒ x = 1 − 7 = −6.','Provera: 5 · (−13) − 3 · (−22) = −65 + 66 = 1 ✓.'],
-        rubric:'6p oslobađanje + 6p sređivanje + 4p x = −6 + 4p provera.',
+        level:'advanced',points:20,topic:'Jednačina sa zagradom u Z',
+        prompt:'Reši jednačinu u skupu Z i uradi proveru: 11 − 4 · (2 · x + 5) = 39.',
+        hint:'Posmatraj proizvod 4 · (2 · x + 5) kao nepoznati umanjilac, pa podeli sa 4.',
+        steps:['4 · (2 · x + 5) = 11 − 39 = −28.','Podelimo sa 4: 2 · x + 5 = (−28) : 4 = −7.','2 · x = −7 − 5 = −12 ⇒ x = −6.','Provera: 11 − 4 · (2 · (−6) + 5) = 11 − 4 · (−7) = 11 + 28 = 39 ✓.'],
+        rubric:'6p izdvajanje zagrade + 6p deljenje i 2x + 4p x = −6 + 4p provera.',
         answer:'x = −6.'
       },
       {
@@ -659,11 +660,11 @@ registerExams({
         answer:'2.'
       },
       {
-        level:'advanced',points:20,topic:'Jednačina u skupu Q (NZS)',
-        prompt:'Reši u skupu Q jednačinu i uradi proveru: (x + 2)/2 − (x − 1)/3 = 1.',
-        hint:'Pomnoži celu jednačinu sa NZS(2, 3) = 6 (uključujući i 1!) i pazi na −2(x − 1) = −2x + 2.',
-        steps:['3(x + 2) − 2(x − 1) = 6 ⇒ 3x + 6 − 2x + 2 = 6.','x + 8 = 6 ⇒ x = −2.','Provera: (−2 + 2)/2 − (−2 − 1)/3 = 0 − (−1) = +1 ✓.'],
-        rubric:'8p množenje sa NZS + 8p rešavanje + 4p provera.',
+        level:'advanced',points:20,topic:'Jednačina u skupu Q (zagrada i razlomci)',
+        prompt:'Reši u skupu Q jednačinu i uradi proveru: 5/6 − (3/4) · (x + 2/3) = 1 5/6.',
+        hint:'Pretvori 1 5/6 = 11/6, odvoji proizvod (3/4) · (x + 2/3) kao nepoznati umanjilac, pa pomnoži sa recipročnim 4/3!',
+        steps:['(3/4) · (x + 2/3) = 5/6 − 11/6 = −6/6 = −1.','Pomnožimo sa 4/3: x + 2/3 = (−1) · (4/3) = −4/3.','x = −4/3 − 2/3 = −6/3 = −2.','Provera: 5/6 − (3/4) · (−2 + 2/3) = 5/6 − (3/4) · (−4/3) = 5/6 − (−1) = 1 5/6 ✓.'],
+        rubric:'6p izdvajanje proizvoda + 6p deljenje razlomkom + 4p x = −2 + 4p provera.',
         answer:'x = −2.'
       },
       {
@@ -709,11 +710,11 @@ registerExams({
         answer:'2.'
       },
       {
-        level:'advanced',points:20,topic:'Jednačina u skupu Q (NZS)',
-        prompt:'Reši u skupu Q jednačinu i uradi proveru: (x + 3)/3 − (x − 1)/2 = 1.',
-        hint:'Pomnoži celu jednačinu sa NZS(3, 2) = 6 i pazi na −3(x − 1) = −3x + 3!',
-        steps:['2(x + 3) − 3(x − 1) = 6 ⇒ 2x + 6 − 3x + 3 = 6.','−x + 9 = 6 ⇒ −x = −3 ⇒ x = 3.','Provera: (3+3)/3 − (3−1)/2 = 2 − 1 = 1 ✓.'],
-        rubric:'8p množenje sa NZS + 8p rešavanje + 4p provera.',
+        level:'advanced',points:20,topic:'Jednačina u skupu Q (zagrada i razlomci)',
+        prompt:'Reši u skupu Q jednačinu i uradi proveru: 7/8 − (2/5) · (x − 1/2) = −1/8.',
+        hint:'Odvoji proizvod (2/5) · (x − 1/2) kao nepoznati umanjilac, pa pomnoži sa recipročnim 5/2!',
+        steps:['(2/5) · (x − 1/2) = 7/8 − (−1/8) = 8/8 = 1.','Pomnožimo sa 5/2: x − 1/2 = 1 · (5/2) = 5/2.','x = 5/2 + 1/2 = 6/2 = 3.','Provera: 7/8 − (2/5) · (3 − 1/2) = 7/8 − (2/5) · (5/2) = 7/8 − 1 = −1/8 ✓.'],
+        rubric:'6p izdvajanje proizvoda + 6p deljenje razlomkom + 4p x = 3 + 4p provera.',
         answer:'x = 3.'
       },
       {

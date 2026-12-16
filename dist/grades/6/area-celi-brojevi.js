@@ -893,8 +893,8 @@ R({
       {label:'Nejednačina (− koeficijent!)',rule:'Deljenje negativnim brojem OKREĆE smer znaka!',example:'−3x < 12 ⇒ x > −4;  S = {−3, −2, −1, …}'}
     ],
     strategy:[
-      'Najpre se oslobodi zagrada ako postoje.',
-      'Prebaci sve poznate brojeve na desnu stranu (sa promenom znaka), a članove sa x ostavi na levoj.',
+      'Ako je nepoznata x unutar zagrade (npr. 4 · (x + 5) − 7 = −19), rešavaj korak po korak spolja ka unutra (veza između operacija).',
+      'Odvoji član sa nepoznatom x na levoj strani, a poznate brojeve prebaci na desnu stranu (sa promenom znaka).',
       'Podeli obe strane brojem uz x — ako je taj broj NEGATIVAN i radiš nejednačinu, ODMAH okreni znak!',
       'Kod jednačine uradi proveru zamenom; kod nejednačine proveri bar jedan broj iz skupa rešenja!'
     ],
@@ -949,7 +949,7 @@ R({
       {level:'basic',prompt:'Reši nejednačine u skupu Z: a) x + 5 < 2;  b) 4 · x ≥ −12.',hint:'U b) deliš pozitivnim brojem 4, pa smer ostaje isti.',steps:['a) x < 2 − 5 ⇒ x < −3;  S = {…, −6, −5, −4}.','b) x ≥ −3;  S = {−3, −2, −1, 0, …}.'],answer:'a) x < −3;  b) x ≥ −3.'},
       {level:'medium',prompt:'Reši jednačine u skupu Z: a) 5 · x + 18 = −7;  b) 14 − 3 · x = 35.',hint:'U b) odvoji −3 · x = 35 − 14, pa podeli sa −3.',steps:['a) 5 · x = −25 ⇒ x = −5.','b) −3 · x = 21 ⇒ x = 21 : (−3) = −7.'],answer:'a) x = −5;  b) x = −7.'},
       {level:'medium',prompt:'Reši nejednačinu −4 · x − 5 < 11 u skupu Z i odredi najmanje rešenje.',hint:'Posle −4 · x < 16 podeli sa −4 i OBAVEZNO okreni znak < u >!',steps:['−4 · x < 11 + 5 ⇒ −4 · x < 16.','Delimo sa −4 i okrećemo znak: x > −4.','S = {−3, −2, −1, …}; najmanje rešenje je −3.'],answer:'x > −4;  najmanje rešenje je −3.'},
-      {level:'advanced',prompt:'Reši u skupu Z jednačinu: 2 · (3 · x − 7) − 5 · (x − 4) = −3.',hint:'Prvo se oslobodi obe zagrade (pazi na minus ispred druge zagrade!), pa sredi članove sa x.',steps:['6 · x − 14 − 5 · x + 20 = −3.','Sredimo levu stranu: x + 6 = −3.','x = −3 − 6 = −9. Provera: 2·(−34) − 5·(−13) = −68 + 65 = −3 ✓.'],answer:'x = −9.'},
+      {level:'advanced',prompt:'Reši u skupu Z jednačinu i proveri rešenje: 12 − 4 · (2 · x + 5) = 40.',hint:'Posmatraj ceo proizvod 4 · (2 · x + 5) kao nepoznati umanjilac, pa rešavaj korak po korak spolja ka unutra!',steps:['4 · (2 · x + 5) = 12 − 40 = −28.','Podelimo sa 4: 2 · x + 5 = (−28) : 4 = −7.','2 · x = −7 − 5 = −12 ⇒ x = (−12) : 2 = −6.','Provera: 12 − 4 · (2 · (−6) + 5) = 12 − 4 · (−7) = 12 + 28 = 40 ✓.'],answer:'x = −6.'},
       {level:'advanced',prompt:'Odredi sve cele brojeve x za koje istovremeno važe −2 · x ≤ 6 i x + 4 < 5.',hint:'Reši svaku nejednačinu posebno, pa nađi presek njihova dva skupa rešenja.',steps:['Iz −2 · x ≤ 6 deljenjem sa −2 dobijamo x ≥ −3.','Iz x + 4 < 5 dobijamo x < 1.','Zajednička celobrojna rešenja: −3 ≤ x < 1, tj. S = {−3, −2, −1, 0}.'],answer:'S = {−3, −2, −1, 0}.'}
     ]
   }

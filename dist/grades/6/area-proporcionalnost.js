@@ -250,7 +250,7 @@ R({
       {level:'basic',prompt:'Skraćivanjem zapiši najjednostavnije razmere: a) 24 : 36;  b) 1,5 : 2,5.',hint:'Podeli oba člana istim brojem (kod b) prvo pomnoži sa 10).',steps:['a) 2 : 3.','b) 15 : 25 = 3 : 5.'],answer:'a) 2 : 3;  b) 3 : 5.'},
       {level:'medium',prompt:'Podeli broj 180 u razmeri 4 : 5.',hint:'4k + 5k = 180 ⇒ 9k = 180 ⇒ k = 20.',steps:['Delovi su 4·20 = 80 i 5·20 = 100.'],answer:'80 i 100.'},
       {level:'medium',prompt:'Na karti razmere 1 : 250 000 dva mesta udaljena su 6 cm. Koliko je njihovo stvarno rastojanje u kilometrima?',hint:'1 cm = 2,5 km.',steps:['6 · 2,5 = 15 km.'],answer:'15 km.'},
-      {level:'advanced',prompt:'Reši proporciju: (x + 3) : (x − 1) = 5 : 3.',hint:'3(x + 3) = 5(x − 1).',steps:['3x + 9 = 5x − 5 ⇒ 14 = 2x ⇒ x = 7.'],answer:'x = 7.'},
+      {level:'advanced',prompt:'Reši proporciju: (2 · x − 1) : 6 = 5 : 2.',hint:'Primeni a · d = b · c: 2 · (2 · x − 1) = 6 · 5 = 30.',steps:['2 · (2 · x − 1) = 30 ⇒ 2 · x − 1 = 15.','2 · x = 16 ⇒ x = 8. Provera: (16 − 1) : 6 = 15 : 6 = 5 : 2 ✓.'],answer:'x = 8.'},
       {level:'advanced',prompt:'Tri broja su u razmeri 3 : 4 : 7, a razlika najvećeg i najmanjeg broja je 36. Odredi sva tri broja.',hint:'7k − 3k = 36 ⇒ 4k = 36 ⇒ k = 9!',steps:['Brojevi su 3·9 = 27, 4·9 = 36 i 7·9 = 63.'],answer:'27, 36 i 63.'}
     ]
   },

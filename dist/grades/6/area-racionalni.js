@@ -825,23 +825,23 @@ R({
       {label:'Sabiranje / oduzimanje',rule:'Prebaci poznati racionalan broj na drugu stranu uz promenu znaka.',example:'x + 3/4 = −1/2 ⇒ x = −2/4 − 3/4 = −5/4'},
       {label:'Koeficijent razlomak',rule:'Pomnoži obe strane recipročnim brojem koeficijenta!',example:'(−2/3)x = 4/5 ⇒ x = (4/5)·(−3/2) = −6/5'},
       {label:'Množenje sa NZS',rule:'Pomnoži SVAKI član jednačine sa NZS svih imenilaca!',example:'x/3 − 1/2 = 1 |·6 ⇒ 2x − 3 = 6 ⇒ x = 9/2'},
-      {label:'Tekstualni zadatak',rule:'Nepoznatu označi sa x, prevedi reči u jednačinu, pa reši.',example:'x − x/3 = 12 ⇒ (2/3)x = 12 ⇒ x = 18'}
+      {label:'Tekstualni zadatak',rule:'Nepoznatu označi sa x, prevedi reči u jednačinu, pa reši.',example:'Posle popusta od 1/3 ostane 2/3 cene: (2/3)·x = 12 ⇒ x = 18'}
     ],
     strategy:[
       'Ako jednačina ima razlomke sa različitim imeniocima, pronađi NZS i pomnoži SVAKI član leve i desne strane.',
-      'Oslobodi se zagrada (pazi na minus ispred razlomačke crte: −(x − 1)/2 postaje −x + 1!).',
-      'Sve članove sa x prebaci levo, a sve poznate brojeve desno.',
-      'Podeli sa koeficijentom uz x, skrati razlomak i proveri rešenje!'
+      'Odvoji član sa nepoznatom x (ili zagradu sa x) na jednu stranu, a poznate brojeve prebaci na drugu uz promenu znaka.',
+      'Ako je x unutar zagrade (npr. (3/4) · (x + 2/3) = 9/4), prvo podeli brojem ispred zagrade (pomnoži recipročnim), pa tek onda odvoji x.',
+      'Skrati konačan razlomak i obavezno proveri rešenje u početnoj jednačini!'
     ],
     checkTip:'Najveća zamka kod množenja sa NZS: u x/2 + 3 = 5/4 (NZS = 4), MORAŠ da pomnožiš i broj 3 sa 4 → 2x + 12 = 5 (NE 2x + 3 = 5!).',
-    pitfall:'Učenici zaborave da pomnože cele brojeve sa NZS ili zaborave da minus ispred razlomačke crte −(x − 2)/3 menja znak OBA člana u brojiocu!',
+    pitfall:'Učenici zaborave da pri množenju sa NZS pomnože i cele brojeve (npr. +3 u x/2 + 3 = 5/4), ili pri rešavanju (−3/4)·x = 6 oduzmu −3/4 umesto da podele (pomnože recipročnim)!',
     wrongRight:[
       {wrong:'x/2 + 3 = 5/4  |·4  ⇒  2x + 3 = 5',right:'x/2 + 3 = 5/4  |·4  ⇒  2x + 12 = 5  ⇒  x = −7/2',why:'Svaki član jednačine (pa i +3!) mora se pomnožiti sa 4!'},
       {wrong:'(−3/4)x = 6  ⇒  x = 6 − (−3/4)',right:'x = 6 : (−3/4) = 6 · (−4/3) = −8',why:'Između (−3/4) i x stoji MNOŽENJE, pa se jednačina deli (množi recipročnim)!'}
     ],
     quickChecks:[
       {q:'Reši: (−3/5) · x = 6/5.',a:'x = (6/5) · (−5/3) = −2.'},
-      {q:'Reši: x/2 + x/3 = 5.',a:'Množimo sa 6: 3x + 2x = 30 ⇒ 5x = 30 ⇒ x = 6.'}
+      {q:'Reši: x/2 − 1/3 = 1/6.',a:'Množimo sa 6: 3x − 2 = 1 ⇒ 3x = 3 ⇒ x = 1.'}
     ],
     remember:'Množenje cele jednačine sa NZS briše sve razlomke — samo ne zaboravi da pomnožiš SVAKI član!',
     examples:[
@@ -859,30 +859,31 @@ R({
         title:'Jednačina sa decimalnim brojevima i zagradom (Srednji)',
         statement:'Reši jednačinu: 0,4 · (x − 2,5) = −1,8.',
         steps:[
-          'Oslobodimo se zagrade (ili podelimo sa 0,4): x − 2,5 = (−1,8) : 0,4 = −18 : 4 = −4,5.',
-          'Prebacimo −2,5: x = −4,5 + 2,5 = −2.',
+          'Posmatramo zagradu (x − 2,5) kao nepoznati činilac i delimo sa 0,4: x − 2,5 = (−1,8) : 0,4 = −18 : 4 = −4,5.',
+          'Odredimo nepoznati umanjenik: x = −4,5 + 2,5 = −2.',
           'Provera: 0,4 · (−2 − 2,5) = 0,4 · (−4,5) = −1,8 ✓.'
         ],
         answer:'x = −2.'
       },
       {
-        title:'Jednačina sa razlomačkom crtom i minusom (Napredni)',
-        statement:'Reši u skupu Q jednačinu: (x + 1)/3 − (x − 2)/4 = 1.',
+        title:'Složenija jednačina sa zagradom i mešovitim brojevima (Napredni)',
+        statement:'Reši u skupu Q jednačinu i proveri rešenje: 1 1/2 − (3/4) · (x + 2/3) = −3/4.',
         steps:[
-          'Pomnožimo celu jednačinu sa NZS(3, 4) = 12 (i broj 1 na desnoj strani!): 4(x + 1) − 3(x − 2) = 12.',
-          'Oslobodimo se zagrada (pazi na −3 · (−2) = +6!): 4x + 4 − 3x + 6 = 12.',
-          'Sredimo: x + 10 = 12 ⇒ x = 2. Provera: (2+1)/3 − (2−2)/4 = 1 − 0 = 1 ✓.'
+          'Pretvorimo mešoviti broj: 1 1/2 = 3/2. Posmatramo proizvod (3/4) · (x + 2/3) kao nepoznati umanjilac: (3/4) · (x + 2/3) = 3/2 − (−3/4) = 6/4 + 3/4 = 9/4.',
+          'Odredimo nepoznati činilac (x + 2/3) deljenjem (množenjem recipročnim): x + 2/3 = (9/4) : (3/4) = (9/4) · (4/3) = 3.',
+          'Odredimo nepoznati sabirak: x = 3 − 2/3 = 9/3 − 2/3 = 7/3 = 2 1/3.',
+          'Provera: 1 1/2 − (3/4) · (7/3 + 2/3) = 3/2 − (3/4) · 3 = 6/4 − 9/4 = −3/4 ✓.'
         ],
-        answer:'x = 2.'
+        answer:'x = 7/3 (ili 2 1/3).'
       }
     ],
     tasks:[
       {level:'basic',prompt:'Reši u Q: a) x + 2/5 = −3/10;  b) (−4/7) · x = 8/21.',hint:'U a) oduzmi 2/5 = 4/10; u b) pomnoži sa −7/4.',steps:['a) x = −3/10 − 4/10 = −7/10.','b) x = (8/21) · (−7/4) = −2/3.'],answer:'a) x = −7/10;  b) x = −2/3.'},
       {level:'basic',prompt:'Reši u Q: 1,5 · x + 2,4 = −0,6.',hint:'Prvo prebaci +2,4 na desnu stranu.',steps:['1,5x = −0,6 − 2,4 = −3 ⇒ x = −3 : 1,5 = −2.'],answer:'x = −2.'},
       {level:'medium',prompt:'Reši množenjem sa NZS: x/4 − 1/6 = 1/3.',hint:'NZS(4, 6, 3) = 12.',steps:['3x − 2 = 4 ⇒ 3x = 6 ⇒ x = 2.'],answer:'x = 2.'},
-      {level:'medium',prompt:'Reši jednačinu: 3/4 · (x + 2/3) = −1/2.',hint:'Pomnoži obe strane sa 4/3 (ili oslobodi zagradu).',steps:['x + 2/3 = (−1/2) · (4/3) = −2/3.','x = −2/3 − 2/3 = −4/3.'],answer:'x = −4/3.'},
-      {level:'advanced',prompt:'Reši jednačinu: (2x − 1)/3 − (x + 2)/2 = −1.',hint:'Pomnoži celu jednačinu sa 6 (uključujući i −1!) i pazi na minus ispred druge zagrade.',steps:['2(2x − 1) − 3(x + 2) = −6 ⇒ 4x − 2 − 3x − 6 = −6.','x − 8 = −6 ⇒ x = 2.'],answer:'x = 2.'},
-      {level:'advanced',prompt:'Ako se od nekog broja oduzme njegova trećina i doda 2,5, dobije se 10,5. Koji je to broj?',hint:'x − x/3 + 2,5 = 10,5 ⇒ (2/3)x = 8.',steps:['(2/3)x = 10,5 − 2,5 = 8 ⇒ x = 8 · 3/2 = 12.'],answer:'Traženi broj je 12.'}
+      {level:'medium',prompt:'Reši jednačinu: (3/4) · (x + 2/3) = −1/2.',hint:'Posmatraj zagradu kao nepoznati činilac i pomnoži obe strane sa 4/3.',steps:['x + 2/3 = (−1/2) · (4/3) = −2/3.','x = −2/3 − 2/3 = −4/3.'],answer:'x = −4/3.'},
+      {level:'advanced',prompt:'Reši u skupu Q jednačinu i proveri rešenje: 2/3 − (4/5) · (x − 1/2) = 2 2/3.',hint:'Prvo odvoji proizvod (4/5) · (x − 1/2) kao nepoznati umanjilac (2 2/3 = 8/3), pa pomnoži recipročnim 5/4!',steps:['(4/5) · (x − 1/2) = 2/3 − 8/3 = −6/3 = −2.','x − 1/2 = (−2) · (5/4) = −5/2 ⇒ x = −5/2 + 1/2 = −4/2 = −2.','Provera: 2/3 − (4/5) · (−5/2) = 2/3 − (−2) = 2 2/3 ✓.'],answer:'x = −2.'},
+      {level:'advanced',prompt:'Ako se dve trećine nekog racionalnog broja uvećaju za 2,5, dobije se 10,5. Koji je to broj?',hint:'Postavi jednačinu (2/3) · x + 2,5 = 10,5.',steps:['(2/3) · x = 10,5 − 2,5 = 8 ⇒ x = 8 · (3/2) = 12.','Provera: (2/3) · 12 + 2,5 = 8 + 2,5 = 10,5 ✓.'],answer:'Traženi broj je 12.'}
     ]
   },
 
@@ -914,7 +915,7 @@ R({
     ],
     strategy:[
       'Pomnoži celu nejednačinu pozitivnim NZS imenilaca (smer ostaje isti!).',
-      'Prebaci sve x levo, a brojeve desno (sabiranje/oduzimanje čuva smer).',
+      'Odvoji član sa nepoznatom x (ili zagradu sa x) na levoj strani, a poznate brojeve prebaci desno (sabiranje/oduzimanje čuva smer).',
       'U poslednjem koraku pogledaj znak broja kojim deliš: ako je NEGATIVAN, OBAVEZNO okreni znak!',
       'Proveri rešenje jednim jednostavnim brojem (npr. x = 0): ako 0 zadovoljava tvoje rešenje, mora zadovoljiti i početnu nejednačinu!'
     ],
@@ -942,22 +943,23 @@ R({
       },
       {
         title:'Oslobađanje imenilaca i najveći ceo broj (Srednji)',
-        statement:'Reši u Q nejednačinu x/2 − 2/3 < x/3 − 1/6 i odredi najveći ceo broj koji je zadovoljava.',
+        statement:'Reši u Q nejednačinu (2/3) · x − 1/2 < 5/6 i odredi najveći ceo broj koji je zadovoljava.',
         steps:[
-          'Pomnožimo sa NZS(2, 3, 6) = 6 (pozitivan, smer ostaje isti!): 3x − 4 < 2x − 1.',
-          'Prebacimo 2x levo i −4 desno: 3x − 2x < −1 + 4 ⇒ x < 3.',
-          'Pošto je znak strogo < (3 ne ulazi!), najveći ceo broj koji zadovoljava x < 3 je 2.'
+          'Pomnožimo celu nejednačinu sa NZS(3, 2, 6) = 6 (pozitivan broj, pa smer ostaje isti!): 4x − 3 < 5.',
+          'Prebacimo −3 na desnu stranu: 4x < 5 + 3 ⇒ 4x < 8.',
+          'Podelimo sa 4 (pozitivan!): x < 2.',
+          'Pošto je znak strogo < (broj 2 ne ulazi!), najveći ceo broj koji zadovoljava x < 2 je 1.'
         ],
-        answer:'x < 3;  najveći ceo broj je 2.'
+        answer:'x < 2;  najveći ceo broj je 1.'
       },
       {
-        title:'Nejednačina sa decimalnim brojevima i minusom (Napredni)',
+        title:'Nejednačina sa decimalnim brojevima i zagradom (Napredni)',
         statement:'Reši u skupu Q nejednačinu: 1,4 − 0,6 · (x + 2) ≥ 2,6.',
         steps:[
-          'Oslobodimo se zagrade: 1,4 − 0,6x − 1,2 ≥ 2,6 ⇒ 0,2 − 0,6x ≥ 2,6.',
-          'Prebacimo 0,2 desno: −0,6x ≥ 2,4.',
-          'Podelimo sa −0,6 i OKRENEMO znak: x ≤ 2,4 : (−0,6) = −4.',
-          'Provera za x = −4: 1,4 − 0,6·(−2) = 1,4 + 1,2 = 2,6 ≥ 2,6 ✓.'
+          'Prebacimo 1,4 na desnu stranu: −0,6 · (x + 2) ≥ 2,6 − 1,4 ⇒ −0,6 · (x + 2) ≥ 1,2.',
+          'Podelimo obe strane sa −0,6 (NEGATIVAN broj!) i OBAVEZNO okrenemo znak ≥ u ≤: x + 2 ≤ 1,2 : (−0,6) = −2.',
+          'Odvojimo x: x ≤ −2 − 2 ⇒ x ≤ −4.',
+          'Provera za x = −4: 1,4 − 0,6 · (−4 + 2) = 1,4 + 1,2 = 2,6 ≥ 2,6 ✓.'
         ],
         answer:'x ≤ −4.'
       }
@@ -967,7 +969,7 @@ R({
       {level:'basic',prompt:'Reši u Q: −0,4 · x ≥ 2,4.',hint:'Podeli sa −0,4 i okreni ≥ u ≤.',steps:['x ≤ 2,4 : (−0,4) = −6.'],answer:'x ≤ −6.'},
       {level:'medium',prompt:'Reši u Q množenjem sa NZS: x/3 + 1/2 ≤ 5/6.',hint:'Pomnoži sa 6 (pozitivan!).',steps:['2x + 3 ≤ 5 ⇒ 2x ≤ 2 ⇒ x ≤ 1.'],answer:'x ≤ 1.'},
       {level:'medium',prompt:'Odredi najveći ceo broj x koji zadovoljava nejednačinu: 2x + 3 < −2.',hint:'Reši u Q pa nađi prvi ceo broj levo od granice.',steps:['2x < −5 ⇒ x < −5/2 = −2,5.','Najveći ceo broj strogo manji od −2,5 je −3.'],answer:'x < −2,5;  najveći ceo broj je −3.'},
-      {level:'advanced',prompt:'Reši u skupu Q: (x − 1)/2 − (2x + 1)/3 ≥ 1/6.',hint:'Pomnoži sa 6 i pazi na −2(2x + 1) = −4x − 2!',steps:['3(x − 1) − 2(2x + 1) ≥ 1 ⇒ 3x − 3 − 4x − 2 ≥ 1.','−x − 5 ≥ 1 ⇒ −x ≥ 6 ⇒ x ≤ −6.'],answer:'x ≤ −6.'},
+      {level:'advanced',prompt:'Reši u skupu Q nejednačinu: 5/6 − (2/3) · (x − 1) ≥ −1/2.',hint:'Prvo prebaci 5/6 desno, a zatim pomnoži sa −3/2 uz OBAVEZNO okretanje znaka ≥ u ≤!',steps:['−(2/3) · (x − 1) ≥ −1/2 − 5/6 = −3/6 − 5/6 = −8/6 = −4/3.','Množimo sa −3/2 i okrećemo znak: x − 1 ≤ (−4/3) · (−3/2) = 2.','x ≤ 2 + 1 ⇒ x ≤ 3. (Provera za x = 0: 5/6 + 2/3 = 3/2 ≥ −1/2 ✓.)'],answer:'x ≤ 3.'},
       {level:'advanced',prompt:'Odredi skup svih prirodnih brojeva n koji zadovoljavaju nejednačinu 3/2 − (1/4) · n > 0,5.',hint:'Prebaci 3/2 = 1,5 desno i pazi na okretanje znaka!',steps:['−0,25n > 0,5 − 1,5 = −1 ⇒ delimo sa −0,25 ⇒ n < 4.','Prirodni brojevi manji od 4 su n ∈ {1, 2, 3}.'],answer:'n ∈ {1, 2, 3}.'}
     ]
   }

@@ -327,7 +327,7 @@ const templates=[
     return{
       prompt:L(`Ako se od nekog racionalnog broja oduzme njegova <b>1/${k}</b>, dobije se <b>${m}</b>. Koji je to broj?`,`Ако се од неког рационалног броја одузме његова <b>1/${k}</b>, добије се <b>${m}</b>. Који је то број?`),
       answer:ans,
-      hint:L(`Postavi jednačinu x − x/${k} = ${m}, odnosno (${k-1}/${k}) · x = ${m}.`,`Постави једначину x − x/${k} = ${m}, односно (${k-1}/${k}) · x = ${m}.`),
+      hint:L(`Kada od celog broja (1) oduzmeš 1/${k}, ostaje (${k-1}/${k}) tog broja: (${k-1}/${k}) · x = ${m}.`,`Када од целог броја (1) одузмеш 1/${k}, остаје (${k-1}/${k}) тог броја: (${k-1}/${k}) · x = ${m}.`),
       steps:[
         L(`(${k-1}/${k}) · x = ${m} ⇒ x = ${m} · (${k}/${k-1}) = ${ans}.`,`(${k-1}/${k}) · x = ${m} ⇒ x = ${m} · (${k}/${k-1}) = ${ans}.`)
       ]
@@ -361,16 +361,18 @@ const templates=[
     };
   }),
   Q('q10-a-ineq','advanced','g6-nejednacine-q',[[1.4,0.6,2,2.6,-4],[2.0,0.5,2,3.5,-5],[1.8,0.4,1,3.0,-4],[1.5,0.5,1,2.5,-3],[2.2,0.4,3,3.0,-5]],v=>{
-    // a - b*(x + c) >= d  => a - bc - bx >= d => -bx >= d - a + bc => x <= (a - bc - d)/b
-    const val=Math.round(((v[0]-v[1]*v[2]-v[3])/v[1])*1000)/1000;
+    // a - b*(x + c) >= d => -b*(x + c) >= d - a => x + c <= (a - d)/b => x <= (a - d)/b - c
+    const rhs1=Math.round((v[3]-v[0])*100)/100;
+    const rhs2=Math.round(((v[0]-v[3])/v[1])*100)/100;
+    const val=Math.round((rhs2-v[2])*1000)/1000;
     return{
       prompt:L(`Reši u Q (zapiši npr. <code>x <= -4</code>): <b>${String(v[0]).replace('.',',')} − ${String(v[1]).replace('.',',')} · (x + ${v[2]}) ≥ ${String(v[3]).replace('.',',')}</b>.`,`Реши у Q (запиши нпр. <code>x <= -4</code>): <b>${String(v[0]).replace('.',',')} − ${String(v[1]).replace('.',',')} · (x + ${v[2]}) ≥ ${String(v[3]).replace('.',',')}</b>.`),
       answer:`x <= ${val}`,
       placeholder:L('npr. x <= -4','нпр. x <= -4'),
-      hint:L('Oslobodi se zagrade, sredi brojeve pa podeli sa negativnim koeficijentom uz okretanje znaka ≥ u ≤!','Ослободи се заграде, среди бројеве па подели са негативним коефицијентом уз окретање знака ≥ у ≤!'),
+      hint:L('Prvo prebaci prvi broj desno, zatim podeli negativnim brojem ispred zagrade uz OBAVEZNO okretanje znaka ≥ u ≤!','Прво пребаци први број десно, затим подели негативним бројем испред заграде уз ОБАВЕЗНО окретање знака ≥ у ≤!'),
       steps:[
-        L(`−${String(v[1]).replace('.',',')}x ≥ ${String(Math.round((v[3]-v[0]+v[1]*v[2])*100)/100).replace('.',',')}.`,`−${String(v[1]).replace('.',',')}x ≥ ${String(Math.round((v[3]-v[0]+v[1]*v[2])*100)/100).replace('.',',')}.`),
-        L(`Delimo sa −${String(v[1]).replace('.',',')} i okrećemo znak: x ≤ ${fmt(val)}.`,`Делимо са −${String(v[1]).replace('.',',')} и окрећемо знак: x ≤ ${fmt(val)}.`)
+        L(`−${String(v[1]).replace('.',',')} · (x + ${v[2]}) ≥ ${String(rhs1).replace('.',',')} ⇒ delimo sa −${String(v[1]).replace('.',',')} i okrećemo znak: x + ${v[2]} ≤ ${fmt(rhs2)}.`,`−${String(v[1]).replace('.',',')} · (x + ${v[2]}) ≥ ${String(rhs1).replace('.',',')} ⇒ делимо са −${String(v[1]).replace('.',',')} и окрећемо знак: x + ${v[2]} ≤ ${fmt(rhs2)}.`),
+        L(`x ≤ ${fmt(rhs2)} − ${v[2]} ⇒ x ≤ ${fmt(val)}.`,`x ≤ ${fmt(rhs2)} − ${v[2]} ⇒ x ≤ ${fmt(val)}.`)
       ]
     };
   })
