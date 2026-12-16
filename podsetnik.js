@@ -234,7 +234,11 @@ function bindControls(main,groups,totalAll,grade=5,gradeMod=null){
     if(sectionsWrap)sectionsWrap.innerHTML=renderSectionsHtml(fg,grade,gradeMod);
     if(countEl)countEl.innerHTML=`${tx('Prikazano','Приказано')}: <b>${shown}</b> / ${totalAll}`;
     const printMeta=main.querySelector('.podsetnik-print-head p');
-    if(printMeta)printMeta.textContent=`${tx('Oblast','Област')}: ${printScope} · ${tx('Ukupno formula','Укупно формула')}: ${shown}`;
+    if(printMeta){
+      const ag=groups.find(g=>g.key===activeArea);
+      const scope=ag?pick(ag.title):tx(`Sve oblasti (${grade}. razred)`,`Све области (${grade}. разред)`);
+      printMeta.textContent=`${tx('Oblast','Област')}: ${scope} · ${tx('Ukupno formula','Укупно формула')}: ${shown}`;
+    }
     let clr=main.querySelector('[data-podsetnik-clear]');
     if(query&&!clr){
       clr=document.createElement('button');

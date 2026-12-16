@@ -141,7 +141,7 @@ const lessonData=[
 {
  id:'zaokruzivanje-decimalnih',quiz:'mini-zaokruzivanje-decimalnih',num:68,area:P('RAZLOMCI','РАЗЛОМЦИ'),title:P('Zaokruživanje decimalnih brojeva','Заокруживање децималних бројева'),
  intro:P('Posmatramo cifru odmah desno od mesta na koje zaokružujemo. Cifre 0–4 ne menjaju posmatranu cifru, a 5–9 je povećavaju za 1.','Посматрамо цифру одмах десно од места на које заокружујемо. Цифре 0–4 не мењају посматрану цифру, а 5–9 је повећавају за 1.'),
- visual:`<div class="rounding-visual"><span>7,<b>4</b><i>6</i></span><strong>→ 7,5</strong><small>cifra 6 podiže desetinku 4 na 5</small></div>`,
+ visual:`<div class="rounding-visual"><span>7,<b>4</b><i>6</i></span><strong>→ 7,5</strong><small><span class="term-latn">cifra 6 podiže desetinku 4 na 5</span><span class="term-cyrl">цифра 6 подиже десетинку 4 на 5</span></small></div>`,
  rules:P(['podvuci cifru na mestu na koje zaokružuješ','pogledaj prvu cifru desno od nje','0–4: ostaje; 5–9: povećaj za 1'],['подвуци цифру на месту на које заокружујеш','погледај прву цифру десно од ње','0–4: остаје; 5–9: повећај за 1']),
  examples:P([
   ['4,27 na desetinke','Gledamo stotinku 7, pa dobijamo 4,3.'],['8,43 na desetinke','Gledamo stotinku 3, pa dobijamo 8,4.'],['12,586 na stotinke','Gledamo hiljaditinku 6, pa dobijamo 12,59.'],['19,5 na jedinice','Gledamo desetinku 5, pa dobijamo 20.']],

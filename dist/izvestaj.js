@@ -84,7 +84,7 @@ function summarizeExamMap(m){
 
 function formatExamCell(sum){
   if(!sum.graded)return `<span class="report-grade none">${tx('Nije rađeno','Није рађено')}</span>`;
-  if(!sum.complete)return `<span class="report-grade mid">${tx('U toku','У току')}: ${sum.graded}/6 (${sum.earned}p)</span>`;
+  if(!sum.complete)return `<span class="report-grade mid">${tx('U toku','У току')}: ${sum.graded}/6 (${sum.earned}${tx('p','п')})</span>`;
   const cls=sum.grade>=4?'':sum.grade>=2?'mid':'low';
   return `<span class="report-grade ${cls}">${tx('Ocena','Оцена')} ${sum.grade} · ${sum.earned}/100</span>`;
 }
