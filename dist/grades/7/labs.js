@@ -67,7 +67,7 @@ function mountRealRootLab(lessonId,slot){
     }
     const rx=px(r);
     const exact=lo*lo===valN;
-    return `<svg viewBox="0 0 640 205" class="lab-svg" role="img" aria-label="${tx('Brojevna prava za kvadratni koren','Бројевна права за квадратни корен')}">
+    return `<svg class="g6-lab-svg" viewBox="0 0 640 205" role="img" aria-label="${tx('Brojevna prava za kvadratni koren','Бројевна права за квадратни корен')}">
       <line x1="26" y1="${y}" x2="614" y2="${y}" stroke="currentColor" stroke-width="2.4"/>
       <polygon points="622,${y} 610,${y-6} 610,${y+6}" fill="currentColor"/>
       ${ticks}
@@ -87,46 +87,42 @@ function mountRealRootLab(lessonId,slot){
     const factorDetail=exact?`√${n} = √(${out}²) = ${out}`:(out===1?tx(`Nema potpunih kvadrata > 1 koji dele ${n} — √${n} je već uprošćen!`,`Нема потпуних квадрата > 1 који деле ${n} — √${n} је већ упрошћен!`):`√${n} = √(${out*out} · ${rem}) = √${out*out} · √${rem} = ${out}√${rem}`);
 
     slot.innerHTML=`
-      <section class="interactive-lab">
-        <div class="lab-head">
-          <div>
-            <p class="lab-kicker">🧪 ${tx('INTERAKTIVNA LABORATORIJA · 7. RAZRED','ИНТЕРАКТИВНА ЛАБОРАТОРИЈА · 7. РАЗРЕД')}</p>
-            <h3>${tx('Kvadratni koren, brojevna prava i delimično korenovanje','Квадратни корен, бројевна права и делимично кореновање')}</h3>
-          </div>
-          <div class="lab-tabs" role="tablist">
-            <button type="button" class="${mode==='estimate'?'active':''}" data-r7-mode="estimate">${tx('Brojevna prava √n','Бројевна права √n')}</button>
-            <button type="button" class="${mode==='simplify'?'active':''}" data-r7-mode="simplify">${tx('Izvlačenje ispred √','Извлачење испред √')}</button>
-            <button type="button" class="${mode==='challenge'?'active':''}" data-r7-mode="challenge">🎯 ${tx('Brzi izazov','Брзи изазов')}</button>
+      <section id="lekcija-lab" class="studio-section" aria-label="${tx('Interaktivna laboratorija: Kvadratni koren i brojevna prava','Интерактивна лабораторија: Квадратни корен и бројевна права')}">
+        <div class="wrap">
+          <div class="g6-lab-card">
+            <div class="g6-lab-head">
+              <div>
+                <p class="eyebrow">🧪 ${tx('INTERAKTIVNA LABORATORIJA · 7. RAZRED','ИНТЕРАКТИВНА ЛАБОРАТОРИЈА · 7. РАЗРЕД')}</p>
+                <h2>${tx('Kvadratni koren, brojevna prava i delimično korenovanje','Квадратни корен, бројевна права и делимично кореновање')}</h2>
+              </div>
+              <div class="g6-lab-tabs" role="tablist">
+                <button type="button" class="g6-lab-btn ${mode==='estimate'?'active':''}" data-r7-mode="estimate">${tx('Brojevna prava √n','Бројевна права √n')}</button>
+                <button type="button" class="g6-lab-btn ${mode==='simplify'?'active':''}" data-r7-mode="simplify">${tx('Izvlačenje ispred √','Извлачење испред √')}</button>
+                <button type="button" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-r7-mode="challenge">🎯 ${tx('Mini-izazov','Мини-изазов')}</button>
+              </div>
+            </div>
+            ${mode==='challenge'?`
+              <div class="g6-lab-challenge">
+                <p class="g6-lab-ch-q">${challenge.q}</p>
+                <form class="g6-lab-ch-form" data-r7-form>
+                  <input type="text" inputmode="decimal" data-r7-input placeholder="${tx('Upiši broj…','Упиши број…')}" autocomplete="off">
+                  <button type="submit" class="g6-lab-btn active">${tx('Proveri','Провери')}</button>
+                  <button type="button" class="g6-lab-btn" data-r7-next>↻ ${tx('Novi zadatak','Нови задатак')}</button>
+                </form>
+                <p class="g6-lab-readout">${chFeedback||tx(`Niz tačnih pogodaka: ${streak}`,`Низ тачних погодака: ${streak}`)}</p>
+              </div>
+            `:`
+              ${buildLineSvg(n)}
+              <div class="g6-lab-controls">
+                <label><span>${tx('Broj pod korenom','Број под кореном')} <b>n = ${n}</b></span><input type="range" min="1" max="100" value="${n}" data-r7-n></label>
+              </div>
+              <div class="g6-lab-tabs" style="margin-top:8px">
+                ${[2,8,10,18,25,45,50,72,98].map(p=>`<button type="button" class="g6-lab-btn ${n===p?'active':''}" data-r7-preset="${p}">√${p}</button>`).join('')}
+              </div>
+              <p class="g6-lab-readout"><strong>√${n} = ${simpText}</strong> &nbsp;|&nbsp; ${tx('Približno','Приближно')}: <strong>≈ ${fmtDec(r,3)}</strong> &nbsp;|&nbsp; ${ratText}<br>💡 ${factorDetail}</p>
+            `}
           </div>
         </div>
-        ${mode==='challenge'?`
-          <div class="lab-challenge-box">
-            <p class="lab-ch-streak">🔥 ${tx('Niz tačnih','Низ тачних')}: <b>${streak}</b></p>
-            <p class="lab-ch-q">${challenge.q}</p>
-            <form class="lab-ch-form" data-r7-form>
-              <input type="text" inputmode="decimal" data-r7-input placeholder="${tx('Unesi broj…','Унеси број…')}" autocomplete="off">
-              <button type="submit">${tx('Proveri','Провери')}</button>
-              <button type="button" class="lab-secondary" data-r7-next>↻ ${tx('Sledeći','Следећи')}</button>
-            </form>
-            ${chFeedback?`<p class="lab-ch-feedback">${chFeedback}</p>`:''}
-          </div>
-        `:`
-          <div class="lab-controls">
-            <label>${tx('Izaberi broj pod korenom','Изабери број под кореном')} <b>n = ${n}</b>:
-              <input type="range" min="1" max="100" value="${n}" data-r7-n>
-            </label>
-            <div class="lab-presets">
-              ${[2,8,10,18,25,45,50,72,98].map(p=>`<button type="button" class="${n===p?'active':''}" data-r7-preset="${p}">√${p}</button>`).join('')}
-            </div>
-          </div>
-          ${buildLineSvg(n)}
-          <div class="lab-readout-grid">
-            <div class="lab-stat"><span>${tx('Uprošćen oblik','Упрошћен облик')}</span><strong>√${n} = ${simpText}</strong></div>
-            <div class="lab-stat"><span>${tx('Približna vrednost','Приближна вредност')}</span><strong>≈ ${fmtDec(r,3)}</strong></div>
-            <div class="lab-stat"><span>${tx('Pripadnost skupu','Припадност скупу')}</span><strong>${ratText}</strong></div>
-          </div>
-          <p class="lab-explain">💡 <b>${tx('Korak delimičnog korenovanja','Корак делимичног кореновања')}:</b> ${factorDetail}</p>
-        `}
       </section>
     `;
 

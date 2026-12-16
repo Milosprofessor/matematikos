@@ -144,7 +144,7 @@ const catalog={
   status:'ready',
   heroCta:L('Započni 1. oblast: Realni brojevi i koren <span>→</span>','Започни 1. област: Реални бројеви и корен <span>→</span>'),
   heroCtaHref:'/oblast.html?razred=7&oblast=realni-brojevi',
-  labsScript:'/grades/7/labs.js?v=20261216m',
+  labsScript:'/grades/7/labs.js?v=20261216n',
   examsScript:'/grades/7/exams.js?v=20261216m',
   areaOrder,
   areas,
