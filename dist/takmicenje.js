@@ -255,44 +255,51 @@ function tx(a,b){return sc()==='latn'?a:b}
 function pick(p){return Array.isArray(p)?p[sc()==='latn'?0:1]:String(p||'')}
 function fmt(str){return window.MatematikONLessonStudio?.formatMath?window.MatematikONLessonStudio.formatMath(str,false):String(str||'')}
 
-function readDone(){try{const v=JSON.parse(localStorage.getItem(STORE_KEY));return v&&v.done?v:{done:{}}}catch(e){return{done:{}}}}
-function writeDone(v){try{localStorage.setItem(STORE_KEY,JSON.stringify(v))}catch(e){}}
+function readDone(key=STORE_KEY){try{const v=JSON.parse(localStorage.getItem(key));return v&&v.done?v:{done:{}}}catch(e){return{done:{}}}}
+function writeDone(v,key=STORE_KEY){try{localStorage.setItem(key,JSON.stringify(v))}catch(e){}}
 
 function render(){
   const root=document.getElementById('olymp-root');
   if(!root)return;
   const G=window.MatematikONGrades;
   const grade=G?G.getActiveGrade():5;
-  if(grade!==5&&!window.MatematikONOlympiadByGrade?.[grade]){
+  const gMod=grade!==5?window.MatematikONOlympiadByGrade?.[grade]:null;
+  if(grade!==5&&!gMod){
     document.title=tx(`Takmičarski kutak — ${grade}. razred — MatematikOS`,`Такмичарски кутак — ${grade}. разред — МатематикОШ`);
-    root.innerHTML=`<section class="area-overview"><nav class="breadcrumbs"><a href="${G.buildUrl('/index.html',{},grade)}">${tx('Početna','Почетна')}</a><span>›</span><strong>${tx('Takmičarski kutak','Такмичарски кутак')} (${grade}. ${tx('razred','разред')})</strong></nav><div class="grade-soon-panel"><p class="eyebrow">${tx(`MATEMATIKA ZA ${grade}. RAZRED`,`МАТЕМАТИКА ЗА ${grade}. РАЗРЕД`)}</p><h1>🏆 ${tx(`Takmičarski kutak — ${grade}. razred`,`Такмичарски кутак — ${grade}. разред`)}</h1><p>${grade===6?tx('Pripremamo 15 autorskih olimpijskih zadataka za 6. razred (opštinski i okružni nivo) sa po 2 nagoveštaja, kompletnim dokazima i A4 štampom (Faza 6).','Припремамо 15 ауторских олимпијских задатака за 6. разред (општински и окружни ниво) са по 2 наговештаја, комплетним доказима и А4 штампом (Фаза 6).'):tx(`Takmičarski kutak za ${grade}. razred je u pripremi.`,`Такмичарски кутак за ${grade}. разред је у припреми.`)}</p><div class="grade-soon-actions"><a class="cta" href="/takmicenje.html">${tx('Otvori Takmičarski kutak 5. razreda →','Отвори Такмичарски кутак 5. разреда →')}</a><a class="cta-secondary" href="${G.buildUrl('/index.html',{},grade)}">${tx(`← Nazad na ${grade}. razred`,`← Назад на ${grade}. разред`)}</a></div></div></section>`;
+    root.innerHTML=`<section class="area-overview"><nav class="breadcrumbs"><a href="${G.buildUrl('/index.html',{},grade)}">${tx('Početna','Почетна')}</a><span>›</span><strong>${tx('Takmičarski kutak','Такмичарски кутак')} (${grade}. ${tx('razred','разред')})</strong></nav><div class="grade-soon-panel"><p class="eyebrow">${tx(`MATEMATIKA ZA ${grade}. RAZRED`,`МАТЕМАТИКА ЗА ${grade}. РАЗРЕД`)}</p><h1>🏆 ${tx(`Takmičarski kutak — ${grade}. razred`,`Такмичарски кутак — ${grade}. разред`)}</h1><p>${tx(`Takmičarski kutak za ${grade}. razred je u pripremi.`,`Такмичарски кутак за ${grade}. разред је у припреми.`)}</p><div class="grade-soon-actions"><a class="cta" href="/takmicenje.html">${tx('Otvori Takmičarski kutak 5. razreda →','Отвори Такмичарски кутак 5. разреда →')}</a><a class="cta-secondary" href="${G.buildUrl('/index.html',{},grade)}">${tx(`← Nazad na ${grade}. razred`,`← Назад на ${grade}. разред`)}</a></div></div></section>`;
     return;
   }
-  const st=readDone();
-  const doneCount=TASKS.filter(t=>st.done[t.id]).length;
-  const pct=Math.round(doneCount/TASKS.length*100);
-  const shown=TASKS.filter(t=>(activeArea==='all'||t.area===activeArea)&&(activeRank==='all'||t.rank===activeRank));
+  const activeStoreKey=gMod?gMod.storeKey:STORE_KEY;
+  const activeLabels=gMod?gMod.areaLabels:AREA_LABELS;
+  const activeTasks=gMod?gMod.tasks:TASKS;
+  if(activeArea!=='all'&&!activeLabels[activeArea])activeArea='all';
+  const st=readDone(activeStoreKey);
+  const doneCount=activeTasks.filter(t=>st.done[t.id]).length;
+  const pct=Math.round(doneCount/activeTasks.length*100);
+  const shown=activeTasks.filter(t=>(activeArea==='all'||t.area===activeArea)&&(activeRank==='all'||t.rank===activeRank));
+  const areaCount=Object.keys(activeLabels).length;
+  const homeUrl=G?G.buildUrl('/index.html',{},grade):'/';
 
-  document.title=tx('Takmičarski kutak — 5. razred — MatematikOS','Такмичарски кутак — 5. разред — МатематикОШ');
+  document.title=tx(`Takmičarski kutak — ${grade}. razred — MatematikOS`,`Такмичарски кутак — ${grade}. разред — МатематикОШ`);
 
   root.innerHTML=`
     <div class="olymp-print-head">
-      <strong>${tx('MatematikOS','МатематикОШ')} (5.) — ${tx('Takmičarski kutak (Opštinsko i Okružno takmičenje)','Такмичарски кутак (Општинско и Окружно такмичење)')}</strong>
-      <p>${tx('5. razred osnovne škole · Zadaci za dodatnu nastavu i rad u svesci','5. разред основне школе · Задаци за додатну наставу и рад у свесци')}</p>
+      <strong>${tx('MatematikOS','МатематикОШ')} (${grade}.) — ${tx('Takmičarski kutak (Opštinsko i Okružno takmičenje)','Такмичарски кутак (Општинско и Окружно такмичење)')}</strong>
+      <p>${tx(`${grade}. razred osnovne škole · Zadaci za dodatnu nastavu i rad u svesci`,`${grade}. разред основне школе · Задаци за додатну наставу и рад у свесци`)}</p>
     </div>
 
     <nav class="breadcrumbs" aria-label="${tx('Putanja stranice','Путања странице')}">
-      <a href="/">${tx('Početna','Почетна')}</a><span>›</span><strong>${tx('Takmičarski kutak','Такмичарски кутак')}</strong>
+      <a href="${homeUrl}">${tx('Početna','Почетна')}</a><span>›</span><strong>${tx('Takmičarski kutak','Такмичарски кутак')}${grade!==5?` (${grade}. ${tx('razred','разред')})`:''}</strong>
     </nav>
 
     <section class="olymp-hero">
       <div class="olymp-hero-copy">
-        <p class="eyebrow">${tx('ZA DAROVITE I DODATNU NASTAVU · 5. RAZRED','ЗА ДАРОВИТЕ И ДОДАТНУ НАСТАВУ · 5. РАЗРЕД')}</p>
+        <p class="eyebrow">${tx(`ZA DAROVITE I DODATNU NASTAVU · ${grade}. RAZRED`,`ЗА ДАРОВИТЕ И ДОДАТНУ НАСТАВУ · ${grade}. РАЗРЕД`)}</p>
         <h1>🏆 ${tx('Takmičarski kutak','Такмичарски кутак')}</h1>
-        <p>${tx('15 pažljivo odabranih autorskih zadataka ranga Opštinskog i Okružnog takmičenja iz svih 5 oblasti — sa po 2 postupna nagoveštaja i detaljnim dokazom za svesku.','15 пажљиво одабраних ауторских задатака ранга Општинског и Окружног такмичења из свих 5 области — са по 2 поступна наговештаја и детаљним доказом за свеску.')}</p>
+        <p>${tx(`${activeTasks.length} pažljivo odabranih autorskih zadataka ranga Opštinskog i Okružnog takmičenja iz svih ${areaCount} oblasti — sa po 2 postupna nagoveštaja i detaljnim dokazom za svesku.`,`${activeTasks.length} пажљиво одабраних ауторских задатака ранга Општинског и Окружног такмичења из свих ${areaCount} области — са по 2 поступна наговештаја и детаљним доказом за свеску.`)}</p>
         <div class="olymp-hero-stats">
-          <span>🏅 ${TASKS.filter(t=>t.rank==='opstinsko').length} ${tx('Opštinski nivo','Општински ниво')}</span>
-          <span>🏆 ${TASKS.filter(t=>t.rank==='okruzno').length} ${tx('Okružni nivo','Окружни ниво')}</span>
+          <span>🏅 ${activeTasks.filter(t=>t.rank==='opstinsko').length} ${tx('Opštinski nivo','Општински ниво')}</span>
+          <span>🏆 ${activeTasks.filter(t=>t.rank==='okruzno').length} ${tx('Okružni nivo','Окружни ниво')}</span>
           <span>💡 2 ${tx('postupna nagoveštaja po zadatku','поступна наговештаја по задатку')}</span>
         </div>
       </div>
@@ -300,7 +307,7 @@ function render(){
         <div class="olymp-progress-box">
           <div class="olymp-progress-top">
             <span>${tx('Rešeno takmičarskih','Решено такмичарских')}</span>
-            <strong>${doneCount}/${TASKS.length} (${pct}%)</strong>
+            <strong>${doneCount}/${activeTasks.length} (${pct}%)</strong>
           </div>
           <div class="olymp-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></div>
         </div>
@@ -310,8 +317,8 @@ function render(){
 
     <section class="olymp-filters" aria-label="${tx('Filteri takmičarskih zadataka','Филтери такмичарских задатака')}">
       <div class="olymp-filter-group">
-        <button type="button" class="olymp-chip ${activeArea==='all'?'active':''}" data-ol-area="all">${tx('Sve oblasti','Све области')} (15)</button>
-        ${Object.entries(AREA_LABELS).map(([k,lbl])=>`<button type="button" class="olymp-chip ${activeArea===k?'active':''}" data-ol-area="${k}">${pick(lbl)} (3)</button>`).join('')}
+        <button type="button" class="olymp-chip ${activeArea==='all'?'active':''}" data-ol-area="all">${tx('Sve oblasti','Све области')} (${activeTasks.length})</button>
+        ${Object.entries(activeLabels).map(([k,lbl])=>{const c=activeTasks.filter(t=>t.area===k).length;return `<button type="button" class="olymp-chip ${activeArea===k?'active':''}" data-ol-area="${k}">${pick(lbl)} (${c})</button>`}).join('')}
       </div>
       <div class="olymp-filter-group">
         <button type="button" class="olymp-chip ${activeRank==='all'?'active':''}" data-ol-rank="all">${tx('Svi rangovi','Сви рангови')}</button>
@@ -321,16 +328,16 @@ function render(){
     </section>
 
     <div class="olymp-list">
-      ${shown.map((t,i)=>{
+      ${shown.map(t=>{
         const isDone=Boolean(st.done[t.id]);
         const h1=openH1.has(t.id),h2=openH2.has(t.id),sol=openSol.has(t.id);
         return `
           <article class="olymp-card rank-${t.rank} ${isDone?'is-done':''}">
             <div class="olymp-card-top">
               <div class="olymp-card-meta">
-                <span class="olymp-num">#${String(TASKS.indexOf(t)+1).padStart(2,'0')}</span>
+                <span class="olymp-num">#${String(activeTasks.indexOf(t)+1).padStart(2,'0')}</span>
                 <span class="olymp-rank-pill ${t.rank}">${t.rank==='okruzno'?'🏆 '+tx('Okružni nivo','Окружни ниво'):'🏅 '+tx('Opštinski nivo','Општински ниво')}</span>
-                <span class="olymp-area-pill">${pick(AREA_LABELS[t.area])}</span>
+                <span class="olymp-area-pill">${pick(activeLabels[t.area])}</span>
               </div>
               <label class="olymp-done-lbl">
                 <input type="checkbox" data-ol-done="${t.id}" ${isDone?'checked':''}>
@@ -361,10 +368,10 @@ function render(){
   root.querySelectorAll('[data-ol-area]').forEach(b=>b.addEventListener('click',()=>{activeArea=b.dataset.olArea;render()}));
   root.querySelectorAll('[data-ol-rank]').forEach(b=>b.addEventListener('click',()=>{activeRank=b.dataset.olRank;render()}));
   root.querySelectorAll('[data-ol-done]').forEach(cb=>cb.addEventListener('change',()=>{
-    const s=readDone();
+    const s=readDone(activeStoreKey);
     if(cb.checked)s.done[cb.dataset.olDone]=new Date().toISOString();
     else delete s.done[cb.dataset.olDone];
-    writeDone(s);
+    writeDone(s,activeStoreKey);
     render();
   }));
   const toggleSet=(set,id)=>{if(set.has(id))set.delete(id);else set.add(id);render()};

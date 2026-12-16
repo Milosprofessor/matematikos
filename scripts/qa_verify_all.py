@@ -1555,6 +1555,120 @@ console.log(JSON.stringify({ lessons: expectedLessons.length, totalSlides, total
     )
 
 
+def check_grade6_phase6() -> None:
+    node_code = r"""
+const fs = require('fs'), vm = require('vm'), path = require('path');
+const root = process.argv[1];
+const storage = new Map();
+const sandbox = {
+  console, Math, Date, JSON, RegExp, Object, Array, String, Number, Boolean, Set, Map,
+  window: null,
+  localStorage: { getItem: k => storage.has(k) ? storage.get(k) : null, setItem: (k, v) => storage.set(k, String(v)) },
+  document: { documentElement: { dataset: {} }, body: { dataset: {} }, querySelector: () => null, querySelectorAll: () => [], getElementById: () => null, addEventListener: () => {} },
+  location: { search: '?razred=6', pathname: '/podsetnik.html' },
+  getSiteScript: () => 'cyrl',
+  addEventListener: () => {}
+};
+sandbox.window = sandbox;
+vm.createContext(sandbox);
+for (const f of [
+  'grades-registry.js',
+  'workbook-helpers.js',
+  'grades/6/catalog.js',
+  'grades/6/area-celi-brojevi.js',
+  'grades/6/area-trougao.js',
+  'grades/6/area-racionalni.js',
+  'grades/6/area-cetvorougao.js',
+  'grades/6/area-povrsina.js',
+  'grades/6/area-proporcionalnost.js',
+  'grades/6/podsetnik.js',
+  'grades/6/takmicenje.js',
+  'site-search.js',
+  'izvestaj.js'
+]) {
+  vm.runInContext(fs.readFileSync(path.join(root, f), 'utf8'), sandbox, { filename: f });
+}
+
+const errs = [];
+const reg6 = sandbox.MatematikONGrades?.getGrade(6);
+if (!reg6 || reg6.status !== 'ready') errs.push('Grade 6 status u grades-registry.js nije ready');
+const cat6 = sandbox.MatematikONG6Catalog;
+if (!cat6 || cat6.status !== 'ready') errs.push('Grade 6 status u catalog.js nije ready');
+
+/* 1. Podsetnik 6. razreda */
+const pod6 = sandbox.MatematikONPodsetnikByGrade?.[6];
+if (!pod6) errs.push('Nedostaje MatematikONPodsetnikByGrade[6]');
+const groups = pod6 ? pod6.getGroups() : [];
+if (groups.length !== 6) errs.push(`Podsetnik G6: ocekivano 6 oblasti, dobijeno ${groups.length}`);
+const totalFormulas = groups.reduce((s, g) => s + g.lessons.length, 0);
+if (totalFormulas !== 48) errs.push(`Podsetnik G6: ocekivano 48 lekcija sa formulama, dobijeno ${totalFormulas}`);
+for (const g of groups) {
+  for (const l of g.lessons) {
+    if (!l.wb?.formula?.[0] || !l.wb?.formula?.[1]) errs.push(`Podsetnik G6 bez formule: ${l.id}`);
+    if (!l.wb?.remember?.[0] || !l.wb?.remember?.[1]) errs.push(`Podsetnik G6 bez remember: ${l.id}`);
+  }
+}
+
+/* 2. Takmičarski kutak 6. razreda */
+const ol6 = sandbox.MatematikONOlympiadByGrade?.[6];
+if (!ol6) errs.push('Nedostaje MatematikONOlympiadByGrade[6]');
+else {
+  if (ol6.storeKey !== 'matematikon-g6-olympiad-v1') errs.push('Pogresan storeKey za G6 takmicenje');
+  if ((ol6.tasks || []).length !== 15) errs.push(`Takmicenje G6: ocekivano 15 zadataka, dobijeno ${(ol6.tasks||[]).length}`);
+  const areasCovered = new Set(ol6.tasks.map(t => t.area));
+  if (areasCovered.size !== 6) errs.push(`Takmicenje G6 pokriva ${areasCovered.size} umesto 6 oblasti`);
+  for (const t of ol6.tasks) {
+    if (!t.hint1?.[0] || !t.hint2?.[0] || !t.answer?.[0] || (t.steps || []).length < 3) {
+      errs.push(`Nepotpun takmicarski zadatak G6: ${t.id}`);
+    }
+  }
+}
+
+/* 3. Globalna pretraga (Ctrl+K) za 5. i 6. razred */
+const sr = sandbox.MatematikONSearch;
+if (!sr) errs.push('Nedostaje MatematikONSearch');
+else {
+  for (const q of ['trapez', 'procenti', 'transverzala', 'apsolutna', 'takmicenje', 'podsetnik']) {
+    const hits = sr.search(q);
+    if (!hits.some(h => h.grade === 6)) errs.push(`Pretraga "${q}" ne vraca rezultat za 6. razred`);
+  }
+  const g5Hits = sr.search('eratostenovo');
+  if (!g5Hits.some(h => h.grade === 5)) errs.push('Pretraga 5. razreda ne radi');
+}
+
+/* 4. Objedinjeni izveštaj napretka za 6. razred */
+const rep = sandbox.MatematikONReport;
+if (!rep) errs.push('Nedostaje MatematikONReport');
+else {
+  storage.set('matematikon-g6-learning-v1', JSON.stringify({ completed: { 'g6-skup-celih': true, 'g6-povrsina-trougla': true }, practice: { areas: {} } }));
+  storage.set('matematikon-g6-olympiad-v1', JSON.stringify({ done: { 'g6-ol-01': '2026-12-16' } }));
+  const r6 = rep.collectReportData(6);
+  if (r6.totalLessons !== 48) errs.push(`Izvestaj G6: ocekivano 48 lekcija, dobijeno ${r6.totalLessons}`);
+  if (r6.doneLessons !== 2) errs.push(`Izvestaj G6: ocekivano 2 zavrsene lekcije, dobijeno ${r6.doneLessons}`);
+  if (r6.totalNbTasks !== 312) errs.push(`Izvestaj G6: ocekivano 312 zadataka u svesci, dobijeno ${r6.totalNbTasks}`);
+  if (r6.examsTotal !== 7) errs.push(`Izvestaj G6: ocekivano 7 pismenih testova, dobijeno ${r6.examsTotal}`);
+  if (r6.olympDone !== 1) errs.push(`Izvestaj G6: ocekivano 1 takmicarski, dobijeno ${r6.olympDone}`);
+  const r5 = rep.collectReportData(5);
+  if (r5.doneLessons !== 0 || r5.olympDone !== 0) errs.push('G6 podaci cure u G5 izvestaj!');
+}
+
+if (errs.length) { console.error(errs.join('\n')); process.exit(1); }
+console.log(JSON.stringify({ groups: groups.length, totalFormulas, olympTasks: ol6.tasks.length, searchItems: sr.ITEMS.length }));
+"""
+    res = subprocess.run(["node", "-e", node_code, str(ROOT)], capture_output=True, text=True)
+    if res.returncode != 0:
+        fail(f"Grade 6 Faza 6 QA pao: {res.stderr.strip() or res.stdout.strip()}")
+        return
+    import json
+    data = json.loads(res.stdout)
+    ok(
+        f"6. RAZRED FAZA 6 (PODSETNIK + TAKMICENJE + PRETRAGA + IZVESTAJ) OK: "
+        f"Podsetnik ({data['groups']} oblasti, {data['totalFormulas']} formula), "
+        f"Takmičarski kutak ({data['olympTasks']} zadataka), "
+        f"Globalna pretraga ({data['searchItems']} indeksiranih stavki) i Izveštaj napretka (5. + 6. razred) 100% validni"
+    )
+
+
 def main() -> None:
     print("=== MatematikOS (МатематикОШ) — QA Verifikacija (5–8. razred) ===")
     check_js_syntax()
@@ -1566,6 +1680,7 @@ def main() -> None:
     check_grade6_phase3()
     check_grade6_phase4()
     check_grade6_phase5()
+    check_grade6_phase6()
     check_math_and_studio_runtime()
     check_build_pages()
     if errors:

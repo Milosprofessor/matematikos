@@ -174,9 +174,11 @@ function renderHomeForGrade(){
     }).join('');
     const initReady=cat?.areas?.testovi?.status==='ready';
     const initCard=`<a class="area-card initial${initReady?'':' soon-area'}" href="${G.areaUrl('testovi',6)}"><span>00</span><div><h3>${tx('Inicijalni test i pismeni zadaci','Иницијални тест и писмени задаци')}</h3><p>${tx('Obnova 5. razreda, 1.–4. pismeni zadatak (Grupa A i B) i završni testovi oblasti.','Обнова 5. разреда, 1.–4. писмени задатак (Група А и Б) и завршни тестови области.')}</p><div class="area-card-meta"><em class="area-status-pill ${initReady?'ready':'soon'}">${initReady?tx('Dostupno','Доступно'):tx('Faza 1 · U izradi','Фаза 1 · У изради')}</em></div></div><b>→</b></a>`;
-    const statusNote=readyCount
-      ? tx(`Trenutno aktivnih oblasti: ${readyCount} od ${areaKeys.length}. Ostale oblasti dodajemo redom po fazama.`, `Тренутно активних области: ${readyCount} од ${areaKeys.length}. Остале области додајемо редом по фазама.`)
-      : tx('Temelj za 6. razred je spreman! Oblasti gradimo redom od Faze 1 (Celi brojevi) do Faze 6 (Podsetnik i Takmičarski kutak).', 'Темељ за 6. разред је спреман! Области градимо редом од Фазе 1 (Цели бројеви) до Фазе 6 (Подсетник и Такмичарски кутак).');
+    const statusNote=readyCount===areaKeys.length&&areaKeys.length>0
+      ? tx(`✓ Kompletan 6. razred (${readyCount} od ${areaKeys.length} oblasti · 48 lekcija · 720 zadataka · 6 laboratorija · 4 pismena · Podsetnik i Takmičarski kutak).`, `✓ Комплетан 6. разред (${readyCount} од ${areaKeys.length} области · 48 лекција · 720 задатака · 6 лабораторија · 4 писмена · Подсетник и Такмичарски кутак).`)
+      : readyCount
+        ? tx(`Trenutno aktivnih oblasti: ${readyCount} od ${areaKeys.length}. Ostale oblasti dodajemo redom po fazama.`, `Тренутно активних области: ${readyCount} од ${areaKeys.length}. Остале области додајемо редом по фазама.`)
+        : tx('Temelj za 6. razred je spreman! Oblasti gradimo redom od Faze 1 (Celi brojevi) do Faze 6 (Podsetnik i Takmičarski kutak).', 'Темељ за 6. разред је спреман! Области градимо редом од Фазе 1 (Цели бројеви) до Фазе 6 (Подсетник и Такмичарски кутак).');
 
     main.innerHTML=`
 <section class="home-hero"><div class="wrap home-hero-grid"><div>
@@ -206,7 +208,7 @@ function renderHomeForGrade(){
   <p class="lead">${pick(gInfo.heroLead)}</p>
   <div class="grade-soon-actions">
     <button type="button" class="cta" data-switch-to="5">${tx('Otvori 5. razred →','Отвори 5. разред →')}</button>
-    <button type="button" class="cta-secondary" data-switch-to="6">${tx('Pogledaj plan za 6. razred →','Погледај план за 6. разред →')}</button>
+    <button type="button" class="cta-secondary" data-switch-to="6">${tx('Otvori 6. razred →','Отвори 6. разред →')}</button>
   </div>
 </div><div class="home-symbols" aria-hidden="true">${syms}</div></div></section>
 <section class="wrap area-section">

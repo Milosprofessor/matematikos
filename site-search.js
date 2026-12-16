@@ -135,6 +135,18 @@ const QUICK_CHIPS=[
   L('Pismeni test','Писмени тест')
 ];
 
+const QUICK_CHIPS_G6=[
+  L('Formule 6.','Формуле 6.'),
+  L('Takmičenje 6.','Такмичење 6.'),
+  L('Izveštaj 6.','Извештај 6.'),
+  L('Celi brojevi','Цели бројеви'),
+  L('Trougao','Троугао'),
+  L('Racionalni','Рационални'),
+  L('Četvorougao','Четвороугао'),
+  L('Površina','Површина'),
+  L('Procenti','Проценти')
+];
+
 const STOP_WORDS=new Set(['kako','se','sta','je','su','za','od','u','i','na','sa','ili','da','li','koliko','koji','koje','koja','kad','kada','gde','svi','sve']);
 function stemWord(w){
   if(w.startsWith('razlom'))return 'razlom';
@@ -173,15 +185,19 @@ function editDistLe1(a,b){
   return true;
 }
 
-const INDEX=ITEMS.map(item=>{
+function indexOne(item){
+  const areaLabel=(AREAS[item.area]||['',''])[0];
   const nTitle=norm(item.t[0]);
-  const nArea=norm(AREAS[item.area][0]);
-  const nAll=norm(`${item.t[0]} ${AREAS[item.area][0]} ${item.k}`);
+  const nArea=norm(areaLabel);
+  const nAll=norm(`${item.t[0]} ${areaLabel} ${item.k||''}`);
   const tokens=Array.from(new Set(nAll.split(' ').filter(Boolean)));
   const stems=new Set(tokens.map(stemWord));
-  return Object.assign({},item,{nTitle,nArea,nAll,tokens,stems});
-});
+  const grade=item.grade||(item.area==='razred6'||String(item.url||'').includes('razred=6')?6:5);
+  return Object.assign({},item,{grade,nTitle,nArea,nAll,tokens,stems});
+}
+const INDEX=ITEMS.map(indexOne);
 
+function activeGrade(){return window.MatematikONGrades?.getActiveGrade?.()||5}
 function script(){return window.getSiteScript&&window.getSiteScript()==='latn'?'latn':'cyrl'}
 function tx(a,b){return script()==='latn'?a:b}
 function pick(p){return Array.isArray(p)?p[script()==='latn'?0:1]:p}
@@ -191,8 +207,12 @@ function readJson(key){
 }
 
 function itemBadge(item){
+  const isG6=item.grade===6;
+  const exKey=isG6?'matematikon-g6-exams-v1':'matematikon-exams-v1';
+  const lrKey=isG6?'matematikon-g6-learning-v1':'matematikon-learning-v1';
+  const nbKey=isG6?'matematikon-g6-notebook-v1':'matematikon-notebook-v1';
   if(item.kind==='test'){
-    const scores=readJson('matematikon-exams-v1').scores||{};
+    const scores=readJson(exKey).scores||{};
     const pts=[12,14,16,18,20,20];
     const calc=m=>{let earned=0,graded=0;pts.forEach((p,i)=>{const v=(m||{})[String(i)];if(v==='full'){earned+=p;graded++}else if(v==='half'){earned+=Math.round(p/2);graded++}else if(v==='zero'){graded++}});return{earned,graded,complete:graded===6,grade:earned>=85?5:earned>=70?4:earned>=55?3:earned>=40?2:1}};
     const a=calc(scores[item.id]),b=calc(scores[item.id+':B']);
@@ -202,8 +222,8 @@ function itemBadge(item){
     return '';
   }
   if(item.kind==='lesson'||item.kind==='practice'){
-    const prog=readJson('matematikon-learning-v1').completed||{};
-    const nb=readJson('matematikon-notebook-v1').done||{};
+    const prog=readJson(lrKey).completed||{};
+    const nb=readJson(nbKey).done||{};
     let nbCnt=0;
     for(let i=0;i<6;i++)if(nb[`${item.id}:${i}`])nbCnt++;
     if(nbCnt>0)return `<span class="sr-prog">📓 ${nbCnt}/6</span>`;
@@ -221,8 +241,13 @@ function wordMatchesItem(w,it){
 }
 
 function searchItems(rawQuery){
+  const g=activeGrade();
   const q=norm(rawQuery);
-  if(!q)return INDEX.filter(it=>it.kind==='tool'||it.kind==='test'||it.kind==='smart').sort((a,b)=>(a.kind==='tool'?-1:b.kind==='tool'?1:0));
+  if(!q){
+    const preferred=INDEX.filter(it=>(it.grade===g)&&(it.kind==='tool'||it.kind==='test'||it.kind==='smart'));
+    const pool=preferred.length?preferred:INDEX.filter(it=>it.kind==='tool'||it.kind==='test'||it.kind==='smart');
+    return pool.sort((a,b)=>(a.kind==='tool'?-1:b.kind==='tool'?1:0)).slice(0,14);
+  }
   const rawWords=q.split(' ').filter(Boolean);
   const meaningful=rawWords.filter(w=>!STOP_WORDS.has(w));
   const words=meaningful.length?meaningful:rawWords;
@@ -240,12 +265,13 @@ function searchItems(rawQuery){
     else if(it.nTitle.includes(q))score+=60;
     else if(words.every(w=>it.nTitle.includes(w)||it.nTitle.includes(stemWord(w))))score+=40;
     else if(it.nArea.includes(q))score+=20;
+    if(it.grade===g)score+=12;
     if(it.kind==='test'&&q.includes('test'))score+=15;
-    if(it.kind==='tool'&&(q.includes('formul')||q.includes('takmic')))score+=25;
+    if(it.kind==='tool'&&(q.includes('formul')||q.includes('takmic')||q.includes('izvestaj')))score+=25;
     scored.push({it,score});
   }
   scored.sort((a,b)=>b.score-a.score);
-  return scored.slice(0,12).map(x=>x.it);
+  return scored.slice(0,14).map(x=>x.it);
 }
 
 let modalBackdrop=null,inputEl=null,listEl=null,metaEl=null,chipsEl=null,activeIdx=0,lastResults=[],lastFocus=null;
@@ -315,7 +341,8 @@ function renderModalCopy(){
   const foot=modalBackdrop.querySelector('.search-modal-foot');
   if(foot)foot.innerHTML=`<span>↑↓ ${tx('izbor','избор')}</span><span>↵ ${tx('otvori','отвори')}</span><span>Esc ${tx('zatvori','затвори')}</span>`;
   if(chipsEl){
-    chipsEl.innerHTML=QUICK_CHIPS.map(c=>`<button type="button" class="search-chip" data-search-chip="${pick(c)}">${pick(c)}</button>`).join('');
+    const chips=activeGrade()===6?QUICK_CHIPS_G6:QUICK_CHIPS;
+    chipsEl.innerHTML=chips.map(c=>`<button type="button" class="search-chip" data-search-chip="${pick(c)}">${pick(c)}</button>`).join('');
     chipsEl.querySelectorAll('[data-search-chip]').forEach(btn=>btn.addEventListener('click',()=>{
       if(!inputEl)return;
       inputEl.value=btn.dataset.searchChip;
@@ -439,14 +466,105 @@ document.addEventListener('keydown',e=>{
 function registerItems(extraItems){
   if(!Array.isArray(extraItems))return;
   const existing=new Set(ITEMS.map(x=>x.url));
-  extraItems.forEach(it=>{if(it&&it.url&&!existing.has(it.url)){ITEMS.push(it);existing.add(it.url)}});
+  extraItems.forEach(it=>{
+    if(it&&it.url&&!existing.has(it.url)){
+      ITEMS.push(it);
+      INDEX.push(indexOne(it));
+      existing.add(it.url);
+    }
+  });
 }
 
+/* Kompletan indeks za 6. razred (oblasti, 48 lekcija, 4 pripreme, 7 testova, 6 vežbanja i alati) */
 registerItems([
-  {id:'g6-home',url:'/index.html?razred=6',area:'razred6',kind:'area',t:L('6. razred — Pregled oblasti','6. разред — Преглед области'),k:'sesti razred 6 razred celi brojevi trougao racionalni cetvorougao povrsina proporcionalnost procenti'},
-  {id:'g6-celi',url:'/oblast.html?razred=6&oblast=celi-brojevi',area:'razred6',kind:'area',t:L('6. razred: Celi brojevi','6. разред: Цели бројеви'),k:'celi brojevi negativni brojevi apsolutna vrednost skup Z brojevna prava 6 razred'},
-  {id:'g6-trougao',url:'/oblast.html?razred=6&oblast=trougao',area:'razred6',kind:'area',t:L('6. razred: Trougao','6. разред: Троугао'),k:'trougao zbir uglova spoljasnji ugao transverzala podudarnost SSS SUS USU 6 razred'},
-  {id:'g6-racionalni',url:'/oblast.html?razred=6&oblast=racionalni-brojevi',area:'razred6',kind:'area',t:L('6. razred: Racionalni brojevi','6. разред: Рационални бројеви'),k:'racionalni brojevi skup Q negativni razlomci jednacine nejednacine 6 razred'}
+  /* Alati i oblasti 6. razreda */
+  {id:'g6-home',url:'/index.html?razred=6',area:'razred6',kind:'area',t:L('6. razred — Pregled svih 6 oblasti','6. разред — Преглед свих 6 области'),k:'sesti razred 6 razred celi brojevi trougao racionalni cetvorougao povrsina proporcionalnost procenti'},
+  {id:'g6-podsetnik',url:'/podsetnik.html?razred=6',area:'razred6',kind:'tool',t:L('Podsetnik svih formula 6. razreda (48 lekcija)','Подсетник свих формула 6. разреда (48 лекција)'),k:'formule podsetnik puskice pravila definicije stampa pdf 6 razred sesti celi trougao racionalni cetvorougao povrsina procenti'},
+  {id:'g6-takmicenje',url:'/takmicenje.html?razred=6',area:'razred6',kind:'tool',t:L('Takmičarski kutak — 6. razred (15 zadataka)','Такмичарски кутак — 6. разред (15 задатака)'),k:'takmicenje opstinsko okruzno olimpijada mozgalice daroviti 6 razred sesti'},
+  {id:'g6-izvestaj',url:'/izvestaj.html?razred=6',area:'razred6',kind:'tool',t:L('Moj izveštaj napretka — 6. razred (A4 + JSON)','Мој извештај напретка — 6. разред (А4 + JSON)'),k:'izvestaj napredak ocene rezultati stampa pdf roditelji export import 6 razred sesti'},
+  {id:'g6-celi',url:'/oblast.html?razred=6&oblast=celi-brojevi',area:'razred6',kind:'area',t:L('6. razred: Celi brojevi','6. разред: Цели бројеви'),k:'celi brojevi negativni apsolutna vrednost skup Z brojevna prava 6 razred'},
+  {id:'g6-trougao',url:'/oblast.html?razred=6&oblast=trougao',area:'razred6',kind:'area',t:L('6. razred: Trougao','6. разред: Троугао'),k:'trougao uglovi transverzala nejednakost podudarnost SSS SUS USU 6 razred'},
+  {id:'g6-racionalni',url:'/oblast.html?razred=6&oblast=racionalni-brojevi',area:'razred6',kind:'area',t:L('6. razred: Racionalni brojevi','6. разред: Рационални бројеви'),k:'racionalni brojevi skup Q negativni razlomci jednacine nejednacine 6 razred'},
+  {id:'g6-cetvorougao',url:'/oblast.html?razred=6&oblast=cetvorougao',area:'razred6',kind:'area',t:L('6. razred: Četvorougao i preslikavanja','6. разред: Четвороугао и пресликавања'),k:'cetvorougao paralelogram romb kvadrat trapez deltoid simetrija vektori translacija 6 razred'},
+  {id:'g6-povrsina',url:'/oblast.html?razred=6&oblast=povrsina',area:'razred6',kind:'area',t:L('6. razred: Površina trougla i četvorouglova','6. разред: Површина троугла и четвороуглова'),k:'povrsina jedinice ar hektar paralelogram trougao trapez romb deltoid slozene figure 6 razred'},
+  {id:'g6-proporcionalnost',url:'/oblast.html?razred=6&oblast=proporcionalnost',area:'razred6',kind:'area',t:L('6. razred: Koordinate, proporcionalnost i procenti','6. разред: Координате, пропорционалност и проценти'),k:'koordinatni sistem kvadranti razmera proporcija direktna obrnuta proporcionalnost procenti popust dijagram prosek 6 razred'},
+  {id:'g6-testovi',url:'/oblast.html?razred=6&oblast=testovi',area:'razred6',kind:'area',t:L('6. razred: Vežbanje i testovi (4 pismena + 7 testova)','6. разред: Вежбање и тестови (4 писмена + 7 тестова)'),k:'testovi pismeni zadatak priprema inicijalni zavrsni grupa a b 6 razred'},
+
+  /* Pametno vežbanje (svih 6 oblasti 6. razreda) */
+  {id:'g6-sp-celi',url:'/pametno-vezbanje.html?razred=6&oblast=celi-brojevi',area:'razred6',kind:'smart',t:L('Pametno vežbanje (6.) — Celi brojevi','Паметно вежбање (6.) — Цели бројеви'),k:'pametno vezbanje celi brojevi 6 razred'},
+  {id:'g6-sp-trougao',url:'/pametno-vezbanje.html?razred=6&oblast=trougao',area:'razred6',kind:'smart',t:L('Pametno vežbanje (6.) — Trougao','Паметно вежбање (6.) — Троугао'),k:'pametno vezbanje trougao uglovi 6 razred'},
+  {id:'g6-sp-racionalni',url:'/pametno-vezbanje.html?razred=6&oblast=racionalni-brojevi',area:'razred6',kind:'smart',t:L('Pametno vežbanje (6.) — Racionalni brojevi','Паметно вежбање (6.) — Рационални бројеви'),k:'pametno vezbanje racionalni brojevi skup Q 6 razred'},
+  {id:'g6-sp-cetvorougao',url:'/pametno-vezbanje.html?razred=6&oblast=cetvorougao',area:'razred6',kind:'smart',t:L('Pametno vežbanje (6.) — Četvorougao','Паметно вежбање (6.) — Четвороугао'),k:'pametno vezbanje cetvorougao simetrija vektori 6 razred'},
+  {id:'g6-sp-povrsina',url:'/pametno-vezbanje.html?razred=6&oblast=povrsina',area:'razred6',kind:'smart',t:L('Pametno vežbanje (6.) — Površina','Паметно вежбање (6.) — Површина'),k:'pametno vezbanje povrsina trougao trapez romb 6 razred'},
+  {id:'g6-sp-proporcionalnost',url:'/pametno-vezbanje.html?razred=6&oblast=proporcionalnost',area:'razred6',kind:'smart',t:L('Pametno vežbanje (6.) — Proporcionalnost i procenti','Паметно вежбање (6.) — Пропорционалност и проценти'),k:'pametno vezbanje proporcionalnost procenti koordinate 6 razred'},
+
+  /* 48 lekcija 6. razreda */
+  {id:'g6-skup-celih',url:'/lekcija.html?razred=6&id=g6-skup-celih',area:'razred6',kind:'lesson',t:L('6. razred: Skup celih brojeva i brojevna prava','6. разред: Скуп целих бројева и бројевна права'),k:'celi brojevi skup Z brojevna prava negativni 6 razred'},
+  {id:'g6-suprotni-apsolutna',url:'/lekcija.html?razred=6&id=g6-suprotni-apsolutna',area:'razred6',kind:'lesson',t:L('6. razred: Suprotni brojevi i apsolutna vrednost','6. разред: Супротни бројеви и апсолутна вредност'),k:'suprotni brojevi apsolutna vrednost rastojanje 6 razred'},
+  {id:'g6-uporedjivanje-celih',url:'/lekcija.html?razred=6&id=g6-uporedjivanje-celih',area:'razred6',kind:'lesson',t:L('6. razred: Upoređivanje celih brojeva','6. разред: Упоређивање целих бројева'),k:'uporedjivanje celih brojeva veci manji negativni 6 razred'},
+  {id:'g6-sabiranje-celih',url:'/lekcija.html?razred=6&id=g6-sabiranje-celih',area:'razred6',kind:'lesson',t:L('6. razred: Sabiranje celih brojeva','6. разред: Сабирање целих бројева'),k:'sabiranje celih brojeva znak zbir 6 razred'},
+  {id:'g6-oduzimanje-celih',url:'/lekcija.html?razred=6&id=g6-oduzimanje-celih',area:'razred6',kind:'lesson',t:L('6. razred: Oduzimanje celih brojeva i rastojanje','6. разред: Одузимање целих бројева и растојање'),k:'oduzimanje celih brojeva rastojanje razlika 6 razred'},
+  {id:'g6-zagrade-celi',url:'/lekcija.html?razred=6&id=g6-zagrade-celi',area:'razred6',kind:'lesson',t:L('6. razred: Sabiranje i oduzimanje — zagrade','6. разред: Сабирање и одузимање — заграде'),k:'oslobadjanje od zagrada celi brojevi 6 razred'},
+  {id:'g6-mnozenje-celih',url:'/lekcija.html?razred=6&id=g6-mnozenje-celih',area:'razred6',kind:'lesson',t:L('6. razred: Množenje celih brojeva','6. разред: Множење целих бројева'),k:'mnozenje celih brojeva pravilo znakova minus puta minus 6 razred'},
+  {id:'g6-deljenje-celih',url:'/lekcija.html?razred=6&id=g6-deljenje-celih',area:'razred6',kind:'lesson',t:L('6. razred: Deljenje celih brojeva','6. разред: Дељење целих бројева'),k:'deljenje celih brojeva kolicnik pravilo znakova 6 razred'},
+  {id:'g6-izrazi-celi',url:'/lekcija.html?razred=6&id=g6-izrazi-celi',area:'razred6',kind:'lesson',t:L('6. razred: Brojevni izrazi u skupu Z','6. разред: Бројевни изрази у скупу Z'),k:'brojevni izrazi redosled operacija stepeni celi brojevi 6 razred'},
+  {id:'g6-jednacine-celi',url:'/lekcija.html?razred=6&id=g6-jednacine-celi',area:'razred6',kind:'lesson',t:L('6. razred: Jednačine i nejednačine u skupu Z','6. разред: Једначине и неједначине у скупу Z'),k:'jednacine nejednacine celi brojevi apsolutna 6 razred'},
+
+  {id:'g6-pojam-vrste-trougla',url:'/lekcija.html?razred=6&id=g6-pojam-vrste-trougla',area:'razred6',kind:'lesson',t:L('6. razred: Pojam i vrste trougla','6. разред: Појам и врсте троугла'),k:'trougao vrste jednakokraki jednakostranicni pravougli 6 razred'},
+  {id:'g6-zbir-uglova-trougla',url:'/lekcija.html?razred=6&id=g6-zbir-uglova-trougla',area:'razred6',kind:'lesson',t:L('6. razred: Zbir unutrašnjih uglova trougla','6. разред: Збир унутрашњих углова троугла'),k:'zbir uglova trougla 180 stepeni 6 razred'},
+  {id:'g6-spoljasnji-uglovi-trougla',url:'/lekcija.html?razred=6&id=g6-spoljasnji-uglovi-trougla',area:'razred6',kind:'lesson',t:L('6. razred: Spoljašnji uglovi trougla','6. разред: Спољашњи углови троугла'),k:'spoljasnji uglovi trougla 360 6 razred'},
+  {id:'g6-uglovi-transverzala',url:'/lekcija.html?razred=6&id=g6-uglovi-transverzala',area:'razred6',kind:'lesson',t:L('6. razred: Uglovi na transverzali','6. разред: Углови на трансверзали'),k:'uglovi na transverzali paralelne prave saglasni naizmenicni 6 razred'},
+  {id:'g6-odnos-stranica-nejednakost',url:'/lekcija.html?razred=6&id=g6-odnos-stranica-nejednakost',area:'razred6',kind:'lesson',t:L('6. razred: Odnos stranica i uglova i nejednakost trougla','6. разред: Однос страница и углова и неједнакост троугла'),k:'nejednakost trougla odnos stranica uglova 6 razred'},
+  {id:'g6-podudarnost-trouglova',url:'/lekcija.html?razred=6&id=g6-podudarnost-trouglova',area:'razred6',kind:'lesson',t:L('6. razred: Podudarnost trouglova (SSS, SUS, USU, SSU)','6. разред: Подударност троуглова (SSS, SUS, USU, SSU)'),k:'podudarnost trouglova SSS SUS USU SSU dokaz 6 razred'},
+  {id:'g6-znacajne-tacke-trougla',url:'/lekcija.html?razred=6&id=g6-znacajne-tacke-trougla',area:'razred6',kind:'lesson',t:L('6. razred: Značajne tačke i kružnice trougla','6. разред: Значајне тачке и кружнице троугла'),k:'znacajne tacke trougla ortocentar teziste opisana upisana kruznica 6 razred'},
+  {id:'g6-konstrukcije-trouglova',url:'/lekcija.html?razred=6&id=g6-konstrukcije-trouglova',area:'razred6',kind:'lesson',t:L('6. razred: Konstrukcije trouglova','6. разред: Конструкције троуглова'),k:'konstrukcije trouglova sestar lenjir diskusija 6 razred'},
+
+  {id:'g6-skup-racionalnih',url:'/lekcija.html?razred=6&id=g6-skup-racionalnih',area:'razred6',kind:'lesson',t:L('6. razred: Skup racionalnih brojeva i brojevna prava','6. разред: Скуп рационалних бројева и бројевна права'),k:'racionalni brojevi skup Q brojevna prava negativni razlomci 6 razred'},
+  {id:'g6-suprotni-apsolutna-q',url:'/lekcija.html?razred=6&id=g6-suprotni-apsolutna-q',area:'razred6',kind:'lesson',t:L('6. razred: Apsolutna vrednost i suprotni racionalni brojevi','6. разред: Апсолутна вредност и супротни рационални бројеви'),k:'apsolutna vrednost suprotni racionalni brojevi skup Q 6 razred'},
+  {id:'g6-ekvivalentni-decimalni',url:'/lekcija.html?razred=6&id=g6-ekvivalentni-decimalni',area:'razred6',kind:'lesson',t:L('6. razred: Ekvivalentni razlomci i decimalni zapis','6. разред: Еквивалентни разломци и децимални запис'),k:'ekvivalentni razlomci periodicni decimalni zapis 6 razred'},
+  {id:'g6-uporedjivanje-q',url:'/lekcija.html?razred=6&id=g6-uporedjivanje-q',area:'razred6',kind:'lesson',t:L('6. razred: Upoređivanje racionalnih brojeva','6. разред: Упоређивање рационалних бројева'),k:'uporedjivanje racionalnih brojeva negativni razlomci 6 razred'},
+  {id:'g6-sabiranje-oduzimanje-q',url:'/lekcija.html?razred=6&id=g6-sabiranje-oduzimanje-q',area:'razred6',kind:'lesson',t:L('6. razred: Sabiranje i oduzimanje u skupu Q','6. разред: Сабирање и одузимање у скупу Q'),k:'sabiranje oduzimanje racionalni brojevi skup Q 6 razred'},
+  {id:'g6-mnozenje-q',url:'/lekcija.html?razred=6&id=g6-mnozenje-q',area:'razred6',kind:'lesson',t:L('6. razred: Množenje racionalnih brojeva','6. разред: Множење рационалних бројева'),k:'mnozenje racionalnih brojeva unakrsno skracivanje precrtavanje 6 razred'},
+  {id:'g6-deljenje-q',url:'/lekcija.html?razred=6&id=g6-deljenje-q',area:'razred6',kind:'lesson',t:L('6. razred: Deljenje racionalnih brojeva','6. разред: Дељење рационалних бројева'),k:'deljenje racionalnih brojeva reciprocan dvojni razlomak 6 razred'},
+  {id:'g6-izrazi-q',url:'/lekcija.html?razred=6&id=g6-izrazi-q',area:'razred6',kind:'lesson',t:L('6. razred: Složeni brojevni izrazi u skupu Q','6. разред: Сложени бројевни изрази у скупу Q'),k:'slozeni brojevni izrazi skup Q zagrade 6 razred'},
+  {id:'g6-jednacine-q',url:'/lekcija.html?razred=6&id=g6-jednacine-q',area:'razred6',kind:'lesson',t:L('6. razred: Jednačine u skupu Q','6. разред: Једначине у скупу Q'),k:'jednacine u skupu Q racionalni brojevi 6 razred'},
+  {id:'g6-nejednacine-q',url:'/lekcija.html?razred=6&id=g6-nejednacine-q',area:'razred6',kind:'lesson',t:L('6. razred: Nejednačine u skupu Q','6. разред: Неједначине у скупу Q'),k:'nejednacine u skupu Q obrtanje znaka negativan broj 6 razred'},
+
+  {id:'g6-cetvorougao-uglovi',url:'/lekcija.html?razred=6&id=g6-cetvorougao-uglovi',area:'razred6',kind:'lesson',t:L('6. razred: Četvorougao, dijagonale i zbir uglova','6. разред: Четвороугао, дијагонале и збир углова'),k:'cetvorougao dijagonale zbir uglova 360 6 razred'},
+  {id:'g6-paralelogram-osobine',url:'/lekcija.html?razred=6&id=g6-paralelogram-osobine',area:'razred6',kind:'lesson',t:L('6. razred: Paralelogram i njegove osobine','6. разред: Паралелограм и његове особине'),k:'paralelogram osobine dijagonale stranice uglovi 6 razred'},
+  {id:'g6-pravougaonik-romb-kvadrat',url:'/lekcija.html?razred=6&id=g6-pravougaonik-romb-kvadrat',area:'razred6',kind:'lesson',t:L('6. razred: Pravougaonik, romb i kvadrat','6. разред: Правоугаоник, ромб и квадрат'),k:'pravougaonik romb kvadrat dijagonale 6 razred'},
+  {id:'g6-trapez-srednja-linija',url:'/lekcija.html?razred=6&id=g6-trapez-srednja-linija',area:'razred6',kind:'lesson',t:L('6. razred: Trapez i srednja linija trapeza','6. разред: Трапез и средња линија трапеза'),k:'trapez jednakokraki pravougli srednja linija 6 razred'},
+  {id:'g6-deltoid',url:'/lekcija.html?razred=6&id=g6-deltoid',area:'razred6',kind:'lesson',t:L('6. razred: Deltoid','6. разред: Делтоид'),k:'deltoid osa simetrije normalne dijagonale 6 razred'},
+  {id:'g6-osna-centralna-simetrija',url:'/lekcija.html?razred=6&id=g6-osna-centralna-simetrija',area:'razred6',kind:'lesson',t:L('6. razred: Osna i centralna simetrija','6. разред: Осна и централна симетрија'),k:'osna centralna simetrija x osa y osa koordinatni pocetak 6 razred'},
+  {id:'g6-vektori-translacija',url:'/lekcija.html?razred=6&id=g6-vektori-translacija',area:'razred6',kind:'lesson',t:L('6. razred: Vektori i translacija','6. разред: Вектори и транслација'),k:'vektori translacija intenzitet pravac smer koordinate 6 razred'},
+  {id:'g6-konstrukcije-cetvorouglova',url:'/lekcija.html?razred=6&id=g6-konstrukcije-cetvorouglova',area:'razred6',kind:'lesson',t:L('6. razred: Konstrukcije četvorouglova','6. разред: Конструкције четвороуглова'),k:'konstrukcije cetvorouglova paralelogram romb trapez sestar 6 razred'},
+
+  {id:'g6-merenje-povrsine-jedinice',url:'/lekcija.html?razred=6&id=g6-merenje-povrsine-jedinice',area:'razred6',kind:'lesson',t:L('6. razred: Merenje površine i jedinice','6. разред: Мерење површине и јединице'),k:'merenje povrsine jedinice ar hektar m2 dm2 cm2 6 razred'},
+  {id:'g6-povrsina-pravougaonika-paralelograma',url:'/lekcija.html?razred=6&id=g6-povrsina-pravougaonika-paralelograma',area:'razred6',kind:'lesson',t:L('6. razred: Površina pravougaonika, kvadrata i paralelograma','6. разред: Површина правоугаоника, квадрата и паралелограма'),k:'povrsina pravougaonik kvadrat paralelogram dve visine 6 razred'},
+  {id:'g6-povrsina-trougla',url:'/lekcija.html?razred=6&id=g6-povrsina-trougla',area:'razred6',kind:'lesson',t:L('6. razred: Površina trougla','6. разред: Површина троугла'),k:'povrsina trougla pravougli visina na hipotenuzu tezisna duz 6 razred'},
+  {id:'g6-povrsina-trapeza',url:'/lekcija.html?razred=6&id=g6-povrsina-trapeza',area:'razred6',kind:'lesson',t:L('6. razred: Površina trapeza','6. разред: Површина трапеза'),k:'povrsina trapeza srednja linija visina 6 razred'},
+  {id:'g6-povrsina-romba-deltoida',url:'/lekcija.html?razred=6&id=g6-povrsina-romba-deltoida',area:'razred6',kind:'lesson',t:L('6. razred: Površina romba i deltoida','6. разред: Површина ромба и делтоида'),k:'povrsina romb deltoid normalne dijagonale kvadrat 6 razred'},
+  {id:'g6-povrsina-slozenih-figura',url:'/lekcija.html?razred=6&id=g6-povrsina-slozenih-figura',area:'razred6',kind:'lesson',t:L('6. razred: Površina složenih figura','6. разред: Површина сложених фигура'),k:'povrsina slozenih figura razlaganje dopunjavanje uokvirivanje staza 6 razred'},
+
+  {id:'g6-koordinatni-sistem',url:'/lekcija.html?razred=6&id=g6-koordinatni-sistem',area:'razred6',kind:'lesson',t:L('6. razred: Pravougli koordinatni sistem (4 kvadranta)','6. разред: Правоугли координатни систем (4 квадранта)'),k:'koordinatni sistem kvadranti apscisa ordinata tacke 6 razred'},
+  {id:'g6-razmera-proporcija',url:'/lekcija.html?razred=6&id=g6-razmera-proporcija',area:'razred6',kind:'lesson',t:L('6. razred: Razmera i proporcija','6. разред: Размера и пропорција'),k:'razmera proporcija spoljasnji unutrasnji karta podela u razmeri 6 razred'},
+  {id:'g6-direktna-proporcionalnost',url:'/lekcija.html?razred=6&id=g6-direktna-proporcionalnost',area:'razred6',kind:'lesson',t:L('6. razred: Direktna proporcionalnost','6. разред: Директна пропорционалност'),k:'direktna proporcionalnost pravilo trojno grafik prava kolicnik 6 razred'},
+  {id:'g6-obrnuta-proporcionalnost',url:'/lekcija.html?razred=6&id=g6-obrnuta-proporcionalnost',area:'razred6',kind:'lesson',t:L('6. razred: Obrnuta proporcionalnost','6. разред: Обрнута пропорционалност'),k:'obrnuta proporcionalnost hiperbola radnici dani brzina vreme 6 razred'},
+  {id:'g6-procenti-primena',url:'/lekcija.html?razred=6&id=g6-procenti-primena',area:'razred6',kind:'lesson',t:L('6. razred: Procenti i primena u praksi','6. разред: Проценти и примена у пракси'),k:'procenti popust poskupljenje snizenje stara cena kamata 6 razred'},
+  {id:'g6-tabele-dijagrami-podaci',url:'/lekcija.html?razred=6&id=g6-tabele-dijagrami-podaci',area:'razred6',kind:'lesson',t:L('6. razred: Tabele, dijagrami i tumačenje podataka','6. разред: Табеле, дијаграми и тумачење података'),k:'tabele dijagrami kruzni stubicasti aritmeticka sredina prosek 6 razred'},
+
+  /* Pripreme za 1.–4. pismeni i 7 pismenih testova 6. razreda */
+  {id:'g6-priprema-pismeni-1',url:'/lekcija.html?razred=6&id=g6-priprema-pismeni-1',area:'razred6',kind:'practice',t:L('6. razred: Priprema za 1. pismeni zadatak','6. разред: Припрема за 1. писмени задатак'),k:'1 pismeni zadatak priprema celi brojevi 6 razred'},
+  {id:'g6-priprema-pismeni-2',url:'/lekcija.html?razred=6&id=g6-priprema-pismeni-2',area:'razred6',kind:'practice',t:L('6. razred: Priprema za 2. pismeni zadatak','6. разред: Припрема за 2. писмени задатак'),k:'2 pismeni zadatak priprema trougao racionalni 6 razred'},
+  {id:'g6-priprema-pismeni-3',url:'/lekcija.html?razred=6&id=g6-priprema-pismeni-3',area:'razred6',kind:'practice',t:L('6. razred: Priprema za 3. pismeni zadatak','6. разред: Припрема за 3. писмени задатак'),k:'3 pismeni zadatak priprema cetvorougao simetrija vektori 6 razred'},
+  {id:'g6-priprema-pismeni-4',url:'/lekcija.html?razred=6&id=g6-priprema-pismeni-4',area:'razred6',kind:'practice',t:L('6. razred: Priprema za 4. pismeni zadatak','6. разред: Припрема за 4. писмени задатак'),k:'4 pismeni zadatak priprema povrsina proporcionalnost procenti 6 razred'},
+  {id:'g6-inicijalni-test',url:'/lekcija.html?razred=6&id=g6-inicijalni-test',area:'razred6',kind:'test',t:L('6. razred: Inicijalni test (Grupa A i B)','6. разред: Иницијални тест (Група А и Б)'),k:'inicijalni test 6 razred obnova 5 razreda 100 poena'},
+  {id:'g6-test-celi',url:'/lekcija.html?razred=6&id=g6-test-celi',area:'razred6',kind:'test',t:L('6. razred: Završni test — Celi brojevi','6. разред: Завршни тест — Цели бројеви'),k:'zavrsni test pismeni celi brojevi 6 razred'},
+  {id:'g6-test-trougao',url:'/lekcija.html?razred=6&id=g6-test-trougao',area:'razred6',kind:'test',t:L('6. razred: Završni test — Trougao','6. разред: Завршни тест — Троугао'),k:'zavrsni test pismeni trougao 6 razred'},
+  {id:'g6-test-racionalni',url:'/lekcija.html?razred=6&id=g6-test-racionalni',area:'razred6',kind:'test',t:L('6. razred: Završni test — Racionalni brojevi','6. разред: Завршни тест — Рационални бројеви'),k:'zavrsni test pismeni racionalni brojevi 6 razred'},
+  {id:'g6-test-cetvorougao',url:'/lekcija.html?razred=6&id=g6-test-cetvorougao',area:'razred6',kind:'test',t:L('6. razred: Završni test — Četvorougao','6. разред: Завршни тест — Четвороугао'),k:'zavrsni test pismeni cetvorougao 6 razred'},
+  {id:'g6-test-povrsina',url:'/lekcija.html?razred=6&id=g6-test-povrsina',area:'razred6',kind:'test',t:L('6. razred: Završni test — Površina','6. разред: Завршни тест — Површина'),k:'zavrsni test pismeni povrsina 6 razred'},
+  {id:'g6-test-proporcionalnost',url:'/lekcija.html?razred=6&id=g6-test-proporcionalnost',area:'razred6',kind:'test',t:L('6. razred: Završni test — Proporcionalnost i procenti','6. разред: Завршни тест — Пропорционалност и проценти'),k:'zavrsni test pismeni proporcionalnost procenti 6 razred'}
 ]);
 
 window.renderSiteSearch=renderLabels;

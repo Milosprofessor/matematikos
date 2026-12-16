@@ -158,7 +158,7 @@ const areaOrder=['celi-brojevi','trougao','racionalni-brojevi','cetvorougao','po
 
 const catalog={
   grade:6,
-  status:'building',
+  status:'ready',
   heroCta:L('Započni 1. oblast: Celi brojevi <span>→</span>','Започни 1. област: Цели бројеви <span>→</span>'),
   heroCtaHref:'/oblast.html?razred=6&oblast=celi-brojevi',
   labsScript:'/grades/6/labs.js?v=20261215l',

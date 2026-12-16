@@ -34,7 +34,7 @@ const registry={
   },
   6:{
     id:6,
-    status:'building',
+    status:'ready',
     short:L('6. razred','6. разред'),
     eyebrow:L('MATEMATIKA ZA 6. RAZRED','МАТЕМАТИКА ЗА 6. РАЗРЕД'),
     heroTitle:L('Šesti razred.<br><em>Korak po korak.</em>','Шести разред.<br><em>Корак по корак.</em>'),

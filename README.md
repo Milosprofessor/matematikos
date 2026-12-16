@@ -9,7 +9,7 @@
 ## Status razreda
 
 - **5. razred — Kompletan:** 5 oblasti, 59 lekcija i priprema za pismene zadatke, 1.272 varijante zadataka u Pametnom vežbanju, 6 interaktivnih laboratorija, 5 pismenih testova (Grupa A i B), PowerPoint studio (`.pptx`), Rad u svesci, Podsetnik formula, Takmičarski kutak (15 zadataka) i Izveštaj napretka.
-- **6. razred — Svih 6 oblasti aktivno (Faze 1–5 završene: Celi brojevi, Trougao, Racionalni brojevi, Četvorougao, Površina i Proporcionalnost/procenti):** 48 lekcija + pripreme za 1.–4. pismeni sa 9-slajdnim prezentacijama, 720 varijanti Pametnog vežbanja, 6 interaktivnih laboratorija, Inicijalni test i 6 završnih pismenih testova (Grupa A i B · po 100 poena). Sledi Faza 6 (Podsetnik formula 6. razreda + Takmičarski kutak 6. razreda + završni audit).
+- **6. razred — Kompletan (Faze 1–6 završene):** 6 oblasti, 48 lekcija + pripreme za 1.–4. pismeni sa 9-slajdnim prezentacijama i `.pptx` izvozom, 720 varijanti Pametnog vežbanja, 6 interaktivnih laboratorija, Inicijalni test i 6 završnih pismenih testova (Grupa A i B · po 100 poena), Podsetnik svih formula (A4 štampa), Takmičarski kutak (15 autorskih zadataka), globalna pretraga (`Ctrl+K`) i objedinjeni Izveštaj napretka (A4 + JSON kopija za 5. i 6. razred).
 - **7. i 8. razred — U pripremi.**
 
 ---

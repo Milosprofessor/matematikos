@@ -20,7 +20,7 @@ function norm(str){
 }
 
 const params=new URLSearchParams(location.search);
-let activeArea=AREA_KEYS.includes(params.get('oblast'))?params.get('oblast'):'all';
+let activeArea=params.get('oblast')||'all';
 let compactMode=false;
 let query='';
 
@@ -32,7 +32,10 @@ function fmt(str,isFormula){
   return fn?fn(str,Boolean(isFormula)):String(str||'');
 }
 
-function getAllGroups(){
+function getAllGroups(grade=5){
+  if(grade!==5&&window.MatematikONPodsetnikByGrade?.[grade]?.getGroups){
+    return window.MatematikONPodsetnikByGrade[grade].getGroups();
+  }
   const cat=window.MatematikONCatalog;
   const wbs=window.MatematikONWorkbooks||{};
   if(!cat)return[];
@@ -70,13 +73,21 @@ function render(){
   if(!main)return;
   const G=window.MatematikONGrades;
   const grade=G?G.getActiveGrade():5;
-  if(grade!==5&&!window.MatematikONPodsetnikByGrade?.[grade]){
+  const gradeMod=grade!==5?window.MatematikONPodsetnikByGrade?.[grade]:null;
+  if(grade!==5&&!gradeMod){
     document.title=tx(`Podsetnik formula ${grade}. razreda — MatematikOS`,`Подсетник формула ${grade}. разреда — МатематикОШ`);
     document.querySelectorAll('.site-menu a').forEach(a=>a.classList.toggle('active',a.dataset.shell==='formulas'));
-    main.innerHTML=`<section class="area-overview"><nav class="breadcrumbs"><a href="${G.buildUrl('/index.html',{},grade)}">${tx('Početna','Почетна')}</a><span>›</span><strong>${tx('Podsetnik formula','Подсетник формула')} (${grade}. ${tx('razred','разред')})</strong></nav><div class="grade-soon-panel"><p class="eyebrow">${tx(`MATEMATIKA ZA ${grade}. RAZRED`,`МАТЕМАТИКА ЗА ${grade}. РАЗРЕД`)}</p><h1>${tx(`Podsetnik svih formula ${grade}. razreda`,`Подсетник свих формула ${grade}. разреда`)}</h1><p>${grade===6?tx('Podsetnik svih formula 6. razreda (sa A4 štampom i filterom po oblastima) dopunjavamo uporedo sa oblastima i kompletiramo u Fazi 6.','Подсетник свих формула 6. разреда (са А4 штампом и филтером по областима) допуњавамо упоредо са областима и комплетирамо у Фази 6.'):tx(`Gradivo i podsetnik formula za ${grade}. razred su u pripremi.`, `Градиво и подсетник формула за ${grade}. разред су у припреми.`)}</p><div class="grade-soon-actions"><a class="cta" href="/podsetnik.html">${tx('Otvori podsetnik za 5. razred →','Отвори подсетник за 5. разред →')}</a><a class="cta-secondary" href="${G.buildUrl('/index.html',{},grade)}">${tx(`← Nazad na ${grade}. razred`,`← Назад на ${grade}. разред`)}</a></div></div></section>`;
+    main.innerHTML=`<section class="area-overview"><nav class="breadcrumbs"><a href="${G.buildUrl('/index.html',{},grade)}">${tx('Početna','Почетна')}</a><span>›</span><strong>${tx('Podsetnik formula','Подсетник формула')} (${grade}. ${tx('razred','разред')})</strong></nav><div class="grade-soon-panel"><p class="eyebrow">${tx(`MATEMATIKA ZA ${grade}. RAZRED`,`МАТЕМАТИКА ЗА ${grade}. РАЗРЕД`)}</p><h1>${tx(`Podsetnik svih formula ${grade}. razreda`,`Подсетник свих формула ${grade}. разреда`)}</h1><p>${tx(`Gradivo i podsetnik formula za ${grade}. razred su u pripremi.`, `Градиво и подсетник формула за ${grade}. разред су у припреми.`)}</p><div class="grade-soon-actions"><a class="cta" href="/podsetnik.html">${tx('Otvori podsetnik za 5. razred →','Отвори подсетник за 5. разред →')}</a><a class="cta-secondary" href="${G.buildUrl('/index.html',{},grade)}">${tx(`← Nazad na ${grade}. razred`,`← Назад на ${grade}. разред`)}</a></div></div></section>`;
     return;
   }
-  const groups=getAllGroups();
+  if(gradeMod&&!gradeMod.isLoaded()){
+    main.innerHTML=`<section class="area-overview"><div class="grade-soon-panel"><p class="eyebrow">${pick(gradeMod.eyebrow)}</p><h1>${tx(`Učitavanje formula ${grade}. razreda…`,`Учитавање формула ${grade}. разреда…`)}</h1></div></section>`;
+    gradeMod.ensureLoaded().then(()=>render());
+    return;
+  }
+  const groups=getAllGroups(grade);
+  const validKeys=new Set(groups.map(g=>g.key));
+  if(activeArea!=='all'&&!validKeys.has(activeArea))activeArea='all';
   const totalAll=groups.reduce((s,g)=>s+g.lessons.length,0);
   const qNorm=norm(query);
 
@@ -86,35 +97,39 @@ function render(){
     .filter(g=>g.lessons.length>0);
   const shownCount=filteredGroups.reduce((s,g)=>s+g.lessons.length,0);
 
-  document.title=tx('Podsetnik svih formula 5. razreda — MatematikOS','Подсетник свих формула 5. разреда — МатематикОШ');
+  document.title=tx(`Podsetnik svih formula ${grade}. razreda — MatematikOS`,`Подсетник свих формула ${grade}. разреда — МатематикОШ`);
   document.querySelectorAll('.site-menu a').forEach(a=>a.classList.toggle('active',a.dataset.shell==='formulas'));
 
   const activeGroupObj=groups.find(g=>g.key===activeArea);
-  const printScope=activeGroupObj?pick(activeGroupObj.title):tx('Sve oblasti (5. razred)','Све области (5. разред)');
+  const printScope=activeGroupObj?pick(activeGroupObj.title):tx(`Sve oblasti (${grade}. razred)`,`Све области (${grade}. разред)`);
+  const homeUrl=G?G.buildUrl('/index.html',{},grade):'/';
+  const eyebrowText=gradeMod?pick(gradeMod.eyebrow):tx('PODSETNIK ZA 5. RAZRED · SVE NA JEDNOM MESTU','ПОДСЕТНИК ЗА 5. РАЗРЕД · СВЕ НА ЈЕДНОМ МЕСТУ');
+  const leadText=gradeMod?pick(gradeMod.lead):tx('Pregled najvažnijih formula, pravila i čestih zamki za sve oblasti matematike u 5. razredu — idealno za brzo ponavljanje pred kontrolni i pismeni zadatak ili štampu u PDF.','Преглед најважнијих формула, правила и честих замки за све области математике у 5. разреду — идеално за брзо понављање пред контролни и писмени задатак или штампу у PDF.');
+  const searchPlaceholder=gradeMod?pick(gradeMod.searchPlaceholder):tx('Filtriraj formulu ili pojam (npr. NZS, recipročan, simetrala, razlomak)...','Филтрирај формулу или појам (нпр. НЗС, реципрочан, симетрала, разломак)...');
 
   const host=main.closest('.podsetnik-main');
   if(host)host.classList.toggle('is-compact',compactMode);
 
   main.innerHTML=`
     <div class="podsetnik-print-head">
-      <strong>${tx('MatematikOS','МатематикОШ')} (5.) — ${tx('Podsetnik svih formula 5. razreda','Подсетник свих формула 5. разреда')}</strong>
+      <strong>${tx('MatematikOS','МатематикОШ')} (${grade}.) — ${tx(`Podsetnik svih formula ${grade}. razreda`,`Подсетник свих формула ${grade}. разреда`)}</strong>
       <p>${tx('Oblast','Област')}: ${printScope} · ${tx('Ukupno formula','Укупно формула')}: ${shownCount}</p>
     </div>
 
     <nav class="breadcrumbs" aria-label="${tx('Putanja stranice','Путања странице')}">
-      <a href="/">${tx('Početna','Почетна')}</a>
+      <a href="${homeUrl}">${tx('Početna','Почетна')}</a>
       <span>›</span>
-      <strong>${tx('Podsetnik formula','Подсетник формула')}</strong>
+      <strong>${tx('Podsetnik formula','Подсетник формула')}${grade!==5?` (${grade}. ${tx('razred','разред')})`:''}</strong>
     </nav>
 
     <section class="podsetnik-hero">
       <div class="podsetnik-hero-copy">
-        <p class="eyebrow">${tx('PODSETNIK ZA 5. RAZRED · SVE NA JEDNOM MESTU','ПОДСЕТНИК ЗА 5. РАЗРЕД · СВЕ НА ЈЕДНОМ МЕСТУ')}</p>
+        <p class="eyebrow">${eyebrowText}</p>
         <h1>${tx('Podsetnik svih formula i pravila','Подсетник свих формула и правила')}</h1>
-        <p>${tx('Pregled najvažnijih formula, pravila i čestih zamki za sve oblasti matematike u 5. razredu — idealno za brzo ponavljanje pred kontrolni i pismeni zadatak ili štampu u PDF.','Преглед најважнијих формула, правила и честих замки за све области математике у 5. разреду — идеално за брзо понављање пред контролни и писмени задатак или штампу у PDF.')}</p>
+        <p>${leadText}</p>
         <div class="podsetnik-hero-stats">
           <span>📐 ${totalAll} ${tx('lekcija sa formulama','лекција са формулама')}</span>
-          <span>📚 5 ${tx('oblasti 5. razreda','области 5. разреда')}</span>
+          <span>📚 ${groups.length} ${tx(`oblasti ${grade}. razreda`,`области ${grade}. разреда`)}</span>
           <span>🖨️ ${tx('Spremno za A4 štampu','Спремно за А4 штампу')}</span>
         </div>
       </div>
@@ -135,7 +150,7 @@ function render(){
       <div class="podsetnik-search-row">
         <div class="podsetnik-search-box">
           <span aria-hidden="true">🔍</span>
-          <input type="search" class="podsetnik-search-input" data-podsetnik-query value="${query.replace(/"/g,'&quot;')}" placeholder="${tx('Filtriraj formulu ili pojam (npr. NZS, recipročan, simetrala, razlomak)...','Филтрирај формулу или појам (нпр. НЗС, реципрочан, симетрала, разломак)...')}" aria-label="${tx('Pretraži formule','Претражи формуле')}">
+          <input type="search" class="podsetnik-search-input" data-podsetnik-query value="${query.replace(/"/g,'&quot;')}" placeholder="${searchPlaceholder}" aria-label="${tx('Pretraži formule','Претражи формуле')}">
           ${query?`<button type="button" class="podsetnik-search-clear" data-podsetnik-clear aria-label="${tx('Obriši pretragu','Обриши претрагу')}">✕</button>`:''}
         </div>
         <span class="podsetnik-result-count">${tx('Prikazano','Приказано')}: <b>${shownCount}</b> / ${totalAll}</span>
@@ -143,18 +158,22 @@ function render(){
     </section>
 
     <div id="podsetnik-sections">
-      ${renderSectionsHtml(filteredGroups)}
+      ${renderSectionsHtml(filteredGroups,grade,gradeMod)}
     </div>
   `;
 
-  bindControls(main,groups,totalAll);
+  bindControls(main,groups,totalAll,grade,gradeMod);
 }
 
-function renderSectionsHtml(filteredGroups){
+function renderSectionsHtml(filteredGroups,grade=5,gradeMod=null){
+  const G=window.MatematikONGrades;
   if(!filteredGroups.length){
-    return `<div class="podsetnik-empty"><strong>${tx('Nema formula za zadatu pretragu','Нема формула за задату претрагу')}</strong><p>${tx('Pokušaj sa drugim pojmom (npr. deljivost, skup, razlomak, ugao) ili izaberi „Sve oblasti”.','Покушај са другим појмом (нпр. дељивост, скуп, разломак, угао) или изабери „Све области”.')}</p></div>`;
+    const hint=gradeMod?pick(gradeMod.emptyHint):tx('Pokušaj sa drugim pojmom (npr. deljivost, skup, razlomak, ugao) ili izaberi „Sve oblasti”.','Покушај са другим појмом (нпр. дељивост, скуп, разломак, угао) или изабери „Све области”.');
+    return `<div class="podsetnik-empty"><strong>${tx('Nema formula za zadatu pretragu','Нема формула за задату претрагу')}</strong><p>${hint}</p></div>`;
   }
-  return filteredGroups.map(g=>`
+  return filteredGroups.map(g=>{
+    const areaHref=G?G.areaUrl(g.key,grade):`/oblast.html?oblast=${encodeURIComponent(g.key)}`;
+    return `
     <section class="podsetnik-area-section" data-area="${g.key}">
       <div class="podsetnik-area-head">
         <div class="podsetnik-area-title">
@@ -164,17 +183,19 @@ function renderSectionsHtml(filteredGroups){
             <p>${pick(g.intro)}</p>
           </div>
         </div>
-        <a class="podsetnik-area-link" href="/oblast.html?oblast=${encodeURIComponent(g.key)}">${tx('Sve lekcije oblasti','Све лекције области')} →</a>
+        <a class="podsetnik-area-link" href="${areaHref}">${tx('Sve lekcije oblasti','Све лекције области')} →</a>
       </div>
       <div class="podsetnik-grid">
-        ${g.lessons.map(l=>`
+        ${g.lessons.map(l=>{
+          const lessonHref=G?G.lessonUrl(l.id,grade):`/lekcija.html?id=${encodeURIComponent(l.id)}`;
+          return `
           <article class="formula-card">
             <div class="formula-card-top">
               <div class="formula-card-title-wrap">
                 <span class="formula-card-num">${g.code}.${l.num}${l.extended?' · '+tx('PROŠIRENO','ПРОШИРЕНО'):''}</span>
                 <h3>${pick(l.title)}</h3>
               </div>
-              <a class="formula-card-open" href="/lekcija.html?id=${encodeURIComponent(l.id)}">${tx('Lekcija','Лекција')} →</a>
+              <a class="formula-card-open" href="${lessonHref}">${tx('Lekcija','Лекција')} →</a>
             </div>
             <div class="formula-box">${fmt(pick(l.wb.formula),true)}</div>
             <p class="formula-idea">${fmt(pick(l.wb.keyIdea))}</p>
@@ -182,13 +203,13 @@ function renderSectionsHtml(filteredGroups){
             <p class="formula-remember"><b>✓ ${tx('Zapamti','Запамти')}:</b> ${fmt(pick(l.wb.remember))}</p>
             <p class="formula-pitfall"><b>⚠️ ${tx('Česta greška','Честа грешка')}:</b> ${fmt(pick(l.wb.pitfall))}</p>
           </article>
-        `).join('')}
+        `}).join('')}
       </div>
     </section>
-  `).join('');
+  `}).join('');
 }
 
-function bindControls(main,groups,totalAll){
+function bindControls(main,groups,totalAll,grade=5,gradeMod=null){
   main.querySelector('[data-podsetnik-print]')?.addEventListener('click',()=>window.print());
   main.querySelectorAll('[data-podsetnik-mode]').forEach(btn=>btn.addEventListener('click',()=>{
     compactMode=btn.dataset.podsetnikMode==='compact';
@@ -209,7 +230,7 @@ function bindControls(main,groups,totalAll){
       .map(g=>Object.assign({},g,{lessons:g.lessons.filter(l=>matchesQuery(l,qNorm))}))
       .filter(g=>g.lessons.length>0);
     const shown=fg.reduce((s,g)=>s+g.lessons.length,0);
-    if(sectionsWrap)sectionsWrap.innerHTML=renderSectionsHtml(fg);
+    if(sectionsWrap)sectionsWrap.innerHTML=renderSectionsHtml(fg,grade,gradeMod);
     if(countEl)countEl.innerHTML=`${tx('Prikazano','Приказано')}: <b>${shown}</b> / ${totalAll}`;
     let clr=main.querySelector('[data-podsetnik-clear]');
     if(query&&!clr){

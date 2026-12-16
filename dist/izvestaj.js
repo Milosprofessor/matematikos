@@ -1,21 +1,66 @@
 (function(){
-const KEYS={
-  learning:'matematikon-learning-v1',
-  notebook:'matematikon-notebook-v1',
-  exams:'matematikon-exams-v1',
-  olympiad:'matematikon-olympiad-v1',
-  mistakes:'matematikon-mistakes-v1',
-  student:'matematikon-student-name'
+const KEYS_BY_GRADE={
+  5:{
+    learning:'matematikon-learning-v1',
+    notebook:'matematikon-notebook-v1',
+    exams:'matematikon-exams-v1',
+    olympiad:'matematikon-olympiad-v1',
+    mistakes:'matematikon-mistakes-v1',
+    student:'matematikon-student-name'
+  },
+  6:{
+    learning:'matematikon-g6-learning-v1',
+    notebook:'matematikon-g6-notebook-v1',
+    exams:'matematikon-g6-exams-v1',
+    olympiad:'matematikon-g6-olympiad-v1',
+    mistakes:'matematikon-g6-mistakes-v1',
+    student:'matematikon-student-name'
+  }
 };
-const EXAM_LIST=[
-  {id:'inicijalni-test',title:['Inicijalni test','Иницијални тест']},
-  {id:'zavrsni-test',title:['Završni test — Prirodni i deljivost','Завршни тест — Природни и дељивост']},
-  {id:'test-skupovi',title:['Završni test — Skupovi','Завршни тест — Скупови']},
-  {id:'test-razlomci',title:['Završni test — Razlomci','Завршни тест — Разломци']},
-  {id:'test-geometrija',title:['Završni test — Geometrija','Завршни тест — Геометрија']}
-];
+
+const ALL_BACKUP_KEYS=Array.from(new Set([
+  ...Object.values(KEYS_BY_GRADE[5]),
+  ...Object.values(KEYS_BY_GRADE[6])
+]));
+
+const EXAM_LIST_BY_GRADE={
+  5:[
+    {id:'inicijalni-test',title:['Inicijalni test','Иницијални тест']},
+    {id:'zavrsni-test',title:['Završni test — Prirodni i deljivost','Завршни тест — Природни и дељивост']},
+    {id:'test-skupovi',title:['Završni test — Skupovi','Завршни тест — Скупови']},
+    {id:'test-razlomci',title:['Završni test — Razlomci','Завршни тест — Разломци']},
+    {id:'test-geometrija',title:['Završni test — Geometrija','Завршни тест — Геометрија']}
+  ],
+  6:[
+    {id:'g6-inicijalni-test',title:['Inicijalni test (6. razred)','Иницијални тест (6. разред)']},
+    {id:'g6-test-celi',title:['Završni test — Celi brojevi','Завршни тест — Цели бројеви']},
+    {id:'g6-test-trougao',title:['Završni test — Trougao','Завршни тест — Троугао']},
+    {id:'g6-test-racionalni',title:['Završni test — Racionalni brojevi','Завршни тест — Рационални бројеви']},
+    {id:'g6-test-cetvorougao',title:['Završni test — Četvorougao i preslikavanja','Завршни тест — Четвороугао и пресликавања']},
+    {id:'g6-test-povrsina',title:['Završni test — Površina trougla i četvorouglova','Завршни тест — Површина троугла и четвороуглова']},
+    {id:'g6-test-proporcionalnost',title:['Završni test — Koordinate, proporcionalnost i procenti','Завршни тест — Координате, пропорционалност и проценти']}
+  ]
+};
+
+const G6_LESSON_IDS={
+  'celi-brojevi':['g6-skup-celih','g6-suprotni-apsolutna','g6-uporedjivanje-celih','g6-sabiranje-celih','g6-oduzimanje-celih','g6-zagrade-celi','g6-mnozenje-celih','g6-deljenje-celih','g6-izrazi-celi','g6-jednacine-celi'],
+  'trougao':['g6-pojam-vrste-trougla','g6-zbir-uglova-trougla','g6-spoljasnji-uglovi-trougla','g6-uglovi-transverzala','g6-odnos-stranica-nejednakost','g6-podudarnost-trouglova','g6-znacajne-tacke-trougla','g6-konstrukcije-trouglova'],
+  'racionalni-brojevi':['g6-skup-racionalnih','g6-suprotni-apsolutna-q','g6-ekvivalentni-decimalni','g6-uporedjivanje-q','g6-sabiranje-oduzimanje-q','g6-mnozenje-q','g6-deljenje-q','g6-izrazi-q','g6-jednacine-q','g6-nejednacine-q'],
+  'cetvorougao':['g6-cetvorougao-uglovi','g6-paralelogram-osobine','g6-pravougaonik-romb-kvadrat','g6-trapez-srednja-linija','g6-deltoid','g6-osna-centralna-simetrija','g6-vektori-translacija','g6-konstrukcije-cetvorouglova'],
+  'povrsina':['g6-merenje-povrsine-jedinice','g6-povrsina-pravougaonika-paralelograma','g6-povrsina-trougla','g6-povrsina-trapeza','g6-povrsina-romba-deltoida','g6-povrsina-slozenih-figura'],
+  'proporcionalnost':['g6-koordinatni-sistem','g6-razmera-proporcija','g6-direktna-proporcionalnost','g6-obrnuta-proporcionalnost','g6-procenti-primena','g6-tabele-dijagrami-podaci']
+};
+
+const PREP_IDS_BY_GRADE={
+  5:['priprema-prvi-pismeni','priprema-drugi-pismeni','priprema-treci-pismeni','priprema-cetvrti-pismeni'],
+  6:['g6-priprema-pismeni-1','g6-priprema-pismeni-2','g6-priprema-pismeni-3','g6-priprema-pismeni-4']
+};
+
 const EXAM_POINTS=[12,14,16,18,20,20];
-const AREAS=['prirodni','deljivost','skupovi','razlomci','geometrija'];
+const AREAS_BY_GRADE={
+  5:['prirodni','deljivost','skupovi','razlomci','geometrija'],
+  6:['celi-brojevi','trougao','racionalni-brojevi','cetvorougao','povrsina','proporcionalnost']
+};
 let statusBanner=null;
 
 function script(){return window.getSiteScript&&window.getSiteScript()==='latn'?'latn':'cyrl'}
@@ -43,7 +88,9 @@ function formatExamCell(sum){
   return `<span class="report-grade ${cls}">${tx('Ocena','Оцена')} ${sum.grade} · ${sum.earned}/100</span>`;
 }
 
-function collectReportData(){
+function collectReportData(grade=5){
+  const g=KEYS_BY_GRADE[grade]?grade:5;
+  const KEYS=KEYS_BY_GRADE[g];
   const learning=readJson(KEYS.learning,{version:1,completed:{},tests:{},practice:{areas:{}}});
   const notebook=readJson(KEYS.notebook,{done:{}});
   const exams=readJson(KEYS.exams,{scores:{}});
@@ -51,15 +98,23 @@ function collectReportData(){
   const mistakesRaw=readJson(KEYS.mistakes,[]);
   const mistakes=Array.isArray(mistakesRaw)?mistakesRaw:[];
   const studentName=localStorage.getItem(KEYS.student)||'';
-  const cat=window.MatematikONCatalog;
+  const cat=g===5?window.MatematikONCatalog:(window.MatematikONGrades?.getCatalogFor(g)||window.MatematikONG6Catalog);
+  const AREAS=AREAS_BY_GRADE[g];
+  const EXAM_LIST=EXAM_LIST_BY_GRADE[g];
 
   let totalLessons=0,doneLessons=0,totalNbTasks=0,doneNbTasks=0;
   const areaRows=AREAS.map(aid=>{
     const area=cat?.areas?.[aid];
-    const items=area?.items||[];
-    const lessons=items.filter(x=>!x[3]);
-    const doneL=lessons.filter(x=>learning.completed?.[x[0]]).length;
-    const nbLessonIds=items.filter(x=>x[3]!=='test').map(x=>x[0]);
+    let lessonIds,nbLessonIds;
+    if(g===5){
+      const items=area?.items||[];
+      lessonIds=items.filter(x=>!x[3]).map(x=>x[0]);
+      nbLessonIds=items.filter(x=>x[3]!=='test').map(x=>x[0]);
+    }else{
+      lessonIds=G6_LESSON_IDS[aid]||[];
+      nbLessonIds=lessonIds;
+    }
+    const doneL=lessonIds.filter(id=>learning.completed?.[id]).length;
     const areaNbTotal=nbLessonIds.length*6;
     let areaNbDone=0;
     nbLessonIds.forEach(lid=>{for(let i=0;i<6;i++)if(notebook.done?.[`${lid}:${i}`])areaNbDone++});
@@ -71,22 +126,21 @@ function collectReportData(){
     const pAcc=pAtt?Math.round((pCor/pAtt)*100):null;
     const areaMistakes=mistakes.filter(m=>m.area===aid).length;
 
-    totalLessons+=lessons.length;
+    totalLessons+=lessonIds.length;
     doneLessons+=doneL;
     totalNbTasks+=areaNbTotal;
     doneNbTasks+=areaNbDone;
     return {
       id:aid,
       title:area?.title||[aid,aid],
-      doneL,totalL:lessons.length,
-      pctL:lessons.length?Math.round((doneL/lessons.length)*100):0,
+      doneL,totalL:lessonIds.length,
+      pctL:lessonIds.length?Math.round((doneL/lessonIds.length)*100):0,
       doneNb:areaNbDone,totalNb:areaNbTotal,
       pAtt,pCor,pAcc,areaMistakes
     };
   });
 
-  // Also count 4 pismeni prep notebooks if any done
-  ['priprema-prvi-pismeni','priprema-drugi-pismeni','priprema-treci-pismeni','priprema-cetvrti-pismeni'].forEach(pid=>{
+  (PREP_IDS_BY_GRADE[g]||[]).forEach(pid=>{
     totalNbTasks+=6;
     for(let i=0;i<6;i++)if(notebook.done?.[`${pid}:${i}`])doneNbTasks++;
   });
@@ -102,17 +156,18 @@ function collectReportData(){
   const avgGrade=examsComplete?(gradeSum/examsComplete).toFixed(2):null;
   const olympDone=Object.keys(olympiad.done||{}).length;
 
-  return {studentName,totalLessons,doneLessons,totalNbTasks,doneNbTasks,areaRows,examRows,examsComplete,avgGrade,olympDone,mistakesCount:mistakes.length};
+  return {grade:g,studentName,totalLessons,doneLessons,totalNbTasks,doneNbTasks,areaRows,examRows,examsComplete,examsTotal:EXAM_LIST.length,avgGrade,olympDone,mistakesCount:mistakes.length};
 }
 
 function exportBackup(){
   const payload={
     app:'matematikos',
-    schemaVersion:1,
+    schemaVersion:2,
+    grades:[5,6],
     exportedAt:new Date().toISOString(),
     data:{}
   };
-  Object.entries(KEYS).forEach(([name,k])=>{
+  ALL_BACKUP_KEYS.forEach(k=>{
     const raw=localStorage.getItem(k);
     if(raw!==null)payload.data[k]=raw;
   });
@@ -126,7 +181,7 @@ function exportBackup(){
   a.click();
   a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1500);
-  statusBanner={ok:true,msg:tx('Kopija napretka je uspešno preuzeta (.json). Možeš je učitati na bilo kom drugom uređaju!','Копија напретка је успешно преузета (.json). Можеш је учитати на било ком другом уређају!')};
+  statusBanner={ok:true,msg:tx('Kopija napretka (5. i 6. razred) je uspešno preuzeta (.json). Možeš je učitati na bilo kom drugom uređaju!','Копија напретка (5. и 6. разред) је успешно преузета (.json). Можеш је учитати на било ком другом уређају!')};
   render();
 }
 
@@ -139,7 +194,7 @@ function importBackup(file){
       if(!parsed||(parsed.app!=='matematikos'&&parsed.app!=='matematikon-5')||!parsed.data||typeof parsed.data!=='object'){
         throw new Error('invalid');
       }
-      const allowed=new Set(Object.values(KEYS));
+      const allowed=new Set(ALL_BACKUP_KEYS);
       let restored=0;
       Object.entries(parsed.data).forEach(([k,val])=>{
         if(allowed.has(k)&&typeof val==='string'){
@@ -161,47 +216,54 @@ function render(){
   if(!root)return;
   const G=window.MatematikONGrades;
   const grade=G?G.getActiveGrade():5;
-  if(grade!==5&&!G?.getCatalogFor(grade)?.allEntries?.length){
+  if(!KEYS_BY_GRADE[grade]){
     document.title=tx(`Moj izveštaj napretka (${grade}. razred) — MatematikOS`,`Мој извештај напретка (${grade}. разред) — МатематикОШ`);
-    root.innerHTML=`<section class="area-overview"><nav class="breadcrumbs"><a href="${G.buildUrl('/index.html',{},grade)}">${tx('Početna','Почетна')}</a><span>›</span><strong>${tx('Moj izveštaj napretka','Мој извештај напретка')} (${grade}. ${tx('razred','разред')})</strong></nav><div class="grade-soon-panel"><p class="eyebrow">${tx(`MATEMATIKA ZA ${grade}. RAZRED`,`МАТЕМАТИКА ЗА ${grade}. РАЗРЕД`)}</p><h1>📊 ${tx(`Moj izveštaj napretka — ${grade}. razred`,`Мој извештај напретка — ${grade}. разред`)}</h1><p>${tx(`Čim objavimo prve lekcije za ${grade}. razred (Faza 1 — Celi brojevi), ovde će se automatski prikazivati tvoj napredak, ocene sa pismenih testova i Sveska grešaka — odvojeno od 5. razreda.`, `Чим објавимо прве лекције за ${grade}. разред (Фаза 1 — Цели бројеви), овде ће се аутоматски приказивати твој напредак, оцене са писмених тестова и Свеска грешака — одвојено од 5. разреда.`)}</p><div class="grade-soon-actions"><a class="cta" href="/izvestaj.html">${tx('Pogledaj izveštaj za 5. razred →','Погледај извештај за 5. разред →')}</a><a class="cta-secondary" href="${G.buildUrl('/index.html',{},grade)}">${tx(`← Nazad na ${grade}. razred`,`← Назад на ${grade}. разред`)}</a></div></div></section>`;
+    root.innerHTML=`<section class="area-overview"><nav class="breadcrumbs"><a href="${G.buildUrl('/index.html',{},grade)}">${tx('Početna','Почетна')}</a><span>›</span><strong>${tx('Moj izveštaj napretka','Мој извештај напретка')} (${grade}. ${tx('razred','разред')})</strong></nav><div class="grade-soon-panel"><p class="eyebrow">${tx(`MATEMATIKA ZA ${grade}. RAZRED`,`МАТЕМАТИКА ЗА ${grade}. РАЗРЕД`)}</p><h1>📊 ${tx(`Moj izveštaj napretka — ${grade}. razred`,`Мој извештај напретка — ${grade}. разред`)}</h1><p>${tx(`Izveštaj napretka za ${grade}. razred biće dostupan čim objavimo prve lekcije za taj razred.`, `Извештај напретка за ${grade}. разред биће доступан чим објавимо прве лекције за тај разред.`)}</p><div class="grade-soon-actions"><a class="cta" href="/izvestaj.html?razred=6">${tx('Izveštaj za 6. razred →','Извештај за 6. разред →')}</a><a class="cta-secondary" href="/izvestaj.html">${tx('Izveštaj za 5. razred →','Извештај за 5. разред →')}</a></div></div></section>`;
     return;
   }
-  const d=collectReportData();
+  const d=collectReportData(grade);
   const todayStr=new Date().toLocaleDateString(script()==='latn'?'sr-Latn-RS':'sr-Cyrl-RS');
-  document.title=tx('Moj izveštaj napretka — MatematikOS','Мој извештај напретка — МатематикОШ');
+  const homeUrl=G?G.buildUrl('/index.html',{},grade):'/';
+  const olympUrl=G?G.buildUrl('/takmicenje.html',{},grade):'/takmicenje.html';
+  const rep5Url=G?G.buildUrl('/izvestaj.html',{},5):'/izvestaj.html';
+  const rep6Url=G?G.buildUrl('/izvestaj.html',{},6):'/izvestaj.html?razred=6';
+
+  document.title=tx(`Moj izveštaj napretka (${grade}. razred) — MatematikOS`,`Мој извештај напретка (${grade}. разред) — МатематикОШ`);
 
   root.innerHTML=`
     <div class="report-print-head">
-      <strong>${tx('MatematikOS','МатематикОШ')} (5.) — ${tx('Izveštaj napretka učenika (5. razred)','Извештај напретка ученика (5. разред)')}</strong>
+      <strong>${tx('MatematikOS','МатематикОШ')} (${grade}.) — ${tx(`Izveštaj napretka učenika (${grade}. razred)`,`Извештај напретка ученика (${grade}. разред)`)}</strong>
       <p>${tx('Učenik:','Ученик:')} <b>${d.studentName||tx('____________________________','____________________________')}</b> · ${tx('Datum:','Датум:')} ${todayStr}</p>
     </div>
 
     <nav class="breadcrumbs" aria-label="${tx('Putanja stranice','Путања странице')}">
-      <a href="/">${tx('Početna','Почетна')}</a><span>›</span><strong>${tx('Moj izveštaj napretka','Мој извештај напретка')}</strong>
+      <a href="${homeUrl}">${tx('Početna','Почетна')}</a><span>›</span><strong>${tx('Moj izveštaj napretka','Мој извештај напретка')} (${grade}. ${tx('razred','разред')})</strong>
     </nav>
 
     <section class="report-hero">
       <div>
-        <p class="eyebrow">${tx('PREGLED RADA ZA UČENIKA, RODITELJA I NASTAVNIKA','ПРЕГЛЕД РАДА ЗА УЧЕНИКА, РОДИТЕЉА И НАСТАВНИКА')}</p>
+        <p class="eyebrow">${tx(`PREGLED RADA ZA UČENIKA, RODITELJA I NASTAVNIKA · ${grade}. RAZRED`,`ПРЕГЛЕД РАДА ЗА УЧЕНИКА, РОДИТЕЉА И НАСТАВНИКА · ${grade}. РАЗРЕД`)}</p>
         <h1>📊 ${tx('Moj izveštaj napretka','Мој извештај напретка')}</h1>
-        <p>${tx('Na jednom mestu prati sve završene lekcije, zadatke urađene u svesci, ocene sa pismenih testova, takmičarske zadatke i greške za ponavljanje. Odštampaj A4 izveštaj ili prenesi napredak na drugi uređaj.','На једном месту прати све завршене лекције, задатке урађене у свесци, оцене са писмених тестова, такмичарске задатке и грешке за понављање. Одштампај А4 извештај или пренеси напредак на други уређај.')}</p>
+        <p>${tx(`Na jednom mestu prati sve završene lekcije ${grade}. razreda, zadatke urađene u svesci, ocene sa pismenih testova, takmičarske zadatke i greške za ponavljanje. Kopija (.json) čuva napredak za oba razreda odjednom!`,`На једном месту прати све завршене лекције ${grade}. разреда, задатке урађене у свесци, оцене са писмених тестова, такмичарске задатке и грешке за понављање. Копија (.json) чува напредак за оба разреда одједном!`)}</p>
       </div>
       <div class="report-student-box">
         <label for="report-student-name">${tx('Ime učenika (za A4 štampu)','Име ученика (за А4 штампу)')}</label>
-        <input id="report-student-name" type="text" maxlength="60" value="${d.studentName.replace(/"/g,'&quot;')}" placeholder="${tx('Npr. Marko Petrović, V-2','Нпр. Марко Петровић, V-2')}">
+        <input id="report-student-name" type="text" maxlength="60" value="${d.studentName.replace(/"/g,'&quot;')}" placeholder="${grade===6?tx('Npr. Ana Nikolić, VI-2','Нпр. Ана Николић, VI-2'):tx('Npr. Marko Petrović, V-2','Нпр. Марко Петровић, V-2')}">
       </div>
     </section>
 
     <div class="report-toolbar">
       <div class="report-toolbar-actions">
+        <a class="report-btn ${grade===5?'primary':''}" href="${rep5Url}">5. ${tx('razred','разред')}</a>
+        <a class="report-btn ${grade===6?'primary':''}" href="${rep6Url}">6. ${tx('razred','разред')}</a>
         <button type="button" class="report-btn primary" data-report-print>🖨 ${tx('Odštampaj A4 izveštaj (PDF)','Одштампај А4 извештај (PDF)')}</button>
-        <button type="button" class="report-btn" data-report-export>⬇ ${tx('Sačuvaj kopiju napretka (.json)','Сачувај копију напретка (.json)')}</button>
+        <button type="button" class="report-btn" data-report-export>⬇ ${tx('Sačuvaj kopiju (.json)','Сачувај копију (.json)')}</button>
         <label class="report-btn" style="margin:0">
-          ⬆ ${tx('Učitaj kopiju napretka','Учитај копију напретка')}
+          ⬆ ${tx('Učitaj kopiju','Учитај копију')}
           <input type="file" accept=".json,application/json" data-report-import hidden>
         </label>
       </div>
-      <a class="report-btn" href="/takmicenje.html">🏆 ${tx('Takmičarski kutak','Такмичарски кутак')} (${d.olympDone}/15)</a>
+      <a class="report-btn" href="${olympUrl}">🏆 ${tx('Takmičarski kutak','Такмичарски кутак')} (${d.olympDone}/15)</a>
     </div>
 
     ${statusBanner?`<div class="report-status ${statusBanner.ok?'ok':'err'}" role="status">${statusBanner.msg}</div>`:''}
@@ -210,7 +272,7 @@ function render(){
       <article class="report-kpi">
         <span>📘 ${tx('Završene lekcije','Завршене лекције')}</span>
         <strong>${d.doneLessons}/${d.totalLessons}</strong>
-        <small>${d.totalLessons?Math.round((d.doneLessons/d.totalLessons)*100):0}% ${tx('gradiva 5. razreda','градива 5. разреда')}</small>
+        <small>${d.totalLessons?Math.round((d.doneLessons/d.totalLessons)*100):0}% ${tx(`gradiva ${grade}. razreda`,`градива ${grade}. разреда`)}</small>
       </article>
       <article class="report-kpi">
         <span>📓 ${tx('Zadaci u svesci','Задаци у свесци')}</span>
@@ -219,7 +281,7 @@ function render(){
       </article>
       <article class="report-kpi">
         <span>📝 ${tx('Pismeni testovi','Писмени тестови')}</span>
-        <strong>${d.examsComplete}/5</strong>
+        <strong>${d.examsComplete}/${d.examsTotal}</strong>
         <small>${d.avgGrade?tx('Prosečna ocena: ','Просечна оцена: ')+d.avgGrade:tx('Još nema završenih pismenih','Још нема завршених писмених')}</small>
       </article>
       <article class="report-kpi">
@@ -230,10 +292,13 @@ function render(){
     </section>
 
     <section class="report-section">
-      <h2>📚 ${tx('Napredak po oblastima 5. razreda','Напредак по областима 5. разреда')}</h2>
+      <h2>📚 ${tx(`Napredak po oblastima ${grade}. razreda`,`Напредак по областима ${grade}. разреда`)}</h2>
       <p>${tx('Pregled završenih lekcija, rada u svesci, tačnosti u Pametnom vežbanju i sačuvanih grešaka za ponavljanje.','Преглед завршених лекција, рада у свесци, тачности у Паметном вежбању и сачуваних грешака за понављање.')}</p>
       <div class="report-area-list">
-        ${d.areaRows.map(a=>`
+        ${d.areaRows.map(a=>{
+          const areaHref=G?G.areaUrl(a.id,grade):`/oblast.html?oblast=${a.id}`;
+          const mistakesHref=G?G.practiceUrl(a.id,{mode:'mistakes'},grade):`/pametno-vezbanje.html?oblast=${a.id}&mode=mistakes`;
+          return `
           <article class="report-area-row">
             <div>
               <h3>${pick(a.title)}</h3>
@@ -246,11 +311,11 @@ function render(){
               ${a.areaMistakes?`<span class="report-pill warn">🔁 ${a.areaMistakes} ${tx('grešaka','грешака')}</span>`:''}
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              ${a.areaMistakes?`<a class="report-btn" href="/pametno-vezbanje.html?oblast=${a.id}&mode=mistakes">🔁 ${tx('Ponovi greške','Понови грешке')}</a>`:''}
-              <a class="report-btn" href="/oblast.html?oblast=${a.id}">${tx('Otvori oblast','Отвори област')} →</a>
+              ${a.areaMistakes?`<a class="report-btn" href="${mistakesHref}">🔁 ${tx('Ponovi greške','Понови грешке')}</a>`:''}
+              <a class="report-btn" href="${areaHref}">${tx('Otvori oblast','Отвори област')} →</a>
             </div>
           </article>
-        `).join('')}
+        `}).join('')}
       </div>
     </section>
 
@@ -268,14 +333,16 @@ function render(){
             </tr>
           </thead>
           <tbody>
-            ${d.examRows.map(e=>`
+            ${d.examRows.map(e=>{
+              const examHref=G?G.lessonUrl(e.id,grade):`/lekcija.html?id=${e.id}`;
+              return `
               <tr>
                 <td><strong>${pick(e.title)}</strong></td>
                 <td>${formatExamCell(e.a)}</td>
                 <td>${formatExamCell(e.b)}</td>
-                <td><a class="report-btn" href="/lekcija.html?id=${e.id}">${tx('Otvori test','Отвори тест')} →</a></td>
+                <td><a class="report-btn" href="${examHref}">${tx('Otvori test','Отвори тест')} →</a></td>
               </tr>
-            `).join('')}
+            `}).join('')}
           </tbody>
         </table>
       </div>
@@ -283,7 +350,7 @@ function render(){
   `;
 
   root.querySelector('#report-student-name')?.addEventListener('input',e=>{
-    try{localStorage.setItem(KEYS.student,e.target.value)}catch(err){}
+    try{localStorage.setItem(KEYS_BY_GRADE[5].student,e.target.value)}catch(err){}
     const printName=root.querySelector('.report-print-head b');
     if(printName)printName.textContent=e.target.value||tx('____________________________','____________________________');
   });
@@ -296,6 +363,6 @@ function render(){
 }
 
 window.renderRouteText=render;
-window.MatematikONReport={collectReportData,render,KEYS};
+window.MatematikONReport={collectReportData,render,KEYS:KEYS_BY_GRADE[5],KEYS_BY_GRADE};
 if(document.getElementById('report-root'))render();
 })();
