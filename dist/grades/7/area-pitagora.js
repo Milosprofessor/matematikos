@@ -12,21 +12,21 @@ function svgBase(inner,aria){
 const SVGS={
   'g7-pitagora-dokaz':s=>svgBase(`
     <text x="240" y="34" text-anchor="middle" font-family="Manrope,sans-serif" font-size="15.5" font-weight="800" fill="var(--ppt-svg-ink)">${s==='latn'?'Pitagorina teorema: c² = a² + b²':'Питагорина теорема: c² = a² + b²'}</text>
-    <rect x="66" y="130" width="76" height="76" fill="rgba(85,40,201,0.14)" stroke="#5528c9" stroke-width="2"/>
-    <text x="104" y="174" text-anchor="middle" font-family="Manrope,sans-serif" font-size="16" font-weight="800" fill="#5528c9">a²</text>
-    <rect x="142" y="206" width="102" height="58" fill="rgba(13,110,122,0.14)" stroke="#0d6e7a" stroke-width="2"/>
-    <text x="193" y="241" text-anchor="middle" font-family="Manrope,sans-serif" font-size="16" font-weight="800" fill="#0d6e7a">b²</text>
-    <polygon points="142,206 142,130 244,206" fill="rgba(5,150,105,0.16)" stroke="var(--ppt-svg-ink)" stroke-width="2.4"/>
-    <rect x="142" y="192" width="14" height="14" fill="none" stroke="#e11d48" stroke-width="2"/>
-    <circle cx="149" cy="199" r="2" fill="#e11d48"/>
-    <text x="132" y="172" text-anchor="end" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#5528c9">a</text>
-    <text x="193" y="200" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#0d6e7a">b</text>
-    <text x="200" y="160" font-family="Manrope,sans-serif" font-size="15" font-weight="800" fill="#e11d48">c</text>
-    <rect x="282" y="68" width="170" height="144" rx="14" fill="rgba(225,29,72,0.10)" stroke="#e11d48" stroke-width="1.8"/>
-    <text x="367" y="98" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#e11d48">${s==='latn'?'Kvadrat hipotenuze':'Квадрат хипотенузе'}</text>
-    <text x="367" y="128" text-anchor="middle" font-family="Manrope,sans-serif" font-size="18" font-weight="800" fill="var(--ppt-svg-ink)">c² = a² + b²</text>
-    <text x="367" y="158" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="700" fill="var(--ppt-svg-muted)">${s==='latn'?'Primer: 3² + 4² = 5²':'Пример: 3² + 4² = 5²'}</text>
-    <text x="367" y="182" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#059669">9 + 16 = 25 ✓</text>
+    <rect x="92" y="132" width="54" height="54" fill="rgba(85,40,201,0.14)" stroke="#5528c9" stroke-width="2"/>
+    <text x="119" y="165" text-anchor="middle" font-family="Manrope,sans-serif" font-size="15" font-weight="800" fill="#5528c9">a²</text>
+    <rect x="146" y="186" width="72" height="72" fill="rgba(13,110,122,0.14)" stroke="#0d6e7a" stroke-width="2"/>
+    <text x="182" y="228" text-anchor="middle" font-family="Manrope,sans-serif" font-size="15" font-weight="800" fill="#0d6e7a">b²</text>
+    <polygon points="146,186 146,132 218,186" fill="rgba(5,150,105,0.16)" stroke="var(--ppt-svg-ink)" stroke-width="2.4"/>
+    <rect x="146" y="174" width="12" height="12" fill="none" stroke="#e11d48" stroke-width="2"/>
+    <circle cx="152" cy="180" r="1.8" fill="#e11d48"/>
+    <text x="139" y="163" text-anchor="end" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#5528c9">a</text>
+    <text x="182" y="180" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#0d6e7a">b</text>
+    <text x="188" y="152" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#e11d48">c</text>
+    <rect x="274" y="68" width="178" height="148" rx="14" fill="rgba(225,29,72,0.10)" stroke="#e11d48" stroke-width="1.8"/>
+    <text x="363" y="98" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#e11d48">${s==='latn'?'Kvadrat hipotenuze':'Квадрат хипотенузе'}</text>
+    <text x="363" y="130" text-anchor="middle" font-family="Manrope,sans-serif" font-size="18" font-weight="800" fill="var(--ppt-svg-ink)">c² = a² + b²</text>
+    <text x="363" y="160" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="700" fill="var(--ppt-svg-muted)">${s==='latn'?'Primer: 3² + 4² = 5²':'Пример: 3² + 4² = 5²'}</text>
+    <text x="363" y="184" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#059669">9 + 16 = 25 ✓</text>
     <text x="240" y="284" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="var(--ppt-svg-muted)">${s==='latn'?'Hipotenuza c je UVEK najduža stranica (naspram 90°)!':'Хипотенуза c је УВЕК најдужа страница (наспрам 90°)!'}</text>
   `,'Pitagorina teorema'),
 
@@ -63,9 +63,9 @@ const SVGS={
     <text x="260" y="246" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#e11d48">√2 ≈ 1,41</text>
     <rect x="278" y="64" width="172" height="96" rx="12" fill="rgba(5,150,105,0.11)" stroke="#059669" stroke-width="1.5"/>
     <text x="364" y="92" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#059669">${s==='latn'?'Tri zlatne konstrukcije:':'Три златне конструкције:'}</text>
-    <text x="364" y="114" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="700" fill="var(--ppt-svg-ink)">√2: katete 1 i 1</text>
-    <text x="364" y="134" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="700" fill="var(--ppt-svg-ink)">√5: katete 2 i 1</text>
-    <text x="364" y="152" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="700" fill="var(--ppt-svg-ink)">√10: katete 3 i 1</text>
+    <text x="364" y="114" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="700" fill="var(--ppt-svg-ink)">${s==='latn'?'√2: katete 1 i 1':'√2: катете 1 и 1'}</text>
+    <text x="364" y="134" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="700" fill="var(--ppt-svg-ink)">${s==='latn'?'√5: katete 2 i 1':'√5: катете 2 и 1'}</text>
+    <text x="364" y="152" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="700" fill="var(--ppt-svg-ink)">${s==='latn'?'√10: katete 3 i 1':'√10: катете 3 и 1'}</text>
     <text x="240" y="280" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#0d6e7a">${s==='latn'?'Obrnuta Pitagora: ako je a² + b² = c², trougao JE pravougli!':'Обрнута Питагора: ако је a² + b² = c², троугао ЈЕ правоугли!'}</text>
   `,'Obrnuta Pitagorina teorema i konstrukcija korena'),
 
@@ -137,7 +137,7 @@ const SVGS={
     <text x="428" y="144" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#5528c9">c</text>
     <text x="420" y="222" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="#e11d48">(a−b)/2</text>
     <text x="349" y="250" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#5528c9">${s==='latn'?'Jednakokraki:':'Једнакокраки:'} x = (a−b)/2</text>
-    <text x="240" y="282" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="var(--ppt-svg-muted)">${s==='latn'?'Spusti visine iz kraće osnovice → odmah nastaju pravougli trouglovi!':'Спусти висине из краће основице → одмах настају правоугли троуглови!'}</text>
+    <text x="240" y="282" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="var(--ppt-svg-muted)">${s==='latn'?'Spusti visine iz kraće osnovice → nastaju pravougli trouglovi!':'Спусти висине из краће основице → настају правоугли троуглови!'}</text>
   `,'Pitagorina teorema u trapezu'),
 
   'g7-pitagora-koordinate':s=>svgBase(`
@@ -328,7 +328,7 @@ R({
       {level:'medium',prompt:'Katete pravouglog trougla odnose se kao 3 : 4, a obim trougla je 60 cm. Izračunaj površinu trougla.',hint:'a = 3k, b = 4k ⇒ c = 5k ⇒ O = 12k = 60!',steps:['12k = 60 ⇒ k = 5 ⇒ a = 15 cm, b = 20 cm, c = 25 cm.','P = (15 · 20) / 2 = 150 cm².'],answer:'P = 150 cm².'},
       {level:'medium',prompt:'Hipotenuza je c = 4√5 cm, a jedna kateta a = 4 cm. Izračunaj drugu katetu b i površinu trougla.',hint:'(4√5)² = 16 · 5 = 80.',steps:['b² = 80 − 16 = 64 ⇒ b = 8 cm.','P = (4 · 8) / 2 = 16 cm².'],answer:'b = 8 cm,  P = 16 cm².'},
       {level:'advanced',prompt:'U pravouglom trouglu je hipotenuza c = 25 cm, a katete se odnose kao a : b = 7 : 24. Izračunaj visinu na hipotenuzu h_c.',hint:'7k, 24k ⇒ c = 25k = 25 ⇒ k = 1!',steps:['a = 7 cm, b = 24 cm.','h_c = (7 · 24) / 25 = 168 / 25 = 6,72 cm.'],answer:'h_c = 6,72 cm.'},
-      {level:'advanced',prompt:'Izračunaj hipotenuzu c pravouglog trougla čije su katete a = √7 + √3 i b = √7 − √3 (koristi (a+b)² i (a−b)² ili procenu: a² + b² = 2·7 + 2·3).',hint:'(√7 + √3)² = 7 + 2√21 + 3 = 10 + 2√21, a (√7 − √3)² = 10 − 2√21 — koreni se poništavaju!',steps:['c² = (10 + 2√21) + (10 − 2√21) = 20.','c = √20 = 2√5.'],answer:'c = 2√5.'}
+      {level:'advanced',prompt:'Izračunaj hipotenuzu c pravouglog trougla čije su katete a = √12 + √3 cm i b = 3 cm.',hint:'Prvo uprosti katetu a delimičnim korenovanjem: √12 = 2√3 ⇒ a = 3√3!',steps:['a = 2√3 + √3 = 3√3 cm ⇒ a² = (3√3)² = 27.','c² = a² + b² = 27 + 9 = 36 ⇒ c = √36 = 6 cm.'],answer:'c = 6 cm.'}
     ]
   },
 
@@ -413,7 +413,7 @@ R({
       {level:'medium',prompt:'Opiši konstrukciju tačke 1 + √5 na brojevnoj pravoj.',hint:'Prvo konstruiši dužinu √5 (katete 2 i 1), pa je šestarom nanesi udesno počev od tačke 1!',steps:['Konstruišemo pravougli trougao sa katetama 2 i 1 (hipotenuza = √5).','Zabodemo šestar u tačku 1 (umesto u 0!) i otvorom √5 presečemo brojevnu pravu udesno → tačka 1 + √5!'],answer:'Katete 2 i 1 daju √5; šestarom iz tačke 1 udesno nanosimo dužinu √5.'},
       {level:'medium',prompt:'Ispitaj da li je trougao sa stranicama √5, √7 i 2√3 pravougli, pa ako jeste izračunaj njegovu površinu.',hint:'Kvadriraj sve tri: 5, 7 i 12!',steps:['(√5)² + (√7)² = 5 + 7 = 12 = (2√3)² ✓ ⇒ JESTE pravougli!','P = (√5 · √7) / 2 = √35 / 2.'],answer:'DA, pravougli je;  P = √35 / 2.'},
       {level:'advanced',prompt:'Opiši dvokoračnu konstrukciju broja √6 na brojevnoj pravoj (6 nije zbir dva cela kvadrata!).',hint:'6 = (√5)² + 1² (ili 6 = (√2)² + 2²)!',steps:['1. Konstruišemo √5 pomoću kateta 2 i 1 (ili √2 pomoću 1 i 1).','2. U tački √5 podignemo normalu dužine 1 ⇒ hipotenuza je √((√5)² + 1²) = √6, pa šestarom iz 0 spustimo na brojevnu pravu!'],answer:'Prvo √5 (katete 2 i 1), zatim nad √5 normala 1 → hipotenuza √6.'},
-      {level:'advanced',prompt:'U četvorouglu ABCD je AB = 3 cm, BC = 4 cm, ∠B = 90°, CD = 12 cm i AD = 13 cm. Dokaži da je ∠ACD = 90° i izračunaj površinu četvorougla ABCD.',hint:'Iz △ABC nađi AC = 5 cm, pa u △ACD primeni obrnutu Pitagorinu teoremu!',steps:['U pravouglom △ABC: AC = √(3² + 4²) = 5 cm; P₁ = (3 · 4)/2 = 6 cm².','U △ACD: 5² + 12² = 25 + 144 = 169 = 13² ⇒ ∠ACD = 90° ✓!','P₂ = (5 · 12)/2 = 30 cm² ⇒ P = 6 + 30 = 36 cm².'],answer:'∠ACD = 90°;  P = 36 cm².'}
+      {level:'advanced',prompt:'U konveksnom četvorouglu ABCD je AB = 3 cm, BC = 4 cm, ∠B = 90°, CD = 12 cm i AD = 13 cm. Dokaži da je ∠ACD = 90° i izračunaj površinu četvorougla ABCD.',hint:'Iz △ABC nađi AC = 5 cm, pa u △ACD primeni obrnutu Pitagorinu teoremu!',steps:['U pravouglom △ABC: AC = √(3² + 4²) = 5 cm; P₁ = (3 · 4)/2 = 6 cm².','U △ACD: 5² + 12² = 25 + 144 = 169 = 13² ⇒ ∠ACD = 90° ✓!','P₂ = (5 · 12)/2 = 30 cm² ⇒ P = 6 + 30 = 36 cm².'],answer:'∠ACD = 90°;  P = 36 cm².'}
     ]
   },
 
@@ -612,7 +612,7 @@ R({
       {label:'Date d₁ i d₂ → a, O, h',rule:'Podeli obe sa 2, nađi a, pa P = d₁d₂/2 i h = P/a.',example:'d₁ = 24, d₂ = 10 ⇒ 12 i 5 ⇒ a = 13, P = 120'},
       {label:'Dati O i d₁ → d₂, P',rule:'a = O/4; nađi d₂/2 oduzimanjem, pa pomnoži sa 2!',example:'a = 17, d₁ = 16 ⇒ d₂/2 = 15 ⇒ d₂ = 30'},
       {label:'Romb sa uglom 60°',rule:'Kraća dijagonala je a, duža je a√3, P = (a²√3)/2!',example:'a = 8 cm, α = 60° ⇒ d₂ = 8, d₁ = 8√3'},
-      {label:'Deltoid (d₁ ⊥ d₂)',rule:'Osa polovi samo JEDNU dijagonalu (d₂/2), druga je p + q!',example:'d₂ = 12 (polovina 6), a = 10, b = 10 ⇒ p = 8'}
+      {label:'Deltoid (d₁ ⊥ d₂)',rule:'Osa polovi samo JEDNU dijagonalu (d₂/2), druga je p + q!',example:'d₂ = 16 (polovina 8), a = 10, b = 17 ⇒ p = 6, q = 15, d₁ = 21'}
     ],
     strategy:[
       'Nacrtaj romb sa obe dijagonale i osenči jedan od 4 pravougla trougla sa katetama d₁/2 i d₂/2.',
@@ -672,7 +672,7 @@ R({
       {level:'medium',prompt:'Obim romba je 100 cm, a jedna njegova dijagonala je 14 cm. Izračunaj drugu dijagonalu i površinu.',hint:'a = 25 cm, d₁/2 = 7 cm ⇒ trojka (7, 24, 25)!',steps:['d₂/2 = √(625 − 49) = 24 cm ⇒ d₂ = 48 cm.','P = (14 · 48) / 2 = 336 cm².'],answer:'d₂ = 48 cm,  P = 336 cm².'},
       {level:'medium',prompt:'Oštar ugao romba iznosi 60°, a njegov obim je 32 cm. Izračunaj obe dijagonale i površinu romba.',hint:'a = 8 cm; kod 60° je kraća dijagonala d₂ = a, a duža 2 visine jednakostraničnog trougla!',steps:['d₂ = 8 cm;  d₁ = 2 · (8√3 / 2) = 8√3 cm.','P = (8 · 8√3) / 2 = 32√3 cm².'],answer:'d₂ = 8 cm,  d₁ = 8√3 cm,  P = 32√3 cm².'},
       {level:'advanced',prompt:'Dijagonale romba odnose se kao d₁ : d₂ = 3 : 4, a njegova stranica iznosi 20 cm. Izračunaj površinu romba.',hint:'Neka su polovine dijagonala 3k i 4k ⇒ a = 5k = 20!',steps:['5k = 20 ⇒ k = 4 ⇒ polovine su 12 cm i 16 cm.','Cele dijagonale su 24 cm i 32 cm ⇒ P = (24 · 32) / 2 = 384 cm².'],answer:'P = 384 cm².'},
-      {level:'advanced',prompt:'Stranice deltoida su 13 cm i 20 cm, a kraća dijagonala iznosi 24 cm. Izračunaj dužu dijagonalu i površinu deltoida.',hint:'Polovina kraće je 12 cm; primeni Pitagoru u oba trougla (13 i 12 → 5; 20 i 12 → 16)!',steps:['p = √(169 − 144) = 5 cm;  q = √(400 − 144) = 16 cm.','d₁ = 5 + 16 = 21 cm ⇒ P = (21 · 24) / 2 = 252 cm².'],answer:'d₁ = 21 cm,  P = 252 cm².'}
+      {level:'advanced',prompt:'Stranice deltoida su 15 cm i 20 cm, a kraća dijagonala (koju osa simetrije polovi) iznosi 24 cm. Izračunaj dužu dijagonalu i površinu deltoida.',hint:'Polovina kraće je 12 cm; primeni Pitagoru u oba trougla (15 i 12 → 9; 20 i 12 → 16)!',steps:['p = √(225 − 144) = 9 cm;  q = √(400 − 144) = 16 cm.','d₁ = 9 + 16 = 25 cm ⇒ P = (25 · 24) / 2 = 300 cm².'],answer:'d₁ = 25 cm,  P = 300 cm².'}
     ]
   },
 
@@ -690,7 +690,7 @@ R({
     formula:'Pravougli: c² = h² + (a − b)²   |   Jednakokraki: c² = h² + ((a − b)/2)²   |   d² = h² + ((a + b)/2)²   |   P = ((a + b)·h)/2',
     keyFacts:[
       'U pravouglom trapezu krak normalan na osnovice JEDNAK je visini h (pa je obim O = a + b + h + c)!',
-      'U jednakokrakom trapezu spuštanjem OBA normala nastaju dva podudarna trougla sa katetom x = (a − b) / 2!',
+      'U jednakokrakom trapezu spuštanjem obe normale nastaju dva podudarna trougla sa katetom x = (a − b) / 2!',
       'Dijagonala jednakokrakog trapeza je hipotenuza pravouglog trougla sa katetama h i (a − x) = (a + b) / 2 = m (srednja linija!): d² = h² + m²!',
       'Za površinu trapeza i dalje važi zlatna formula iz 6. razreda: P = ((a + b) · h) / 2 = m · h!'
     ],
@@ -738,7 +738,7 @@ R({
           'Odsečak: x = (24 − 10) / 2 = 7 cm.',
           'Visina: h = √(25² − 7²) = √(625 − 49) = √576 = 24 cm.',
           'Srednja linija: m = (24 + 10) / 2 = 17 cm ⇒ P = m · h = 17 · 24 = 408 cm².',
-          'Dijagonala: d = √(h² + m²) = √(24² + 17²) = √(576 + 289) = √865 cm (ili za c=13, a=20, b=10 → d = √(12²+15²)).'
+          'Dijagonala: d = √(h² + m²) = √(24² + 17²) = √(576 + 289) = √865 cm.'
         ],
         answer:'h = 24 cm,  P = 408 cm²,  d = √865 cm.'
       },
@@ -760,7 +760,7 @@ R({
       {level:'medium',prompt:'Jednakokraki trapez ima osnovice a = 20 cm i b = 10 cm i visinu h = 12 cm. Izračunaj obim O i dijagonalu d.',hint:'x = 5 cm ⇒ c = 13 cm;  za d koristi m = (20 + 10)/2 = 15 cm!',steps:['c = √(12² + 5²) = 13 cm ⇒ O = 20 + 10 + 26 = 56 cm.','d = √(12² + 15²) = √369 = 3√41 cm.'],answer:'O = 56 cm,  d = 3√41 cm.'},
       {level:'medium',prompt:'U pravouglom trapezu osnovice su a = 12 cm i b = 4 cm, a kraća dijagonala iznosi 5 cm. Izračunaj visinu h i površinu trapeza.',hint:'Kraća dijagonala spaja vrh b sa suprotnim uglom 90°: d₂² = b² + h²!',steps:['h = √(5² − 4²) = 3 cm.','P = ((12 + 4) · 3) / 2 = 24 cm².'],answer:'h = 3 cm,  P = 24 cm².'},
       {level:'advanced',prompt:'Površina pravouglog trapeza je 144 cm², visina h = 12 cm, a veća osnovica a = 17 cm. Izračunaj manju osnovicu b i obim O.',hint:'a + b = 2P / h = 24 ⇒ b = 7 cm!',steps:['b = 24 − 17 = 7 cm;  x = 17 − 7 = 10 cm.','c = √(12² + 10²) = √244 = 2√61 cm ⇒ O = 36 + 2√61 cm.'],answer:'b = 7 cm,  O = (36 + 2√61) cm.'},
-      {level:'advanced',prompt:'U jednakokrakom trapezu dijagonala je d = 17 cm, visina h = 8 cm, a krak c = 10 cm. Izračunaj površinu i obe osnovice trapeza.',hint:'Iz d² = h² + m² odmah dobijaš m = 15 cm, a iz c² = h² + x² dobijaš x = 6 cm!',steps:['m = √(17² − 8²) = 15 cm ⇒ P = m · h = 15 · 8 = 120 cm² i a + b = 30 cm.','x = √(10² − 8²) = 6 cm ⇒ a − b = 12 cm ⇒ a = 21 cm, b = 9 cm.'],answer:'P = 120 cm²,  a = 21 cm,  b = 9 cm.'}
+      {level:'advanced',prompt:'U jednakokrakom trapezu dijagonala je d = 17 cm, visina h = 8 cm, a krak c = 10 cm. Izračunaj površinu i obe osnovice trapeza.',hint:'Iz d² = h² + m² odmah dobijaš m = 15 cm, a iz c² = h² + x² dobijaš x = 6 cm; tada je a = m + x i b = m − x!',steps:['m = √(17² − 8²) = 15 cm ⇒ P = m · h = 15 · 8 = 120 cm².','x = √(10² − 8²) = 6 cm ⇒ a = m + x = 15 + 6 = 21 cm;  b = m − x = 15 − 6 = 9 cm.'],answer:'P = 120 cm²,  a = 21 cm,  b = 9 cm.'}
     ]
   },
 
@@ -869,7 +869,9 @@ items.forEach(([id,,,kind])=>{
   lessons[id]={
     tagline:kind==='test'
       ? L('Pravi školski pismeni test iz oblasti Pitagorina teorema (Grupa A i Grupa B · 100 poena · A4 štampa).','Прави школски писмени тест из области Питагорина теорема (Група А и Група Б · 100 поена · А4 штампа).')
-      : L('Opširna prezentacija (9 slajdova), interaktivna laboratorija, 3 rešena primera i 6 zadataka za svesku.','Опширна презентација (9 слајдова), интерактивна лабораторија, 3 решена примера и 6 задатака за свеску.')
+      : kind==='practice'
+        ? L('Opširna priprema za pismeni zadatak: 9 slajdova strategije, 3 rešena primera i 6 zadataka za svesku.','Опширна припрема за писмени задатак: 9 слајдова стратегије, 3 решена примера и 6 задатака за свеску.')
+        : L('Opširna prezentacija (9 slajdova), interaktivna laboratorija, 3 rešena primera i 6 zadataka za svesku.','Опширна презентација (9 слајдова), интерактивна лабораторија, 3 решена примера и 6 задатака за свеску.')
   };
 });
 

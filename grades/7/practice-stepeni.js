@@ -25,12 +25,12 @@ const templates=[
     steps:[L(`${v[0]}${sup(v[1])} = ${Array(v[1]).fill(v[0]).join(' · ')} = ${v[2]}.`,`${v[0]}${sup(v[1])} = ${Array(v[1]).fill(v[0]).join(' · ')} = ${v[2]}.`)]
   })),
   N('s1-m-sign','medium','g7-stepen-prirodni',[[-2,4,-2,3,8],[-3,3,2,4,-11],[-2,5,-3,2,-23],[-4,2,-2,3,8],[-5,2,-2,3,17]],v=>({
-    prompt:L(`Izračunaj vrednost izraza: <b>(${fmt(v[0])})${sup(v[1])} + (${fmt(v[2])})${sup(v[3])}</b>.`,`Израчунај вредност израза: <b>(${fmt(v[0])})${sup(v[1])} + (${fmt(v[2])})${sup(v[3])}</b>.`),
+    prompt:L(`Izračunaj vrednost izraza: <b>(${fmt(v[0])})${sup(v[1])} + ${v[2]<0?`(${fmt(v[2])})`:v[2]}${sup(v[3])}</b>.`,`Израчунај вредност израза: <b>(${fmt(v[0])})${sup(v[1])} + ${v[2]<0?`(${fmt(v[2])})`:v[2]}${sup(v[3])}</b>.`),
     answer:v[4],
     hint:L('Pazi na znak: paran izložilac daje +, a neparan izložilac daje −!','Пази на знак: паран изложилац даје +, а непаран изложилац даје −!'),
     steps:[
-      L(`(${fmt(v[0])})${sup(v[1])} = ${fmt(v[0]**v[1])};  (${fmt(v[2])})${sup(v[3])} = ${fmt(v[2]**v[3])}.`,`(${fmt(v[0])})${sup(v[1])} = ${fmt(v[0]**v[1])};  (${fmt(v[2])})${sup(v[3])} = ${fmt(v[2]**v[3])}.`),
-      L(`${fmt(v[0]**v[1])} + (${fmt(v[2]**v[3])}) = ${fmt(v[4])}.`,`${fmt(v[0]**v[1])} + (${fmt(v[2]**v[3])}) = ${fmt(v[4])}.`)
+      L(`(${fmt(v[0])})${sup(v[1])} = ${fmt(v[0]**v[1])};  ${v[2]<0?`(${fmt(v[2])})`:v[2]}${sup(v[3])} = ${fmt(v[2]**v[3])}.`,`(${fmt(v[0])})${sup(v[1])} = ${fmt(v[0]**v[1])};  ${v[2]<0?`(${fmt(v[2])})`:v[2]}${sup(v[3])} = ${fmt(v[2]**v[3])}.`),
+      L(`${fmt(v[0]**v[1])} + ${v[2]**v[3]<0?`(${fmt(v[2]**v[3])})`:fmt(v[2]**v[3])} = ${fmt(v[4])}.`,`${fmt(v[0]**v[1])} + ${v[2]**v[3]<0?`(${fmt(v[2]**v[3])})`:fmt(v[2]**v[3])} = ${fmt(v[4])}.`)
     ]
   })),
   N('s1-a-paren','advanced','g7-stepen-prirodni',[[2,4,3,2,-7],[3,2,2,3,-17],[2,3,5,2,17],[4,2,3,3,-43],[5,2,2,4,-9]],v=>({
@@ -56,7 +56,7 @@ const templates=[
     hint:L(`Zapiši brojeve ${v[0]} i ${v[3]} kao stepene broja ${v[1]}!`,`Запиши бројеве ${v[0]} и ${v[3]} као степене броја ${v[1]}!`),
     steps:[
       L(`Svedemo na osnovu ${v[1]} i saberemo izložioce u brojiocu i imeniocu.`,`Сведемо на основу ${v[1]} и саберемо изложиоце у бројиоцу и имениоцу.`),
-      L(`Posle oduzimanja izložioca dobijamo ${v[6]}.`,`После одузимања изложиоца добијамо ${v[6]}.`)
+      L(`Posle oduzimanja izložilaca dobijamo ${v[6]}.`,`После одузимања изложилаца добијамо ${v[6]}.`)
     ]
   })),
   N('s2-a-findn','advanced','g7-mnozenje-deljenje-stepena',[[2,4,11,7],[3,5,12,7],[5,3,9,6],[2,6,15,9],[3,2,10,8]],v=>({
@@ -74,7 +74,7 @@ const templates=[
     steps:[L(`${v[0]}${sup(v[1]*v[2])} : ${v[0]}${sup(v[3])} = ${v[0]}${sup(v[1]*v[2]-v[3])} = ${v[4]}.`,`${v[0]}${sup(v[1]*v[2])} : ${v[0]}${sup(v[3])} = ${v[0]}${sup(v[1]*v[2]-v[3])} = ${v[4]}.`)]
   })),
   N('s3-m-sameexp','medium','g7-stepenovanje-stepena',[[18,6,3,27],[14,7,4,16],[15,5,3,27],[24,6,2,16],[20,4,3,125]],v=>({
-    prompt:L(`Izračunaj koristeći pravilo jednakih izložioca: <b>${v[0]}${sup(v[2])} : ${v[1]}${sup(v[2])}</b>.`,`Израчунај користећи правило једнаких изложиоца: <b>${v[0]}${sup(v[2])} : ${v[1]}${sup(v[2])}</b>.`),
+    prompt:L(`Izračunaj koristeći pravilo jednakih izložilaca: <b>${v[0]}${sup(v[2])} : ${v[1]}${sup(v[2])}</b>.`,`Израчунај користећи правило једнаких изложилаца: <b>${v[0]}${sup(v[2])} : ${v[1]}${sup(v[2])}</b>.`),
     answer:v[3],
     hint:L(`Podeli prvo osnove pod zajedničkim izložiocem: (${v[0]} : ${v[1]})${sup(v[2])}!`,`Подели прво основе под заједничким изложиоцем: (${v[0]} : ${v[1]})${sup(v[2])}!`),
     steps:[L(`(${v[0]} : ${v[1]})${sup(v[2])} = ${v[0]/v[1]}${sup(v[2])} = ${v[3]}.`,`(${v[0]} : ${v[1]})${sup(v[2])} = ${v[0]/v[1]}${sup(v[2])} = ${v[3]}.`)]
@@ -153,7 +153,7 @@ const templates=[
   N('s6-b-sum','basic','g7-izrazi-stepeni',[[2,9,8,4],[2,12,10,8],[3,8,7,9],[5,6,5,25],[2,15,12,16]],v=>({
     prompt:L(`Izračunaj vrednost izraza: <b>(${v[0]}${sup(v[1])} + ${v[0]}${sup(v[1])}${v[0]===3?' + '+v[0]+sup(v[1]):v[0]===5?' + '+v[0]+sup(v[1])+' + '+v[0]+sup(v[1])+' + '+v[0]+sup(v[1]):''}) : ${v[0]}${sup(v[2])}</b>.`,`Израчунај вредност израза: <b>(${v[0]}${sup(v[1])} + ${v[0]}${sup(v[1])}${v[0]===3?' + '+v[0]+sup(v[1]):v[0]===5?' + '+v[0]+sup(v[1])+' + '+v[0]+sup(v[1])+' + '+v[0]+sup(v[1]):''}) : ${v[0]}${sup(v[2])}</b>.`),
     answer:v[3],
-    hint:L(`U zagradi imaš ${v[0]} jednaka sabirka: to je ${v[0]} · ${v[0]}${sup(v[1])} = ${v[0]}${sup(v[1]+1)}!`,`У загради имаш ${v[0]} једнака сабирка: то је ${v[0]} · ${v[0]}${sup(v[1])} = ${v[0]}${sup(v[1]+1)}!`),
+    hint:L(`U zagradi imaš ${v[0]} ${v[0]===5?'jednakih sabiraka':'jednaka sabirka'}: to je ${v[0]} · ${v[0]}${sup(v[1])} = ${v[0]}${sup(v[1]+1)}!`,`У загради имаш ${v[0]} ${v[0]===5?'једнаких сабирака':'једнака сабирка'}: то је ${v[0]} · ${v[0]}${sup(v[1])} = ${v[0]}${sup(v[1]+1)}!`),
     steps:[L(`${v[0]}${sup(v[1]+1)} : ${v[0]}${sup(v[2])} = ${v[0]}${sup(v[1]+1-v[2])} = ${v[3]}.`,`${v[0]}${sup(v[1]+1)} : ${v[0]}${sup(v[2])} = ${v[0]}${sup(v[1]+1-v[2])} = ${v[3]}.`)]
   })),
   N('s6-m-factor','medium','g7-izrazi-stepeni',[[2,10,9,8,6],[3,9,8,7,12],[5,8,7,6,30],[2,12,11,9,12],[3,11,10,8,36]],v=>({
@@ -172,7 +172,7 @@ const templates=[
     prompt:L(`Razloži osnove na proste činioce (2, 3, 5) i izračunaj: <b>${v[0]}</b>.`,`Разложи основе на просте чиниоце (2, 3, 5) и израчунај: <b>${v[0]}</b>.`),
     answer:v[1],
     hint:L('Zameni 4=2², 6=2·3, 9=3², 10=2·5, 12=2²·3, 15=3·5, pa saberi i oduzmi izložioce za svaku prostu osnovu!','Замени 4=2², 6=2·3, 9=3², 10=2·5, 12=2²·3, 15=3·5, па сабери и одузми изложиоце за сваку просту основу!'),
-    steps:[L(`Posle svođenja na proste osnove i skraćivanja izložioca dobija se ${v[1]}.`,`После свођења на просте основе и скраћивања изложиоца добија се ${v[1]}.`)]
+    steps:[L(`Posle svođenja na proste osnove i skraćivanja izložilaca dobija se ${v[1]}.`,`После свођења на просте основе и скраћивања изложилаца добија се ${v[1]}.`)]
   }))
 ];
 

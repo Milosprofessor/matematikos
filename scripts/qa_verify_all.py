@@ -2066,6 +2066,72 @@ console.log(JSON.stringify({ units: expectedLessons.length, totalSlides, totalEx
     )
 
 
+def check_grade7_site_tools() -> None:
+    """Proverava da Podsetnik, Pretraga i Izvestaj podrzavaju 7. razred (bez 'u pripremi' lazi)."""
+    node_code = r"""
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+const root = process.argv[1];
+const noop = () => {};
+const sandbox = {
+  console, Math, Date, JSON, Array, Object, Number, String, Boolean, RegExp, Set, Map, Promise, Error, setTimeout, clearTimeout,
+  window: null,
+  document: { querySelector: () => null, querySelectorAll: () => [], getElementById: () => null, addEventListener: noop, documentElement: { getAttribute: () => null, setAttribute: noop }, body: { dataset: {}, classList: { add: noop, remove: noop } } },
+  location: { search: '?razred=7', pathname: '/izvestaj.html', href: 'https://milosprofessor.github.io/matematikos/izvestaj.html?razred=7' },
+  localStorage: { getItem: () => null, setItem: noop, removeItem: noop },
+  getSiteScript: () => 'latn'
+};
+sandbox.window = sandbox;
+vm.createContext(sandbox);
+const load = rel => vm.runInContext(fs.readFileSync(path.join(root, rel), 'utf8'), sandbox, { filename: rel });
+['grades-registry.js','grades/6/catalog.js','grades/7/catalog.js'].forEach(load);
+['grades/7/area-realni.js','grades/7/area-pitagora.js','grades/7/area-stepeni.js'].forEach(rel => {
+  if (!sandbox.MatematikONWorkbookHelpers) load('workbook-helpers.js');
+  load(rel);
+});
+load('grades/7/podsetnik.js');
+load('site-search.js');
+load('izvestaj.js');
+
+const errs = [];
+const groups = sandbox.MatematikONPodsetnikByGrade?.[7]?.getGroups?.() || [];
+const lessons = groups.reduce((a, g) => a + g.lessons.length, 0);
+if (groups.length !== 3 || lessons !== 22) errs.push(`Podsetnik 7: ocekivano 3 oblasti / 22 lekcije, dobijeno ${groups.length} / ${lessons}`);
+groups.forEach(g => g.lessons.forEach(l => { if (!l.wb.formula) errs.push('Podsetnik 7: lekcija bez formule ' + l.id); }));
+
+const S = sandbox.MatematikONSearch;
+if (!S) errs.push('Pretraga nije ucitana');
+else {
+  const g7 = S.ITEMS.filter(i => String(i.url).includes('razred=7'));
+  if (g7.length < 30) errs.push('Pretraga: indeksirano premalo stavki 7. razreda: ' + g7.length);
+  sandbox.MatematikONGrades.setActiveGrade(7);
+  for (const q of ['pitagora', 'koren', 'standardni zapis', 'stepen']) {
+    const res = S.search(q).filter(i => String(i.url).includes('razred=7'));
+    if (!res.length) errs.push('Pretraga: nema rezultata za 7. razred za upit "' + q + '"');
+  }
+}
+
+const R = sandbox.MatematikONReport;
+const d = R?.collectReportData?.(7);
+if (!d) errs.push('Izvestaj 7: collectReportData nije dostupan');
+else {
+  if (d.areaRows.length !== 3 || d.totalLessons !== 22) errs.push(`Izvestaj 7: ocekivano 3 oblasti / 22 lekcije, dobijeno ${d.areaRows.length} / ${d.totalLessons}`);
+  if (d.examsTotal !== 4) errs.push('Izvestaj 7: ocekivano 4 testa, dobijeno ' + d.examsTotal);
+  if (d.prepNbTotal !== 6) errs.push('Izvestaj 7: ocekivana 1 priprema (6 zadataka), dobijeno ' + d.prepNbTotal);
+}
+if (errs.length) { console.error(errs.join('\\n')); process.exit(1); }
+console.log(JSON.stringify({ lessons, search: sandbox.MatematikONSearch.ITEMS.filter(i => String(i.url).includes('razred=7')).length, areas: d.areaRows.length }));
+"""
+    res = subprocess.run(["node", "-e", node_code, str(ROOT)], capture_output=True, text=True)
+    if res.returncode != 0:
+        fail(f"Grade 7 alati (podsetnik/pretraga/izvestaj) QA pao: {res.stderr.strip() or res.stdout.strip()}")
+        return
+    import json
+    d = json.loads(res.stdout.strip().splitlines()[-1])
+    ok(f"7. RAZRED ALATI OK: Podsetnik ({d['lessons']} lekcija u 3 oblasti), Globalna pretraga ({d['search']} indeksiranih stavki) i Izvestaj napretka ({d['areas']} oblasti) rade za 7. razred")
+
+
 def main() -> None:
     print("=== MatematikOS (МатематикОШ) — QA Verifikacija (5–8. razred) ===")
     check_js_syntax()
@@ -2082,6 +2148,7 @@ def main() -> None:
     check_grade7_phase1()
     check_grade7_phase2()
     check_grade7_phase3()
+    check_grade7_site_tools()
     check_math_and_studio_runtime()
     check_build_pages()
     if errors:

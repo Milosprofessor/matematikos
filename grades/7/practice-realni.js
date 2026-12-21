@@ -88,7 +88,7 @@ const templates=[
     hint:L('Kod razlomaka ispod korena OBAVEZNO prvo skrati razlomak! Periodičan decimalni broj je uvek u Q.','Код разломака испод корена ОБАВЕЗНО прво скрати разломак! Периодичан децималан број је увек у Q.'),
     steps:[L(`Broj ${v[0]} se svodi na razlomak (ili je periodičan decimalni), pa pripada skupu Q!`,`Број ${v[0]} се своди на разломак (или је периодичан децимални), па припада скупу Q!`)]
   })),
-  N('r3-a-abs','advanced','g7-iracionalni-realni',[[3,2,1,1],[5,3,2,1],[10,4,3,1],[7,3,2,1],[11,4,3,1]],v=>({
+  N('r3-a-abs','advanced','g7-iracionalni-realni',[[3,2,1,1],[5,4,2,2],[10,5,2,3],[7,4,2,2],[11,5,2,3]],v=>({
     prompt:L(`Izračunaj tačnu vrednost izraza: <b>|√${v[0]} − ${v[1]}| + |√${v[0]} − ${v[2]}|</b>.`,`Израчунај тачну вредност израза: <b>|√${v[0]} − ${v[1]}| + |√${v[0]} − ${v[2]}|</b>.`),
     answer:v[3],
     hint:L(`Pošto je ${v[2]} < √${v[0]} < ${v[1]}, prva apsolutna menja znak (${v[1]} − √${v[0]}), a druga zadržava znak (√${v[0]} − ${v[2]})!`,`Пошто је ${v[2]} < √${v[0]} < ${v[1]}, прва апсолутна мења знак (${v[1]} − √${v[0]}), а друга задржава знак (√${v[0]} − ${v[2]})!`),

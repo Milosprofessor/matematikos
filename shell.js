@@ -201,7 +201,9 @@ function renderHomeForGrade(){
     const promoHtml=g===6
       ? `<a class="podsetnik-promo-card" href="${G.buildUrl('/podsetnik.html',{},6)}"><div class="podsetnik-promo-left"><span class="podsetnik-promo-icon" aria-hidden="true">📐</span><div><h3>${tx('Podsetnik svih formula 6. razreda','Подсетник свих формула 6. разреда')}</h3><p>${tx('Sve ključne formule, pravila i zamke iz 6 oblasti 6. razreda na jednoj A4 stranici.','Све кључне формуле, правила и замке из 6 области 6. разреда на једној А4 страници.')}</p></div></div><span class="podsetnik-promo-cta">${tx('Otvori podsetnik →','Отвори подсетник →')}</span></a>
   <a class="podsetnik-promo-card olymp-promo" href="${G.buildUrl('/takmicenje.html',{},6)}"><div class="podsetnik-promo-left"><span class="podsetnik-promo-icon olymp-icon" aria-hidden="true">🏆</span><div><h3>${tx('Takmičarski kutak (6. razred)','Такмичарски кутак (6. разред)')}</h3><p>${tx('15 autorskih zadataka ranga Opštinskog i Okružnog takmičenja za 6. razred sa dokazima i A4 štampom.','15 ауторских задатака ранга Општинског и Окружног такмичења за 6. разред са доказима и А4 штампом.')}</p></div></div><span class="podsetnik-promo-cta">${tx('Otvori takmičarski kutak →','Отвори такмичарски кутак →')}</span></a>`
-      : '';
+      : g===7
+        ? `<a class="podsetnik-promo-card" href="${G.buildUrl('/podsetnik.html',{},7)}"><div class="podsetnik-promo-left"><span class="podsetnik-promo-icon" aria-hidden="true">📐</span><div><h3>${tx('Podsetnik formula 7. razreda','Подсетник формула 7. разреда')}</h3><p>${tx('Sve ključne formule, pravila i zamke iz aktivnih oblasti 7. razreda na jednom mestu (A4 štampa).','Све кључне формуле, правила и замке из активних области 7. разреда на једном месту (А4 штампа).')}</p></div></div><span class="podsetnik-promo-cta">${tx('Otvori podsetnik →','Отвори подсетник →')}</span></a>`
+        : '';
 
     main.innerHTML=`
 <section class="home-hero"><div class="wrap home-hero-grid"><div>

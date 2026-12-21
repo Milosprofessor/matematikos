@@ -22,7 +22,7 @@ const SVGS={
     <text x="356" y="152" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="700" fill="var(--ppt-svg-muted)">−(5 · 5) = −25</text>
     <rect x="26" y="188" width="428" height="78" rx="14" fill="rgba(85,40,201,0.10)" stroke="#5528c9" stroke-width="1.5"/>
     <text x="240" y="218" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#5528c9">(a/b)² = a² / b²;   (0,3)² = 0,09</text>
-    <text x="240" y="246" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="700" fill="var(--ppt-svg-muted)">${s==='latn'?'Broj decimala se pri kvadriranju UDOSTRUČAVA!':'Број децимала се при квадрирању УДВОСТРУЧАВА!'}</text>
+    <text x="240" y="246" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="700" fill="var(--ppt-svg-muted)">${s==='latn'?'Broj decimala se pri kvadriranju UDVOSTRUČAVA!':'Број децимала се при квадрирању УДВОСТРУЧАВА!'}</text>
   `,'Kvadrat racionalnog broja'),
 
   'g7-kvadratni-koren':s=>svgBase(`
@@ -109,13 +109,13 @@ const SVGS={
     <text x="240" y="40" text-anchor="middle" font-family="Manrope,sans-serif" font-size="15.5" font-weight="800" fill="var(--ppt-svg-ink)">${s==='latn'?'Jednačine x² = a i √x = a u skupu R':'Једначине x² = a и √x = a у скупу R'}</text>
     <rect x="26" y="60" width="428" height="106" rx="14" fill="rgba(85,40,201,0.10)" stroke="#5528c9" stroke-width="1.6"/>
     <text x="240" y="88" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#5528c9">x² = a</text>
-    <text x="240" y="114" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.2" font-weight="800" fill="#059669">a &gt; 0 ⇒ DVA rešenja: x₁ = +√a,  x₂ = −√a</text>
+    <text x="240" y="114" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.2" font-weight="800" fill="#059669">${s==='latn'?'a &gt; 0 ⇒ DVA rešenja: x₁ = +√a,  x₂ = −√a':'a &gt; 0 ⇒ ДВА решења: x₁ = +√a,  x₂ = −√a'}</text>
     <text x="240" y="136" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="700" fill="var(--ppt-svg-ink)">a = 0 ⇒ x = 0</text>
-    <text x="240" y="156" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#e11d48">a &lt; 0 ⇒ x ∈ ∅ (${s==='latn'?'nema rešenja u R':'нема решења у R'})</text>
+    <text x="240" y="156" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#e11d48">a &lt; 0 ⇒ S = ∅ (${s==='latn'?'nema rešenja u R':'нема решења у R'})</text>
     <rect x="26" y="182" width="428" height="86" rx="14" fill="rgba(13,110,122,0.11)" stroke="#0d6e7a" stroke-width="1.6"/>
     <text x="240" y="210" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#0d6e7a">√x = a</text>
-    <text x="240" y="236" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.2" font-weight="800" fill="#059669">a ≥ 0 ⇒ x = a²   (npr. √x = 5 ⇒ x = 25)</text>
-    <text x="240" y="258" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#e11d48">a &lt; 0 ⇒ x ∈ ∅   (${s==='latn'?'koren ne može biti negativan!':'корен не може бити негативан!'})</text>
+    <text x="240" y="236" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.2" font-weight="800" fill="#059669">${s==='latn'?'a ≥ 0 ⇒ x = a²   (npr. √x = 5 ⇒ x = 25)':'a ≥ 0 ⇒ x = a²   (нпр. √x = 5 ⇒ x = 25)'}</text>
+    <text x="240" y="258" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#e11d48">a &lt; 0 ⇒ S = ∅   (${s==='latn'?'koren ne može biti negativan!':'корен не може бити негативан!'})</text>
   `,'Jednačine x² = a i √x = a')
 };
 
@@ -132,7 +132,7 @@ R({
       'Da primeniš tablicu kvadrata do 20² i pravilo udvostručavanja decimalnih mesta'
     ],
     keyIdea:'Kvadrat broja a² znači a · a (NIKAD a · 2!). Zagrada kod negativnog broja menja sve: (−4)² = (−4)·(−4) = +16, dok −4² znači minus ispred 4², pa je −4² = −16!',
-    formula:'a² = a · a ≥ 0   |   (−a)² = a² ≠ −a² (a ≠ 0)   |   (a/b)² = a² / b²   |   (a · b)² = a² · b²',
+    formula:'a² = a · a ≥ 0   |   (−a)² = a² ≠ −a² (a ≠ 0)   |   (a/b)² = a² / b² (b ≠ 0)   |   (a · b)² = a² · b²',
     keyFacts:[
       'Suprotni brojevi imaju JEDNAKE kvadrate: (−a)² = a² (npr. (−7)² = 7² = 49).',
       'Kvadrat razlomka dobijaš kvadriranjem i brojioca i imenioca: (3/5)² = 9/25; mešoviti broj prvo pretvori u nepravi!',
@@ -647,7 +647,7 @@ R({
       'Da rešavaš složenije izraze koji spajaju racionalisanje, delimično korenovanje i sabiranje sličnih korena'
     ],
     keyIdea:'Pošto je √b · √b = b (koren nestaje!), dovoljno je da i brojilac i imenilac pomnožiš sa √b: vrednost razlomka ostaje ista, a imenilac postaje čist racionalan broj b!',
-    formula:'a / √b = (a√b) / b (b > 0)   |   a / (c√b) = (a√b) / (c · b)   |   √b · √b = b',
+    formula:'a / √b = (a√b) / b (b > 0)   |   a / (c√b) = (a√b) / (c · b) (b > 0, c ≠ 0)   |   √b · √b = b',
     keyFacts:[
       'Osnovno pravilo: 1 / √2 = √2 / 2;   1 / √3 = √3 / 3;   6 / √3 = (6√3)/3 = 2√3.',
       'Kada u imeniocu stoji npr. 2√5, proširi SAMO sa √5 (NE moraš sa 2√5!): 10 / (2√5) = (10√5)/(2·5) = √5!',
@@ -732,7 +732,7 @@ R({
       'Da rešavaš osnovne jednačine sa korenom √x = a i √(x + p) = a uz proveru uslova a ≥ 0'
     ],
     keyIdea:'Kod x² = 9 OBA broja (+3 i −3) daju kvadrat 9 ⇒ S = {−3, 3}! Ali kod √x = −3 jednačina NEMA rešenja (S = ∅) jer kvadratni koren nikad ne može biti negativan!',
-    formula:'x² = a (a > 0) ⇒ x = ±√a   |   x² = a (a < 0) ⇒ x ∈ ∅   |   √x = a (a ≥ 0) ⇒ x = a²',
+    formula:'x² = a (a > 0) ⇒ x = ±√a   |   x² = a (a < 0) ⇒ S = ∅   |   √x = a (a ≥ 0) ⇒ x = a²',
     keyFacts:[
       'Zapamti ključnu razliku: √16 = 4 (jedno pozitivno rešenje), ali jednačina x² = 16 ima DVA rešenja: x₁ = 4, x₂ = −4!',
       'Kod složenije jednačine 3 · x² − 12 = 15 prvo odvoji x² (3x² = 27 ⇒ x² = 9), pa tek onda korenuj (x = ±3)!',
@@ -757,7 +757,7 @@ R({
     pitfall:'Dve najveće zamke: (1) pisanje samo pozitivnog rešenja kod x² = 25, (2) kvadriranje jednačine √x = −4 da se dobije x = 16 (ali √16 = +4 ≠ −4 ⇒ tačno je S = ∅)!',
     wrongRight:[
       {wrong:'x² = 25 ⇒ x = 5',right:'x² = 25 ⇒ x₁ = 5,  x₂ = −5  (S = {−5, 5})',why:'I (−5)² = 25 i 5² = 25 — jednačina x² = a za a > 0 UVEK ima dva rešenja!'},
-      {wrong:'√x = −4 ⇒ x = (−4)² = 16',right:'√x = −4 ⇒ x ∈ ∅ (nema rešenja!)',why:'Kvadratni koren je UVEK nenegativan (≥ 0), pa nikad ne može biti jednak −4!'}
+      {wrong:'√x = −4 ⇒ x = (−4)² = 16',right:'√x = −4 ⇒ S = ∅ (nema rešenja!)',why:'Kvadratni koren je UVEK nenegativan (≥ 0), pa nikad ne može biti jednak −4!'}
     ],
     quickChecks:[
       {q:'Reši u R: 2 · x² − 50 = 0.',a:'x² = 25 ⇒ x₁ = 5, x₂ = −5.'},

@@ -34,6 +34,7 @@ function sc(){return window.getSiteScript?.()==='latn'?'latn':'cyrl'}
 function tx(l,c){return sc()==='latn'?l:c}
 
 function simplifyRadical(n){
+  if(n===0)return {out:0,rem:1};
   let out=1,rem=n;
   for(let k=Math.floor(Math.sqrt(n));k>=2;k--){
     if(rem%(k*k)===0){out=k;rem=n/(k*k);break}
@@ -41,8 +42,9 @@ function simplifyRadical(n){
   return {out,rem};
 }
 
+function fmtInt(x){return x<0?`−${Math.abs(x)}`:String(x)}
 function fmtDec(x,digits=2){
-  return Number(x).toFixed(digits).replace('.',',');
+  return Number(x).toFixed(digits).replace('.',',').replace('-','−');
 }
 
 function mountRealRootLab(lessonId,slot){
@@ -51,7 +53,7 @@ function mountRealRootLab(lessonId,slot){
   let n=lessonId==='g7-delimicno-korenovanje'?72:lessonId==='g7-priblizne-vrednosti'?10:50;
   let challenge=null,streak=0,chFeedback='';
 
-  function nextChallenge(){
+  function nextChallenge(keepFeedback=false){
     const pool=[
       {q:tx('Izračunaj (−13)²:','Израчунај (−13)²:'),ans:169},
       {q:tx('Izračunaj √225:','Израчунај √225:'),ans:15},
@@ -66,7 +68,7 @@ function mountRealRootLab(lessonId,slot){
       {q:tx('Ako je 12 / √3 = a√3, koliko je a?','Ако је 12 / √3 = a√3, колико је a?'),ans:4}
     ];
     challenge=pool[Math.floor(Math.random()*pool.length)];
-    chFeedback='';
+    if(!keepFeedback)chFeedback='';
   }
   nextChallenge();
 
@@ -94,7 +96,25 @@ function mountRealRootLab(lessonId,slot){
       ${!exact?`<line x1="${px(lo)}" y1="${y}" x2="${px(lo+1)}" y2="${y}" stroke="#5528c9" stroke-width="6" opacity="0.22"/>`:''}
       <circle cx="${rx}" cy="${y}" r="8.5" fill="${exact?'#059669':'#e11d48'}" stroke="#fff" stroke-width="2.4"/>
       <text x="${rx}" y="${y-22}" text-anchor="middle" font-size="15" font-weight="800" fill="${exact?'#059669':'#e11d48'}">√${valN} ${exact?'= '+lo:'≈ '+fmtDec(r,2)}</text>
-      <text x="320" y="34" text-anchor="middle" font-size="14" font-weight="800" fill="#0d6e7a">${exact?tx(`√${valN} = ${lo} — RACIONALAN (potpun kvadrat!)`,`√${valN} = ${lo} — РАЦИОНАЛАН (потпун квадрат!)`):`${lo}² (${lo*lo}) < ${valN} < ${lo+1}² (${(lo+1)*(lo+1)})   ⇒   ${lo} < √${valN} < ${lo+1}`}</text>
+      <text x="320" y="34" text-anchor="middle" font-size="14" font-weight="800" fill="#0d6e7a">${exact?tx(`√${valN} = ${lo} — RACIONALAN (potpun kvadrat!)`,`√${valN} = ${lo} — РАЦИОНАЛАН (потпун квадрат!)`):`${lo}² (${lo*lo}) &lt; ${valN} &lt; ${lo+1}² (${(lo+1)*(lo+1)})   ⇒   ${lo} &lt; √${valN} &lt; ${lo+1}`}</text>
+    </svg>`;
+  }
+
+  function buildSimplifySvg(valN){
+    const {out,rem}=simplifyRadical(valN);
+    const exact=rem===1;
+    const finalTxt=exact?String(out):(out===1?`√${rem}`:`${out}√${rem}`);
+    const stepTxt=exact
+      ? `√${valN}  =  √(${out}²)  =  ${out}`
+      : out===1
+        ? tx(`Broj ${valN} nema delilac potpun kvadrat &gt; 1`,`Број ${valN} нема делилац потпун квадрат &gt; 1`)
+        : `√${valN}  =  √(${out*out} · ${rem})  =  √${out*out} · √${rem}  =  ${out}√${rem}`;
+    return `<svg class="g6-lab-svg" viewBox="0 0 640 205" role="img" aria-label="${tx('Delimično korenovanje — izvlačenje ispred korena','Делимично кореновање — извлачење испред корена')}">
+      <rect x="24" y="18" width="592" height="168" rx="16" fill="rgba(85,40,201,0.08)" stroke="#5528c9" stroke-width="1.6"/>
+      <text x="320" y="46" text-anchor="middle" font-size="13" font-weight="800" fill="#5528c9">${tx('IZVLAČENJE NAJVEĆEG POTPUNOG KVADRATA ISPRED KORENA','ИЗВЛАЧЕЊЕ НАЈВЕЋЕГ ПОТПУНОГ КВАДРАТА ИСПРЕД КОРЕНА')}</text>
+      <text x="320" y="96" text-anchor="middle" font-size="27" font-weight="800" fill="currentColor">√${valN}  =  ${finalTxt}</text>
+      <text x="320" y="132" text-anchor="middle" font-size="15" font-weight="700" fill="#0d6e7a">${stepTxt}</text>
+      <text x="320" y="164" text-anchor="middle" font-size="13" font-weight="800" fill="${exact?'#059669':out>1?'#059669':'#e11d48'}">${exact?tx('Potpun kvadrat — koren nestaje potpuno!','Потпун квадрат — корен нестаје потпуно!'):out>1?tx(`Ispred korena izlazi ${out}, ispod ostaje ${rem}!`,`Испред корена излази ${out}, испод остаје ${rem}!`):tx('Već u najjednostavnijem obliku!','Већ у најједноставнијем облику!')}</text>
     </svg>`;
   }
 
@@ -132,7 +152,7 @@ function mountRealRootLab(lessonId,slot){
                 <p class="g6-lab-readout">${chFeedback||tx(`Niz tačnih pogodaka: ${streak}`,`Низ тачних погодака: ${streak}`)}</p>
               </div>
             `:`
-              ${buildLineSvg(n)}
+              ${mode==='simplify'?buildSimplifySvg(n):buildLineSvg(n)}
               <div class="g6-lab-controls">
                 <label><span>${tx('Broj pod korenom','Број под кореном')} <b>n = ${n}</b></span><input type="range" min="1" max="100" value="${n}" data-r7-n></label>
               </div>
@@ -159,7 +179,7 @@ function mountRealRootLab(lessonId,slot){
       }else if(Math.abs(val-challenge.ans)<1e-6){
         streak++;
         chFeedback=tx(`✅ Tačno! Odgovor je ${challenge.ans} · Niz: ${streak}`,`✅ Тачно! Одговор је ${challenge.ans} · Низ: ${streak}`);
-        nextChallenge();
+        nextChallenge(true);
       }else{
         streak=0;
         chFeedback=tx('❌ Pokušaj ponovo! Proveri kvadrat ili najveći potpun kvadrat pod korenom.','❌ Покушај поново! Провери квадрат или највећи потпун квадрат под кореном.');
@@ -177,7 +197,7 @@ function mountPythagorasLab(lessonId,slot){
   let x1=-2,y1=1,x2=4,y2=-7;
   let challenge=null,streak=0,chFeedback='';
 
-  function nextPythCh(){
+  function nextPythCh(keepFeedback=false){
     const pool=[
       {q:tx('Katete pravouglog trougla su 6 cm i 8 cm. Kolika je hipotenuza c?','Катете правоуглог троугла су 6 cm и 8 cm. Колика је хипотенуза c?'),ans:10},
       {q:tx('Hipotenuza je 13 cm, a jedna kateta 5 cm. Kolika je druga kateta?','Хипотенуза је 13 cm, а једна катета 5 cm. Колика је друга катета?'),ans:12},
@@ -189,7 +209,7 @@ function mountPythagorasLab(lessonId,slot){
       {q:tx('Stranica kvadrata je 5√2 cm. Kolika je njegova dijagonala d?','Страница квадрата је 5√2 cm. Колика је његова дијагонала d?'),ans:10}
     ];
     challenge=pool[Math.floor(Math.random()*pool.length)];
-    chFeedback='';
+    if(!keepFeedback)chFeedback='';
   }
   nextPythCh();
 
@@ -228,12 +248,12 @@ function mountPythagorasLab(lessonId,slot){
       <line x1="${px(ax)}" y1="${py(ay)}" x2="${px(bx)}" y2="${py(ay)}" stroke="#0d6e7a" stroke-width="2.2" stroke-dasharray="5 3"/>
       <line x1="${px(bx)}" y1="${py(ay)}" x2="${px(bx)}" y2="${py(by)}" stroke="#059669" stroke-width="2.2" stroke-dasharray="5 3"/>
       <line x1="${px(ax)}" y1="${py(ay)}" x2="${px(bx)}" y2="${py(by)}" stroke="#e11d48" stroke-width="2.8"/>
-      <circle cx="${px(ax)}" cy="${py(ay)}" r="5.5" fill="#5528c9"/><text x="${px(ax)-6}" y="${py(ay)-8}" text-anchor="end" font-size="12" font-weight="800" fill="#5528c9">A(${ax},${ay})</text>
-      <circle cx="${px(bx)}" cy="${py(by)}" r="5.5" fill="#e11d48"/><text x="${px(bx)+7}" y="${py(by)+4}" font-size="12" font-weight="800" fill="#e11d48">B(${bx},${by})</text>
+      <circle cx="${px(ax)}" cy="${py(ay)}" r="5.5" fill="#5528c9"/><text x="${px(ax)-6}" y="${py(ay)-8}" text-anchor="end" font-size="12" font-weight="800" fill="#5528c9">A(${fmtInt(ax)},${fmtInt(ay)})</text>
+      <circle cx="${px(bx)}" cy="${py(by)}" r="5.5" fill="#e11d48"/><text x="${px(bx)+7}" y="${py(by)+4}" font-size="12" font-weight="800" fill="#e11d48">B(${fmtInt(bx)},${fmtInt(by)})</text>
       <rect x="358" y="28" width="258" height="170" rx="14" fill="rgba(85,40,201,0.09)" stroke="#5528c9" stroke-width="1.6"/>
       <text x="487" y="58" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5528c9">d(A, B) = √(Δx² + Δy²)</text>
-      <text x="487" y="88" text-anchor="middle" font-size="13.5" font-weight="700" fill="currentColor">Δx = ${bx} − (${ax}) = ${dx}</text>
-      <text x="487" y="112" text-anchor="middle" font-size="13.5" font-weight="700" fill="currentColor">Δy = ${by} − (${ay}) = ${dy}</text>
+      <text x="487" y="88" text-anchor="middle" font-size="13.5" font-weight="700" fill="currentColor">Δx = ${fmtInt(bx)} − (${fmtInt(ax)}) = ${fmtInt(dx)}</text>
+      <text x="487" y="112" text-anchor="middle" font-size="13.5" font-weight="700" fill="currentColor">Δy = ${fmtInt(by)} − (${fmtInt(ay)}) = ${fmtInt(dy)}</text>
       <text x="487" y="144" text-anchor="middle" font-size="15.5" font-weight="800" fill="#e11d48">d = √(${dx*dx} + ${dy*dy}) = ${dExact}</text>
       <text x="487" y="172" text-anchor="middle" font-size="12.5" font-weight="700" fill="#059669">${rem===1?tx('Tačan ceo broj!','Тачан цео број!'):`≈ ${fmtDec(Math.sqrt(d2),2)}`}</text>
     </svg>`;
@@ -311,7 +331,7 @@ function mountPythagorasLab(lessonId,slot){
       }else if(Math.abs(val-challenge.ans)<1e-6){
         streak++;
         chFeedback=tx(`✅ Tačno! Odgovor je ${challenge.ans} · Niz: ${streak}`,`✅ Тачно! Одговор је ${challenge.ans} · Низ: ${streak}`);
-        nextPythCh();
+        nextPythCh(true);
       }else{
         streak=0;
         chFeedback=tx('❌ Pokušaj ponovo! Proveri da li sabiraš (hipotenuza) ili oduzimaš (kateta).','❌ Покушај поново! Провери да ли сабираш (хипотенуза) или одузимаш (катета).');
@@ -361,7 +381,7 @@ function mountPowersLab(lessonId,slot){
   let sciA=45,sciN=5;
   let streak=0,challenge=null,chFeedback='';
 
-  function nextPowCh(){
+  function nextPowCh(keepFeedback=false){
     const pool=[
       {q:tx('Izračunaj: (−2)⁴ − 2³','Израчунај: (−2)⁴ − 2³'),ans:8},
       {q:tx('Koliko je 2⁵ · 2³ : 2⁶?','Колико је 2⁵ · 2³ : 2⁶?'),ans:4},
@@ -373,7 +393,7 @@ function mountPowersLab(lessonId,slot){
       {q:tx('Izračunaj: (2¹⁰ + 2¹⁰) : 2⁹','Израчунај: (2¹⁰ + 2¹⁰) : 2⁹'),ans:4}
     ];
     challenge=pool[Math.floor(Math.random()*pool.length)];
-    chFeedback='';
+    if(!keepFeedback)chFeedback='';
   }
   nextPowCh();
 
@@ -381,7 +401,7 @@ function mountPowersLab(lessonId,slot){
     const bTxt=base<0?`(−${Math.abs(base)})`:String(base);
     const resExp=op==='mul'?m+n:(op==='div'?m-n:m*n);
     const leftExpr=op==='mul'?`${bTxt}${sup(m)} · ${bTxt}${sup(n)}`:(op==='div'?`${bTxt}${sup(m)} : ${bTxt}${sup(n)}`:`(${bTxt}${sup(m)})${sup(n)}`);
-    const expRule=op==='mul'?`${m} + (${n}) = ${resExp}`:(op==='div'?`${m} − (${n}) = ${resExp}`:`${m} · (${n}) = ${resExp}`);
+    const expRule=op==='mul'?`${fmtInt(m)} + (${fmtInt(n)}) = ${fmtInt(resExp)}`:(op==='div'?`${fmtInt(m)} − (${fmtInt(n)}) = ${fmtInt(resExp)}`:`${fmtInt(m)} · (${fmtInt(n)}) = ${fmtInt(resExp)}`);
     const ruleLabel=op==='mul'?tx('MNOŽENJE → SABERI IZLOŽIOCE','МНОЖЕЊЕ → САБЕРИ ИЗЛОЖИОЦЕ'):(op==='div'?tx('DELJENJE → ODUZMI IZLOŽIOCE','ДЕЉЕЊЕ → ОДУЗМИ ИЗЛОЖИОЦЕ'):tx('STEPEN STEPENA → MNOŽI IZLOŽIOCE','СТЕПЕН СТЕПЕНА → МНОЖИ ИЗЛОЖИОЦЕ'));
     const exactVal=fmtPowVal(base,resExp);
     return `<svg class="g6-lab-svg" viewBox="0 0 640 210" role="img" aria-label="${tx('Simulator pravila stepenovanja','Симулатор правила степеновања')}">
@@ -397,9 +417,9 @@ function mountPowersLab(lessonId,slot){
     const aStr=(sciA/10).toFixed(1).replace('.',',');
     const expanded=expandSci(sciA,sciN);
     const dirTxt=sciN>0
-      ? tx(`Zarez se pomera ${sciN} mesta UDESNO (veliki broj)`, `Зарез се помера ${sciN} места УДЕСНО (велики број)`)
+      ? tx(`Zarez se pomera ${sciN} ${sciN===1?'mesto':'mesta'} UDESNO (veliki broj)`, `Зарез се помера ${sciN} ${sciN===1?'место':'места'} УДЕСНО (велики број)`)
       : sciN<0
-        ? tx(`Zarez se pomera ${-sciN} mesta ULEVO (mali broj &lt; 1)`, `Зарез се помера ${-sciN} места УЛЕВО (мали број &lt; 1)`)
+        ? tx(`Zarez se pomera ${-sciN} ${-sciN===1?'mesto':'mesta'} ULEVO (mali broj &lt; 1)`, `Зарез се помера ${-sciN} ${-sciN===1?'место':'места'} УЛЕВО (мали број &lt; 1)`)
         : tx('Izložilac 0 ⇒ broj ostaje nepromenjen (10⁰ = 1)','Изложилац 0 ⇒ број остаје непромењен (10⁰ = 1)');
     return `<svg class="g6-lab-svg" viewBox="0 0 640 210" role="img" aria-label="${tx('Pretvarač standardnog zapisa broja','Претварач стандардног записа броја')}">
       <rect x="24" y="20" width="592" height="170" rx="16" fill="rgba(13,110,122,0.08)" stroke="#0d6e7a" stroke-width="1.6"/>
@@ -488,8 +508,8 @@ function mountPowersLab(lessonId,slot){
         chFeedback=tx('Unesi ceo broj (npr. 8 ili -4).','Унеси цео број (нпр. 8 или -4).');
       }else if(Math.abs(val-challenge.ans)<1e-6){
         streak++;
-        chFeedback=tx(`✅ Tačno! Odgovor je ${challenge.ans} · Niz: ${streak}`,`✅ Тачно! Одговор је ${challenge.ans} · Низ: ${streak}`);
-        nextPowCh();
+        chFeedback=tx(`✅ Tačno! Odgovor je ${fmtInt(challenge.ans)} · Niz: ${streak}`,`✅ Тачно! Одговор је ${fmtInt(challenge.ans)} · Низ: ${streak}`);
+        nextPowCh(true);
       }else{
         streak=0;
         chFeedback=tx('❌ Pokušaj ponovo! Proveri znak i pravilo za izložioce.','❌ Покушај поново! Провери знак и правило за изложиоце.');

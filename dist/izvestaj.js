@@ -15,12 +15,21 @@ const KEYS_BY_GRADE={
     olympiad:'matematikon-g6-olympiad-v1',
     mistakes:'matematikon-g6-mistakes-v1',
     student:'matematikon-student-name'
+  },
+  7:{
+    learning:'matematikon-g7-learning-v1',
+    notebook:'matematikon-g7-notebook-v1',
+    exams:'matematikon-g7-exams-v1',
+    olympiad:'matematikon-g7-olympiad-v1',
+    mistakes:'matematikon-g7-mistakes-v1',
+    student:'matematikon-student-name'
   }
 };
 
 const ALL_BACKUP_KEYS=Array.from(new Set([
   ...Object.values(KEYS_BY_GRADE[5]),
-  ...Object.values(KEYS_BY_GRADE[6])
+  ...Object.values(KEYS_BY_GRADE[6]),
+  ...Object.values(KEYS_BY_GRADE[7])
 ]));
 
 const EXAM_LIST_BY_GRADE={
@@ -39,7 +48,19 @@ const EXAM_LIST_BY_GRADE={
     {id:'g6-test-cetvorougao',title:['Završni test — Četvorougao i preslikavanja','Завршни тест — Четвороугао и пресликавања']},
     {id:'g6-test-povrsina',title:['Završni test — Površina trougla i četvorouglova','Завршни тест — Површина троугла и четвороуглова']},
     {id:'g6-test-proporcionalnost',title:['Završni test — Koordinate, proporcionalnost i procenti','Завршни тест — Координате, пропорционалност и проценти']}
+  ],
+  7:[
+    {id:'g7-inicijalni-test',title:['Inicijalni test (7. razred)','Иницијални тест (7. разред)']},
+    {id:'g7-test-realni',title:['Završni test — Realni brojevi i kvadratni koren','Завршни тест — Реални бројеви и квадратни корен']},
+    {id:'g7-test-pitagora',title:['Završni test — Pitagorina teorema','Завршни тест — Питагорина теорема']},
+    {id:'g7-test-stepeni',title:['Završni test — Stepeni i standardni zapis','Завршни тест — Степени и стандардни запис']}
   ]
+};
+
+const G7_LESSON_IDS={
+  'realni-brojevi':['g7-kvadrat-broja','g7-kvadratni-koren','g7-iracionalni-realni','g7-priblizne-vrednosti','g7-mnozenje-deljenje-korena','g7-delimicno-korenovanje','g7-racionalisanje-izrazi','g7-jednacine-koren'],
+  'pitagora':['g7-pitagora-dokaz','g7-pitagora-racunanje','g7-obrnuta-konstrukcija','g7-pitagora-pravougaonik-kvadrat','g7-pitagora-trougao','g7-pitagora-romb','g7-pitagora-trapez','g7-pitagora-koordinate'],
+  'stepeni':['g7-stepen-prirodni','g7-mnozenje-deljenje-stepena','g7-stepenovanje-stepena','g7-stepen-celi','g7-standardni-zapis','g7-izrazi-stepeni']
 };
 
 const G6_LESSON_IDS={
@@ -53,13 +74,15 @@ const G6_LESSON_IDS={
 
 const PREP_IDS_BY_GRADE={
   5:['priprema-prvi-pismeni','priprema-drugi-pismeni','priprema-treci-pismeni','priprema-cetvrti-pismeni'],
-  6:['g6-priprema-pismeni-1','g6-priprema-pismeni-2','g6-priprema-pismeni-3','g6-priprema-pismeni-4']
+  6:['g6-priprema-pismeni-1','g6-priprema-pismeni-2','g6-priprema-pismeni-3','g6-priprema-pismeni-4'],
+  7:['g7-priprema-pismeni-1']
 };
 
 const EXAM_POINTS=[12,14,16,18,20,20];
 const AREAS_BY_GRADE={
   5:['prirodni','deljivost','skupovi','razlomci','geometrija'],
-  6:['celi-brojevi','trougao','racionalni-brojevi','cetvorougao','povrsina','proporcionalnost']
+  6:['celi-brojevi','trougao','racionalni-brojevi','cetvorougao','povrsina','proporcionalnost'],
+  7:['realni-brojevi','pitagora','stepeni']
 };
 let statusBanner=null;
 
@@ -113,7 +136,7 @@ function collectReportData(grade=5){
       lessonIds=items.filter(x=>!x[3]).map(x=>x[0]);
       nbLessonIds=items.filter(x=>x[3]!=='test').map(x=>x[0]);
     }else{
-      lessonIds=G6_LESSON_IDS[aid]||[];
+      lessonIds=(g===7?G7_LESSON_IDS:G6_LESSON_IDS)[aid]||[];
       nbLessonIds=lessonIds;
     }
     const doneL=lessonIds.filter(id=>learning.completed?.[id]).length;
@@ -167,7 +190,7 @@ function exportBackup(){
   const payload={
     app:'matematikos',
     schemaVersion:2,
-    grades:[5,6],
+    grades:[5,6,7],
     exportedAt:new Date().toISOString(),
     data:{}
   };
@@ -187,7 +210,7 @@ function exportBackup(){
   a.click();
   a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1500);
-  statusBanner={ok:true,msg:tx('Kopija napretka (5. i 6. razred) je uspešno preuzeta (.json). Možeš je učitati na bilo kom drugom uređaju!','Копија напретка (5. и 6. разред) је успешно преузета (.json). Можеш је учитати на било ком другом уређају!')};
+  statusBanner={ok:true,msg:tx('Kopija napretka (5., 6. i 7. razred) je uspešno preuzeta (.json). Možeš je učitati na bilo kom drugom uređaju!','Копија напретка (5., 6. и 7. разред) је успешно преузета (.json). Можеш је учитати на било ком другом уређају!')};
   render();
 }
 
@@ -241,6 +264,8 @@ function render(){
   const olympUrl=G?G.buildUrl('/takmicenje.html',{},grade):'/takmicenje.html';
   const rep5Url=G?G.buildUrl('/izvestaj.html',{},5):'/izvestaj.html';
   const rep6Url=G?G.buildUrl('/izvestaj.html',{},6):'/izvestaj.html?razred=6';
+  const rep7Url=G?G.buildUrl('/izvestaj.html',{},7):'/izvestaj.html?razred=7';
+  const hasOlymp=grade!==7;
 
   document.title=tx(`Moj izveštaj napretka (${grade}. razred) — MatematikOS`,`Мој извештај напретка (${grade}. разред) — МатематикОШ`);
 
@@ -258,11 +283,11 @@ function render(){
       <div>
         <p class="eyebrow">${tx(`PREGLED RADA ZA UČENIKA, RODITELJA I NASTAVNIKA · ${grade}. RAZRED`,`ПРЕГЛЕД РАДА ЗА УЧЕНИКА, РОДИТЕЉА И НАСТАВНИКА · ${grade}. РАЗРЕД`)}</p>
         <h1>📊 ${tx('Moj izveštaj napretka','Мој извештај напретка')}</h1>
-        <p>${tx(`Na jednom mestu prati sve završene lekcije ${grade}. razreda, zadatke urađene u svesci, ocene sa pismenih testova, takmičarske zadatke i greške za ponavljanje. Kopija (.json) čuva napredak za oba razreda odjednom!`,`На једном месту прати све завршене лекције ${grade}. разреда, задатке урађене у свесци, оцене са писмених тестова, такмичарске задатке и грешке за понављање. Копија (.json) чува напредак за оба разреда одједном!`)}</p>
+        <p>${tx(`Na jednom mestu prati sve završene lekcije ${grade}. razreda, zadatke urađene u svesci, ocene sa pismenih testova, takmičarske zadatke i greške za ponavljanje. Kopija (.json) čuva napredak za sva tri razreda odjednom!`,`На једном месту прати све завршене лекције ${grade}. разреда, задатке урађене у свесци, оцене са писмених тестова, такмичарске задатке и грешке за понављање. Копија (.json) чува напредак за сва три разреда одједном!`)}</p>
       </div>
       <div class="report-student-box">
         <label for="report-student-name">${tx('Ime učenika (za A4 štampu)','Име ученика (за А4 штампу)')}</label>
-        <input id="report-student-name" type="text" maxlength="60" value="${escHtml(d.studentName)}" placeholder="${grade===6?tx('Npr. Ana Nikolić, VI-2','Нпр. Ана Николић, VI-2'):tx('Npr. Marko Petrović, V-2','Нпр. Марко Петровић, V-2')}">
+        <input id="report-student-name" type="text" maxlength="60" value="${escHtml(d.studentName)}" placeholder="${grade===7?tx('Npr. Jovana Ilić, VII-1','Нпр. Јована Илић, VII-1'):grade===6?tx('Npr. Ana Nikolić, VI-2','Нпр. Ана Николић, VI-2'):tx('Npr. Marko Petrović, V-2','Нпр. Марко Петровић, V-2')}">
       </div>
     </section>
 
@@ -270,6 +295,7 @@ function render(){
       <div class="report-toolbar-actions">
         <a class="report-btn ${grade===5?'primary':''}" href="${rep5Url}">5. ${tx('razred','разред')}</a>
         <a class="report-btn ${grade===6?'primary':''}" href="${rep6Url}">6. ${tx('razred','разред')}</a>
+        <a class="report-btn ${grade===7?'primary':''}" href="${rep7Url}">7. ${tx('razred','разред')}</a>
         <button type="button" class="report-btn primary" data-report-print>🖨 ${tx('Odštampaj A4 izveštaj (PDF)','Одштампај А4 извештај (PDF)')}</button>
         <button type="button" class="report-btn" data-report-export>⬇ ${tx('Sačuvaj kopiju (.json)','Сачувај копију (.json)')}</button>
         <label class="report-btn" style="margin:0">
@@ -277,7 +303,7 @@ function render(){
           <input type="file" accept=".json,application/json" data-report-import hidden>
         </label>
       </div>
-      <a class="report-btn" href="${olympUrl}">🏆 ${tx('Takmičarski kutak','Такмичарски кутак')} (${d.olympDone}/15)</a>
+      ${hasOlymp?`<a class="report-btn" href="${olympUrl}">🏆 ${tx('Takmičarski kutak','Такмичарски кутак')} (${d.olympDone}/15)</a>`:''}
     </div>
 
     ${statusBanner?`<div class="report-status ${statusBanner.ok?'ok':'err'}" role="status">${statusBanner.msg}</div>`:''}
@@ -299,8 +325,8 @@ function render(){
         <small>${d.avgGrade?tx('Prosečna ocena: ','Просечна оцена: ')+d.avgGrade:tx('Još nema završenih pismenih','Још нема завршених писмених')}</small>
       </article>
       <article class="report-kpi">
-        <span>🏆 ${tx('Takmičenje & Greške','Такмичење & Грешке')}</span>
-        <strong>${d.olympDone}/15</strong>
+        <span>${hasOlymp?'🏆 '+tx('Takmičenje & Greške','Такмичење & Грешке'):'🔁 '+tx('Greške za ponavljanje','Грешке за понављање')}</span>
+        <strong>${hasOlymp?d.olympDone+'/15':d.mistakesCount}</strong>
         <small>${d.mistakesCount?`🔁 ${d.mistakesCount} ${tx('grešaka za ponavljanje','грешака за понављање')}`:`✓ ${tx('0 otvorenih grešaka','0 отворених грешака')}`}</small>
       </article>
     </section>

@@ -11,7 +11,8 @@ const AREAS={
   podsetnik:L('Podsetnik','Подсетник'),
   takmicenje:L('Takmičarski kutak','Такмичарски кутак'),
   izvestaj:L('Izveštaj','Извештај'),
-  razred6:L('6. razred','6. разред')
+  razred6:L('6. razred','6. разред'),
+  razred7:L('7. razred','7. разред')
 };
 
 const CYR_TO_LAT={
@@ -147,6 +148,17 @@ const QUICK_CHIPS_G6=[
   L('Procenti','Проценти')
 ];
 
+const QUICK_CHIPS_G7=[
+  L('Formule 7.','Формуле 7.'),
+  L('Izveštaj 7.','Извештај 7.'),
+  L('Kvadratni koren','Квадратни корен'),
+  L('Pitagora','Питагора'),
+  L('Stepeni','Степени'),
+  L('Standardni zapis','Стандардни запис'),
+  L('Racionalisanje','Рационалисање'),
+  L('Pismeni test','Писмени тест')
+];
+
 const STOP_WORDS=new Set(['kako','se','sta','je','su','za','od','u','i','na','sa','ili','da','li','koliko','koji','koje','koja','kad','kada','gde','svi','sve']);
 function stemWord(w){
   if(w.startsWith('razlom'))return 'razlom';
@@ -199,7 +211,7 @@ function indexOne(item){
   const nAll=norm(`${item.t[0]} ${areaLabel} ${item.k||''}`);
   const tokens=Array.from(new Set(nAll.split(' ').filter(Boolean)));
   const stems=new Set(tokens.map(stemWord));
-  const grade=item.grade||(item.area==='razred6'||String(item.url||'').includes('razred=6')?6:5);
+  const grade=item.grade||(item.area==='razred7'||String(item.url||'').includes('razred=7')?7:(item.area==='razred6'||String(item.url||'').includes('razred=6')?6:5));
   return Object.assign({},item,{grade,nTitle,nArea,nAll,tokens,stems});
 }
 const INDEX=ITEMS.map(indexOne);
@@ -214,10 +226,10 @@ function readJson(key){
 }
 
 function itemBadge(item){
-  const isG6=item.grade===6;
-  const exKey=isG6?'matematikon-g6-exams-v1':'matematikon-exams-v1';
-  const lrKey=isG6?'matematikon-g6-learning-v1':'matematikon-learning-v1';
-  const nbKey=isG6?'matematikon-g6-notebook-v1':'matematikon-notebook-v1';
+  const pfx=item.grade===5||!item.grade?'matematikon-':`matematikon-g${item.grade}-`;
+  const exKey=`${pfx}exams-v1`;
+  const lrKey=`${pfx}learning-v1`;
+  const nbKey=`${pfx}notebook-v1`;
   if(item.kind==='test'){
     const scores=readJson(exKey).scores||{};
     const pts=[12,14,16,18,20,20];
@@ -348,7 +360,7 @@ function renderModalCopy(){
   const foot=modalBackdrop.querySelector('.search-modal-foot');
   if(foot)foot.innerHTML=`<span>↑↓ ${tx('izbor','избор')}</span><span>↵ ${tx('otvori','отвори')}</span><span>Esc ${tx('zatvori','затвори')}</span>`;
   if(chipsEl){
-    const chips=activeGrade()===6?QUICK_CHIPS_G6:QUICK_CHIPS;
+    const chips=activeGrade()===7?QUICK_CHIPS_G7:activeGrade()===6?QUICK_CHIPS_G6:QUICK_CHIPS;
     chipsEl.innerHTML=chips.map(c=>`<button type="button" class="search-chip" data-search-chip="${pick(c)}">${pick(c)}</button>`).join('');
     chipsEl.querySelectorAll('[data-search-chip]').forEach(btn=>btn.addEventListener('click',()=>{
       if(!inputEl)return;
@@ -573,6 +585,48 @@ registerItems([
   {id:'g6-test-povrsina',url:'/lekcija.html?razred=6&id=g6-test-povrsina',area:'razred6',kind:'test',t:L('6. razred: Završni test — Površina','6. разред: Завршни тест — Површина'),k:'zavrsni test pismeni povrsina 6 razred'},
   {id:'g6-test-proporcionalnost',url:'/lekcija.html?razred=6&id=g6-test-proporcionalnost',area:'razred6',kind:'test',t:L('6. razred: Završni test — Proporcionalnost i procenti','6. разред: Завршни тест — Пропорционалност и проценти'),k:'zavrsni test pismeni proporcionalnost procenti 6 razred'}
 ]);
+
+/* Kompletan indeks za 7. razred (aktivne oblasti, lekcije, priprema, testovi, vežbanje i alati) */
+(function registerGrade7(){
+  const cat=window.MatematikONG7Catalog;
+  if(!cat)return;
+  const P7=(lat,cyr)=>L('7. razred: '+lat,'7. разред: '+cyr);
+  const AREA_KEYS7={
+    'realni-brojevi':'realni brojevi kvadratni koren skup R iracionalni racionalisanje jednacine',
+    'pitagora':'pitagorina teorema hipotenuza kateta pitagorine trojke koordinate rastojanje',
+    'stepeni':'stepeni stepen izlozilac standardni naucni zapis negativan izlozilac potencija'
+  };
+  const LESSON_IDS7={
+    'realni-brojevi':['g7-kvadrat-broja','g7-kvadratni-koren','g7-iracionalni-realni','g7-priblizne-vrednosti','g7-mnozenje-deljenje-korena','g7-delimicno-korenovanje','g7-racionalisanje-izrazi','g7-jednacine-koren'],
+    'pitagora':['g7-pitagora-dokaz','g7-pitagora-racunanje','g7-obrnuta-konstrukcija','g7-pitagora-pravougaonik-kvadrat','g7-pitagora-trougao','g7-pitagora-romb','g7-pitagora-trapez','g7-pitagora-koordinate'],
+    'stepeni':['g7-stepen-prirodni','g7-mnozenje-deljenje-stepena','g7-stepenovanje-stepena','g7-stepen-celi','g7-standardni-zapis','g7-izrazi-stepeni']
+  };
+  const items=[
+    {id:'g7-home',url:'/index.html?razred=7',area:'razred7',kind:'area',t:L('7. razred — Pregled aktivnih oblasti','7. разред — Преглед активних области'),k:'sedmi razred 7 razred realni brojevi pitagora stepeni mnogougao polinomi krug'},
+    {id:'g7-podsetnik',url:'/podsetnik.html?razred=7',area:'razred7',kind:'tool',t:L('Podsetnik svih formula 7. razreda','Подсетник свих формула 7. разреда'),k:'formule podsetnik puskice pravila stampa pdf 7 razred sedmi koren pitagora stepeni'},
+    {id:'g7-izvestaj',url:'/izvestaj.html?razred=7',area:'razred7',kind:'tool',t:L('Moj izveštaj napretka — 7. razred (A4 + JSON)','Мој извештај напретка — 7. разред (А4 + JSON)'),k:'izvestaj napredak ocene rezultati stampa pdf roditelji export import 7 razred sedmi'},
+    {id:'g7-testovi',url:'/oblast.html?razred=7&oblast=testovi',area:'razred7',kind:'area',t:L('7. razred: Vežbanje i testovi','7. разред: Вежбање и тестови'),k:'testovi pismeni zadatak priprema inicijalni zavrsni grupa a b 7 razred'}
+  ];
+  Object.entries(LESSON_IDS7).forEach(([areaKey,ids])=>{
+    const a=cat.areas?.[areaKey];
+    if(!a)return;
+    items.push({id:'g7-area-'+areaKey,url:`/oblast.html?razred=7&oblast=${areaKey}`,area:'razred7',kind:'area',t:P7(a.title[0],a.title[1]),k:AREA_KEYS7[areaKey]+' 7 razred'});
+    items.push({id:'g7-sp-'+areaKey,url:`/pametno-vezbanje.html?razred=7&oblast=${areaKey}`,area:'razred7',kind:'smart',t:P7('Pametno vežbanje — '+a.title[0],'Паметно вежбање — '+a.title[1]),k:'pametno vezbanje '+AREA_KEYS7[areaKey]+' 7 razred'});
+    ids.forEach((id,i)=>{
+      const pl=a.plannedLessons?.[i];
+      if(!pl)return;
+      items.push({id,url:`/lekcija.html?razred=7&id=${id}`,area:'razred7',kind:'lesson',t:P7(pl[0],pl[1]),k:AREA_KEYS7[areaKey]+' 7 razred'});
+    });
+  });
+  items.push(
+    {id:'g7-priprema-pismeni-1',url:'/lekcija.html?razred=7&id=g7-priprema-pismeni-1',area:'razred7',kind:'practice',t:P7('Priprema za 1. pismeni zadatak','Припрема за 1. писмени задатак'),k:'1 pismeni zadatak priprema realni brojevi pitagora 7 razred'},
+    {id:'g7-inicijalni-test',url:'/lekcija.html?razred=7&id=g7-inicijalni-test',area:'razred7',kind:'test',t:P7('Inicijalni test (Grupa A i B)','Иницијални тест (Група А и Б)'),k:'inicijalni test 7 razred obnova 6 razreda 100 poena'},
+    {id:'g7-test-realni',url:'/lekcija.html?razred=7&id=g7-test-realni',area:'razred7',kind:'test',t:P7('Završni test — Realni brojevi i kvadratni koren','Завршни тест — Реални бројеви и квадратни корен'),k:'zavrsni test pismeni realni brojevi koren 7 razred'},
+    {id:'g7-test-pitagora',url:'/lekcija.html?razred=7&id=g7-test-pitagora',area:'razred7',kind:'test',t:P7('Završni test — Pitagorina teorema','Завршни тест — Питагорина теорема'),k:'zavrsni test pismeni pitagora 7 razred'},
+    {id:'g7-test-stepeni',url:'/lekcija.html?razred=7&id=g7-test-stepeni',area:'razred7',kind:'test',t:P7('Završni test — Stepeni i standardni zapis','Завршни тест — Степени и стандардни запис'),k:'zavrsni test pismeni stepeni standardni zapis 7 razred'}
+  );
+  registerItems(items);
+})();
 
 window.renderSiteSearch=renderLabels;
 window.MatematikONSearch={open:openSearch,close:closeSearch,search:searchItems,registerItems,norm,ITEMS};

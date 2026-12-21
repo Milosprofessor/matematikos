@@ -68,7 +68,13 @@ function renderComingSoonArea(g,areaKey,data){
     document.querySelector('[data-route="soonTitle"]').textContent=tx('Ova oblast je u aktivnoj izradi','Ова област је у активној изради',script);
     document.querySelector('[data-route="soonText"]').textContent=tx('Ispod je tačan raspored lekcija koje pripremamo — sa PowerPoint studijom, Radom u svesci, interaktivnom laboratorijom i Pametnim vežbanjem na 3 nivoa.','Испод је тачан распоред лекција које припремамо — са PowerPoint студиом, Радом у свесци, интерактивном лабораторијом и Паметним вежбањем на 3 нивоа.',script);
     document.querySelector('[data-route="backGrade"]').textContent=tx(`← Nazad na ${g}. razred`,`← Назад на ${g}. разред`,script);
-    document.querySelector('[data-route="goFive"]').textContent=tx('Otvori 5. razred →','Отвори 5. разред →',script);
+    const goAlt=document.querySelector('[data-route="goFive"]');
+    if(g===7){
+      goAlt.setAttribute('href',G.areaUrl('realni-brojevi',7));
+      goAlt.textContent=tx('Otvori aktivne oblasti 7. razreda →','Отвори активне области 7. разреда →',script);
+    }else{
+      goAlt.textContent=tx('Otvori 5. razred →','Отвори 5. разред →',script);
+    }
     document.querySelectorAll('[data-planned]').forEach(el=>{
       const item=data.plannedLessons[+el.dataset.planned];
       el.textContent=t(item,script);

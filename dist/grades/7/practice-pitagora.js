@@ -197,7 +197,7 @@ const templates=[
     prompt:L(`Izračunaj rastojanje tačaka <b>A(${fmt(v[0])}, ${fmt(v[1])})</b> i <b>B(${fmt(v[2])}, ${fmt(v[3])})</b>.`,`Израчунај растојање тачака <b>A(${fmt(v[0])}, ${fmt(v[1])})</b> и <b>B(${fmt(v[2])}, ${fmt(v[3])})</b>.`),
     answer:v[4],
     hint:L('Pazi na dvostruke minuse kod Δx = x₂ − x₁ i Δy = y₂ − y₁!','Пази на двоструке минусе код Δx = x₂ − x₁ и Δy = y₂ − y₁!'),
-    steps:[L(`Δx = ${v[2]-v[0]}, Δy = ${v[3]-v[1]} ⇒ d = √(${(v[2]-v[0])**2} + ${(v[3]-v[1])**2}) = ${v[4]}.`,`Δx = ${v[2]-v[0]}, Δy = ${v[3]-v[1]} ⇒ d = √(${(v[2]-v[0])**2} + ${(v[3]-v[1])**2}) = ${v[4]}.`)]
+    steps:[L(`Δx = ${fmt(v[2]-v[0])}, Δy = ${fmt(v[3]-v[1])} ⇒ d = √(${(v[2]-v[0])**2} + ${(v[3]-v[1])**2}) = ${v[4]}.`,`Δx = ${fmt(v[2]-v[0])}, Δy = ${fmt(v[3]-v[1])} ⇒ d = √(${(v[2]-v[0])**2} + ${(v[3]-v[1])**2}) = ${v[4]}.`)]
   })),
   N('p8-a-tree','advanced','g7-pitagora-koordinate',[[3,4,8],[5,12,18],[6,8,16],[8,15,25],[9,12,24]],v=>({
     prompt:L(`Vetar je polomio stablo na visini <b>${v[0]} m</b> od zemlje, a vrh stabla pao je na rastojanju <b>${v[1]} m</b> od podnožja. Kolika je bila ukupna visina stabla pre lomljenja (u m)?`,`Ветар је поломио стабло на висини <b>${v[0]} m</b> од земље, а врх стабла пао је на растојању <b>${v[1]} m</b> од подножја. Колика је била укупна висина стабла пре ломљења (у m)?`),

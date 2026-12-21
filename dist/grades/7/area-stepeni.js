@@ -24,7 +24,7 @@ const SVGS={
     <text x="350" y="142" text-anchor="middle" font-family="Manrope,sans-serif" font-size="16" font-weight="800" fill="#e11d48">−2⁴ = −16</text>
     <text x="350" y="166" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="700" fill="var(--ppt-svg-muted)">${s==='latn'?'Bez zagrade minus ostaje!':'Без заграде минус остаје!'}</text>
     <rect x="28" y="224" width="424" height="52" rx="12" fill="rgba(5,150,105,0.10)" stroke="#059669" stroke-width="1.5"/>
-    <text x="240" y="246" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#059669">${s==='latn'?'Paran izložilac: (−a)²ᵏ > 0;  Neparan: (−a)²ᵏ⁺¹ &lt; 0':'Паран изложилац: (−a)²ᵏ > 0;  Непаран: (−a)²ᵏ⁺¹ &lt; 0'}</text>
+    <text x="240" y="246" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#059669">${s==='latn'?'Za a > 0: (−a)²ᵏ > 0 (paran);  (−a)²ᵏ⁺¹ &lt; 0 (neparan)':'За a > 0: (−a)²ᵏ > 0 (паран);  (−a)²ᵏ⁺¹ &lt; 0 (непаран)'}</text>
     <text x="240" y="266" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="700" fill="var(--ppt-svg-muted)">(−3)² = 9;  (−3)³ = −27;  (−1)¹⁰⁰ = 1;  (−1)⁹⁹ = −1</text>
   `,'Stepen čiji je izložilac prirodan broj'),
 
@@ -64,7 +64,7 @@ const SVGS={
     <text x="387" y="168" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="700" fill="#059669">${s==='latn'?'Množi izložioce!':'Множи изложиоце!'}</text>
     <rect x="24" y="200" width="432" height="76" rx="14" fill="rgba(225,29,72,0.09)" stroke="#e11d48" stroke-width="1.5"/>
     <text x="240" y="226" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#e11d48">${s==='latn'?'Čuvaj se razlike: (aᵐ)ⁿ i aᵐ · aⁿ':'Чувај се разлике: (aᵐ)ⁿ и aᵐ · aⁿ'}</text>
-    <text x="240" y="254" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="var(--ppt-svg-ink)">(3²)³ = 3⁶ (množi)   |   3² · 3³ = 3⁵ (saberi)</text>
+    <text x="240" y="254" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="var(--ppt-svg-ink)">${s==='latn'?'(3²)³ = 3⁶ (množi)   |   3² · 3³ = 3⁵ (saberi)':'(3²)³ = 3⁶ (множи)   |   3² · 3³ = 3⁵ (сабери)'}</text>
   `,'Stepenovanje proizvoda, količnika i stepena'),
 
   'g7-stepen-celi':s=>svgBase(`
@@ -128,7 +128,7 @@ R({
       'Da jasno razlikuješ (−a)ⁿ (sa zagradom) od −aⁿ (bez zagrade) i primeniš redosled operacija'
     ],
     keyIdea:'Broj a zovemo OSNOVA stepena, a prirodan broj n IZLOŽILAC. Za n = 1 važi a¹ = a. Stepenovanje ima prednost u odnosu na množenje, deljenje, sabiranje i oduzimanje!',
-    formula:'aⁿ = a · a · … · a (n ∈ N)   |   a¹ = a   |   (−a)²ᵏ > 0   |   (−a)²ᵏ⁺¹ < 0',
+    formula:'aⁿ = a · a · … · a (n ∈ N)   |   a¹ = a   |   (−a)²ᵏ > 0 (a > 0)   |   (−a)²ᵏ⁺¹ < 0 (a > 0)',
     keyFacts:[
       'Stepen pozitivnog broja je uvek pozitivan: 2⁵ = 32, (2/3)³ = 8/27, 0,2³ = 0,008.',
       'Stepen negativnog broja u zagradi ima znak + ako je izložilac PARAN ((−3)⁴ = 81), a znak − ako je izložilac NEPARAN ((−3)³ = −27).',
@@ -206,7 +206,7 @@ R({
   'g7-mnozenje-deljenje-stepena':{
     richMode:true,
     svg:SVGS['g7-mnozenje-deljenje-stepena'],
-    summary:'Kada su osnove jednake, množenje stepena pretvara se u sabiranje izložioca, a deljenje u oduzimanje — bez menjanja osnove!',
+    summary:'Kada su osnove jednake, množenje stepena pretvara se u sabiranje izložilaca, a deljenje u oduzimanje — bez menjanja osnove!',
     realLife:'U astronomiji i fizici stalno množimo i delimo velike stepene desetke (npr. 10⁸ · 10⁴ = 10¹²) bez pisanja dugačkih nizova nula.',
     goals:[
       'Da primeniš pravila aᵐ · aⁿ = aᵐ⁺ⁿ i aᵐ : aⁿ = aᵐ⁻ⁿ na brojevne i opšte stepene',
@@ -245,7 +245,7 @@ R({
       {q:'Zapiši kao jedan stepen i izračunaj: (2⁷ · 2⁴) : 2⁸.',a:'2¹¹ : 2⁸ = 2³ = 8.'},
       {q:'Izračunaj: (27 · 3⁴) : 3⁵.',a:'(3³ · 3⁴) : 3⁵ = 3⁷ : 3⁵ = 3² = 9.'}
     ],
-    remember:'Ista osnova: množenje = SABIRANJE izložioca, deljenje = ODUZIMANJE izložioca, a osnova ostaje NETAKNUTA!',
+    remember:'Ista osnova: množenje = SABIRANJE izložilaca, deljenje = ODUZIMANJE izložilaca, a osnova ostaje NETAKNUTA!',
     examples:[
       {
         title:'Množenje i deljenje sa istom osnovom (Osnovni)',
@@ -297,7 +297,7 @@ R({
       'Da svedeš stepene složenih brojeva poput 4⁵, 8⁴, 9³, 12⁴ na proste osnove'
     ],
     keyIdea:'Proizvod se stepenuje tako što se stepenuje SVAKI činilac. Količnik tako što se stepenuju deljenik i delilac. Stepen stepena tako što se izložioci POMNOŽE.',
-    formula:'(a · b)ⁿ = aⁿ · bⁿ   |   (a / b)ⁿ = aⁿ / bⁿ   |   (aᵐ)ⁿ = aᵐ·ⁿ',
+    formula:'(a · b)ⁿ = aⁿ · bⁿ   |   (a / b)ⁿ = aⁿ / bⁿ (b ≠ 0)   |   (aᵐ)ⁿ = aᵐ·ⁿ',
     keyFacts:[
       'Stepen stepena: (2³)⁴ = 2³ · 2³ · 2³ · 2³ = 2¹² = 2³·⁴.',
       'Obrnuti smer za množenje (ISTI IZLOŽIOCI!): aⁿ · bⁿ = (a · b)ⁿ. Primer: 0,25⁴ · 4⁴ = (0,25 · 4)⁴ = 1⁴ = 1!',
@@ -307,7 +307,7 @@ R({
     visualTitle:'Oba smera pravila u akciji',
     visualLead:'Pravila važe i sleva nadesno i zdesna nalevo:',
     cases:[
-      {label:'Stepen stepena',rule:'Zagrada između dva izložioca znači MNOŽENJE izložioca.',example:'(5²)³ = 5⁶;  ((−2)²)³ = (−2)⁶ = 64'},
+      {label:'Stepen stepena',rule:'Zagrada između dva izložioca znači MNOŽENJE izložilaca.',example:'(5²)³ = 5⁶;  ((−2)²)³ = (−2)⁶ = 64'},
       {label:'Rastavljanje osnove',rule:'Složenu osnovu napiši kao proizvod prostih činilaca.',example:'6⁴ = (2 · 3)⁴ = 2⁴ · 3⁴'},
       {label:'Spajanje proizvoda',rule:'Isti izložilac → pomnoži osnove pod istim izložiocem!',example:'2⁷ · 5⁷ = (2 · 5)⁷ = 10⁷'},
       {label:'Spajanje količnika',rule:'Isti izložilac → podeli osnove pod istim izložiocem!',example:'15⁴ : 5⁴ = (15 : 5)⁴ = 3⁴ = 81'}
@@ -362,7 +362,7 @@ R({
     ],
     tasks:[
       {level:'basic',prompt:'Zapiši kao jedan stepen i izračunaj: a) (3²)³ : 3⁴;  b) (2³)² · 2 : 2⁵.',hint:'Prvo pomnoži izložioce u (aᵐ)ⁿ!',steps:['a) 3⁶ : 3⁴ = 3² = 9.','b) 2⁶ · 2¹ : 2⁵ = 2² = 4.'],answer:'a) 9;  b) 4.'},
-      {level:'basic',prompt:'Izračunaj koristeći pravilo jednakih izložioca: a) 14³ : 7³;  b) (0,25)⁵ · 4⁵.',hint:'Spoji osnove pod istim izložiocem!',steps:['a) (14 : 7)³ = 2³ = 8.','b) (0,25 · 4)⁵ = 1⁵ = 1.'],answer:'a) 8;  b) 1.'},
+      {level:'basic',prompt:'Izračunaj koristeći pravilo jednakih izložilaca: a) 14³ : 7³;  b) (0,25)⁵ · 4⁵.',hint:'Spoji osnove pod istim izložiocem!',steps:['a) (14 : 7)³ = 2³ = 8.','b) (0,25 · 4)⁵ = 1⁵ = 1.'],answer:'a) 8;  b) 1.'},
       {level:'medium',prompt:'Izračunaj: (9⁴ · 27²) : 81³.',hint:'9 = 3², 27 = 3³, 81 = 3⁴!',steps:['(3⁸ · 3⁶) : 3¹² = 3¹⁴ : 3¹² = 3² = 9.'],answer:'9.'},
       {level:'medium',prompt:'Izračunaj: 5⁷ · 2⁹ (napiši konačan broj!).',hint:'Razdvoj 2⁹ = 2² · 2⁷, pa spoji 5⁷ · 2⁷ = 10⁷!',steps:['4 · (5 · 2)⁷ = 4 · 10⁷ = 40 000 000.'],answer:'40 000 000.'},
       {level:'advanced',prompt:'Koji broj je veći: 5²⁰ ili 2⁵⁰? Obrazloži svođenjem na isti izložilac 10.',hint:'5²⁰ = (5²)¹⁰, 2⁵⁰ = (2⁵)¹⁰!',steps:['5²⁰ = 25¹⁰, a 2⁵⁰ = 32¹⁰ ⇒ 32¹⁰ > 25¹⁰ ⇒ 2⁵⁰ > 5²⁰.'],answer:'2⁵⁰ je veći.'},
@@ -382,7 +382,7 @@ R({
       'Da primenjuješ sva pravila stepena (množenje, deljenje, stepen stepena) i za negativne izložioce'
     ],
     keyIdea:'Da bi pravilo aᵐ : aⁿ = aᵐ⁻ⁿ važilo i kada je m = n ili m < n, definišemo: a⁰ = 1 (jer aⁿ : aⁿ = 1) i a⁻ⁿ = 1 / aⁿ (jer a⁰ : aⁿ = 1 / aⁿ). Izraz 0⁰ nije definisan!',
-    formula:'a⁰ = 1 (a ≠ 0)   |   a⁻ⁿ = 1 / aⁿ   |   (a / b)⁻ⁿ = (b / a)ⁿ',
+    formula:'a⁰ = 1 (a ≠ 0)   |   a⁻ⁿ = 1 / aⁿ (a ≠ 0)   |   (a / b)⁻ⁿ = (b / a)ⁿ (a, b ≠ 0)',
     keyFacts:[
       'Svaki broj različit od nule na nulti stepen je 1: 5⁰ = 1, (−2026)⁰ = 1, (3/7)⁰ = 1. Ali −5⁰ = −(5⁰) = −1!',
       'Negativan izložilac prebacuje stepen u imenilac: 2⁻³ = 1/2³ = 1/8;  10⁻² = 1/100 = 0,01.',
@@ -395,7 +395,7 @@ R({
       {label:'Nulti stepen',rule:'Bilo koja nenulta osnova u zagradi na 0 daje 1.',example:'(−7)⁰ = 1;  (2/9)⁰ = 1;  −7⁰ = −1'},
       {label:'Ceo broj na −n',rule:'Spusti ga u imenilac i skini minus iz izložioca.',example:'3⁻² = 1/9;  (−2)⁻³ = −1/8'},
       {label:'Razlomak na −n',rule:'Zameni mesta brojiocu i imeniocu i promeni znak izložioca!',example:'(3/4)⁻² = (4/3)² = 16/9'},
-      {label:'Sabiranje celih izložioca',rule:'Pazi na dvostruki minus kod deljenja: m − (−n) = m + n!',example:'2⁻³ : 2⁻⁵ = 2⁻³⁻⁽⁻⁵⁾ = 2² = 4'}
+      {label:'Sabiranje celih izložilaca',rule:'Pazi na dvostruki minus kod deljenja: m − (−n) = m + n!',example:'2⁻³ : 2⁻⁵ = 2⁻³⁻⁽⁻⁵⁾ = 2² = 4'}
     ],
     strategy:[
       'Sredi zagrade i negativne izložioce: kod razlomaka (a/b)⁻ⁿ odmah okreni razlomak u (b/a)ⁿ.',
@@ -447,10 +447,10 @@ R({
     tasks:[
       {level:'basic',prompt:'Izračunaj: a) 2⁻³ + 8⁻¹;  b) (1/2)⁻⁴ − 10⁰.',hint:'2⁻³ = 1/8, (1/2)⁻⁴ = 2⁴ = 16!',steps:['a) 1/8 + 1/8 = 2/8 = 1/4.','b) 16 − 1 = 15.'],answer:'a) 1/4;  b) 15.'},
       {level:'basic',prompt:'Izračunaj: a) (3/5)⁻²;  b) (−1/4)⁻³.',hint:'Okreni razlomak i skini minus iz izložioca!',steps:['a) (5/3)² = 25/9.','b) (−4)³ = −64.'],answer:'a) 25/9;  b) −64.'},
-      {level:'medium',prompt:'Izračunaj koristeći pravila: a) 5⁻³ · 5⁵ : 5⁻¹;  b) (2⁻²)⁻³ : 2⁴.',hint:'Pazi na dvostruki minus kod oduzimanja i množenja izložioca!',steps:['a) 5⁻³⁺⁵⁻⁽⁻¹⁾ = 5³ = 125.','b) 2⁶ : 2⁴ = 2² = 4.'],answer:'a) 125;  b) 4.'},
+      {level:'medium',prompt:'Izračunaj koristeći pravila: a) 5⁻³ · 5⁵ : 5⁻¹;  b) (2⁻²)⁻³ : 2⁴.',hint:'Pazi na dvostruki minus kod oduzimanja i množenja izložilaca!',steps:['a) 5⁻³⁺⁵⁻⁽⁻¹⁾ = 5³ = 125.','b) 2⁶ : 2⁴ = 2² = 4.'],answer:'a) 125;  b) 4.'},
       {level:'medium',prompt:'Izračunaj: (4⁻³ · 8⁴) : 2³.',hint:'Svedi sve na osnovu 2: 4 = 2², 8 = 2³!',steps:['(2⁻⁶ · 2¹²) : 2³ = 2⁶ : 2³ = 2³ = 8.'],answer:'8.'},
       {level:'advanced',prompt:'Izračunaj: (3⁻¹ + 6⁻¹)⁻² · (1/2)³.',hint:'1/3 + 1/6 = 3/6 = 1/2!',steps:['(1/2)⁻² · (1/8) = 4 · (1/8) = 1/2.'],answer:'1/2 (ili 0,5).'},
-      {level:'advanced',prompt:'Odredi ceo broj n tako da važi: 2ⁿ = 1 / 64 i 3ⁿ⁺⁵ = 1/9.',hint:'1/64 = 2⁻⁶; 1/9 = 3⁻²!',steps:['Prva: 2ⁿ = 2⁻⁶ ⇒ n = −6.','Druga: 3ⁿ⁺⁵ = 3⁻² ⇒ n + 5 = −2 ⇒ n = −7.'],answer:'Prva: n = −6;  druga: n = −7.'}
+      {level:'advanced',prompt:'Odredi ceo broj n za svaku jednačinu posebno: a) 2ⁿ = 1 / 64;  b) 3ⁿ⁺⁵ = 1 / 9.',hint:'1/64 = 2⁻⁶;  1/9 = 3⁻²!',steps:['a) 2ⁿ = 2⁻⁶ ⇒ n = −6.','b) 3ⁿ⁺⁵ = 3⁻² ⇒ n + 5 = −2 ⇒ n = −7.'],answer:'a) n = −6;  b) n = −7.'}
     ]
   },
 
@@ -488,7 +488,7 @@ R({
       'Na kraju obavezno normalizuj rezultat! Ako dobiješ 15 · 10⁷, zapiši 1,5 · 10⁸.'
     ],
     checkTip:'Provera za 2 sekunde: broj a ispred 10ⁿ MORA biti najmanje 1 i strogo manji od 10 (znači 1,…, 2,…, …, 9,…). Nikada 0,… niti 12,…!',
-    pitfall:'Kod negativnih izložioca pazi na redosled: 10⁻³ je VEĆE od 10⁻⁵ (0,001 > 0,00001), jer je −3 > −5!',
+    pitfall:'Kod negativnih izložilaca pazi na redosled: 10⁻³ je VEĆE od 10⁻⁵ (0,001 > 0,00001), jer je −3 > −5!',
     wrongRight:[
       {wrong:'48 · 10⁵ je standardni zapis.',right:'48 · 10⁵ = 4,8 · 10⁶ (jer 48 ≥ 10!).',why:'U standardnom zapisu prvi činilac a mora zadovoljavati 1 ≤ a < 10.'},
       {wrong:'0,005 = 5 · 10⁻² (brojanje nula posle zareza).',right:'0,005 = 5 · 10⁻³ (zarez se pomera 3 mesta udesno!).',why:'Kod malih brojeva broj nula UKLJUČUJUĆI onu ispred zareza jednak je |n|: 0,005 ima 3 nule → 10⁻³!'}
