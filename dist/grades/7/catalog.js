@@ -72,7 +72,7 @@ const areas={
     status:'ready',
     phase:4,
     script:'/grades/7/area-mnogougao.js?v=20261221b',
-    practiceScript:'/grades/7/practice-mnogougao.js?v=20261221b',
+    practiceScript:'/grades/7/practice-mnogougao.js?v=20261221c',
     title:L('Mnogougao','Многоугао'),
     intro:L('Broj dijagonala mnogougla, zbir unutrašnjih i spoljašnjih uglova, pravilni mnogouglovi, karakteristični trougao, konstrukcije i površina.','Број дијагонала многоугла, збир унутрашњих и спољашњих углова, правилни многоуглови, карактеристични троугао, конструкције и површина.'),
     short:L('Dijagonale, zbir uglova (n−2)·180°, pravilni mnogouglovi i površina.','Дијагонале, збир углова (n−2)·180°, правилни многоуглови и површина.'),
@@ -89,8 +89,10 @@ const areas={
   'polinomi':{
     code:'05',
     accent:'divisibility',
-    status:'soon',
+    status:'ready',
     phase:5,
+    script:'/grades/7/area-polinomi.js?v=20261221c',
+    practiceScript:'/grades/7/practice-polinomi.js?v=20261221c',
     title:L('Celi algebarski izrazi i polinomi','Цели алгебарски изрази и полиноми'),
     intro:L('Monomi i polinomi, sabiranje, oduzimanje i množenje polinoma, kvadrat binoma, razlika kvadrata i rastavljanje polinoma na činioce.','Мономи и полиноми, сабирање, одузимање и множење полинома, квадрат бинома, разлика квадрата и растављање полинома на чиниоце.'),
     short:L('Monomi, polinomi, (a ± b)², a² − b² i rastavljanje na činioce.','Мономи, полиноми, (a ± b)², a² − b² и растављање на чиниоце.'),
@@ -131,7 +133,7 @@ const areas={
     accent:'initial',
     status:'ready',
     phase:1,
-    script:'/grades/7/exams.js?v=20261221b',
+    script:'/grades/7/exams.js?v=20261221c',
     title:L('Vežbanje i testovi (7. razred)','Вежбање и тестови (7. разред)'),
     intro:L('Inicijalni test (obnova 6. razreda) i završni pismeni testovi 7. razreda sa Grupom A i Grupom B (100 poena · A4 štampa).','Иницијални тест (обнова 6. разреда) и завршни писмени тестови 7. разреда са Групом А и Групом Б (100 поена · А4 штампа).'),
     short:L('Inicijalni test, pripreme za pismene zadatke i završni testovi (Grupa A i B).','Иницијални тест, припреме за писмене задатке и завршни тестови (Група А и Б).'),
@@ -142,7 +144,9 @@ const areas={
       L('Završni test — Pitagorina teorema','Завршни тест — Питагорина теорема'),
       L('Završni test — Stepeni i standardni zapis','Завршни тест — Степени и стандардни запис'),
       L('Priprema za 2. pismeni zadatak (Stepeni i Mnogougao)','Припрема за 2. писмени задатак (Степени и Многоугао)'),
-      L('Završni test — Mnogougao','Завршни тест — Многоугао')
+      L('Završni test — Mnogougao','Завршни тест — Многоугао'),
+      L('Priprema za 3. pismeni zadatak (Polinomi i rastavljanje)','Припрема за 3. писмени задатак (Полиноми и растављање)'),
+      L('Završni test — Polinomi','Завршни тест — Полиноми')
     ],
     items:[]
   }
@@ -155,8 +159,8 @@ const catalog={
   status:'ready',
   heroCta:L('Započni 1. oblast: Realni brojevi i koren <span>→</span>','Започни 1. област: Реални бројеви и корен <span>→</span>'),
   heroCtaHref:'/oblast.html?razred=7&oblast=realni-brojevi',
-  labsScript:'/grades/7/labs.js?v=20261221b',
-  examsScript:'/grades/7/exams.js?v=20261221b',
+  labsScript:'/grades/7/labs.js?v=20261221c',
+  examsScript:'/grades/7/exams.js?v=20261221c',
   areaOrder,
   areas,
   lessonsData:{},

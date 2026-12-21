@@ -575,6 +575,114 @@ registerExams({
         answer:'a) n = 8, P = 480 cm²;  b) 6-ugao otvorom R + simetrale 3 susedna ugla od 60° kroz O.'
       }
     ]
+  },
+
+  'g7-test-polinomi':{
+    title:'Završni test — Celi algebarski izrazi i polinomi',
+    area:'Celi algebarski izrazi i polinomi (7. razred)',
+    durationMin:45,
+    tools:'Sveska u kvadratiće i olovka (bez digitrona)',
+    advice:'Kod zamene negativnih brojeva UVEK piši zagrade, minus ispred zagrade ili proizvoda prvo zadrži u zagradi, kod (a ± b)² ne zaboravi 2ab, a kod rastavljanja na činioce UVEK prvo proveri zajednički činilac!',
+    tasks:[
+      {
+        level:'basic',points:12,topic:'Algebarski izrazi i monomi',
+        prompt:'a) Izračunaj brojevnu vrednost izraza A(x) = 2x² − 3x + 5 za x = −2.<br>b) Pomnoži i stepenuj monome: (−3x²y) · (2xy³) i (−2ab²)³.',
+        hint:'a) Zameni x = (−2) u zagradama;  b) saberi izložioce pri množenju, a pomnoži ih pri stepenovanju!',
+        steps:['a) A(−2) = 2·(−2)² − 3·(−2) + 5 = 2·4 + 6 + 5 = 19.','b) (−3x²y)·(2xy³) = −6x³y⁴;  (−2ab²)³ = −8a³b⁶.'],
+        rubric:'6p za a) + 6p za b).',
+        answer:'a) 19;  b) −6x³y⁴ i −8a³b⁶.'
+      },
+      {
+        level:'basic',points:14,topic:'Sabiranje i oduzimanje polinoma',
+        prompt:'Dati su polinomi P(x) = 4x² − 3x + 2 i Q(x) = 2x² + 5x − 6. Izračunaj P(x) + Q(x) i P(x) − Q(x), pa odredi stepen dobijenih polinoma.',
+        hint:'Kod P(x) − Q(x) stavi Q(x) u zagradu i promeni sve znake unutar nje!',
+        steps:['P(x) + Q(x) = (4x² + 2x²) + (−3x + 5x) + (2 − 6) = 6x² + 2x − 4 (stepen 2).','P(x) − Q(x) = 4x² − 3x + 2 − 2x² − 5x + 6 = 2x² − 8x + 8 (stepen 2).'],
+        rubric:'7p za zbir + 7p za razliku i stepene.',
+        answer:'P + Q = 6x² + 2x − 4 (stepen 2);  P − Q = 2x² − 8x + 8 (stepen 2).'
+      },
+      {
+        level:'medium',points:16,topic:'Množenje polinoma',
+        prompt:'Pomnoži i sredi algebarski izraz: (2x − 3)(x + 4) − 2x(x − 1).',
+        hint:'Prvo pomnoži svaki sa svakim u prvom proizvodu, a pazi na −2x · (−1) = +2x!',
+        steps:['(2x − 3)(x + 4) = 2x² + 8x − 3x − 12 = 2x² + 5x − 12.','−2x(x − 1) = −2x² + 2x ⇒ (2x² − 2x²) + (5x + 2x) − 12 = 7x − 12.'],
+        rubric:'8p za prvi proizvod + 8p za drugi i sređivanje.',
+        answer:'7x − 12.'
+      },
+      {
+        level:'medium',points:18,topic:'Kvadrat binoma i razlika kvadrata',
+        prompt:'Uprosti izraz i pokaži da njegova vrednost ne zavisi od x: (3x − 2)² − (3x − 1)(3x + 1) + 12x.',
+        hint:'(3x − 2)² = 9x² − 12x + 4;  (3x − 1)(3x + 1) = 9x² − 1 — drži u zagradi zbog minusa!',
+        steps:['(9x² − 12x + 4) − (9x² − 1) + 12x = 9x² − 12x + 4 − 9x² + 1 + 12x.','Članovi sa x² i x se potiru ⇒ ostaje 4 + 1 = 5 (ne zavisi od x).'],
+        rubric:'8p za kvadrat binoma + 6p za razliku kvadrata + 4p za sređivanje.',
+        answer:'5 (ne zavisi od x).'
+      },
+      {
+        level:'advanced',points:20,topic:'Rastavljanje polinoma na činioce',
+        prompt:'Rastavi potpuno na činioce:<br>a) 12x³ − 18x² + 30x;   b) 3a² − 27;<br>c) x² − 10x + 25;   d) ax − ay + 2x − 2y.',
+        hint:'a) Izvuci NZD = 6x;  b) izvuci 3 pa razlika kvadrata;  c) kvadrat binoma;  d) grupisanje!',
+        steps:['a) 6x(2x² − 3x + 5).  b) 3(a² − 9) = 3(a − 3)(a + 3).','c) (x − 5)².  d) a(x − y) + 2(x − y) = (x − y)(a + 2).'],
+        rubric:'Po 5p za svaki tačno rastavljen podzadatak (a–d).',
+        answer:'a) 6x(2x²−3x+5);  b) 3(a−3)(a+3);  c) (x−5)²;  d) (x−y)(a+2).'
+      },
+      {
+        level:'advanced',points:20,topic:'Jednačine sa polinomima i rastavljanje',
+        prompt:'a) Reši jednačinu: (x + 4)² − (x − 2)(x + 2) = 36.<br>b) Rastavljanjem na činioce reši jednačinu u skupu R: x³ − 16x = 0.',
+        hint:'a) Razvij oba dela — x² se potire;  b) izvuci x, pa primeni razliku kvadrata!',
+        steps:['a) (x² + 8x + 16) − (x² − 4) = 36 ⇒ 8x + 20 = 36 ⇒ 8x = 16 ⇒ x = 2.','b) x(x² − 16) = 0 ⇒ x(x − 4)(x + 4) = 0 ⇒ x ∈ {−4, 0, 4}.'],
+        rubric:'10p za a) + 10p za b).',
+        answer:'a) x = 2;  b) x ∈ {−4, 0, 4}.'
+      }
+    ],
+    tasksB:[
+      {
+        level:'basic',points:12,topic:'Algebarski izrazi i monomi',
+        prompt:'a) Izračunaj brojevnu vrednost izraza B(x) = 3x² − 2x − 4 za x = −2.<br>b) Pomnoži i stepenuj monome: (−4x³y) · (2xy²) i (−3a²b)³.',
+        hint:'a) Zameni x = (−2) u zagradama;  b) saberi izložioce pri množenju, a pomnoži ih pri stepenovanju!',
+        steps:['a) B(−2) = 3·(−2)² − 2·(−2) − 4 = 12 + 4 − 4 = 12.','b) (−4x³y)·(2xy²) = −8x⁴y³;  (−3a²b)³ = −27a⁶b³.'],
+        rubric:'6p za a) + 6p za b).',
+        answer:'a) 12;  b) −8x⁴y³ i −27a⁶b³.'
+      },
+      {
+        level:'basic',points:14,topic:'Sabiranje i oduzimanje polinoma',
+        prompt:'Dati su polinomi P(x) = 5x² − 4x + 1 i Q(x) = 3x² + 2x − 5. Izračunaj P(x) + Q(x) i P(x) − Q(x), pa odredi stepen dobijenih polinoma.',
+        hint:'Kod P(x) − Q(x) stavi Q(x) u zagradu i promeni sve znake unutar nje!',
+        steps:['P(x) + Q(x) = 8x² − 2x − 4 (stepen 2).','P(x) − Q(x) = 5x² − 4x + 1 − 3x² − 2x + 5 = 2x² − 6x + 6 (stepen 2).'],
+        rubric:'7p za zbir + 7p za razliku i stepene.',
+        answer:'P + Q = 8x² − 2x − 4 (stepen 2);  P − Q = 2x² − 6x + 6 (stepen 2).'
+      },
+      {
+        level:'medium',points:16,topic:'Množenje polinoma',
+        prompt:'Pomnoži i sredi algebarski izraz: (3x − 2)(x + 5) − 3x(x + 1).',
+        hint:'Prvo pomnoži svaki sa svakim u prvom proizvodu, pa oduzmi 3x² + 3x!',
+        steps:['(3x − 2)(x + 5) = 3x² + 15x − 2x − 10 = 3x² + 13x − 10.','3x² + 13x − 10 − 3x² − 3x = 10x − 10.'],
+        rubric:'8p za prvi proizvod + 8p za drugi i sređivanje.',
+        answer:'10x − 10.'
+      },
+      {
+        level:'medium',points:18,topic:'Kvadrat binoma i razlika kvadrata',
+        prompt:'Uprosti izraz i pokaži da njegova vrednost ne zavisi od x: (2x + 3)² − (2x − 5)(2x + 5) − 12x.',
+        hint:'(2x + 3)² = 4x² + 12x + 9;  (2x − 5)(2x + 5) = 4x² − 25 — drži u zagradi zbog minusa!',
+        steps:['(4x² + 12x + 9) − (4x² − 25) − 12x = 4x² + 12x + 9 − 4x² + 25 − 12x.','Članovi sa x² i x se potiru ⇒ ostaje 9 + 25 = 34 (ne zavisi od x).'],
+        rubric:'8p za kvadrat binoma + 6p za razliku kvadrata + 4p za sređivanje.',
+        answer:'34 (ne zavisi od x).'
+      },
+      {
+        level:'advanced',points:20,topic:'Rastavljanje polinoma na činioce',
+        prompt:'Rastavi potpuno na činioce:<br>a) 15x³ − 10x² + 25x;   b) 2a² − 32;<br>c) x² + 12x + 36;   d) bx + by − 3x − 3y.',
+        hint:'a) Izvuci NZD = 5x;  b) izvuci 2 pa razlika kvadrata;  c) kvadrat binoma;  d) grupisanje!',
+        steps:['a) 5x(3x² − 2x + 5).  b) 2(a² − 16) = 2(a − 4)(a + 4).','c) (x + 6)².  d) b(x + y) − 3(x + y) = (x + y)(b − 3).'],
+        rubric:'Po 5p za svaki tačno rastavljen podzadatak (a–d).',
+        answer:'a) 5x(3x²−2x+5);  b) 2(a−4)(a+4);  c) (x+6)²;  d) (x+y)(b−3).'
+      },
+      {
+        level:'advanced',points:20,topic:'Jednačine sa polinomima i rastavljanje',
+        prompt:'a) Reši jednačinu: (x − 5)² − (x − 3)(x + 3) = 4.<br>b) Rastavljanjem na činioce reši jednačinu u skupu R: x³ − 25x = 0.',
+        hint:'a) Razvij oba dela — x² se potire;  b) izvuci x, pa primeni razliku kvadrata!',
+        steps:['a) (x² − 10x + 25) − (x² − 9) = 4 ⇒ −10x + 34 = 4 ⇒ −10x = −30 ⇒ x = 3.','b) x(x² − 25) = 0 ⇒ x(x − 5)(x + 5) = 0 ⇒ x ∈ {−5, 0, 5}.'],
+        rubric:'10p za a) + 10p za b).',
+        answer:'a) x = 3;  b) x ∈ {−5, 0, 5}.'
+      }
+    ]
   }
 });
 
@@ -745,6 +853,90 @@ register({
       {level:'advanced',prompt:'Poluprečnik upisane kružnice pravilnog šestougla je r = 6√3 cm. Izračunaj obim i površinu tog šestougla.',hint:'r = (a√3)/2 = 6√3 ⇒ a = 12 cm!',steps:['a = 12 cm ⇒ O = 72 cm;  P₆ = (3 · 144 · √3)/2 = 216√3 cm².'],answer:'O = 72 cm,  P₆ = 216√3 cm².'},
       {level:'advanced',prompt:'Pravilan mnogougao ima R = 10 cm, r = 8 cm i površinu P = 384 cm². Odredi stranicu a, obim O i broj stranica n.',hint:'Prvo iz R² = r² + (a/2)² nađi a = 12 cm, pa iz P = n·(a·r)/2 nađi n!',steps:['a/2 = √(100 − 64) = 6 ⇒ a = 12 cm;  P△ = (12 · 8)/2 = 48 cm².','n = 384 : 48 = 8 (osmougao);  O = 8 · 12 = 96 cm.'],answer:'a = 12 cm,  O = 96 cm,  n = 8.'}
     ]
+  },
+
+  /* Priprema za 3. pismeni zadatak — 7. razred (Celi algebarski izrazi, polinomi i rastavljanje na činioce) */
+  'g7-priprema-pismeni-3':{
+    richMode:true,
+    summary:'Kompletna priprema za 3. školski pismeni zadatak u 7. razredu: Monomi, operacije sa polinomima, kvadrat binoma (a ± b)², razlika kvadrata a² − b², rastavljanje na činioce i jednačine!',
+    realLife:'Treći pismeni zadatak je srce algebre 7. razreda — ko ovlada formulama (a ± b)², a² − b² i rastavljanjem na činioce, lako rešava i sve složenije zadatke u 8. razredu i srednjoj školi!',
+    goals:[
+      'Da bez greške sabiraš, oduzimaš i množiš polinome uz strogu kontrolu znaka minus ispred zagrade',
+      'Da automatski primenjuješ formule (a ± b)² i a² − b² u oba smera (razvijanje i rastavljanje)',
+      'Da potpuno rastaviš svaki polinom na činioce (izvlačenje + grupisanje + formule) i rešiš jednačine'
+    ],
+    keyIdea:'Šest stubova 3. pismenog u 7. razredu: (1) brojevna vrednost i monomi, (2) P(x) ± Q(x), (3) množenje polinoma, (4) kvadrat binoma i razlika kvadrata, (5) rastavljanje na činioce (3 koraka!), (6) jednačine sa polinomima i A·B = 0!',
+    formula:'(a + b)² = a² + 2ab + b²   |   (a − b)² = a² − 2ab + b²   |   a² − b² = (a − b)(a + b)   |   ab + ac = a(b + c)',
+    keyFacts:[
+      'Kod zamene negativnog broja (npr. x = −2) UVEK piši zagrade: (−2)² = +4, a −2² = −4!',
+      'Kada ispred proizvoda stoji MINUS, prvo izračunaj proizvod u zagradi, pa tek onda oslobodi zagradu menjajući sve znake!',
+      'Kod kvadrata binoma (a ± b)² uvek dobijaš TRI člana (nikad dva!), a kvadrat drugog (+b²) je UVEK sa PLUSOM!',
+      'Kod rastavljanja na činioce UVEK poštuj redosled: (1) izvuci NZD, (2) proveri formule a² − b² i (a ± b)², (3) grupiši parove ili 3 + 1!'
+    ],
+    visualTitle:'Mapa 3. pismenog zadatka (Polinomi i rastavljanje)',
+    visualLead:'Četiri zlatna pravila za svih 100 poena:',
+    cases:[
+      {label:'Zagrade i znaci',rule:'Minus ispred zagrade ili proizvoda drži pod kontrolom u zasebnom koraku!',example:'(x+3)² − (x−1)(x+1) = (x²+6x+9) − (x²−1) = 6x + 10'},
+      {label:'Kvadrat binoma',rule:'Kvadriraj i koeficijent i promenljivu; ne zaboravi dvostruki proizvod 2ab!',example:'(3x − 4y)² = 9x² − 24xy + 16y²'},
+      {label:'Razlika kvadrata',rule:'Samo minus između dva kvadrata se rastavlja; a² + b² se NE rastavlja!',example:'16x² − 25 = (4x − 5)(4x + 5)'},
+      {label:'Potpuno rastavljanje',rule:'Prvo izvuci zajednički činilac, pa nastavi formulom sve do kraja!',example:'2x³ − 18x = 2x(x² − 9) = 2x(x − 3)(x + 3)'}
+    ],
+    strategy:[
+      'U zadacima sa zamenom brojeva i sređivanjem polinoma prvo sredi polinom, pa tek onda ubaci brojevnu vrednost (mnogo brže i manje grešaka!).',
+      'Kod množenja binoma sa binomom prebroj da dobijaš 4 člana pre sređivanja sličnih.',
+      'Kod rastavljanja na činioce uvek na kraju proveri da li se ijedna zagrada može još jednom rastaviti (npr. x² − 9 ili x² − 1)!',
+      'Kod jednačine sa polinomima proveri dobijeno rešenje uvrštavanjem u početnu jednačinu!'
+    ],
+    checkTip:'Najbolja provera za svako rastavljanje na činioce: pomnoži dobijene činioce u glavi ili ubaci x = 2 u početni i rastavljeni izraz — moraju dati ISTI broj!',
+    pitfall:'Najčešći gubitak poena na 3. pismenom: (2x − 3)² = 4x² − 9 (zaboravljen 2ab i pogrešan znak za +9!), zaboravljanje +1 pri izvlačenju celog člana, i nepotpuno rastavljanje (ostavljeno x² − 4)!',
+    wrongRight:[
+      {wrong:'(2x − 5)² = 4x² − 25',right:'(2x − 5)² = 4x² − 20x + 25!',why:'Kvadrat binoma ima TRI člana (fali −2·2x·5 = −20x, a (−5)² = +25)!'},
+      {wrong:'4x³ − 4x = 4x(x² − 0) = 4x³',right:'4x³ − 4x = 4x(x² − 1) = 4x(x − 1)(x + 1)!',why:'Kada izvučeš ceo član 4x, u zagradi ostaje −1, a x² − 1 se rastavlja dalje!'}
+    ],
+    quickChecks:[
+      {q:'Uprosti: (x + 5)² − (x − 5)².',a:'(x² + 10x + 25) − (x² − 10x + 25) = 20x.'},
+      {q:'Rastavi potpuno na činioce: 5x² − 20.',a:'5(x² − 4) = 5(x − 2)(x + 2).'}
+    ],
+    remember:'Zagrade za minus + 2ab u kvadratu binoma + prvo NZD pa formule + provera za x = 2 = sigurna petica na 3. pismenom!',
+    examples:[
+      {
+        title:'Tip 1: Sređivanje izraza i izračunavanje vrednosti (Osnovni/Srednji)',
+        statement:'Uprosti izraz A(x) = (2x − 3)² − (2x − 5)(2x + 5) + 4(3x − 1), pa izračunaj njegovu vrednost za x = −7.',
+        steps:[
+          '(2x − 3)² = 4x² − 12x + 9;  (2x − 5)(2x + 5) = 4x² − 25;  4(3x − 1) = 12x − 4.',
+          'A(x) = 4x² − 12x + 9 − 4x² + 25 + 12x − 4 = 30.',
+          'Pošto je A(x) = 30 za svako x, i za x = −7 vrednost iznosi 30!'
+        ],
+        answer:'A(x) = 30 (za x = −7 je takođe 30).'
+      },
+      {
+        title:'Tip 2: Potpuno rastavljanje na činioce — sva 4 metoda (Srednji)',
+        statement:'Rastavi potpuno: a) 3x³ − 27x;  b) 2a² + 12a + 18;  c) x² − 6x + 9 − y².',
+        steps:[
+          'a) 3x(x² − 9) = 3x(x − 3)(x + 3).',
+          'b) 2(a² + 6a + 9) = 2(a + 3)².',
+          'c) Grupisanje 3 + 1: (x − 3)² − y² = (x − 3 − y)(x − 3 + y).'
+        ],
+        answer:'a) 3x(x−3)(x+3);  b) 2(a+3)²;  c) (x−3−y)(x−3+y).'
+      },
+      {
+        title:'Tip 3: Jednačine sa polinomima i rastavljanje (Napredni)',
+        statement:'Reši jednačine u R: a) (2x − 1)² − 4x(x − 3) = 17;  b) 2x³ − 32x = 0.',
+        steps:[
+          'a) (4x² − 4x + 1) − (4x² − 12x) = 17 ⇒ 8x + 1 = 17 ⇒ 8x = 16 ⇒ x = 2.',
+          'b) 2x(x² − 16) = 0 ⇒ 2x(x − 4)(x + 4) = 0 ⇒ x ∈ {−4, 0, 4}.'
+        ],
+        answer:'a) x = 2;  b) x ∈ {−4, 0, 4}.'
+      }
+    ],
+    tasks:[
+      {level:'basic',prompt:'Dati su P(x) = 3x² − 5x + 4 i Q(x) = x² + 2x − 7. Izračunaj P(x) − 2·Q(x).',hint:'Prvo pomnoži Q(x) sa −2: −2x² − 4x + 14!',steps:['3x² − 5x + 4 − 2x² − 4x + 14 = x² − 9x + 18.'],answer:'x² − 9x + 18.'},
+      {level:'basic',prompt:'Izračunaj i sredi: (x + 5)(x − 3) − x(x − 2).',hint:'(x² + 2x − 15) − (x² − 2x)!',steps:['x² + 2x − 15 − x² + 2x = 4x − 15.'],answer:'4x − 15.'},
+      {level:'medium',prompt:'Uprosti izraz: (4x − 1)² − (4x − 3)(4x + 3) + 8x.',hint:'(16x² − 8x + 1) − (16x² − 9) + 8x!',steps:['16x² − 8x + 1 − 16x² + 9 + 8x = 10.'],answer:'10.'},
+      {level:'medium',prompt:'Rastavi potpuno na činioce: a) 4x² − 36;  b) 3x² − 12x + 12;  c) x³ − 3x² + 2x − 6.',hint:'a) Izvuci 4;  b) izvuci 3;  c) grupiši po parovima!',steps:['a) 4(x − 3)(x + 3).','b) 3(x − 2)².','c) x²(x − 3) + 2(x − 3) = (x − 3)(x² + 2).'],answer:'a) 4(x−3)(x+3);  b) 3(x−2)²;  c) (x−3)(x²+2).'},
+      {level:'advanced',prompt:'Reši jednačinu: (x − 3)² − (x + 1)(x − 1) = −2.',hint:'(x² − 6x + 9) − (x² − 1) = −2!',steps:['−6x + 10 = −2 ⇒ −6x = −12 ⇒ x = 2.'],answer:'x = 2.'},
+      {level:'advanced',prompt:'Rastavi potpuno: a) x⁴ − 16;  b) a² + 10a + 25 − 4b².',hint:'a) Dvaput razlika kvadrata;  b) grupisanje 3 + 1!',steps:['a) (x² − 4)(x² + 4) = (x − 2)(x + 2)(x² + 4).','b) (a + 5)² − (2b)² = (a + 5 − 2b)(a + 5 + 2b).'],answer:'a) (x−2)(x+2)(x²+4);  b) (a+5−2b)(a+5+2b).'}
+    ]
   }
 });
 
@@ -755,7 +947,9 @@ const testItems=[
   ['g7-test-pitagora',null,L('Završni test — Pitagorina teorema (Grupa A i B)','Завршни тест — Питагорина теорема (Група А и Б)'),'test'],
   ['g7-test-stepeni',null,L('Završni test — Stepeni i standardni zapis (Grupa A i B)','Завршни тест — Степени и стандардни запис (Група А и Б)'),'test'],
   ['g7-priprema-pismeni-2',null,L('Priprema za 2. pismeni zadatak (Stepeni i Mnogougao)','Припрема за 2. писмени задатак (Степени и Многоугао)'),'practice'],
-  ['g7-test-mnogougao',null,L('Završni test — Mnogougao (Grupa A i B)','Завршни тест — Многоугао (Група А и Б)'),'test']
+  ['g7-test-mnogougao',null,L('Završni test — Mnogougao (Grupa A i B)','Завршни тест — Многоугао (Група А и Б)'),'test'],
+  ['g7-priprema-pismeni-3',null,L('Priprema za 3. pismeni zadatak (Polinomi i rastavljanje)','Припрема за 3. писмени задатак (Полиноми и растављање)'),'practice'],
+  ['g7-test-polinomi',null,L('Završni test — Polinomi (Grupa A i B)','Завршни тест — Полиноми (Група А и Б)'),'test']
 ];
 const testLessons={};
 testItems.forEach(([id,,,kind])=>{

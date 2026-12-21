@@ -103,17 +103,42 @@ const templates=[
 
   /* 5. Konstrukcija pravilnih mnogouglova */
   C('m5-b-con','basic','g7-konstrukcija-mnogougla',[
-    ['pravilnog šestougla','Otvorom šestara R naneti 6 uzastopnih lukova po kružnici k(O, R)',['Otvorom šestara R naneti 6 uzastopnih lukova po kružnici k(O, R)','Povlačenjem dva normalna prečnika kružnice','Konstrukcijom ugla od 45° u centru O','Deljenjem prečnika na 6 delova']],
-    ['kvadrata upisanog u k(O, R)','Konstruisati dva uzajamno normalna prečnika AC ⊥ BD i spojiti krajeve',['Konstruisati dva uzajamno normalna prečnika AC ⊥ BD i spojiti krajeve','Otvorom R naneti 4 luka po kružnici','Konstruisati centralne uglove od 60°','Povlačenjem 4 paralelne tetive']],
-    ['jednakostraničnog trougla upisanog u k(O, R)','Obeležiti 6 temena šestougla (otvorom R) pa spojiti svako drugo teme',['Obeležiti 6 temena šestougla (otvorom R) pa spojiti svako drugo teme','Otvorom R spojiti tri uzastopne tačke','Konstruisati dva normalna prečnika','Konstruisati centralni ugao od 90°']],
-    ['pravilnog osmougla upisanog u k(O, R)','Konstruisati kvadrat (AC ⊥ BD) pa simetrale pravih uglova do kružnice',['Konstruisati kvadrat (AC ⊥ BD) pa simetrale pravih uglova do kružnice','Spojiti središta stranica kvadrata sa temenima kvadrata','Otvorom R/2 naneti 8 lukova','Konstruisati 6-ugao pa dodati 2 tačke']],
-    ['pravilnog dvanaestougla upisanog u k(O, R)','Konstruisati 6-ugao (otvorom R) pa simetrale centralnih uglova od 60°',['Konstruisati 6-ugao (otvorom R) pa simetrale centralnih uglova od 60°','Konstruisati 8-ugao pa dodati 4 tačke','Otvorom R/2 naneti 12 lukova','Povlačenjem dva normalna prečnika']]
+    [L('pravilnog šestougla','правилног шестоугла'),0,[
+      L('Otvorom šestara R naneti 6 uzastopnih lukova po kružnici k(O, R)','Отвором шестара R нанети 6 узастопних лукова по кружници k(O, R)'),
+      L('Povlačenjem dva normalna prečnika kružnice','Повлачењем два нормална пречника кружнице'),
+      L('Konstrukcijom ugla od 45° u centru O','Конструкцијом угла од 45° у центру O'),
+      L('Deljenjem prečnika na 6 delova','Дељењем пречника на 6 делова')
+    ]],
+    [L('kvadrata upisanog u k(O, R)','квадрата уписаног у k(O, R)'),0,[
+      L('Konstruisati dva uzajamno normalna prečnika AC ⊥ BD i spojiti krajeve','Конструисати два узајамно нормална пречника AC ⊥ BD и спојити крајеве'),
+      L('Otvorom R naneti 4 luka po kružnici','Отвором R нанети 4 лука по кружници'),
+      L('Konstruisati centralne uglove od 60°','Конструисати централне углове од 60°'),
+      L('Povlačenjem 4 paralelne tetive','Повлачењем 4 паралелне тетиве')
+    ]],
+    [L('jednakostraničnog trougla upisanog u k(O, R)','једнакостраничног троугла уписаног у k(O, R)'),0,[
+      L('Obeležiti 6 temena šestougla (otvorom R) pa spojiti svako drugo teme','Обележити 6 темена шестоугла (отвором R) па спојити свако друго теме'),
+      L('Otvorom R spojiti tri uzastopne tačke','Отвором R спојити три узастопне тачке'),
+      L('Konstruisati dva normalna prečnika','Конструисати два нормална пречника'),
+      L('Konstruisati centralni ugao od 90°','Конструисати централни угао од 90°')
+    ]],
+    [L('pravilnog osmougla upisanog u k(O, R)','правилног осмоугла уписаног у k(O, R)'),0,[
+      L('Konstruisati kvadrat (AC ⊥ BD) pa simetrale pravih uglova do kružnice','Конструисати квадрат (AC ⊥ BD) па симетрале правих углова до кружнице'),
+      L('Spojiti središta stranica kvadrata sa temenima kvadrata','Спојити средишта страница квадрата са теменима квадрата'),
+      L('Otvorom R/2 naneti 8 lukova','Отвором R/2 нанети 8 лукова'),
+      L('Konstruisati 6-ugao pa dodati 2 tačke','Конструисати 6-угао па додати 2 тачке')
+    ]],
+    [L('pravilnog dvanaestougla upisanog u k(O, R)','правилног дванаестоугла уписаног у k(O, R)'),0,[
+      L('Konstruisati 6-ugao (otvorom R) pa simetrale centralnih uglova od 60°','Конструисати 6-угао (отвором R) па симетрале централних углова од 60°'),
+      L('Konstruisati 8-ugao pa dodati 4 tačke','Конструисати 8-угао па додати 4 тачке'),
+      L('Otvorom R/2 naneti 12 lukova','Отвором R/2 нанети 12 лукова'),
+      L('Povlačenjem dva normalna prečnika','Повлачењем два нормална пречника')
+    ]]
   ],v=>({
-    prompt:L(`Kako se lenjirom i šestarom najjednostavnije izvodi konstrukcija <b>${v[0]}</b>?`,`Како се лењиром и шестаром најједноставније изводи конструкција <b>${v[0]}</b>?`),
-    answer:v[1],
-    choices:v[2].map(x=>({value:x,label:L(x,x)})),
+    prompt:L(`Kako se lenjirom i šestarom najjednostavnije izvodi konstrukcija <b>${v[0][0]}</b>?`,`Како се лењиром и шестаром најједноставније изводи конструкција <b>${v[0][1]}</b>?`),
+    answer:v[2][v[1]][0],
+    choices:v[2].map(x=>({value:x[0],label:x})),
     hint:L('Jezgro konstrukcija su 6-ugao (otvor R → 60° → 3-ugao i 12-ugao) i kvadrat (AC ⊥ BD → 90° → 8-ugao)!','Језгро конструкција су 6-угао (отвор R → 60° → 3-угао и 12-угао) и квадрат (AC ⊥ BD → 90° → 8-угао)!'),
-    steps:[L(`Tačan postupak: ${v[1]}.`,`Тачан поступак: ${v[1]}.`)]
+    steps:[L(`Tačan postupak: ${v[2][v[1]][0]}.`,`Тачан поступак: ${v[2][v[1]][1]}.`)]
   })),
   N('m5-m-cent','medium','g7-konstrukcija-mnogougla',[[6,60],[8,45],[12,30],[15,24],[18,20]],v=>({
     prompt:L(`Koliki <b>centralni ugao φ</b> (u stepenima) odgovara jednoj stranici pri konstrukciji pravilnog <b>${v[0]}-ugla</b> upisanog u kružnicu?`,`Колики <b>централни угао φ</b> (у степенима) одговара једној страници при конструкцији правилног <b>${v[0]}-угла</b> уписаног у кружницу?`),

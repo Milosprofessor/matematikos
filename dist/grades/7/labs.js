@@ -39,6 +39,17 @@ const POLY_LAB_LESSONS=new Set([
   'g7-povrsina-mnogougla'
 ]);
 
+const POLY_ALG_LAB_LESSONS=new Set([
+  'g7-algebarski-izrazi',
+  'g7-monomi',
+  'g7-polinomi-sabiranje',
+  'g7-polinomi-mnozenje',
+  'g7-kvadrat-binoma',
+  'g7-razlika-kvadrata',
+  'g7-rastavljanje-izvlacenje',
+  'g7-rastavljanje-formule'
+]);
+
 function sc(){return window.getSiteScript?.()==='latn'?'latn':'cyrl'}
 function tx(l,c){return sc()==='latn'?l:c}
 
@@ -725,13 +736,177 @@ function mountPolygonLab(lessonId,slot){
   paint();
 }
 
+function mountPolynomialLab(lessonId,slot){
+  if(!slot)return;
+  let mode=(lessonId==='g7-razlika-kvadrata'||lessonId==='g7-rastavljanje-formule')?'diff':'sq';
+  let a=6,b=3;
+  let da=9,db=4;
+  let streak=0,chFeedback='';
+  const challenges=[
+    {q:()=>tx('Izračunaj brojevnu vrednost izraza A(x) = 3x² − 2x + 1 za x = −2.','Израчунај бројевну вредност израза A(x) = 3x² − 2x + 1 за x = −2.'),ans:17},
+    {q:()=>tx('Koji je stepen monoma −7x³y⁴z?','Који је степен монома −7x³y⁴z?'),ans:8},
+    {q:()=>tx('Koji je koeficijent uz x u razvoju kvadrata binoma (x + 6)²?','Који је коефицијент уз x у развоју квадрата бинома (x + 6)²?'),ans:12},
+    {q:()=>tx('Izračunaj pomoću razlike kvadrata: 25² − 15².','Израчунај помоћу разлике квадрата: 25² − 15².'),ans:400},
+    {q:()=>tx('Izračunaj brzo: 51 · 49 = (50 + 1)(50 − 1).','Израчунај брзо: 51 · 49 = (50 + 1)(50 − 1).'),ans:2499},
+    {q:()=>tx('Ako je a + b = 8 i ab = 15, izračunaj a² + b².','Ако је a + b = 8 и ab = 15, израчунај a² + b².'),ans:34},
+    {q:()=>tx('Uprosti izraz (x + 4)² − (x − 4)² − 16x + 9. Koji broj dobijaš?','Упрости израз (x + 4)² − (x − 4)² − 16x + 9. Који број добијаш?'),ans:9},
+    {q:()=>tx('Koliki je najveći broj koji može da se izvuče ispred zagrade iz 18x³ − 24x² + 30x?','Колики је највећи број који може да се извуче испред заграде из 18x³ − 24x² + 30x?'),ans:6}
+  ];
+  let chIdx=0;
+  function nextAlgCh(keepFeedback=false){
+    chIdx=(chIdx+1)%challenges.length;
+    if(!keepFeedback)chFeedback='';
+  }
+
+  function buildSquareSvg(va,vb){
+    const size=154,ox=28,oy=24;
+    const ratio=Math.max(0.28,Math.min(0.72,va/(va+vb)));
+    const wA=Math.round(size*ratio);
+    const wB=size-wA;
+    const sum=va+vb,sqSum=sum*sum,a2=va*va,ab=va*vb,b2=vb*vb,diffSq=(va-vb)*(va-vb);
+    return `<svg class="g6-lab-svg" viewBox="0 0 420 220" role="img" aria-label="${tx('Geometrijski model kvadrata binoma','Геометријски модел квадрата бинома')}">
+      <rect x="${ox}" y="${oy}" width="${wA}" height="${wA}" fill="rgba(85,40,201,0.18)" stroke="#5528c9" stroke-width="2"/>
+      <text x="${ox+wA/2}" y="${oy+wA/2-4}" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5528c9">a²</text>
+      <text x="${ox+wA/2}" y="${oy+wA/2+13}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5528c9">${a2}</text>
+
+      <rect x="${ox+wA}" y="${oy}" width="${wB}" height="${wA}" fill="rgba(5,150,105,0.18)" stroke="#059669" stroke-width="2"/>
+      <text x="${ox+wA+wB/2}" y="${oy+wA/2-4}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#059669">ab</text>
+      <text x="${ox+wA+wB/2}" y="${oy+wA/2+12}" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">${ab}</text>
+
+      <rect x="${ox}" y="${oy+wA}" width="${wA}" height="${wB}" fill="rgba(5,150,105,0.18)" stroke="#059669" stroke-width="2"/>
+      <text x="${ox+wA/2}" y="${oy+wA+wB/2-3}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#059669">ab</text>
+      <text x="${ox+wA/2}" y="${oy+wA+wB/2+12}" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">${ab}</text>
+
+      <rect x="${ox+wA}" y="${oy+wA}" width="${wB}" height="${wB}" fill="rgba(225,29,72,0.18)" stroke="#e11d48" stroke-width="2"/>
+      <text x="${ox+wA+wB/2}" y="${oy+wA+wB/2-3}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#e11d48">b²</text>
+      <text x="${ox+wA+wB/2}" y="${oy+wA+wB/2+12}" text-anchor="middle" font-size="11" font-weight="700" fill="#e11d48">${b2}</text>
+
+      <text x="${ox+wA/2}" y="${oy+size+18}" text-anchor="middle" font-size="12" font-weight="800" fill="#5528c9">a = ${va}</text>
+      <text x="${ox+wA+wB/2}" y="${oy+size+18}" text-anchor="middle" font-size="12" font-weight="800" fill="#e11d48">b = ${vb}</text>
+
+      <rect x="204" y="20" width="200" height="162" rx="12" fill="rgba(85,40,201,0.08)" stroke="rgba(85,40,201,0.28)" stroke-width="1.5"/>
+      <text x="304" y="44" text-anchor="middle" font-size="12.5" font-weight="800" fill="#5528c9">(a + b)² = (${va} + ${vb})² = ${sqSum}</text>
+      <text x="218" y="70" font-size="12" font-weight="700" fill="#5528c9">a² = ${va}² = ${a2}</text>
+      <text x="218" y="92" font-size="12" font-weight="700" fill="#059669">2ab = 2·${va}·${vb} = ${2*ab}</text>
+      <text x="218" y="114" font-size="12" font-weight="700" fill="#e11d48">b² = ${vb}² = ${b2}</text>
+      <text x="218" y="140" font-size="12" font-weight="800" fill="var(--ink)">${a2} + ${2*ab} + ${b2} = ${sqSum}</text>
+      <text x="218" y="166" font-size="11.5" font-weight="700" fill="#0d6e7a">(a − b)² = ${a2} − ${2*ab} + ${b2} = ${diffSq}</text>
+
+      <text x="210" y="210" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e11d48">${tx(`Uočite: a² + b² = ${a2+b2}, a nedostaje 2ab = ${2*ab}!`,`Уочите: a² + b² = ${a2+b2}, а недостаје 2ab = ${2*ab}!`)}</text>
+    </svg>`;
+  }
+
+  function buildDiffSvg(va,vb){
+    const size=128,ox=26,oy=28;
+    const cut=Math.max(30,Math.min(82,Math.round(size*(vb/va))));
+    const a2=va*va,b2=vb*vb,diff=a2-b2,amB=va-vb,apB=va+vb;
+    const rectW=166,rectH=Math.max(46,Math.min(110,Math.round(128*(amB/va))));
+    const ry=oy+Math.round((size-rectH)/2);
+    return `<svg class="g6-lab-svg" viewBox="0 0 420 220" role="img" aria-label="${tx('Geometrijski model razlike kvadrata','Геометријски модел разлике квадрата')}">
+      <rect x="${ox}" y="${oy}" width="${size}" height="${size}" fill="rgba(85,40,201,0.16)" stroke="#5528c9" stroke-width="2"/>
+      <rect x="${ox+size-cut}" y="${oy}" width="${cut}" height="${cut}" fill="var(--paper)" stroke="#e11d48" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="${ox+size-cut/2}" y="${oy+cut/2+4}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#e11d48">−${b2}</text>
+      <text x="${ox+(size-cut)/2+8}" y="${oy+size-22}" text-anchor="middle" font-size="13" font-weight="800" fill="#5528c9">a² − b² = ${diff}</text>
+      <text x="${ox+size/2}" y="${oy+size+18}" text-anchor="middle" font-size="12" font-weight="800" fill="#5528c9">a = ${va}  |  b = ${vb}</text>
+
+      <text x="184" y="${oy+size/2+6}" text-anchor="middle" font-size="22" font-weight="800" fill="#0d6e7a">=</text>
+
+      <rect x="212" y="${ry}" width="${rectW}" height="${rectH}" fill="rgba(5,150,105,0.16)" stroke="#059669" stroke-width="2.2"/>
+      <text x="${212+rectW/2}" y="${ry+rectH/2-4}" text-anchor="middle" font-size="13.5" font-weight="800" fill="#059669">(a − b)(a + b)</text>
+      <text x="${212+rectW/2}" y="${ry+rectH/2+14}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#059669">${amB} · ${apB} = ${diff}</text>
+      <text x="${212+rectW/2}" y="${ry+rectH+18}" text-anchor="middle" font-size="12" font-weight="800" fill="#059669">a + b = ${apB}</text>
+      <text x="396" y="${ry+rectH/2+4}" text-anchor="middle" font-size="11" font-weight="800" fill="#0d6e7a">${amB}</text>
+
+      <text x="210" y="206" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">${va}² − ${vb}² = ${a2} − ${b2} = ${diff}   |   (${va} − ${vb})(${va} + ${vb}) = ${amB} · ${apB} = ${diff}</text>
+    </svg>`;
+  }
+
+  function paint(){
+    if(db>=da)db=da-1;
+    const ch=challenges[chIdx];
+    slot.innerHTML=`
+      <section class="g6-lab-card">
+        <div class="g6-lab-head">
+          <div>
+            <span class="g6-lab-kicker">🧪 ${tx('INTERAKTIVNA LABORATORIJA · 7. RAZRED','ИНТЕРАКТИВНА ЛАБОРАТОРИЈА · 7. РАЗРЕД')}</span>
+            <h3>${tx('Polinomi: (a + b)² i razlika kvadrata a² − b²','Полиноми: (a + b)² и разлика квадрата a² − b²')}</h3>
+          </div>
+          <div class="g6-lab-tabs">
+            <button type="button" class="g6-lab-btn ${mode==='sq'?'active':''}" data-p7-mode="sq">${tx('Kvadrat binoma','Квадрат бинома')}</button>
+            <button type="button" class="g6-lab-btn ${mode==='diff'?'active':''}" data-p7-mode="diff">${tx('Razlika kvadrata','Разлика квадрата')}</button>
+            <button type="button" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-p7-mode="challenge">${tx('Mini-izazov','Мини-изазов')}</button>
+          </div>
+        </div>
+        <div class="g6-lab-body">
+          <div class="g6-lab-stage">
+            ${mode==='challenge'?`
+              <div class="g6-lab-challenge">
+                <p class="g6-lab-ch-q">${ch.q()}</p>
+                <form class="g6-lab-ch-form" data-p7-form>
+                  <input type="text" inputmode="decimal" data-p7-input placeholder="${tx('Upiši broj…','Упиши број…')}" autocomplete="off">
+                  <button type="submit" class="g6-lab-btn active">${tx('Proveri','Провери')}</button>
+                  <button type="button" class="g6-lab-btn" data-p7-next>↻ ${tx('Novi zadatak','Нови задатак')}</button>
+                </form>
+                <p class="g6-lab-readout">${chFeedback||tx(`Niz tačnih pogodaka: ${streak}`,`Низ тачних погодака: ${streak}`)}</p>
+              </div>
+            `:mode==='sq'?`
+              ${buildSquareSvg(a,b)}
+              <div class="g6-lab-controls">
+                <label><span>${tx('Prvi član','Први члан')} <b>a = ${a}</b></span><input type="range" min="2" max="10" value="${a}" data-p7-a></label>
+                <label><span>${tx('Drugi član','Други члан')} <b>b = ${b}</b></span><input type="range" min="1" max="6" value="${b}" data-p7-b></label>
+              </div>
+              <p class="g6-lab-readout">${tx('Pomeraj klizače a i b i prati kako površina celog kvadrata (a + b)² uvek jednaka zbiru sva četiri dela: a² + ab + ab + b²!','Померај клизаче a и b и прати како је површина целог квадрата (a + b)² увек једнака збиру сва четири дела: a² + ab + ab + b²!')}</p>
+            `:`
+              ${buildDiffSvg(da,db)}
+              <div class="g6-lab-controls">
+                <label><span>${tx('Veći kvadrat','Већи квадрат')} <b>a = ${da}</b></span><input type="range" min="4" max="12" value="${da}" data-p7-da></label>
+                <label><span>${tx('Isečeni ugao','Исечени угао')} <b>b = ${db}</b></span><input type="range" min="1" max="${da-1}" value="${db}" data-p7-db></label>
+              </div>
+              <div class="g6-lab-tabs" style="margin-top:8px">
+                ${[[7,3],[9,4],[10,2],[12,5]].map(([pa,pb])=>`<button type="button" class="g6-lab-btn ${da===pa&&db===pb?'active':''}" data-p7-dp="${pa},${pb}">${pa}² − ${pb}²</button>`).join('')}
+              </div>
+              <p class="g6-lab-readout">${tx('Kad iz kvadrata a² isečeš ugao b², preostali L-oblik se uvek preklapa u pravougaonik stranica (a − b) i (a + b)!','Кад из квадрата a² исечеш угао b², преостали L-облик се увек преклапа у правоугаоник страница (a − b) и (a + b)!')}</p>
+            `}
+          </div>
+        </div>
+      </section>
+    `;
+
+    slot.querySelectorAll('[data-p7-mode]').forEach(btn=>btn.addEventListener('click',()=>{mode=btn.dataset.p7Mode;paint()}));
+    slot.querySelector('[data-p7-a]')?.addEventListener('input',e=>{a=Number(e.target.value);paint()});
+    slot.querySelector('[data-p7-b]')?.addEventListener('input',e=>{b=Number(e.target.value);paint()});
+    slot.querySelector('[data-p7-da]')?.addEventListener('input',e=>{da=Number(e.target.value);if(db>=da)db=da-1;paint()});
+    slot.querySelector('[data-p7-db]')?.addEventListener('input',e=>{db=Number(e.target.value);paint()});
+    slot.querySelectorAll('[data-p7-dp]').forEach(btn=>btn.addEventListener('click',()=>{const [pa,pb]=btn.dataset.p7Dp.split(',').map(Number);da=pa;db=pb;paint()}));
+    slot.querySelector('[data-p7-next]')?.addEventListener('click',()=>{nextAlgCh();paint()});
+    slot.querySelector('[data-p7-form]')?.addEventListener('submit',e=>{
+      e.preventDefault();
+      const raw=(slot.querySelector('[data-p7-input]')?.value||'').trim().replace(',','.').replace('−','-');
+      const val=Number(raw);
+      if(!raw||!Number.isFinite(val)){
+        chFeedback=tx('Unesi broj (npr. 400).','Унеси број (нпр. 400).');
+      }else if(Math.abs(val-ch.ans)<1e-6){
+        streak++;
+        chFeedback=tx(`✅ Tačno! Odgovor je ${fmtInt(ch.ans)} · Niz: ${streak}`,`✅ Тачно! Одговор је ${fmtInt(ch.ans)} · Низ: ${streak}`);
+        nextAlgCh(true);
+      }else{
+        streak=0;
+        chFeedback=tx('❌ Pokušaj ponovo! Proveri znak, dvostruki proizvod 2ab ili formulu a² − b².','❌ Покушај поново! Провери знак, двоструки производ 2ab или формулу a² − b².');
+      }
+      paint();
+    });
+  }
+  paint();
+}
+
 const g7LabsApi={
-  hasLab(id){return REAL_LAB_LESSONS.has(id)||PYTH_LAB_LESSONS.has(id)||POW_LAB_LESSONS.has(id)||POLY_LAB_LESSONS.has(id)},
+  hasLab(id){return REAL_LAB_LESSONS.has(id)||PYTH_LAB_LESSONS.has(id)||POW_LAB_LESSONS.has(id)||POLY_LAB_LESSONS.has(id)||POLY_ALG_LAB_LESSONS.has(id)},
   mount(id,slot){
     if(REAL_LAB_LESSONS.has(id))mountRealRootLab(id,slot);
     else if(PYTH_LAB_LESSONS.has(id))mountPythagorasLab(id,slot);
     else if(POW_LAB_LESSONS.has(id))mountPowersLab(id,slot);
     else if(POLY_LAB_LESSONS.has(id))mountPolygonLab(id,slot);
+    else if(POLY_ALG_LAB_LESSONS.has(id))mountPolynomialLab(id,slot);
   }
 };
 if(window.MatematikONGrades?.registerGradeLabs)window.MatematikONGrades.registerGradeLabs(7,g7LabsApi);

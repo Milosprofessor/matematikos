@@ -2086,7 +2086,7 @@ sandbox.window = sandbox;
 vm.createContext(sandbox);
 const load = rel => vm.runInContext(fs.readFileSync(path.join(root, rel), 'utf8'), sandbox, { filename: rel });
 ['grades-registry.js','grades/6/catalog.js','grades/7/catalog.js'].forEach(load);
-['grades/7/area-realni.js','grades/7/area-pitagora.js','grades/7/area-stepeni.js','grades/7/area-mnogougao.js'].forEach(rel => {
+['grades/7/area-realni.js','grades/7/area-pitagora.js','grades/7/area-stepeni.js','grades/7/area-mnogougao.js','grades/7/area-polinomi.js'].forEach(rel => {
   if (!sandbox.MatematikONWorkbookHelpers) load('workbook-helpers.js');
   load(rel);
 });
@@ -2097,16 +2097,16 @@ load('izvestaj.js');
 const errs = [];
 const groups = sandbox.MatematikONPodsetnikByGrade?.[7]?.getGroups?.() || [];
 const lessons = groups.reduce((a, g) => a + g.lessons.length, 0);
-if (groups.length !== 4 || lessons !== 28) errs.push(`Podsetnik 7: ocekivano 4 oblasti / 28 lekcija, dobijeno ${groups.length} / ${lessons}`);
+if (groups.length !== 5 || lessons !== 36) errs.push(`Podsetnik 7: ocekivano 5 oblasti / 36 lekcija, dobijeno ${groups.length} / ${lessons}`);
 groups.forEach(g => g.lessons.forEach(l => { if (!l.wb.formula) errs.push('Podsetnik 7: lekcija bez formule ' + l.id); }));
 
 const S = sandbox.MatematikONSearch;
 if (!S) errs.push('Pretraga nije ucitana');
 else {
   const g7 = S.ITEMS.filter(i => String(i.url).includes('razred=7'));
-  if (g7.length < 44) errs.push('Pretraga: indeksirano premalo stavki 7. razreda: ' + g7.length);
+  if (g7.length < 56) errs.push('Pretraga: indeksirano premalo stavki 7. razreda: ' + g7.length);
   sandbox.MatematikONGrades.setActiveGrade(7);
-  for (const q of ['pitagora', 'koren', 'standardni zapis', 'stepen', 'mnogougao', 'sestougao']) {
+  for (const q of ['pitagora', 'koren', 'standardni zapis', 'stepen', 'mnogougao', 'sestougao', 'polinomi', 'kvadrat binoma']) {
     const res = S.search(q).filter(i => String(i.url).includes('razred=7'));
     if (!res.length) errs.push('Pretraga: nema rezultata za 7. razred za upit "' + q + '"');
   }
@@ -2116,9 +2116,9 @@ const R = sandbox.MatematikONReport;
 const d = R?.collectReportData?.(7);
 if (!d) errs.push('Izvestaj 7: collectReportData nije dostupan');
 else {
-  if (d.areaRows.length !== 4 || d.totalLessons !== 28) errs.push(`Izvestaj 7: ocekivano 4 oblasti / 28 lekcija, dobijeno ${d.areaRows.length} / ${d.totalLessons}`);
-  if (d.examsTotal !== 5) errs.push('Izvestaj 7: ocekivano 5 testova, dobijeno ' + d.examsTotal);
-  if (d.prepNbTotal !== 12) errs.push('Izvestaj 7: ocekivane 2 pripreme (12 zadataka), dobijeno ' + d.prepNbTotal);
+  if (d.areaRows.length !== 5 || d.totalLessons !== 36) errs.push(`Izvestaj 7: ocekivano 5 oblasti / 36 lekcija, dobijeno ${d.areaRows.length} / ${d.totalLessons}`);
+  if (d.examsTotal !== 6) errs.push('Izvestaj 7: ocekivano 6 testova, dobijeno ' + d.examsTotal);
+  if (d.prepNbTotal !== 18) errs.push('Izvestaj 7: ocekivane 3 pripreme (18 zadataka), dobijeno ' + d.prepNbTotal);
 }
 if (errs.length) { console.error(errs.join('\\n')); process.exit(1); }
 console.log(JSON.stringify({ lessons, search: sandbox.MatematikONSearch.ITEMS.filter(i => String(i.url).includes('razred=7')).length, areas: d.areaRows.length }));
@@ -2257,6 +2257,131 @@ console.log(JSON.stringify({ units: allUnits.length, totalSlides, totalExamples,
     )
 
 
+def check_grade7_phase5() -> None:
+    """Proverava Fazu 5 za 7. razred (Polinomi + 3. pismeni: 8 lekcija, priprema, 120 vezbi, Polinomi lab, Zavrsni test A+B)."""
+    node_code = r"""
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+const root = process.argv[1];
+
+const sandbox = {
+  console, Math, Date, JSON, Array, Object, Number, String, Boolean, RegExp, Set, Map, Promise, Error,
+  window: null,
+  document: { querySelector: () => null, querySelectorAll: () => [], documentElement: { getAttribute: () => null }, body: { dataset: {} } },
+  location: { search: '?razred=7', pathname: '/lekcija.html', href: 'https://milosprofessor.github.io/matematikos/lekcija.html?razred=7' },
+  localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} },
+  getSiteScript: () => 'cyrl',
+  atob: s => Buffer.from(s, 'base64').toString('binary'),
+  btoa: s => Buffer.from(s, 'binary').toString('base64'),
+  Uint8Array, DataView, ArrayBuffer, TextEncoder
+};
+sandbox.window = sandbox;
+vm.createContext(sandbox);
+
+for (const rel of [
+  'grades-registry.js',
+  'workbook-helpers.js',
+  'smart-practice-core.js',
+  'lesson-studio.js',
+  'grades/7/catalog.js',
+  'grades/7/area-polinomi.js',
+  'grades/7/practice-polinomi.js',
+  'grades/7/exams.js',
+  'grades/7/labs.js'
+]) {
+  vm.runInContext(fs.readFileSync(path.join(root, rel), 'utf8'), sandbox, { filename: rel });
+}
+
+const errs = [];
+const wbs = sandbox.MatematikONWorkbooks || {};
+const exams = sandbox.MatematikONWrittenExams || {};
+const prac = sandbox.MatematikONPracticeAreas?.['polinomi'];
+const labs = sandbox.MatematikONGradeLabs;
+const studio = sandbox.MatematikONLessonStudio;
+
+const expectedLessons = [
+  'g7-algebarski-izrazi', 'g7-monomi', 'g7-polinomi-sabiranje', 'g7-polinomi-mnozenje',
+  'g7-kvadrat-binoma', 'g7-razlika-kvadrata', 'g7-rastavljanje-izvlacenje', 'g7-rastavljanje-formule'
+];
+const allUnits = [...expectedLessons, 'g7-priprema-pismeni-3'];
+
+let totalSlides = 0, totalExamples = 0, totalTasks = 0;
+const svgs = [];
+for (const id of allUnits) {
+  const wb = wbs[id];
+  if (!wb) { errs.push(`Nedostaje workbook: ${id}`); continue; }
+  const slides = studio.buildSlidesData(wb, id, 'Polinomi');
+  if (slides.length !== 9) errs.push(`${id}: ocekivano 9 slajdova, dobijeno ${slides.length}`);
+  totalSlides += slides.length;
+  if ((wb.examples || []).length !== 3) errs.push(`${id}: ocekivano 3 primera, dobijeno ${(wb.examples||[]).length}`);
+  totalExamples += (wb.examples || []).length;
+  if ((wb.tasks || []).length !== 6) errs.push(`${id}: ocekivano 6 zadataka, dobijeno ${(wb.tasks||[]).length}`);
+  totalTasks += (wb.tasks || []).length;
+}
+
+for (const id of expectedLessons) {
+  const wb = wbs[id];
+  const svgFn = sandbox.MatematikONLessonVisuals?.[id] || wb?.svg;
+  if (typeof svgFn !== 'function') errs.push(`${id}: nedostaje SVG funkcija`);
+  else {
+    for (const sc of ['latn', 'cyrl']) svgs.push({ id: `${id}:${sc}`, xml: svgFn(sc) });
+  }
+  if (!labs || !labs.hasLab(id)) errs.push(`${id}: nedostaje Polinomi laboratorija`);
+}
+
+const ex = exams['g7-test-polinomi'];
+if (!ex) errs.push('Nedostaje g7-test-polinomi');
+else {
+  for (const grp of ['A', 'B']) {
+    const list = ex.groups?.[grp] || [];
+    if (list.length !== 6) errs.push(`g7-test-polinomi grupa ${grp}: ocekivano 6 zadataka`);
+    const pts = list.reduce((a, b) => a + (b.points || 0), 0);
+    if (pts !== 100) errs.push(`g7-test-polinomi grupa ${grp}: zbir poena ${pts} != 100`);
+  }
+}
+
+let variants = 0;
+if (!prac || !prac.templates?.length) errs.push('Nedostaje practice-polinomi.js');
+else {
+  for (const t of prac.templates) {
+    for (let i = 0; i < t.variants.length; i++) {
+      const q = prac.build(t, i);
+      if (!prac.validate(q)) errs.push(`Nevalidna varijanta ${t.id}#${i}`);
+      const ansStr = q.kind === 'number' ? String(q.answer).replace('.', ',') : String(q.answer);
+      if (!sandbox.MatematikONSmartPractice.answerIsCorrect(q, ansStr)) {
+        errs.push(`Parser odbio odgovor u polinomi/${t.id}:${i} -> ${ansStr}`);
+      }
+      variants++;
+    }
+  }
+}
+
+const pptBytes = studio.buildPptxBytes(wbs['g7-kvadrat-binoma'], 'Kvadrat binoma', 'Polinomi', { area: 'polinomi' });
+if (!pptBytes || pptBytes.length < 4000) errs.push('Neuspesan PPTX izvoz za 7. razred Faza 5');
+
+if (errs.length) { console.error(errs.join('\n')); process.exit(1); }
+console.log(JSON.stringify({ units: allUnits.length, totalSlides, totalExamples, totalTasks, variants, svgs }));
+"""
+    res = subprocess.run(["node", "-e", node_code, str(ROOT)], capture_output=True, text=True)
+    if res.returncode != 0:
+        fail(f"Grade 7 Faza 5 QA pao: {res.stderr.strip() or res.stdout.strip()}")
+        return
+    import json, xml.etree.ElementTree as ET
+    d = json.loads(res.stdout)
+    for item in d["svgs"]:
+        try:
+            ET.fromstring(item["xml"])
+        except Exception as exc:
+            fail(f"Nevalidan SVG XML u 7. razredu Faza 5 ({item['id']}): {exc}")
+            return
+    ok(
+        f"7. RAZRED FAZA 5 (POLINOMI + 3. PISMENI) OK: {d['units']} jedinica sa {d['totalSlides']} bogatih slajdova (9/lekciji), "
+        f"{d['totalExamples']} rešenih primera, {d['totalTasks']} zadataka za svesku, Završni test Polinomi (A+B · 100p), "
+        f"{d['variants']} varijanti Pametnog vežbanja, {len(d['svgs'])} SVG dijagrama i 9-slajdni PPTX 100% validni"
+    )
+
+
 def main() -> None:
     print("=== MatematikOS (МатематикОШ) — QA Verifikacija (5–8. razred) ===")
     check_js_syntax()
@@ -2274,6 +2399,7 @@ def main() -> None:
     check_grade7_phase2()
     check_grade7_phase3()
     check_grade7_phase4()
+    check_grade7_phase5()
     check_grade7_site_tools()
     check_math_and_studio_runtime()
     check_build_pages()
