@@ -53,14 +53,16 @@ const EXAM_LIST_BY_GRADE={
     {id:'g7-inicijalni-test',title:['Inicijalni test (7. razred)','Иницијални тест (7. разред)']},
     {id:'g7-test-realni',title:['Završni test — Realni brojevi i kvadratni koren','Завршни тест — Реални бројеви и квадратни корен']},
     {id:'g7-test-pitagora',title:['Završni test — Pitagorina teorema','Завршни тест — Питагорина теорема']},
-    {id:'g7-test-stepeni',title:['Završni test — Stepeni i standardni zapis','Завршни тест — Степени и стандардни запис']}
+    {id:'g7-test-stepeni',title:['Završni test — Stepeni i standardni zapis','Завршни тест — Степени и стандардни запис']},
+    {id:'g7-test-mnogougao',title:['Završni test — Mnogougao','Завршни тест — Многоугао']}
   ]
 };
 
 const G7_LESSON_IDS={
   'realni-brojevi':['g7-kvadrat-broja','g7-kvadratni-koren','g7-iracionalni-realni','g7-priblizne-vrednosti','g7-mnozenje-deljenje-korena','g7-delimicno-korenovanje','g7-racionalisanje-izrazi','g7-jednacine-koren'],
   'pitagora':['g7-pitagora-dokaz','g7-pitagora-racunanje','g7-obrnuta-konstrukcija','g7-pitagora-pravougaonik-kvadrat','g7-pitagora-trougao','g7-pitagora-romb','g7-pitagora-trapez','g7-pitagora-koordinate'],
-  'stepeni':['g7-stepen-prirodni','g7-mnozenje-deljenje-stepena','g7-stepenovanje-stepena','g7-stepen-celi','g7-standardni-zapis','g7-izrazi-stepeni']
+  'stepeni':['g7-stepen-prirodni','g7-mnozenje-deljenje-stepena','g7-stepenovanje-stepena','g7-stepen-celi','g7-standardni-zapis','g7-izrazi-stepeni'],
+  'mnogougao':['g7-mnogougao-dijagonale','g7-mnogougao-uglovi','g7-pravilni-mnogougao','g7-kruznice-mnogougla','g7-konstrukcija-mnogougla','g7-povrsina-mnogougla']
 };
 
 const G6_LESSON_IDS={
@@ -75,14 +77,14 @@ const G6_LESSON_IDS={
 const PREP_IDS_BY_GRADE={
   5:['priprema-prvi-pismeni','priprema-drugi-pismeni','priprema-treci-pismeni','priprema-cetvrti-pismeni'],
   6:['g6-priprema-pismeni-1','g6-priprema-pismeni-2','g6-priprema-pismeni-3','g6-priprema-pismeni-4'],
-  7:['g7-priprema-pismeni-1']
+  7:['g7-priprema-pismeni-1','g7-priprema-pismeni-2']
 };
 
 const EXAM_POINTS=[12,14,16,18,20,20];
 const AREAS_BY_GRADE={
   5:['prirodni','deljivost','skupovi','razlomci','geometrija'],
   6:['celi-brojevi','trougao','racionalni-brojevi','cetvorougao','povrsina','proporcionalnost'],
-  7:['realni-brojevi','pitagora','stepeni']
+  7:['realni-brojevi','pitagora','stepeni','mnogougao']
 };
 let statusBanner=null;
 

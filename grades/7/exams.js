@@ -467,6 +467,114 @@ registerExams({
         answer:'a) 6;  b) 10 cifara.'
       }
     ]
+  },
+
+  'g7-test-mnogougao':{
+    title:'Završni test — Mnogougao (7. razred)',
+    subtitle:'Pravi školski pismeni test (Grupa A i Grupa B · 100 poena · ocena 1–5): dijagonale, zbir uglova, pravilni mnogouglovi, opisana i upisana kružnica, konstrukcije i površina.',
+    durationMin:45,
+    tools:'Sveska u kvadratiće, olovka, lenjir i šestar (bez digitrona)',
+    advice:'Za svaki zadatak o pravilnom mnogouglu prvo pronađi spoljašnji/centralni ugao φ = 360°/n, a za opisani i upisani poluprečnik skiciraj karakteristični trougao (R² = r² + (a/2)²)!',
+    tasks:[
+      {
+        level:'basic',points:12,topic:'Dijagonale i zbir uglova',
+        prompt:'a) Za konveksni devetougao (n = 9) izračunaj broj dijagonala iz jednog temena d₉, ukupan broj dijagonala D₉ i zbir unutrašnjih uglova S₉.<br>b) Koji konveksan mnogougao ima zbir unutrašnjih uglova 1620°?',
+        hint:'a) dₙ = n − 3, Dₙ = n(n − 3)/2, Sₙ = (n − 2) · 180°;  b) podeli sa 180° pa dodaj 2!',
+        steps:['a) d₉ = 6;  D₉ = (9 · 6) / 2 = 27;  S₉ = 7 · 180° = 1260°.','b) n − 2 = 1620° : 180° = 9 ⇒ n = 11 (jedanaestougao).'],
+        rubric:'6p za a) + 6p za b).',
+        answer:'a) d₉ = 6, D₉ = 27, S₉ = 1260°;  b) n = 11.'
+      },
+      {
+        level:'basic',points:14,topic:'Obrnuti zadaci sa dijagonalama',
+        prompt:'a) Koji konveksan mnogougao ima ukupno 35 dijagonala?<br>b) Koji mnogougao ima 4 puta više dijagonala nego stranica?',
+        hint:'a) n(n − 3) = 70 (dva broja razlike 3);  b) n(n − 3)/2 = 4n ⇒ podeli sa n!',
+        steps:['a) n(n − 3) = 70 = 10 · 7 ⇒ n = 10 (desetougao).','b) (n − 3)/2 = 4 ⇒ n − 3 = 8 ⇒ n = 11 (jedanaestougao).'],
+        rubric:'7p za a) + 7p za b).',
+        answer:'a) n = 10;  b) n = 11.'
+      },
+      {
+        level:'medium',points:16,topic:'Pravilni mnogouglovi i karakteristični trougao',
+        prompt:'a) Izračunaj centralni (φ₈), unutrašnji (α₈) i uglove karakterističnog trougla pravilnog osmougla.<br>b) Unutrašnji ugao pravilnog mnogougla je 5 puta veći od njegovog spoljašnjeg ugla. Odredi n.',
+        hint:'a) φ₈ = 360° : 8 = 45°;  b) 5α₁ + α₁ = 180°!',
+        steps:['a) φ₈ = 45°;  α₈ = 180° − 45° = 135°;  karakteristični trougao: 45°, 67,5°, 67,5°.','b) 6α₁ = 180° ⇒ α₁ = 30° ⇒ n = 360° : 30° = 12 (dvanaestougao).'],
+        rubric:'8p za a) + 8p za b).',
+        answer:'a) 45°, 135° (45°, 67,5°, 67,5°);  b) n = 12.'
+      },
+      {
+        level:'medium',points:18,topic:'Opisana i upisana kružnica (R i r)',
+        prompt:'a) Obim pravilnog šestougla iznosi 48 cm. Izračunaj poluprečnik opisane (R) i upisane kružnice (r).<br>b) Poluprečnik opisane kružnice kvadrata je R = 6√2 cm. Izračunaj stranicu a, upisani poluprečnik r i površinu P kvadrata.',
+        hint:'a) a = 8 cm, R = a, r = (a√3)/2;  b) a = R√2, r = a/2!',
+        steps:['a) a = 48 : 6 = 8 cm ⇒ R = 8 cm;  r = 4√3 cm.','b) a = 6√2 · √2 = 12 cm;  r = 6 cm;  P = 12² = 144 cm².'],
+        rubric:'8p za a) + 10p za b).',
+        answer:'a) R = 8 cm, r = 4√3 cm;  b) a = 12 cm, r = 6 cm, P = 144 cm².'
+      },
+      {
+        level:'advanced',points:20,topic:'Površina pravilnog šestougla i n-ugla',
+        prompt:'a) Površina pravilnog šestougla iznosi 96√3 cm². Izračunaj stranicu a, obim O i poluprečnik upisane kružnice r.<br>b) Pravilan mnogougao ima površinu P = 270 cm², stranicu a = 6 cm i upisani poluprečnik r = 9 cm. Koliko stranica ima taj mnogougao?',
+        hint:'a) (3a²√3)/2 = 96√3 ⇒ a² = 64;  b) P = n · (a · r) / 2!',
+        steps:['a) 3a²/2 = 96 ⇒ a² = 64 ⇒ a = 8 cm;  O = 48 cm;  r = 4√3 cm.','b) P△ = (6 · 9) / 2 = 27 cm² ⇒ n = 270 : 27 = 10 (desetougao).'],
+        rubric:'12p za a) + 8p za b).',
+        answer:'a) a = 8 cm, O = 48 cm, r = 4√3 cm;  b) n = 10.'
+      },
+      {
+        level:'advanced',points:20,topic:'Pitagora u mnogouglu i konstrukcija',
+        prompt:'a) Pravilan mnogougao ima R = 17 cm, r = 15 cm i obim O = 160 cm. Odredi broj stranica n i površinu P tog mnogougla.<br>b) Opiši postupak konstrukcije pravilnog osmougla upisanog u kružnicu k(O, 5 cm).',
+        hint:'a) Iz R² = r² + (a/2)² nađi a, pa n = O/a i P = (O · r)/2;  b) 2 normalna prečnika + simetrale pravih uglova!',
+        steps:['a) a/2 = √(289 − 225) = 8 cm ⇒ a = 16 cm ⇒ n = 160 : 16 = 10;  P = (160 · 15) / 2 = 1200 cm².','b) Nacrtamo k(O, 5 cm), dva normalna prečnika AC ⊥ BD (kvadrat), pa simetrale dva susedna prava ugla kroz O do preseka sa kružnicom; spojimo 8 tačaka!'],
+        rubric:'12p za a) + 8p za b).',
+        answer:'a) n = 10, P = 1200 cm²;  b) dva normalna prečnika + dve simetrale pravih uglova.'
+      }
+    ],
+    tasksB:[
+      {
+        level:'basic',points:12,topic:'Dijagonale i zbir uglova',
+        prompt:'a) Za konveksni desetougao (n = 10) izračunaj broj dijagonala iz jednog temena d₁₀, ukupan broj dijagonala D₁₀ i zbir unutrašnjih uglova S₁₀.<br>b) Koji konveksan mnogougao ima zbir unutrašnjih uglova 1980°?',
+        hint:'a) dₙ = n − 3, Dₙ = n(n − 3)/2, Sₙ = (n − 2) · 180°;  b) podeli sa 180° pa dodaj 2!',
+        steps:['a) d₁₀ = 7;  D₁₀ = (10 · 7) / 2 = 35;  S₁₀ = 8 · 180° = 1440°.','b) n − 2 = 1980° : 180° = 11 ⇒ n = 13 (trinaestougao).'],
+        rubric:'6p za a) + 6p za b).',
+        answer:'a) d₁₀ = 7, D₁₀ = 35, S₁₀ = 1440°;  b) n = 13.'
+      },
+      {
+        level:'basic',points:14,topic:'Obrnuti zadaci sa dijagonalama',
+        prompt:'a) Koji konveksan mnogougao ima ukupno 27 dijagonala?<br>b) Koji mnogougao ima 3 puta više dijagonala nego stranica?',
+        hint:'a) n(n − 3) = 54 (dva broja razlike 3);  b) n(n − 3)/2 = 3n ⇒ podeli sa n!',
+        steps:['a) n(n − 3) = 54 = 9 · 6 ⇒ n = 9 (devetougao).','b) (n − 3)/2 = 3 ⇒ n − 3 = 6 ⇒ n = 9 (devetougao).'],
+        rubric:'7p za a) + 7p za b).',
+        answer:'a) n = 9;  b) n = 9.'
+      },
+      {
+        level:'medium',points:16,topic:'Pravilni mnogouglovi i karakteristični trougao',
+        prompt:'a) Izračunaj centralni (φ₁₀), unutrašnji (α₁₀) i uglove karakterističnog trougla pravilnog desetougla.<br>b) Unutrašnji ugao pravilnog mnogougla je 3 puta veći od njegovog spoljašnjeg ugla. Odredi n.',
+        hint:'a) φ₁₀ = 360° : 10 = 36°;  b) 3α₁ + α₁ = 180°!',
+        steps:['a) φ₁₀ = 36°;  α₁₀ = 180° − 36° = 144°;  karakteristični trougao: 36°, 72°, 72°.','b) 4α₁ = 180° ⇒ α₁ = 45° ⇒ n = 360° : 45° = 8 (osmougao).'],
+        rubric:'8p za a) + 8p za b).',
+        answer:'a) 36°, 144° (36°, 72°, 72°);  b) n = 8.'
+      },
+      {
+        level:'medium',points:18,topic:'Opisana i upisana kružnica (R i r)',
+        prompt:'a) Obim pravilnog šestougla iznosi 60 cm. Izračunaj poluprečnik opisane (R) i upisane kružnice (r).<br>b) Poluprečnik upisane kružnice jednakostraničnog trougla je r = 4 cm. Izračunaj R, visinu h i stranicu a trougla.',
+        hint:'a) a = 10 cm, R = a, r = (a√3)/2;  b) R = 2r, h = 3r, a = (2h)/√3!',
+        steps:['a) a = 60 : 6 = 10 cm ⇒ R = 10 cm;  r = 5√3 cm.','b) R = 8 cm;  h = 12 cm;  a = 24 / √3 = 8√3 cm.'],
+        rubric:'8p za a) + 10p za b).',
+        answer:'a) R = 10 cm, r = 5√3 cm;  b) R = 8 cm, h = 12 cm, a = 8√3 cm.'
+      },
+      {
+        level:'advanced',points:20,topic:'Površina pravilnog šestougla i n-ugla',
+        prompt:'a) Površina pravilnog šestougla iznosi 54√3 cm². Izračunaj stranicu a, obim O i poluprečnik upisane kružnice r.<br>b) Pravilan mnogougao ima površinu P = 168 cm², stranicu a = 7 cm i upisani poluprečnik r = 6 cm. Koliko stranica ima taj mnogougao?',
+        hint:'a) (3a²√3)/2 = 54√3 ⇒ a² = 36;  b) P = n · (a · r) / 2!',
+        steps:['a) 3a²/2 = 54 ⇒ a² = 36 ⇒ a = 6 cm;  O = 36 cm;  r = 3√3 cm.','b) P△ = (7 · 6) / 2 = 21 cm² ⇒ n = 168 : 21 = 8 (osmougao).'],
+        rubric:'12p za a) + 8p za b).',
+        answer:'a) a = 6 cm, O = 36 cm, r = 3√3 cm;  b) n = 8.'
+      },
+      {
+        level:'advanced',points:20,topic:'Pitagora u mnogouglu i konstrukcija',
+        prompt:'a) Pravilan mnogougao ima R = 13 cm, r = 12 cm i obim O = 80 cm. Odredi broj stranica n i površinu P tog mnogougla.<br>b) Opiši postupak konstrukcije pravilnog dvanaestougla upisanog u kružnicu k(O, 6 cm).',
+        hint:'a) Iz R² = r² + (a/2)² nađi a, pa n = O/a i P = (O · r)/2;  b) 6-ugao otvorom R + simetrale 3 susedna centralna ugla kroz O!',
+        steps:['a) a/2 = √(169 − 144) = 5 cm ⇒ a = 10 cm ⇒ n = 80 : 10 = 8;  P = (80 · 12) / 2 = 480 cm².','b) Nacrtamo k(O, 6 cm), otvorom 6 cm obeležimo 6 temena šestougla, pa konstruišemo simetrale 3 susedna centralna ugla od 60° kroz O do preseka sa kružnicom; spojimo svih 12 tačaka!'],
+        rubric:'12p za a) + 8p za b).',
+        answer:'a) n = 8, P = 480 cm²;  b) 6-ugao otvorom R + simetrale 3 susedna ugla od 60° kroz O.'
+      }
+    ]
   }
 });
 
@@ -553,6 +661,90 @@ register({
       {level:'advanced',prompt:'Površina jednakostraničnog trougla je 36√3 cm². Izračunaj visinu h, obim O i poluprečnik opisane kružnice R.',hint:'a²/4 = 36 ⇒ a = 12 cm;  R = (2/3) · h.',steps:['a = 12 cm ⇒ O = 36 cm;  h = 6√3 cm;  R = 4√3 cm.'],answer:'h = 6√3 cm,  O = 36 cm,  R = 4√3 cm.'},
       {level:'advanced',prompt:'Pravougli trapez ima osnovice 17 cm i 9 cm i visinu 15 cm. Izračunaj kosi krak c, obim O i površinu P trapeza.',hint:'x = 17 − 9 = 8 cm ⇒ trojka (8, 15, 17)!',steps:['c = √(15² + 8²) = 17 cm.','O = 17 + 9 + 15 + 17 = 58 cm;  P = ((17 + 9)·15)/2 = 195 cm².'],answer:'c = 17 cm,  O = 58 cm,  P = 195 cm².'}
     ]
+  },
+
+  /* Priprema za 2. pismeni zadatak — 7. razred (Stepeni i standardni zapis + Mnogougao) */
+  'g7-priprema-pismeni-2':{
+    richMode:true,
+    summary:'Kompletna priprema za 2. školski pismeni zadatak u 7. razredu: Stepeni sa prirodnim i celim izložiocem, standardni zapis broja i Mnogougao (dijagonale, uglovi, kružnice, konstrukcija i površina)!',
+    realLife:'Drugi pismeni zadatak spaja algebarsku preciznost rada sa stepenima i naučnim zapisom sa geometrijskom elegancijom pravilnih mnogouglova i šestougla!',
+    goals:[
+      'Da bez greške primenjuješ sva pravila stepenovanja (uključujući a⁰ = 1, a⁻ⁿ = 1/aⁿ) i standardni zapis a · 10ⁿ',
+      'Da nepogrešivo računaš dijagonale, zbir uglova, centralni i unutrašnji ugao pravilnog mnogougla',
+      'Da povežeš opisani/upisani poluprečnik (R, r), Pitagorinu teoremu i površinu pravilnog mnogougla (posebno šestougla)'
+    ],
+    keyIdea:'Šest stubova 2. pismenog u 7. razredu: (1) znak i pravila stepena, (2) negativni izložioci i proste osnove, (3) standardni zapis a · 10ⁿ, (4) dijagonale i uglovi mnogougla, (5) pravilan mnogougao i φ/α, (6) R, r i površina pravilnog šestougla!',
+    formula:'aᵐ·aⁿ = aᵐ⁺ⁿ   |   a⁻ⁿ = 1/aⁿ   |   x = a·10ⁿ (1 ≤ a < 10)   |   Dₙ = n(n−3)/2   |   φₙ = 360°/n   |   P₆ = (3a²√3)/2',
+    keyFacts:[
+      'U stepenima: (−2)⁴ = +16 ali −2⁴ = −16; negativan izložilac OKREĆE razlomak ((2/3)⁻² = 9/4) i NE menja znak osnove!',
+      'Kod složenih razlomaka sa stepenima razloži 4, 6, 8, 9, 12 na proste osnove (2, 3, 5), a kod zbira IZVUCI najmanji stepen!',
+      'Kod mnogougla: za broj stranica iz Sₙ podeli sa 180° pa DODAJ 2; kod pravilnog mnogougla uvek idi preko spoljašnjeg ugla α₁ = 180° − αₙ!',
+      'Za pravilan šestougao: R = a, r = (a√3)/2, P₆ = (3a²√3)/2; za opšti pravilan n-ugao: P = (O · r)/2!'
+    ],
+    visualTitle:'Mapa 2. pismenog zadatka (Stepeni + Mnogougao)',
+    visualLead:'Četiri glavne strategije za svih 100 poena:',
+    cases:[
+      {label:'Stepeni i zagrade',rule:'Prvo znak i zagrade, pa pravila za izložioce (množi/sabiraj/oduzimaj).',example:'(−2)⁴ − 2⁴ + (1/3)⁻² = 16 − 16 + 9 = 9'},
+      {label:'Standardni zapis',rule:'Grupiši koeficijente i 10ⁿ, pa obavezno normalizuj 1 ≤ a < 10!',example:'(4·10⁵)·(5·10⁻²) = 20·10³ = 2·10⁴'},
+      {label:'Dijagonale i uglovi',rule:'Dₙ = n(n−3)/2;  Sₙ = (n−2)·180°;  n = 360° / (180° − αₙ).',example:'αₙ = 144° ⇒ α₁ = 36° ⇒ n = 10, D₁₀ = 35'},
+      {label:'Šestougao (R, r, P₆)',rule:'R = a, r = a√3/2, P₆ = (3a²√3)/2;  opšte: R² = r² + (a/2)².',example:'P₆ = 54√3 ⇒ a = 6 cm, R = 6, r = 3√3'}
+    ],
+    strategy:[
+      'U zadacima sa stepenima prvo sredi zagrade i negativne izložioce — nikad ne računaj ogromne brojeve pre skraćivanja!',
+      'U standardnom zapisu uvek na kraju proveri da li je prvi činilac u intervalu 1 ≤ a < 10.',
+      'Kod mnogougla uvek prvo pronađi broj stranica n — čim znaš n, sve ostale formule (dₙ, Dₙ, Sₙ, φₙ, αₙ) padaju za 10 sekundi!',
+      'Kod površine šestougla pazi na koeficijent 3/2 (jer je 6 · (a²√3)/4 = (3a²√3)/2)!'
+    ],
+    checkTip:'Brza provera pred predaju: (1) da li je u standardnom zapisu 1 ≤ a < 10, (2) da li je u Dₙ podeljeno sa 2, (3) da li je kod R i r sigurno R > r?',
+    pitfall:'Najčešće greške na 2. pismenom: 2⁻³ = −8 (netačno!), 25 · 10⁴ ostavljeno umesto 2,5 · 10⁵, i zaboravljanje +2 pri računanju n iz Sₙ!',
+    wrongRight:[
+      {wrong:'(3⁻¹ + 6⁻¹)⁻¹ = 3 + 6 = 9',right:'(1/3 + 1/6)⁻¹ = (3/6)⁻¹ = (1/2)⁻¹ = 2!',why:'Stepenovanje na −1 ne deluje na sabirke pojedinačno — prvo saberi razlomke u zagradi!'},
+      {wrong:'Sₙ = 1080° ⇒ n = 1080° : 180° = 6',right:'n − 2 = 6 ⇒ n = 6 + 2 = 8 (osmougao)!',why:'1080° : 180° daje broj trouglova (n − 2), a broj stranica je za 2 veći!'}
+    ],
+    quickChecks:[
+      {q:'Izračunaj: (4⁵ · 9³) : 6⁶.',a:'(2¹⁰ · 3⁶) : (2⁶ · 3⁶) = 2⁴ = 16.'},
+      {q:'Koji pravilan mnogougao ima unutrašnji ugao 135° i koliko ima dijagonala?',a:'α₁ = 45° ⇒ n = 8 (osmougao); D₈ = 8 · 5 / 2 = 20.'}
+    ],
+    remember:'Pravila stepena + 1 ≤ a < 10 + n = 360°/α₁ + P₆ = (3a²√3)/2 = sigurna petica na 2. pismenom!',
+    examples:[
+      {
+        title:'Tip 1: Složeni izraz sa stepenima i standardni zapis (Osnovni/Srednji)',
+        statement:'a) Izračunaj: (12⁴ · 2⁻²) : (3⁴ · 4³) + (2/3)⁻² · (4/9).  b) Izračunaj i zapiši u standardnom zapisu: (6 · 10⁵) · (5 · 10⁻³) : (2 · 10⁶).',
+        steps:[
+          'a) 12⁴ = 2⁸·3⁴, 4³ = 2⁶ ⇒ (2⁸·3⁴·2⁻²) : (3⁴·2⁶) = 2⁶ : 2⁶ = 1;  (2/3)⁻² · (4/9) = (9/4) · (4/9) = 1 ⇒ 1 + 1 = 2.',
+          'b) (6 · 5 : 2) · 10⁵⁻³⁻⁶ = 15 · 10⁻⁴ = 1,5 · 10⁻³.'
+        ],
+        answer:'a) 2;  b) 1,5 · 10⁻³.'
+      },
+      {
+        title:'Tip 2: Pravilni mnogougao — uglovi i dijagonale (Srednji)',
+        statement:'Zbir unutrašnjih uglova pravilnog mnogougla iznosi 1440°. Izračunaj broj stranica n, ukupan broj dijagonala Dₙ, centralni ugao φₙ i unutrašnji ugao αₙ.',
+        steps:[
+          'n − 2 = 1440° : 180° = 8 ⇒ n = 10 (pravilan desetougao).',
+          'D₁₀ = (10 · 7) / 2 = 35 dijagonala.',
+          'φ₁₀ = 360° : 10 = 36°;  α₁₀ = 180° − 36° = 144°.'
+        ],
+        answer:'n = 10,  D₁₀ = 35,  φ₁₀ = 36°,  α₁₀ = 144°.'
+      },
+      {
+        title:'Tip 3: Pravilan šestougao — površina, R i r (Napredni)',
+        statement:'Površina pravilnog šestougla iznosi 150√3 cm². Izračunaj njegov obim O, poluprečnik opisane kružnice R, poluprečnik upisane kružnice r i dužinu kraće dijagonale.',
+        steps:[
+          '(3a²√3)/2 = 150√3 ⇒ 3a² = 300 ⇒ a² = 100 ⇒ a = 10 cm.',
+          'O = 6 · 10 = 60 cm;  R = a = 10 cm;  r = (10√3)/2 = 5√3 cm.',
+          'Kraća dijagonala (stranica upisanog trougla): d_k = a√3 = 10√3 cm.'
+        ],
+        answer:'O = 60 cm,  R = 10 cm,  r = 5√3 cm,  d_k = 10√3 cm.'
+      }
+    ],
+    tasks:[
+      {level:'basic',prompt:'Izračunaj: (−3)³ − 3² + (1/2)⁻⁴ − (−9)⁰.',hint:'(−3)³ = −27, −3² = −9, (1/2)⁻⁴ = 16, (−9)⁰ = 1!',steps:['−27 − 9 + 16 − 1 = −21.'],answer:'−21.'},
+      {level:'basic',prompt:'Izračunaj i zapiši u standardnom zapisu: (4 · 10⁶) · (7,5 · 10⁻²) : (3 · 10²).',hint:'(4 · 7,5 : 3) = 10 = 1 · 10¹!',steps:['10 · 10⁶⁻²⁻² = 10 · 10² = 1 · 10³ (= 10³).'],answer:'1 · 10³ (ili 1000).'},
+      {level:'medium',prompt:'Izračunaj: (3¹¹ − 3⁹) : (3¹⁰ + 3⁹) + (2⁻⁴ · 8²) : 2.',hint:'Izvuci 3⁹ u prvom sabirku; u drugom 8² = 2⁶!',steps:['[3⁹(9−1)]/[3⁹(3+1)] + 2² : 2¹ = 8/4 + 2 = 4.'],answer:'4.'},
+      {level:'medium',prompt:'Unutrašnji ugao pravilnog mnogougla iznosi 150°. Odredi broj stranica n, broj dijagonala Dₙ i zbir unutrašnjih uglova Sₙ.',hint:'α₁ = 180° − 150° = 30° ⇒ n = 12!',steps:['n = 12;  D₁₂ = 12·9/2 = 54;  S₁₂ = 10·180° = 1800°.'],answer:'n = 12,  D₁₂ = 54,  S₁₂ = 1800°.'},
+      {level:'advanced',prompt:'Poluprečnik upisane kružnice pravilnog šestougla je r = 6√3 cm. Izračunaj obim i površinu tog šestougla.',hint:'r = (a√3)/2 = 6√3 ⇒ a = 12 cm!',steps:['a = 12 cm ⇒ O = 72 cm;  P₆ = (3 · 144 · √3)/2 = 216√3 cm².'],answer:'O = 72 cm,  P₆ = 216√3 cm².'},
+      {level:'advanced',prompt:'Pravilan mnogougao ima R = 10 cm, r = 8 cm i površinu P = 384 cm². Odredi stranicu a, obim O i broj stranica n.',hint:'Prvo iz R² = r² + (a/2)² nađi a = 12 cm, pa iz P = n·(a·r)/2 nađi n!',steps:['a/2 = √(100 − 64) = 6 ⇒ a = 12 cm;  P△ = (12 · 8)/2 = 48 cm².','n = 384 : 48 = 8 (osmougao);  O = 8 · 12 = 96 cm.'],answer:'a = 12 cm,  O = 96 cm,  n = 8.'}
+    ]
   }
 });
 
@@ -561,7 +753,9 @@ const testItems=[
   ['g7-test-realni',null,L('Završni test — Realni brojevi i kvadratni koren (Grupa A i B)','Завршни тест — Реални бројеви и квадратни корен (Група А и Б)'),'test'],
   ['g7-priprema-pismeni-1',null,L('Priprema za 1. pismeni zadatak (Realni brojevi i Pitagora)','Припрема за 1. писмени задатак (Реални бројеви и Питагора)'),'practice'],
   ['g7-test-pitagora',null,L('Završni test — Pitagorina teorema (Grupa A i B)','Завршни тест — Питагорина теорема (Група А и Б)'),'test'],
-  ['g7-test-stepeni',null,L('Završni test — Stepeni i standardni zapis (Grupa A i B)','Завршни тест — Степени и стандардни запис (Група А и Б)'),'test']
+  ['g7-test-stepeni',null,L('Završni test — Stepeni i standardni zapis (Grupa A i B)','Завршни тест — Степени и стандардни запис (Група А и Б)'),'test'],
+  ['g7-priprema-pismeni-2',null,L('Priprema za 2. pismeni zadatak (Stepeni i Mnogougao)','Припрема за 2. писмени задатак (Степени и Многоугао)'),'practice'],
+  ['g7-test-mnogougao',null,L('Završni test — Mnogougao (Grupa A i B)','Завршни тест — Многоугао (Група А и Б)'),'test']
 ];
 const testLessons={};
 testItems.forEach(([id,,,kind])=>{

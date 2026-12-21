@@ -1,7 +1,7 @@
 (function(){
 const L=(lat,cyrl)=>[lat,cyrl];
 
-const AREA_KEYS=['realni-brojevi','pitagora','stepeni'];
+const AREA_KEYS=['realni-brojevi','pitagora','stepeni','mnogougao'];
 
 let loaded=false;
 let loadingPromise=null;
@@ -44,8 +44,8 @@ window.MatematikONPodsetnikByGrade[7]={
   grade:7,
   areaKeys:AREA_KEYS,
   eyebrow:L('PODSETNIK ZA 7. RAZRED · SVE NA JEDNOM MESTU','ПОДСЕТНИК ЗА 7. РАЗРЕД · СВЕ НА ЈЕДНОМ МЕСТУ'),
-  lead:L('Pregled najvažnijih formula, pravila i čestih zamki za aktivne oblasti 7. razreda (Realni brojevi, Pitagorina teorema, Stepeni i standardni zapis) — nove oblasti se dodaju čim budu objavljene. Idealno za brzo ponavljanje pred pismeni zadatak ili štampu u PDF.','Преглед најважнијих формула, правила и честих замки за активне области 7. разреда (Реални бројеви, Питагорина теорема, Степени и стандардни запис) — нове области се додају чим буду објављене. Идеално за брзо понављање пред писмени задатак или штампу у PDF.'),
-  searchPlaceholder:L('Filtriraj formulu ili pojam (npr. koren, hipotenuza, stepen, standardni zapis)...','Филтрирај формулу или појам (нпр. корен, хипотенуза, степен, стандардни запис)...'),
+  lead:L('Pregled najvažnijih formula, pravila i čestih zamki za aktivne oblasti 7. razreda (Realni brojevi, Pitagorina teorema, Stepeni i standardni zapis, Mnogougao) — nove oblasti se dodaju čim budu objavljene. Idealno za brzo ponavljanje pred pismeni zadatak ili štampu u PDF.','Преглед најважнијих формула, правила и честих замки за активне области 7. разреда (Реални бројеви, Питагорина теорема, Степени и стандардни запис, Многоугао) — нове области се додају чим буду објављене. Идеално за брзо понављање пред писмени задатак или штампу у PDF.'),
+  searchPlaceholder:L('Filtriraj formulu ili pojam (npr. koren, hipotenuza, stepen, dijagonale, šestougao)...','Филтрирај формулу или појам (нпр. корен, хипотенуза, степен, дијагонале, шестоугао)...'),
   emptyHint:L('Pokušaj sa drugim pojmom (npr. koren, racionalisanje, Pitagora, trapez, stepen, izložilac) ili izaberi „Sve oblasti”.','Покушај са другим појмом (нпр. корен, рационалисање, Питагора, трапез, степен, изложилац) или изабери „Све области”.'),
   ensureLoaded,
   getGroups,

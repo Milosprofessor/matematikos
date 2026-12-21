@@ -69,8 +69,10 @@ const areas={
   'mnogougao':{
     code:'04',
     accent:'sets',
-    status:'soon',
+    status:'ready',
     phase:4,
+    script:'/grades/7/area-mnogougao.js?v=20261221b',
+    practiceScript:'/grades/7/practice-mnogougao.js?v=20261221b',
     title:L('Mnogougao','Многоугао'),
     intro:L('Broj dijagonala mnogougla, zbir unutrašnjih i spoljašnjih uglova, pravilni mnogouglovi, karakteristični trougao, konstrukcije i površina.','Број дијагонала многоугла, збир унутрашњих и спољашњих углова, правилни многоуглови, карактеристични троугао, конструкције и површина.'),
     short:L('Dijagonale, zbir uglova (n−2)·180°, pravilni mnogouglovi i površina.','Дијагонале, збир углова (n−2)·180°, правилни многоуглови и површина.'),
@@ -129,7 +131,7 @@ const areas={
     accent:'initial',
     status:'ready',
     phase:1,
-    script:'/grades/7/exams.js?v=20261221a',
+    script:'/grades/7/exams.js?v=20261221b',
     title:L('Vežbanje i testovi (7. razred)','Вежбање и тестови (7. разред)'),
     intro:L('Inicijalni test (obnova 6. razreda) i završni pismeni testovi 7. razreda sa Grupom A i Grupom B (100 poena · A4 štampa).','Иницијални тест (обнова 6. разреда) и завршни писмени тестови 7. разреда са Групом А и Групом Б (100 поена · А4 штампа).'),
     short:L('Inicijalni test, pripreme za pismene zadatke i završni testovi (Grupa A i B).','Иницијални тест, припреме за писмене задатке и завршни тестови (Група А и Б).'),
@@ -138,7 +140,9 @@ const areas={
       L('Završni test — Realni brojevi i kvadratni koren','Завршни тест — Реални бројеви и квадратни корен'),
       L('Priprema za 1. pismeni zadatak (Realni brojevi i Pitagora)','Припрема за 1. писмени задатак (Реални бројеви и Питагора)'),
       L('Završni test — Pitagorina teorema','Завршни тест — Питагорина теорема'),
-      L('Završni test — Stepeni i standardni zapis','Завршни тест — Степени и стандардни запис')
+      L('Završni test — Stepeni i standardni zapis','Завршни тест — Степени и стандардни запис'),
+      L('Priprema za 2. pismeni zadatak (Stepeni i Mnogougao)','Припрема за 2. писмени задатак (Степени и Многоугао)'),
+      L('Završni test — Mnogougao','Завршни тест — Многоугао')
     ],
     items:[]
   }
@@ -151,8 +155,8 @@ const catalog={
   status:'ready',
   heroCta:L('Započni 1. oblast: Realni brojevi i koren <span>→</span>','Започни 1. област: Реални бројеви и корен <span>→</span>'),
   heroCtaHref:'/oblast.html?razred=7&oblast=realni-brojevi',
-  labsScript:'/grades/7/labs.js?v=20261221a',
-  examsScript:'/grades/7/exams.js?v=20261221a',
+  labsScript:'/grades/7/labs.js?v=20261221b',
+  examsScript:'/grades/7/exams.js?v=20261221b',
   areaOrder,
   areas,
   lessonsData:{},

@@ -72,8 +72,8 @@ function toCyrl(text){
       const isSerbianPrep=/^[iuoasUIASOk]$/.test(tok);
       const isSingleMath=/^[A-Za-z][′'₁₂₃]?$/.test(tok)&&!/^[iu]$/.test(tok);
       if(isSingleMath){
-        const hasMathNext=/^\s*[=<>≤≥≠+\-−·:\/∈∉⊂∪∩∖∥⊥°,\)\]}]/.test(next)||/^\s+\|\s/.test(next)||/^\(/.test(next);
-        const hasMathPrev=/[=<>≤≥≠+\-−·:\/∈∉⊂∪∩∖∥⊥∠]\s*$/.test(prev)||/\s\|\s+$/.test(prev);
+        const hasMathNext=/^\s*[=<>≤≥≠+\-−·:\/∈∉⊂∪∩∖∥⊥°,\)\]}]/.test(next)||/^[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿᵐᵏ₀₁₂₃₄₅₆₇₈₉ₐₙ]/.test(next)||/^\s+\|\s/.test(next)||/^\(/.test(next);
+        const hasMathPrev=/[=<>≤≥≠+\-−·:\/∈∉⊂∪∩∖∥⊥∠√]\s*$/.test(prev)||/\s\|\s+$/.test(prev);
         const hasBracketPrev=/[\(\[\{]\s*$/.test(prev)&&(!isSerbianPrep||/^\s*[,=<>≤≥≠+\-−·:\/\)\]}]/.test(next));
         /* Srpski veznici/predlozi 'i', 'u', 'o' nikada nisu jednoslovne oznake posle imenica (npr. "količnik i ostatak", "izraz u zagradi") */
         const canFollowLabel=!/^[iuo]$/.test(tok);

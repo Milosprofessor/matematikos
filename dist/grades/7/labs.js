@@ -30,6 +30,15 @@ const POW_LAB_LESSONS=new Set([
   'g7-izrazi-stepeni'
 ]);
 
+const POLY_LAB_LESSONS=new Set([
+  'g7-mnogougao-dijagonale',
+  'g7-mnogougao-uglovi',
+  'g7-pravilni-mnogougao',
+  'g7-kruznice-mnogougla',
+  'g7-konstrukcija-mnogougla',
+  'g7-povrsina-mnogougla'
+]);
+
 function sc(){return window.getSiteScript?.()==='latn'?'latn':'cyrl'}
 function tx(l,c){return sc()==='latn'?l:c}
 
@@ -520,12 +529,209 @@ function mountPowersLab(lessonId,slot){
   paint();
 }
 
+function mountPolygonLab(lessonId,slot){
+  if(!slot)return;
+  let mode=(lessonId==='g7-kruznice-mnogougla'||lessonId==='g7-povrsina-mnogougla')?'circles':'poly';
+  let n=lessonId==='g7-mnogougao-dijagonale'?5:lessonId==='g7-mnogougao-uglovi'?6:6;
+  let diagView=lessonId==='g7-pravilni-mnogougao'?'char':lessonId==='g7-mnogougao-dijagonale'?'all':'one';
+  let cN=6,sideA=6;
+  let streak=0,challenge=null,chFeedback='';
+
+  function nextPolyCh(keepFeedback=false){
+    const pool=[
+      {q:tx('Koliko ukupno dijagonala ima osmougao (n = 8)?','Колико укупно дијагонала има осмоугао (n = 8)?'),ans:20},
+      {q:tx('Koliki je zbir unutrašnjih uglova šestougla (u °)?','Колики је збир унутрашњих углова шестоугла (у °)?'),ans:720},
+      {q:tx('Koliki je unutrašnji ugao pravilnog osmougla (u °)?','Колики је унутрашњи угао правилног осмоугла (у °)?'),ans:135},
+      {q:tx('Unutrašnji ugao pravilnog mnogougla je 144°. Koliko stranica n ima?','Унутрашњи угао правилног многоугла је 144°. Колико страница n има?'),ans:10},
+      {q:tx('Obim pravilnog šestougla je 48 cm. Koliki je poluprečnik opisane kružnice R?','Обим правилног шестоугла је 48 cm. Колики је полупречник описане кружнице R?'),ans:8},
+      {q:tx('Pravilan mnogougao ima R = 13 cm i r = 12 cm. Kolika je stranica a?','Правилан многоугао има R = 13 cm и r = 12 cm. Колика је страница a?'),ans:10},
+      {q:tx('Obim pravilnog mnogougla je 50 cm, a upisani poluprečnik r = 6 cm. Kolika je površina P?','Обим правилног многоугла је 50 cm, а уписани полупречник r = 6 cm. Колика је површина P?'),ans:150},
+      {q:tx('Koliki je centralni ugao pravilnog dvanaestougla (u °)?','Колики је централни угао правилног дванаестоугла (у °)?'),ans:30}
+    ];
+    challenge=pool[Math.floor(Math.random()*pool.length)];
+    if(!keepFeedback)chFeedback='';
+  }
+  nextPolyCh();
+
+  function polyPts(sides,cx,cy,rad,rotDeg=-90){
+    const arr=[];
+    for(let i=0;i<sides;i++){
+      const ang=(rotDeg+i*(360/sides))*Math.PI/180;
+      arr.push([cx+rad*Math.cos(ang),cy+rad*Math.sin(ang)]);
+    }
+    return arr;
+  }
+
+  function buildPolySvg(sides){
+    const cx=168,cy=114,rad=84;
+    const pts=polyPts(sides,cx,cy,rad,-90);
+    const polyStr=pts.map(p=>`${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+    let overlay='';
+    if(diagView==='one'&&sides>3){
+      for(let i=2;i<sides-1;i++){
+        overlay+=`<line x1="${pts[0][0].toFixed(1)}" y1="${pts[0][1].toFixed(1)}" x2="${pts[i][0].toFixed(1)}" y2="${pts[i][1].toFixed(1)}" stroke="#e11d48" stroke-width="2" stroke-dasharray="5 3"/>`;
+      }
+    }else if(diagView==='all'&&sides>3){
+      for(let i=0;i<sides;i++){
+        for(let j=i+2;j<sides;j++){
+          if(i===0&&j===sides-1)continue;
+          overlay+=`<line x1="${pts[i][0].toFixed(1)}" y1="${pts[i][1].toFixed(1)}" x2="${pts[j][0].toFixed(1)}" y2="${pts[j][1].toFixed(1)}" stroke="#0d6e7a" stroke-width="1.2" opacity="0.55"/>`;
+        }
+      }
+    }else if(diagView==='char'){
+      overlay+=`<polygon points="${cx},${cy} ${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)} ${pts[1][0].toFixed(1)},${pts[1][1].toFixed(1)}" fill="rgba(225,29,72,0.22)" stroke="#e11d48" stroke-width="2.2"/>`;
+      overlay+=`<circle cx="${cx}" cy="${cy}" r="4" fill="#e11d48"/>`;
+    }
+    const dots=pts.map((p,i)=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${i===0&&diagView==='one'?5:3.5}" fill="${i===0&&diagView==='one'?'#e11d48':'#5528c9'}"/>`).join('');
+    const d1=sides-3,D=(sides*(sides-3))/2,Sn=(sides-2)*180;
+    const phi=360/sides,alpha=180-phi;
+    const fmtAng=v=>Number.isInteger(v)?`${v}°`:`${fmtDec(v,1)}°`;
+    return `<svg class="g6-lab-svg" viewBox="0 0 640 228" role="img" aria-label="${tx('Interaktivni pravilni mnogougao','Интерактивни правилни многоугао')}">
+      <circle cx="${cx}" cy="${cy}" r="${rad}" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.3"/>
+      <polygon points="${polyStr}" fill="rgba(85,40,201,0.12)" stroke="#5528c9" stroke-width="2.4"/>
+      ${overlay}${dots}
+      <rect x="318" y="20" width="298" height="188" rx="14" fill="rgba(13,110,122,0.09)" stroke="#0d6e7a" stroke-width="1.6"/>
+      <text x="467" y="48" text-anchor="middle" font-size="14.5" font-weight="800" fill="#5528c9">${tx(`Pravilan ${sides}-ugao`,`Правилан ${sides}-угао`)}</text>
+      <text x="467" y="78" text-anchor="middle" font-size="13.5" font-weight="700" fill="currentColor">dₙ = ${d1}   |   Dₙ = ${D}</text>
+      <text x="467" y="106" text-anchor="middle" font-size="13.5" font-weight="700" fill="currentColor">Sₙ = (${sides} − 2)·180° = ${Sn}°</text>
+      <text x="467" y="136" text-anchor="middle" font-size="14" font-weight="800" fill="#e11d48">${tx('Centralni','Централни')}: φ = ${fmtAng(phi)}</text>
+      <text x="467" y="164" text-anchor="middle" font-size="14" font-weight="800" fill="#059669">${tx('Unutrašnji','Унутрашњи')}: α = ${fmtAng(alpha)}</text>
+      <text x="467" y="192" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" opacity="0.8">${tx('Zbir spoljašnjih','Збир спољашњих')}: S′ₙ = 360°</text>
+    </svg>`;
+  }
+
+  function buildCirclesSvg(sides,aVal){
+    const cx=168,cy=114,rad=80;
+    const inRad=rad*Math.cos(Math.PI/sides);
+    const rot=sides===4?-45:-90;
+    const pts=polyPts(sides,cx,cy,rad,rot);
+    const polyStr=pts.map(p=>`${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+    const midX=(pts[0][0]+pts[1][0])/2,midY=(pts[0][1]+pts[1][1])/2;
+    let rExact='',Rexact='',pExact='';
+    if(sides===6){
+      Rexact=`${aVal} cm`;
+      rExact=`${aVal%2===0?aVal/2:`${aVal}/2`}√3 cm`;
+      const num=3*aVal*aVal;
+      pExact=`${num%2===0?num/2:`${num}/2`}√3 cm²`;
+    }else if(sides===4){
+      Rexact=`${aVal%2===0?aVal/2:`${aVal}/2`}√2 cm`;
+      rExact=`${aVal%2===0?aVal/2:fmtDec(aVal/2,1)} cm`;
+      pExact=`${aVal*aVal} cm²`;
+    }else{
+      Rexact=`${aVal%3===0?aVal/3:`${aVal}/3`}√3 cm`;
+      rExact=`${aVal%6===0?aVal/6:aVal%3===0?`${aVal/3}/2`:aVal%2===0?`${aVal/2}/3`:`${aVal}/6`}√3 cm`;
+      const a2=aVal*aVal;
+      pExact=`${a2%4===0?a2/4:a2%2===0?`${a2/2}/2`:`${a2}/4`}√3 cm²`;
+    }
+    const name=sides===6?tx('Pravilan šestougao (n = 6)','Правилан шестоугао (n = 6)'):sides===4?tx('Kvadrat (n = 4)','Квадрат (n = 4)'):tx('Jednakostranični △ (n = 3)','Једнакостранични △ (n = 3)');
+    return `<svg class="g6-lab-svg" viewBox="0 0 640 228" role="img" aria-label="${tx('Opisana i upisana kružnica pravilnog mnogougla','Описана и уписана кружница правилног многоугла')}">
+      <circle cx="${cx}" cy="${cy}" r="${rad}" fill="none" stroke="#5528c9" stroke-width="2" stroke-dasharray="5 3"/>
+      <circle cx="${cx}" cy="${cy}" r="${inRad.toFixed(1)}" fill="none" stroke="#059669" stroke-width="2"/>
+      <polygon points="${polyStr}" fill="rgba(85,40,201,0.10)" stroke="currentColor" stroke-width="2.2"/>
+      <line x1="${cx}" y1="${cy}" x2="${pts[0][0].toFixed(1)}" y2="${pts[0][1].toFixed(1)}" stroke="#5528c9" stroke-width="2.4"/>
+      <line x1="${cx}" y1="${cy}" x2="${midX.toFixed(1)}" y2="${midY.toFixed(1)}" stroke="#059669" stroke-width="2.4"/>
+      <circle cx="${cx}" cy="${cy}" r="3.5" fill="#e11d48"/>
+      <rect x="318" y="20" width="298" height="188" rx="14" fill="rgba(5,150,105,0.09)" stroke="#059669" stroke-width="1.6"/>
+      <text x="467" y="48" text-anchor="middle" font-size="14" font-weight="800" fill="#059669">${name}</text>
+      <text x="467" y="78" text-anchor="middle" font-size="13.5" font-weight="700" fill="currentColor">a = ${aVal} cm   |   O = ${sides*aVal} cm</text>
+      <text x="467" y="108" text-anchor="middle" font-size="14" font-weight="800" fill="#5528c9">${tx('Opisana','Описана')}: R = ${Rexact}</text>
+      <text x="467" y="138" text-anchor="middle" font-size="14" font-weight="800" fill="#059669">${tx('Upisana','Уписана')}: r = ${rExact}</text>
+      <text x="467" y="168" text-anchor="middle" font-size="14.5" font-weight="800" fill="#e11d48">${tx('Površina','Површина')}: P = ${pExact}</text>
+      <text x="467" y="194" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" opacity="0.8">R² = r² + (a/2)²   |   P = (O · r) / 2</text>
+    </svg>`;
+  }
+
+  function paint(){
+    slot.innerHTML=`
+      <section id="lekcija-lab" class="studio-section" aria-label="${tx('Interaktivna laboratorija: Pravilni mnogougao','Интерактивна лабораторија: Правилни многоугао')}">
+        <div class="wrap">
+          <div class="g6-lab-card">
+            <div class="g6-lab-head">
+              <div>
+                <p class="eyebrow">🧪 ${tx('INTERAKTIVNA LABORATORIJA · 7. RAZRED','ИНТЕРАКТИВНА ЛАБОРАТОРИЈА · 7. РАЗРЕД')}</p>
+                <h2>${tx('Generator pravilnih mnogouglova, kružnica i površine','Генератор правилних многоуглова, кружница и површине')}</h2>
+              </div>
+              <div class="g6-lab-tabs" role="tablist">
+                <button type="button" class="g6-lab-btn ${mode==='poly'?'active':''}" data-m7-mode="poly">${tx('Pravilni n-ugao','Правилни n-угао')}</button>
+                <button type="button" class="g6-lab-btn ${mode==='circles'?'active':''}" data-m7-mode="circles">${tx('Kružnice R, r i P','Кружнице R, r и P')}</button>
+                <button type="button" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-m7-mode="challenge">🎯 ${tx('Mini-izazov','Мини-изазов')}</button>
+              </div>
+            </div>
+            ${mode==='challenge'?`
+              <div class="g6-lab-challenge">
+                <p class="g6-lab-ch-q">${challenge.q}</p>
+                <form class="g6-lab-ch-form" data-m7-form>
+                  <input type="text" inputmode="decimal" data-m7-input placeholder="${tx('Upiši broj…','Упиши број…')}" autocomplete="off">
+                  <button type="submit" class="g6-lab-btn active">${tx('Proveri','Провери')}</button>
+                  <button type="button" class="g6-lab-btn" data-m7-next>↻ ${tx('Novi zadatak','Нови задатак')}</button>
+                </form>
+                <p class="g6-lab-readout">${chFeedback||tx(`Niz tačnih pogodaka: ${streak}`,`Низ тачних погодака: ${streak}`)}</p>
+              </div>
+            `:mode==='poly'?`
+              ${buildPolySvg(n)}
+              <div class="g6-lab-tabs" style="margin-bottom:8px">
+                <button type="button" class="g6-lab-btn ${diagView==='one'?'active':''}" data-m7-dv="one">${tx('Dijagonale iz 1 temena','Дијагонале из 1 темена')}</button>
+                <button type="button" class="g6-lab-btn ${diagView==='all'?'active':''}" data-m7-dv="all">${tx('Sve dijagonale','Све дијагонале')}</button>
+                <button type="button" class="g6-lab-btn ${diagView==='char'?'active':''}" data-m7-dv="char">${tx('Karakteristični △','Карактеристични △')}</button>
+              </div>
+              <div class="g6-lab-controls">
+                <label><span>${tx('Broj stranica','Број страница')} <b>n = ${n}</b></span><input type="range" min="3" max="12" value="${n}" data-m7-n></label>
+              </div>
+              <div class="g6-lab-tabs" style="margin-top:8px">
+                ${[3,4,5,6,8,10,12].map(k=>`<button type="button" class="g6-lab-btn ${n===k?'active':''}" data-m7-np="${k}">n = ${k}</button>`).join('')}
+              </div>
+              <p class="g6-lab-readout">${tx('Primetite: kako n raste, centralni ugao φ = 360°/n opada, a unutrašnji α = 180° − φ se približava 180°!','Приметите: како n расте, централни угао φ = 360°/n опада, а унутрашњи α = 180° − φ се приближава 180°!')}</p>
+            `:`
+              ${buildCirclesSvg(cN,sideA)}
+              <div class="g6-lab-tabs" style="margin-bottom:8px">
+                <button type="button" class="g6-lab-btn ${cN===3?'active':''}" data-m7-cn="3">${tx('Trougao (n = 3)','Троугао (n = 3)')}</button>
+                <button type="button" class="g6-lab-btn ${cN===4?'active':''}" data-m7-cn="4">${tx('Kvadrat (n = 4)','Квадрат (n = 4)')}</button>
+                <button type="button" class="g6-lab-btn ${cN===6?'active':''}" data-m7-cn="6">${tx('Šestougao (n = 6)','Шестоугао (n = 6)')}</button>
+              </div>
+              <div class="g6-lab-controls">
+                <label><span>${tx('Stranica','Страница')} <b>a = ${sideA} cm</b></span><input type="range" min="2" max="12" value="${sideA}" data-m7-a></label>
+              </div>
+              <p class="g6-lab-readout">${tx('Pravilan šestougao je poseban: poluprečnik opisane kružnice jednak je stranici (R = a), a površina je 6 jednakostraničnih trouglova!','Правилан шестоугао је посебан: полупречник описане кружнице једнак је страници (R = a), а површина је 6 једнакостраничних троуглова!')}</p>
+            `}
+          </div>
+        </div>
+      </section>
+    `;
+
+    slot.querySelectorAll('[data-m7-mode]').forEach(btn=>btn.addEventListener('click',()=>{mode=btn.dataset.m7Mode;paint()}));
+    slot.querySelectorAll('[data-m7-dv]').forEach(btn=>btn.addEventListener('click',()=>{diagView=btn.dataset.m7Dv;paint()}));
+    slot.querySelector('[data-m7-n]')?.addEventListener('input',e=>{n=Number(e.target.value);paint()});
+    slot.querySelectorAll('[data-m7-np]').forEach(btn=>btn.addEventListener('click',()=>{n=Number(btn.dataset.m7Np);paint()}));
+    slot.querySelectorAll('[data-m7-cn]').forEach(btn=>btn.addEventListener('click',()=>{cN=Number(btn.dataset.m7Cn);paint()}));
+    slot.querySelector('[data-m7-a]')?.addEventListener('input',e=>{sideA=Number(e.target.value);paint()});
+    slot.querySelector('[data-m7-next]')?.addEventListener('click',()=>{nextPolyCh();paint()});
+    slot.querySelector('[data-m7-form]')?.addEventListener('submit',e=>{
+      e.preventDefault();
+      const raw=(slot.querySelector('[data-m7-input]')?.value||'').trim().replace(',','.').replace('−','-');
+      const val=Number(raw);
+      if(!raw||!Number.isFinite(val)){
+        chFeedback=tx('Unesi broj (npr. 135).','Унеси број (нпр. 135).');
+      }else if(Math.abs(val-challenge.ans)<1e-6){
+        streak++;
+        chFeedback=tx(`✅ Tačno! Odgovor je ${fmtInt(challenge.ans)} · Niz: ${streak}`,`✅ Тачно! Одговор је ${fmtInt(challenge.ans)} · Низ: ${streak}`);
+        nextPolyCh(true);
+      }else{
+        streak=0;
+        chFeedback=tx('❌ Pokušaj ponovo! Proveri formulu za dijagonale, uglove ili površinu.','❌ Покушај поново! Провери формулу за дијагонале, углове или површину.');
+      }
+      paint();
+    });
+  }
+  paint();
+}
+
 const g7LabsApi={
-  hasLab(id){return REAL_LAB_LESSONS.has(id)||PYTH_LAB_LESSONS.has(id)||POW_LAB_LESSONS.has(id)},
+  hasLab(id){return REAL_LAB_LESSONS.has(id)||PYTH_LAB_LESSONS.has(id)||POW_LAB_LESSONS.has(id)||POLY_LAB_LESSONS.has(id)},
   mount(id,slot){
     if(REAL_LAB_LESSONS.has(id))mountRealRootLab(id,slot);
     else if(PYTH_LAB_LESSONS.has(id))mountPythagorasLab(id,slot);
     else if(POW_LAB_LESSONS.has(id))mountPowersLab(id,slot);
+    else if(POLY_LAB_LESSONS.has(id))mountPolygonLab(id,slot);
   }
 };
 if(window.MatematikONGrades?.registerGradeLabs)window.MatematikONGrades.registerGradeLabs(7,g7LabsApi);

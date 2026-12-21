@@ -1628,7 +1628,7 @@ function render(){
   pptWin?.addEventListener('keydown',e=>{
     if(e.key==='ArrowRight'&&currentSlide<slides.length-1){e.preventDefault();currentSlide++;updateSlideInPlace()}
     if(e.key==='ArrowLeft'&&currentSlide>0){e.preventDefault();currentSlide--;updateSlideInPlace()}
-    if(e.key==='Escape'&&pseudoFullscreen){e.preventDefault();pseudoFullscreen=false;syncFsState()}
+    if(e.key==='Escape'&&(pseudoFullscreen||document.fullscreenElement||document.webkitFullscreenElement)){e.preventDefault();if(document.fullscreenElement)document.exitFullscreen?.();else if(document.webkitFullscreenElement)document.webkitExitFullscreen?.();pseudoFullscreen=false;syncFsState()}
   });
 
   container.querySelector('[data-nb-print]')?.addEventListener('click',()=>{
@@ -1724,8 +1724,10 @@ function mount(entry,stage){
     document.addEventListener('fullscreenchange',onNativeFsChange);
     document.addEventListener('webkitfullscreenchange',onNativeFsChange);
     document.addEventListener('keydown',e=>{
-      if(e.key==='Escape'&&pseudoFullscreen){
+      if(e.key==='Escape'&&(pseudoFullscreen||document.fullscreenElement||document.webkitFullscreenElement)){
         e.preventDefault();
+        if(document.fullscreenElement)document.exitFullscreen?.();
+        else if(document.webkitFullscreenElement)document.webkitExitFullscreen?.();
         pseudoFullscreen=false;
         const container=activeStage?.querySelector('#lesson-studio-root');
         const pptWin=container?.querySelector('.ppt-window');

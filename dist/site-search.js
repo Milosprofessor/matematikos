@@ -154,8 +154,8 @@ const QUICK_CHIPS_G7=[
   L('Kvadratni koren','Квадратни корен'),
   L('Pitagora','Питагора'),
   L('Stepeni','Степени'),
-  L('Standardni zapis','Стандардни запис'),
-  L('Racionalisanje','Рационалисање'),
+  L('Mnogougao','Многоугао'),
+  L('Šestougao','Шестоугао'),
   L('Pismeni test','Писмени тест')
 ];
 
@@ -594,12 +594,14 @@ registerItems([
   const AREA_KEYS7={
     'realni-brojevi':'realni brojevi kvadratni koren skup R iracionalni racionalisanje jednacine',
     'pitagora':'pitagorina teorema hipotenuza kateta pitagorine trojke koordinate rastojanje',
-    'stepeni':'stepeni stepen izlozilac standardni naucni zapis negativan izlozilac potencija'
+    'stepeni':'stepeni stepen izlozilac standardni naucni zapis negativan izlozilac potencija',
+    'mnogougao':'mnogougao dijagonale uglovi pravilni karakteristicni trougao opisana upisana kruznica sestougao povrsina konstrukcija'
   };
   const LESSON_IDS7={
     'realni-brojevi':['g7-kvadrat-broja','g7-kvadratni-koren','g7-iracionalni-realni','g7-priblizne-vrednosti','g7-mnozenje-deljenje-korena','g7-delimicno-korenovanje','g7-racionalisanje-izrazi','g7-jednacine-koren'],
     'pitagora':['g7-pitagora-dokaz','g7-pitagora-racunanje','g7-obrnuta-konstrukcija','g7-pitagora-pravougaonik-kvadrat','g7-pitagora-trougao','g7-pitagora-romb','g7-pitagora-trapez','g7-pitagora-koordinate'],
-    'stepeni':['g7-stepen-prirodni','g7-mnozenje-deljenje-stepena','g7-stepenovanje-stepena','g7-stepen-celi','g7-standardni-zapis','g7-izrazi-stepeni']
+    'stepeni':['g7-stepen-prirodni','g7-mnozenje-deljenje-stepena','g7-stepenovanje-stepena','g7-stepen-celi','g7-standardni-zapis','g7-izrazi-stepeni'],
+    'mnogougao':['g7-mnogougao-dijagonale','g7-mnogougao-uglovi','g7-pravilni-mnogougao','g7-kruznice-mnogougla','g7-konstrukcija-mnogougla','g7-povrsina-mnogougla']
   };
   const items=[
     {id:'g7-home',url:'/index.html?razred=7',area:'razred7',kind:'area',t:L('7. razred — Pregled aktivnih oblasti','7. разред — Преглед активних области'),k:'sedmi razred 7 razred realni brojevi pitagora stepeni mnogougao polinomi krug'},
@@ -623,7 +625,9 @@ registerItems([
     {id:'g7-inicijalni-test',url:'/lekcija.html?razred=7&id=g7-inicijalni-test',area:'razred7',kind:'test',t:P7('Inicijalni test (Grupa A i B)','Иницијални тест (Група А и Б)'),k:'inicijalni test 7 razred obnova 6 razreda 100 poena'},
     {id:'g7-test-realni',url:'/lekcija.html?razred=7&id=g7-test-realni',area:'razred7',kind:'test',t:P7('Završni test — Realni brojevi i kvadratni koren','Завршни тест — Реални бројеви и квадратни корен'),k:'zavrsni test pismeni realni brojevi koren 7 razred'},
     {id:'g7-test-pitagora',url:'/lekcija.html?razred=7&id=g7-test-pitagora',area:'razred7',kind:'test',t:P7('Završni test — Pitagorina teorema','Завршни тест — Питагорина теорема'),k:'zavrsni test pismeni pitagora 7 razred'},
-    {id:'g7-test-stepeni',url:'/lekcija.html?razred=7&id=g7-test-stepeni',area:'razred7',kind:'test',t:P7('Završni test — Stepeni i standardni zapis','Завршни тест — Степени и стандардни запис'),k:'zavrsni test pismeni stepeni standardni zapis 7 razred'}
+    {id:'g7-test-stepeni',url:'/lekcija.html?razred=7&id=g7-test-stepeni',area:'razred7',kind:'test',t:P7('Završni test — Stepeni i standardni zapis','Завршни тест — Степени и стандардни запис'),k:'zavrsni test pismeni stepeni standardni zapis 7 razred'},
+    {id:'g7-priprema-pismeni-2',url:'/lekcija.html?razred=7&id=g7-priprema-pismeni-2',area:'razred7',kind:'practice',t:P7('Priprema za 2. pismeni zadatak','Припрема за 2. писмени задатак'),k:'2 pismeni zadatak priprema stepeni mnogougao 7 razred'},
+    {id:'g7-test-mnogougao',url:'/lekcija.html?razred=7&id=g7-test-mnogougao',area:'razred7',kind:'test',t:P7('Završni test — Mnogougao','Завршни тест — Многоугао'),k:'zavrsni test pismeni mnogougao dijagonale uglovi sestougao 7 razred'}
   );
   registerItems(items);
 })();
