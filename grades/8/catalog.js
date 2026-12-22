@@ -140,7 +140,7 @@ const catalog={
   status:'ready',
   heroCta:L('Započni 1. oblast: Sličnost i Talesova teorema <span>→</span>','Започни 1. област: Сличност и Талесова теорема <span>→</span>'),
   heroCtaHref:'/oblast.html?razred=8&oblast=slicnost',
-  labsScript:'/grades/8/labs.js?v=20261222c',
+  labsScript:'/grades/8/labs.js?v=20261222d',
   examsScript:'/grades/8/exams.js?v=20261222c',
   areaOrder,
   areas,

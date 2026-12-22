@@ -113,7 +113,7 @@ function mountSimilarityLab(lessonId,slot){
       <text x="497" y="74" text-anchor="middle" font-size="13.5" font-weight="800" fill="#e11d48">h = √(${p}·${q}) = ${fmtSqrt(p*q)}</text>
       <text x="497" y="104" text-anchor="middle" font-size="13" font-weight="800" fill="#059669">a = √(${c}·${p}) = ${fmtSqrt(c*p)}</text>
       <text x="497" y="134" text-anchor="middle" font-size="13" font-weight="800" fill="#0d6e7a">b = √(${c}·${q}) = ${fmtSqrt(c*q)}</text>
-      <text x="497" y="164" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">P = c·h/2 ≈ ${fmtDec(Pval,2)}</text>
+      <text x="497" y="164" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">P = c·h/2 ${Math.abs(hVal-Math.round(hVal))<1e-9?'=':'≈'} ${fmtDec(Pval,2)}</text>
       <text x="497" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">a² + b² = ${c*p} + ${c*q} = ${c*c} = c² ✓</text>
     </svg>`;
   }
@@ -128,9 +128,9 @@ function mountSimilarityLab(lessonId,slot){
               <h2>${tx('Slični trouglovi, koeficijent k i Euklidove teoreme','Слични троуглови, коефицијент k и Еуклидове теореме')}</h2>
             </div>
             <div class="g6-lab-tabs" role="tablist">
-              <button type="button" class="g6-lab-tab ${mode==='sim'?'active':''}" data-s8-mode="sim">${tx('Sličnost (k i k²)','Сличност (k и k²)')}</button>
-              <button type="button" class="g6-lab-tab ${mode==='euclid'?'active':''}" data-s8-mode="euclid">${tx('Euklidove teoreme','Еуклидове теореме')}</button>
-              <button type="button" class="g6-lab-tab ${mode==='challenge'?'active':''}" data-s8-mode="challenge">🎯 ${tx('Mini-izazov','Мини-изазов')}</button>
+              <button type="button" class="g6-lab-btn ${mode==='sim'?'active':''}" data-s8-mode="sim">${tx('Sličnost (k i k²)','Сличност (k и k²)')}</button>
+              <button type="button" class="g6-lab-btn ${mode==='euclid'?'active':''}" data-s8-mode="euclid">${tx('Euklidove teoreme','Еуклидове теореме')}</button>
+              <button type="button" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-s8-mode="challenge">🎯 ${tx('Mini-izazov','Мини-изазов')}</button>
             </div>
           </div>
           <div class="g6-lab-body">
@@ -141,10 +141,10 @@ function mountSimilarityLab(lessonId,slot){
                   <span>${tx('Koeficijent sličnosti k','Коефицијент сличности k')}: <b>${fmtDec(k)}</b></span>
                   <input type="range" min="0.5" max="3" step="0.25" value="${k}" data-s8-k>
                 </label>
-                <div class="g6-lab-presets">
+                <div class="g6-lab-tabs" style="margin-top:8px">
                   ${[0.5,1,1.5,2,2.5,3].map(val=>`<button type="button" class="g6-lab-btn ${Math.abs(k-val)<1e-6?'active':''}" data-s8-kp="${val}">k = ${fmtDec(val)}</button>`).join('')}
                 </div>
-                <div class="g6-lab-presets">
+                <div class="g6-lab-tabs" style="margin-top:6px">
                   ${Object.entries(BASES).map(([bk,bv])=>`<button type="button" class="g6-lab-btn ${baseKey===bk?'active':''}" data-s8-base="${bk}">△ ${bv.label}</button>`).join('')}
                 </div>
               </div>
@@ -160,7 +160,7 @@ function mountSimilarityLab(lessonId,slot){
                   <span>${tx('Projekcija q','Пројекција q')}: <b>${q}</b></span>
                   <input type="range" min="1" max="16" step="1" value="${q}" data-s8-q>
                 </label>
-                <div class="g6-lab-presets">
+                <div class="g6-lab-tabs" style="margin-top:8px">
                   ${[[4,9,'(4, 9) ⇒ h=6'],[9,16,'(9, 16) ⇒ 15–20–25'],[2,8,'(2, 8) ⇒ h=4'],[3,12,'(3, 12) ⇒ h=6'],[4,16,'(4, 16) ⇒ h=8']].map(([pp,qq,lbl])=>`<button type="button" class="g6-lab-btn ${p===pp&&q===qq?'active':''}" data-s8-ep="${pp},${qq}">${lbl}</button>`).join('')}
                 </div>
               </div>
@@ -170,11 +170,10 @@ function mountSimilarityLab(lessonId,slot){
                 <p class="g6-lab-ch-q"><strong>${tx('Zadatak:','Задатак:')}</strong> ${ch.q}</p>
                 <form class="g6-lab-ch-form" data-s8-form>
                   <input type="text" class="g6-lab-input" inputmode="decimal" autocomplete="off" placeholder="${tx('Unesi broj (npr. 15)','Унеси број (нпр. 15)')}" data-s8-input>
-                  <button type="submit" class="g6-lab-btn primary">${tx('Proveri','Провери')}</button>
-                  <button type="button" class="g6-lab-btn" data-s8-next>${tx('Sledeći zadatak','Следећи задатак')} →</button>
+                  <button type="submit" class="g6-lab-btn active">${tx('Proveri','Провери')}</button>
+                  <button type="button" class="g6-lab-btn" data-s8-next>↻ ${tx('Sledeći zadatak','Следећи задатак')}</button>
                 </form>
-                <p class="g6-lab-ch-meta">${tx('Tačan niz','Тачан низ')}: <b>${streak}</b></p>
-                ${chFeedback?`<p class="g6-lab-feedback">${chFeedback}</p>`:''}
+                <p class="g6-lab-readout">${chFeedback||tx(`Tačan niz pogodaka: ${streak}`,`Тачан низ погодака: ${streak}`)}</p>
               </div>
             `}
           </div>
