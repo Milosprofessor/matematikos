@@ -67,8 +67,10 @@ const areas={
   'prizma-piramida':{
     code:'04',
     accent:'sets',
-    status:'soon',
+    status:'ready',
     phase:4,
+    script:'/grades/8/area-prizma-piramida.js?v=20261222g',
+    practiceScript:'/grades/8/practice-prizma-piramida.js?v=20261222g',
     title:L('Prostor, prizma i piramida','Простор, призма и пирамида'),
     intro:L('Tačka, prava i ravan u prostoru, kocka i kvadar, prava i pravilna prizma (n = 3, 4, 6), pravilna piramida, površina, zapremina i preseci.','Тачка, права и раван у простору, коцка и квадар, права и правилна призма (n = 3, 4, 6), правилна пирамида, површина, запремина и пресеци.'),
     short:L('Geometrija u prostoru, kocka, kvadar, prizma (2B + M, B·H) i piramida.','Геометрија у простору, коцка, квадар, призма (2B + M, B·H) и пирамида.'),
@@ -125,7 +127,7 @@ const areas={
     accent:'initial',
     status:'ready',
     phase:1,
-    script:'/grades/8/exams.js?v=20261222f',
+    script:'/grades/8/exams.js?v=20261222g',
     title:L('Vežbanje i testovi (8. razred)','Вежбање и тестови (8. разред)'),
     intro:L('Inicijalni test (obnova 7. razreda), pripreme za 1.–4. pismeni, završni testovi oblasti i probni testovi Male mature (Grupa A i B · 100 poena · A4 štampa).','Иницијални тест (обнова 7. разреда), припреме за 1.–4. писмени, завршни тестови области и пробни тестови Мале матуре (Група А и Б · 100 поена · А4 штампа).'),
     short:L('Inicijalni test, pripreme za pismene, završni testovi i probna Mala matura.','Иницијални тест, припреме за писмене, завршни тестови и пробна Мала матура.'),
@@ -133,7 +135,8 @@ const areas={
       L('Inicijalni test — obnova 7. razreda','Иницијални тест — обнова 7. разреда'),
       L('Završni test — Sličnost i Talesova teorema','Завршни тест — Сличност и Талесова теорема'),
       L('Završni test — Linearne jednačine i funkcija','Завршни тест — Линеарне једначине и функција'),
-      L('Završni test — Sistemi linearnih jednačina','Завршни тест — Системи линеарних једначина')
+      L('Završni test — Sistemi linearnih jednačina','Завршни тест — Системи линеарних једначина'),
+      L('Završni test — Prizma i piramida','Завршни тест — Призма и пирамида')
     ],
     items:[]
   }
@@ -146,8 +149,8 @@ const catalog={
   status:'ready',
   heroCta:L('Započni 1. oblast: Sličnost i Talesova teorema <span>→</span>','Започни 1. област: Сличност и Талесова теорема <span>→</span>'),
   heroCtaHref:'/oblast.html?razred=8&oblast=slicnost',
-  labsScript:'/grades/8/labs.js?v=20261222f',
-  examsScript:'/grades/8/exams.js?v=20261222f',
+  labsScript:'/grades/8/labs.js?v=20261222g',
+  examsScript:'/grades/8/exams.js?v=20261222g',
   areaOrder,
   areas,
   lessonsData:{},

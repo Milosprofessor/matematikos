@@ -467,6 +467,114 @@ registerExams({
         answer:'a) 47;  b) 90 dečjih i 60 za odrasle.'
       }
     ]
+  },
+
+  'g8-test-prizma-piramida':{
+    title:'Završni test — Prostor, prizma i piramida (8. razred)',
+    subtitle:'Ortogonalna projekcija, kocka i kvadar (D, P, V), prava i pravilna prizma (n = 3, 4, 6), pravilna četvorostrana i šestostrana piramida i složena tela.',
+    durationMin:45,
+    tools:'Sveska u kvadratiće, olovka i geometrijski pribor (bez digitrona)',
+    advice:'Uvek nacrtaj skicu osnove ili karakterističnog trougla, proveri 2B kod prizme i /3 kod piramide, i ostavi tačan zapis sa √3!',
+    tasks:[
+      {
+        level:'basic',points:12,topic:'Ortogonalna projekcija i kocka',
+        prompt:'a) Duž AB = 13 cm (A ∈ α) ima kraj B na rastojanju 5 cm od ravni α. Izračunaj dužinu njene projekcije na α.<br>b) Prostorna dijagonala kocke je D = 6√3 cm. Izračunaj P i V kocke.',
+        hint:'a) p = √(13² − 5²);  b) D = a√3 ⇒ a = 6 cm!',
+        steps:['a) p = √(169 − 25) = √144 = 12 cm.','b) a = 6 cm ⇒ P = 6 · 36 = 216 cm²;  V = 6³ = 216 cm³.'],
+        rubric:'6 poena za a) + 6 poena za b).',
+        answer:'a) 12 cm;  b) P = 216 cm², V = 216 cm³.'
+      },
+      {
+        level:'basic',points:14,topic:'Kvadar (D, P i V)',
+        prompt:'Ivice kvadra iznose a = 3 cm, b = 4 cm i c = 12 cm. Izračunaj prostornu dijagonalu D, površinu P i zapreminu V kvadra.',
+        hint:'D = √(a² + b² + c²);  P = 2(ab + bc + ac);  V = abc.',
+        steps:['D = √(9 + 16 + 144) = √169 = 13 cm.','P = 2(12 + 48 + 36) = 192 cm²;  V = 3 · 4 · 12 = 144 cm³.'],
+        rubric:'5 poena za D + 5 poena za P + 4 poena za V.',
+        answer:'D = 13 cm,  P = 192 cm²,  V = 144 cm³.'
+      },
+      {
+        level:'medium',points:16,topic:'Prava trostrana prizma',
+        prompt:'Osnova prave prizme je pravougli trougao kateta 6 cm i 8 cm, a visina prizme je H = 12 cm. Izračunaj površinu P i zapreminu V prizme.',
+        hint:'Prvo hipotenuza c = 10 cm, zatim B = 24, O_B = 24, M = O_B · H, P = 2B + M!',
+        steps:['c = 10 cm, B = 24 cm², O_B = 24 cm ⇒ M = 288 cm².','P = 2 · 24 + 288 = 336 cm²;  V = 24 · 12 = 288 cm³.'],
+        rubric:'6 poena za c, B i M + 5 poena za P + 5 poena za V.',
+        answer:'P = 336 cm²,  V = 288 cm³.'
+      },
+      {
+        level:'medium',points:18,topic:'Pravilna šestostrana prizma',
+        prompt:'Pravilna šestostrana prizma ima osnovnu ivicu a = 4 cm i najdužu prostornu dijagonalu D = 10 cm. Izračunaj visinu H, površinu P i zapreminu V.',
+        hint:'Najduža dijagonala osnove je d_d = 2a = 8 cm ⇒ H = √(10² − 8²) = 6 cm!',
+        steps:['H = √(100 − 64) = 6 cm;  B = (3 · 16 · √3)/2 = 24√3 cm²;  M = 6 · 4 · 6 = 144 cm².','P = (48√3 + 144) cm²;  V = 24√3 · 6 = 144√3 cm³.'],
+        rubric:'6 poena za H + 6 poena za P + 6 poena za V.',
+        answer:'H = 6 cm,  P = (48√3 + 144) cm²,  V = 144√3 cm³.'
+      },
+      {
+        level:'advanced',points:20,topic:'Pravilna četvorostrana piramida',
+        prompt:'Pravilna četvorostrana piramida ima osnovnu ivicu a = 10 cm i visinu H = 12 cm. Izračunaj apotemu h, površinu P i zapreminu V piramide.',
+        hint:'a/2 = 5 cm ⇒ h = √(12² + 5²) = 13 cm; M = 2ah; V = a²H / 3!',
+        steps:['h = √(144 + 25) = 13 cm.','B = 100 cm², M = 2 · 10 · 13 = 260 cm² ⇒ P = 360 cm².','V = (100 · 12) / 3 = 400 cm³.'],
+        rubric:'6 poena za h + 7 poena za P + 7 poena za V.',
+        answer:'h = 13 cm,  P = 360 cm²,  V = 400 cm³.'
+      },
+      {
+        level:'advanced',points:20,topic:'Šestostrana piramida i složeno telo',
+        prompt:'a) Pravilna šestostrana piramida ima a = 6 cm i H = 8 cm. Izračunaj bočnu ivicu s i zapreminu V.<br>b) Na kocku ivice 6 cm postavljena je četvorostrana piramida iste osnove i visine 4 cm. Izračunaj P i V složenog tela.',
+        hint:'a) R = a = 6 ⇒ s = 10 cm;  b) h = 5 cm ⇒ P = 5a² + 2ah, V = a³ + a²H/3!',
+        steps:['a) s = √(36 + 64) = 10 cm;  B = 54√3 ⇒ V = (54√3 · 8)/3 = 144√3 cm³.','b) P = 5 · 36 + 2 · 6 · 5 = 240 cm²;  V = 216 + 48 = 264 cm³.'],
+        rubric:'10 poena za a) + 10 poena za b).',
+        answer:'a) s = 10 cm, V = 144√3 cm³;  b) P = 240 cm², V = 264 cm³.'
+      }
+    ],
+    tasksB:[
+      {
+        level:'basic',points:12,topic:'Ortogonalna projekcija i kocka',
+        prompt:'a) Duž AB = 17 cm (A ∈ α) ima kraj B na rastojanju 8 cm od ravni α. Izračunaj dužinu njene projekcije na α.<br>b) Dijagonala strane kocke je d = 8√2 cm. Izračunaj P i V kocke.',
+        hint:'a) p = √(17² − 8²);  b) d = a√2 ⇒ a = 8 cm!',
+        steps:['a) p = √(289 − 64) = √225 = 15 cm.','b) a = 8 cm ⇒ P = 6 · 64 = 384 cm²;  V = 8³ = 512 cm³.'],
+        rubric:'6 poena za a) + 6 poena za b).',
+        answer:'a) 15 cm;  b) P = 384 cm², V = 512 cm³.'
+      },
+      {
+        level:'basic',points:14,topic:'Kvadar (D, P i V)',
+        prompt:'Ivice kvadra iznose a = 2 cm, b = 3 cm i c = 6 cm. Izračunaj prostornu dijagonalu D, površinu P i zapreminu V kvadra.',
+        hint:'D = √(4 + 9 + 36) = 7 cm!',
+        steps:['D = √49 = 7 cm.','P = 2(6 + 18 + 12) = 72 cm²;  V = 2 · 3 · 6 = 36 cm³.'],
+        rubric:'5 poena za D + 5 poena za P + 4 poena za V.',
+        answer:'D = 7 cm,  P = 72 cm²,  V = 36 cm³.'
+      },
+      {
+        level:'medium',points:16,topic:'Prava prizma čija je osnova romb',
+        prompt:'Osnova prave prizme je romb dijagonala 12 cm i 16 cm, a visina prizme je H = 10 cm. Izračunaj površinu P i zapreminu V prizme.',
+        hint:'a = √(6² + 8²) = 10 cm, B = (12 · 16)/2 = 96 cm², O_B = 40 cm!',
+        steps:['B = 96 cm², a = 10 cm, O_B = 40 cm ⇒ M = 400 cm².','P = 2 · 96 + 400 = 592 cm²;  V = 96 · 10 = 960 cm³.'],
+        rubric:'6 poena za a, B i M + 5 poena za P + 5 poena za V.',
+        answer:'P = 592 cm²,  V = 960 cm³.'
+      },
+      {
+        level:'medium',points:18,topic:'Pravilna šestostrana prizma',
+        prompt:'Pravilna šestostrana prizma ima osnovnu ivicu a = 6 cm i visinu H = 5 cm. Izračunaj najdužu prostornu dijagonalu D, površinu P i zapreminu V.',
+        hint:'d_d = 2a = 12 cm ⇒ D = √(12² + 5²) = 13 cm; B = 54√3!',
+        steps:['D = √(144 + 25) = 13 cm;  B = 54√3 cm²;  M = 6 · 6 · 5 = 180 cm².','P = (108√3 + 180) cm²;  V = 54√3 · 5 = 270√3 cm³.'],
+        rubric:'6 poena za D + 6 poena za P + 6 poena za V.',
+        answer:'D = 13 cm,  P = (108√3 + 180) cm²,  V = 270√3 cm³.'
+      },
+      {
+        level:'advanced',points:20,topic:'Pravilna četvorostrana piramida (obrnuti)',
+        prompt:'Površina osnove pravilne četvorostrane piramide je B = 144 cm², a površina omotača M = 240 cm². Izračunaj osnovnu ivicu a, apotemu h, visinu H, površinu P i zapreminu V.',
+        hint:'a = √144 = 12, h = 240 / 24 = 10, H = √(10² − 6²) = 8!',
+        steps:['a = 12 cm, h = 10 cm, H = 8 cm.','P = 144 + 240 = 384 cm²;  V = (144 · 8) / 3 = 384 cm³.'],
+        rubric:'8 poena za a, h i H + 6 poena za P + 6 poena za V.',
+        answer:'a = 12 cm, h = 10 cm, H = 8 cm, P = 384 cm², V = 384 cm³.'
+      },
+      {
+        level:'advanced',points:20,topic:'Šestostrana piramida i prelivanje vode',
+        prompt:'a) Pravilna šestostrana piramida ima a = 4 cm i apotemu h = 4 cm. Izračunaj H, P i V.<br>b) Voda iz pune piramide (B = 45 cm², H = 12 cm) prespe se u prazan kvadar osnove 30 cm². Do koje visine h dolazi voda?',
+        hint:'a) r = 2√3 (r² = 12) ⇒ H = 2 cm;  b) V = 180 cm³ ⇒ h = 180 / 30!',
+        steps:['a) H = √(16 − 12) = 2 cm; B = 24√3, M = 48 ⇒ P = (24√3 + 48) cm², V = 16√3 cm³.','b) V = (45 · 12)/3 = 180 cm³ ⇒ h = 180 / 30 = 6 cm.'],
+        rubric:'10 poena za a) + 10 poena za b).',
+        answer:'a) H = 2 cm, P = (24√3 + 48) cm², V = 16√3 cm³;  b) h = 6 cm.'
+      }
+    ]
   }
 });
 
@@ -474,7 +582,8 @@ const testItems=[
   ['g8-inicijalni-test',null,L('Inicijalni test — 8. razred (obnova 7. razreda)','Иницијални тест — 8. разред (обнова 7. разреда)'),'test'],
   ['g8-test-slicnost',null,L('Završni test — Sličnost i Talesova teorema','Завршни тест — Сличност и Талесова теорема'),'test'],
   ['g8-test-linearne',null,L('Završni test — Linearne jednačine i funkcija','Завршни тест — Линеарне једначине и функција'),'test'],
-  ['g8-test-sistemi',null,L('Završni test — Sistemi linearnih jednačina','Завршни тест — Системи линеарних једначина'),'test']
+  ['g8-test-sistemi',null,L('Završni test — Sistemi linearnih jednačina','Завршни тест — Системи линеарних једначина'),'test'],
+  ['g8-test-prizma-piramida',null,L('Završni test — Prizma i piramida','Завршни тест — Призма и пирамида'),'test']
 ];
 
 const testLessons={};

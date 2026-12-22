@@ -646,12 +646,213 @@ function mountSystemsLab(lessonId,slot){
   paint();
 }
 
+/* ==================== 4. LABORATORIJA: 3D PRIZMA I PIRAMIDA ==================== */
+const PRISM_LAB_LESSONS=new Set([
+  'g8-tacka-prava-ravan',
+  'g8-kocka-kvadar',
+  'g8-prava-prizma',
+  'g8-pravilna-prizma',
+  'g8-piramida-elementi',
+  'g8-cetvorostrana-piramida',
+  'g8-trostrana-sestostrana-piramida',
+  'g8-slozeni-prizma-piramida',
+  'g8-priprema-pismeni-3'
+]);
+
+function mountPrismPyramidLab(lessonId,slot){
+  if(!slot)return;
+  let mode=(lessonId.includes('piramida')&&lessonId!=='g8-slozeni-prizma-piramida')?'pyramid':'prism';
+  let solid='kvadar';
+  let a=3,b=4,H=12;
+  let pa=6,pH=4;
+  let streak=0,ch=null,chFeedback='';
+
+  const POOL=[
+    {q:tx('Ivice kvadra su 3, 4 i 12 cm. Kolika je prostorna dijagonala D (u cm)?','Ивице квадра су 3, 4 и 12 cm. Колика је просторна дијагонала D (у cm)?'),ans:13},
+    {q:tx('Prostorna dijagonala kocke je 5√3 cm. Kolika je njena površina P (u cm²)?','Просторна дијагонала коцке је 5√3 cm. Колика је њена површина P (у cm²)?'),ans:150},
+    {q:tx('Pravilna četvorostrana piramida ima a = 6 cm i H = 4 cm. Kolika je njena površina P (u cm²)?','Правилна четворострана пирамида има a = 6 cm и H = 4 cm. Колика је њена површина P (у cm²)?'),ans:96},
+    {q:tx('Kolika je zapremina V te piramide (a = 6 cm, H = 4 cm) u cm³?','Колика је запремина V те пирамиде (a = 6 cm, H = 4 cm) у cm³?'),ans:48},
+    {q:tx('Prizma i piramida imaju istu osnovu i visinu. Ako je V_priz = 150 cm³, kolika je V_pir?','Призма и пирамида имају исту основу и висину. Ако је V_priz = 150 cm³, колика је V_pir?'),ans:50},
+    {q:tx('Pravilna šestostrana piramida ima a = 6 cm i H = 8 cm. Kolika je bočna ivica s (u cm)?','Правилна шестострана пирамида има a = 6 cm и H = 8 cm. Колика је бочна ивица s (у cm)?'),ans:10},
+    {q:tx('Duž AB = 13 cm (A ∈ α) ima kraj B na visini 5 cm od α. Kolika je projekcija AB na α?','Дуж AB = 13 cm (A ∈ α) има крај B на висини 5 cm од α. Колика је пројекција AB на α?'),ans:12},
+    {q:tx('Na kocku ivice 6 cm postavljena je piramida iste baze i visine 4 cm. Kolika je površina P tela?','На коцку ивице 6 cm постављена је пирамида исте базе и висине 4 cm. Колика је површина P тела?'),ans:240}
+  ];
+
+  function nextPpCh(keepFeedback=false){
+    const prev=ch;
+    let pick=POOL[Math.floor(Math.random()*POOL.length)];
+    if(prev&&POOL.length>1&&pick.q===prev.q)pick=POOL[(POOL.indexOf(prev)+1)%POOL.length];
+    ch=pick;
+    if(!keepFeedback)chFeedback='';
+  }
+  nextPpCh();
+
+  function buildPrismSvg(){
+    let title,bStr,mStr,pStr,vStr,dStr;
+    if(solid==='kocka'){
+      title=tx(`Kocka (a = ${a})`,`Коцка (a = ${a})`);
+      bStr=`B = ${a*a}`; mStr=`M = ${4*a*a}`; pStr=`P = 6a² = ${6*a*a}`; vStr=`V = a³ = ${a*a*a}`; dStr=`D = ${a}√3`;
+    }else if(solid==='kvadar'){
+      const Dsq=a*a+b*b+H*H;
+      title=tx(`Kvadar (${a} × ${b} × ${H})`,`Квадар (${a} × ${b} × ${H})`);
+      bStr=`B = ${a*b}`; mStr=`M = ${2*(a+b)*H}`; pStr=`P = ${2*(a*b+a*H+b*H)}`; vStr=`V = ${a*b*H}`; dStr=`D = ${fmtSqrt(Dsq)}`;
+    }else if(solid==='p3'){
+      title=tx(`Pravilna trostrana (a = ${a}, H = ${H})`,`Правилна тространа (a = ${a}, H = ${H})`);
+      const bCoef=a*a/4;
+      bStr=`B = ${fmtDec(bCoef)}√3`; mStr=`M = ${3*a*H}`; pStr=`P = ${fmtDec(2*bCoef)}√3 + ${3*a*H}`; vStr=`V = ${fmtDec(bCoef*H)}√3`; dStr=`O_B = ${3*a}`;
+    }else{
+      title=tx(`Pravilna šestostrana (a = ${a}, H = ${H})`,`Правилна шестострана (a = ${a}, H = ${H})`);
+      const bCoef=(3*a*a)/2;
+      bStr=`B = ${fmtDec(bCoef)}√3`; mStr=`M = ${6*a*H}`; pStr=`P = ${fmtDec(2*bCoef)}√3 + ${6*a*H}`; vStr=`V = ${fmtDec(bCoef*H)}√3`; dStr=`D_d = ${fmtSqrt(4*a*a+H*H)}`;
+    }
+    return `<svg class="g6-lab-svg" viewBox="0 0 640 228" role="img" aria-label="${tx('3D prizma','3D призма')}">
+      <rect x="66" y="88" width="136" height="106" fill="rgba(85,40,201,0.10)" stroke="#5528c9" stroke-width="2.2"/>
+      <polygon points="66,88 122,46 258,46 202,88" fill="rgba(13,110,122,0.18)" stroke="#0d6e7a" stroke-width="2.2"/>
+      <polygon points="202,88 258,46 258,152 202,194" fill="rgba(85,40,201,0.14)" stroke="#5528c9" stroke-width="2.2"/>
+      <line x1="122" y1="46" x2="122" y2="152" stroke="#5528c9" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <line x1="66" y1="194" x2="122" y2="152" stroke="#5528c9" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <line x1="122" y1="152" x2="258" y2="152" stroke="#5528c9" stroke-width="1.4" stroke-dasharray="4 3"/>
+      ${(solid==='kocka'||solid==='kvadar')?`<line x1="66" y1="194" x2="258" y2="46" stroke="#e11d48" stroke-width="2.8"/><text x="152" y="114" font-size="13.5" font-weight="800" fill="#e11d48">D</text>`:''}
+      <text x="134" y="212" text-anchor="middle" font-size="12" font-weight="800" fill="#5528c9">a = ${a}</text>
+      <text x="270" y="106" font-size="12" font-weight="800" fill="#0d6e7a">${solid==='kocka'?`a = ${a}`:`H = ${H}`}</text>
+      <rect x="318" y="16" width="304" height="196" rx="14" fill="rgba(85,40,201,0.08)" stroke="#5528c9" stroke-width="1.6"/>
+      <text x="470" y="44" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5528c9">${title}</text>
+      <text x="470" y="76" text-anchor="middle" font-size="13" font-weight="700" fill="#0d6e7a">${bStr}   |   ${mStr}</text>
+      <text x="470" y="108" text-anchor="middle" font-size="13.5" font-weight="800" fill="currentColor">${pStr}</text>
+      <text x="470" y="140" text-anchor="middle" font-size="14" font-weight="800" fill="#059669">${vStr}</text>
+      <text x="470" y="176" text-anchor="middle" font-size="13.5" font-weight="800" fill="#e11d48">${dStr}</text>
+      <text x="470" y="200" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">P = 2B + M   |   V = B · H</text>
+    </svg>`;
+  }
+
+  function buildPyramidSvg(){
+    const r=pa/2;
+    const hSq=pH*pH+r*r, sSq=hSq+r*r;
+    const hVal=Math.sqrt(hSq), hExact=Math.abs(hVal-Math.round(hVal))<1e-9;
+    const B=pa*pa, M=2*pa*hVal, P=B+M, V=(B*pH)/3, vExact=(B*pH)%3===0;
+    return `<svg class="g6-lab-svg" viewBox="0 0 640 228" role="img" aria-label="${tx('3D pravilna četvorostrana piramida','3D правилна четворострана пирамида')}">
+      <polygon points="56,196 196,196 250,148 110,148" fill="rgba(13,110,122,0.12)" stroke="#0d6e7a" stroke-width="2.2"/>
+      <polygon points="153,42 153,172 223,172" fill="rgba(225,29,72,0.20)" stroke="#e11d48" stroke-width="2.4"/>
+      <line x1="153" y1="42" x2="56" y2="196" stroke="#5528c9" stroke-width="2.2"/>
+      <line x1="153" y1="42" x2="196" y2="196" stroke="#5528c9" stroke-width="2.2"/>
+      <line x1="153" y1="42" x2="250" y2="148" stroke="#5528c9" stroke-width="2.2"/>
+      <line x1="153" y1="42" x2="110" y2="148" stroke="#5528c9" stroke-width="1.4" stroke-dasharray="4 3"/>
+      <text x="126" y="214" text-anchor="middle" font-size="12" font-weight="800" fill="#0d6e7a">a = ${pa}</text>
+      <text x="146" y="122" text-anchor="end" font-size="12.5" font-weight="800" fill="#e11d48">H=${pH}</text>
+      <text x="188" y="186" text-anchor="middle" font-size="11.5" font-weight="800" fill="#059669">a/2=${fmtDec(r)}</text>
+      <text x="198" y="110" font-size="12.5" font-weight="800" fill="#e11d48">h</text>
+      <rect x="318" y="16" width="304" height="196" rx="14" fill="rgba(225,29,72,0.08)" stroke="#e11d48" stroke-width="1.6"/>
+      <text x="470" y="42" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5528c9">${tx('Četvorostrana piramida','Четворострана пирамида')} (a=${pa}, H=${pH})</text>
+      <text x="470" y="72" text-anchor="middle" font-size="13" font-weight="800" fill="#e11d48">h = √(${pH}² + ${fmtDec(r)}²) ${hExact?'=':'≈'} ${fmtDec(hVal,2)}</text>
+      <text x="470" y="100" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0d6e7a">B = ${B}   |   M = 2ah ${hExact?'=':'≈'} ${fmtDec(M,2)}</text>
+      <text x="470" y="130" text-anchor="middle" font-size="13.5" font-weight="800" fill="currentColor">P = B + M ${hExact?'=':'≈'} ${fmtDec(P,2)}</text>
+      <text x="470" y="160" text-anchor="middle" font-size="14" font-weight="800" fill="#059669">V = a²H / 3 ${vExact?'=':'≈'} ${fmtDec(V,2)}</text>
+      <text x="470" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">H (${pH}) &lt; h (${fmtDec(hVal,2)}) &lt; s (${fmtDec(Math.sqrt(sSq),2)}) ✓</text>
+    </svg>`;
+  }
+
+  function paint(){
+    slot.innerHTML=`
+      <section id="lekcija-lab" class="studio-section" aria-label="${tx('Interaktivna 3D laboratorija — Prizma i piramida','Интерактивна 3D лабораторија — Призма и пирамида')}">
+        <div class="g6-lab-card">
+          <div class="g6-lab-head">
+            <div>
+              <span class="g6-lab-badge">🧪 ${tx('INTERAKTIVNA 3D LABORATORIJA · 8. RAZRED','ИНТЕРАКТИВНА 3D ЛАБОРАТОРИЈА · 8. РАЗРЕД')}</span>
+              <h2>${tx('Kocka, kvadar, pravilna prizma i četvorostrana piramida','Коцка, квадар, правилна призма и четворострана пирамида')}</h2>
+            </div>
+            <div class="g6-lab-tabs" role="tablist">
+              <button type="button" class="g6-lab-btn ${mode==='prism'?'active':''}" data-pp8-mode="prism">${tx('Kocka, kvadar i prizma','Коцка, квадар и призма')}</button>
+              <button type="button" class="g6-lab-btn ${mode==='pyramid'?'active':''}" data-pp8-mode="pyramid">${tx('Četvorostrana piramida','Четворострана пирамида')}</button>
+              <button type="button" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-pp8-mode="challenge">🎯 ${tx('Mini-izazov','Мини-изазов')}</button>
+            </div>
+          </div>
+          <div class="g6-lab-body">
+            ${mode==='prism'?`
+              ${buildPrismSvg()}
+              <div class="g6-lab-controls">
+                <div class="g6-lab-tabs">
+                  ${[['kocka',tx('Kocka','Коцка')],['kvadar',tx('Kvadar','Квадар')],['p3',tx('Trostrana','Тространа')],['p6',tx('Šestostrana','Шестострана')]].map(([id,lbl])=>`<button type="button" class="g6-lab-btn ${solid===id?'active':''}" data-pp8-solid="${id}">${lbl}</button>`).join('')}
+                </div>
+                <label class="g6-lab-slider">
+                  <span>a = <b>${a}</b></span>
+                  <input type="range" min="2" max="10" step="1" value="${a}" data-pp8-a>
+                </label>
+                ${solid==='kvadar'?`<label class="g6-lab-slider"><span>b = <b>${b}</b></span><input type="range" min="2" max="10" step="1" value="${b}" data-pp8-b></label>`:''}
+                ${solid!=='kocka'?`<label class="g6-lab-slider"><span>H = <b>${H}</b></span><input type="range" min="2" max="12" step="1" value="${H}" data-pp8-h></label>`:''}
+                ${solid==='kvadar'?`<div class="g6-lab-tabs" style="margin-top:6px">
+                  ${[[3,4,12,'(3, 4, 12) ⇒ D=13'],[2,3,6,'(2, 3, 6) ⇒ D=7'],[6,6,7,'(6, 6, 7) ⇒ D=11']].map(([xa,xb,xh,lbl])=>`<button type="button" class="g6-lab-btn ${a===xa&&b===xb&&H===xh?'active':''}" data-pp8-kp="${xa},${xb},${xh}">${lbl}</button>`).join('')}
+                </div>`:''}
+              </div>
+              <p class="g6-lab-readout">${tx('Uporedi B, M, P = 2B + M i V = B · H za kocku, kvadar i pravilne prizme (n = 3, 6)!','Упореди B, M, P = 2B + M и V = B · H за коцку, квадар и правилне призме (n = 3, 6)!')}</p>
+            `:mode==='pyramid'?`
+              ${buildPyramidSvg()}
+              <div class="g6-lab-controls">
+                <label class="g6-lab-slider">
+                  <span>${tx('Osnovna ivica a','Основна ивица a')}: <b>${pa}</b></span>
+                  <input type="range" min="4" max="16" step="2" value="${pa}" data-pp8-pa>
+                </label>
+                <label class="g6-lab-slider">
+                  <span>${tx('Visina piramide H','Висина пирамиде H')}: <b>${pH}</b></span>
+                  <input type="range" min="3" max="15" step="1" value="${pH}" data-pp8-ph>
+                </label>
+                <div class="g6-lab-tabs" style="margin-top:8px">
+                  ${[[6,4,'(a=6, H=4) ⇒ h=5'],[10,12,'(a=10, H=12) ⇒ h=13'],[12,8,'(a=12, H=8) ⇒ h=10'],[16,6,'(a=16, H=6) ⇒ h=10'],[16,15,'(a=16, H=15) ⇒ h=17']].map(([xa,xh,lbl])=>`<button type="button" class="g6-lab-btn ${pa===xa&&pH===xh?'active':''}" data-pp8-pyr="${xa},${xh}">${lbl}</button>`).join('')}
+                </div>
+              </div>
+              <p class="g6-lab-readout">${tx('Crveni trougao (H, a/2, h) odmah daje apotemu h — uvek važi H < h < s i V = a²H / 3!','Црвени троугао (H, a/2, h) одмах даје апотему h — увек важи H < h < s и V = a²H / 3!')}</p>
+            `:`
+              <div class="g6-lab-challenge">
+                <p class="g6-lab-ch-q"><strong>${tx('Zadatak:','Задатак:')}</strong> ${ch.q}</p>
+                <form class="g6-lab-ch-form" data-pp8-form>
+                  <input type="text" class="g6-lab-input" inputmode="decimal" autocomplete="off" placeholder="${tx('Unesi broj (npr. 96)','Унеси број (нпр. 96)')}" data-pp8-input>
+                  <button type="submit" class="g6-lab-btn active">${tx('Proveri','Провери')}</button>
+                  <button type="button" class="g6-lab-btn" data-pp8-next>↻ ${tx('Sledeći zadatak','Следећи задатак')}</button>
+                </form>
+                <p class="g6-lab-readout">${chFeedback||tx(`Tačan niz pogodaka: ${streak}`,`Тачан низ погодака: ${streak}`)}</p>
+              </div>
+            `}
+          </div>
+        </div>
+      </section>
+    `;
+
+    slot.querySelectorAll('[data-pp8-mode]').forEach(btn=>btn.addEventListener('click',()=>{mode=btn.dataset.pp8Mode;paint()}));
+    slot.querySelectorAll('[data-pp8-solid]').forEach(btn=>btn.addEventListener('click',()=>{solid=btn.dataset.pp8Solid;paint()}));
+    slot.querySelector('[data-pp8-a]')?.addEventListener('input',e=>{a=Number(e.target.value);paint()});
+    slot.querySelector('[data-pp8-b]')?.addEventListener('input',e=>{b=Number(e.target.value);paint()});
+    slot.querySelector('[data-pp8-h]')?.addEventListener('input',e=>{H=Number(e.target.value);paint()});
+    slot.querySelectorAll('[data-pp8-kp]').forEach(btn=>btn.addEventListener('click',()=>{const [xa,xb,xh]=btn.dataset.pp8Kp.split(',').map(Number);a=xa;b=xb;H=xh;paint()}));
+    slot.querySelector('[data-pp8-pa]')?.addEventListener('input',e=>{pa=Number(e.target.value);paint()});
+    slot.querySelector('[data-pp8-ph]')?.addEventListener('input',e=>{pH=Number(e.target.value);paint()});
+    slot.querySelectorAll('[data-pp8-pyr]').forEach(btn=>btn.addEventListener('click',()=>{const [xa,xh]=btn.dataset.pp8Pyr.split(',').map(Number);pa=xa;pH=xh;paint()}));
+    slot.querySelector('[data-pp8-next]')?.addEventListener('click',()=>{nextPpCh();paint()});
+    slot.querySelector('[data-pp8-form]')?.addEventListener('submit',e=>{
+      e.preventDefault();
+      const raw=(slot.querySelector('[data-pp8-input]')?.value||'').trim().replace(',','.').replace('−','-');
+      const val=Number(raw);
+      if(!raw||!Number.isFinite(val)){
+        chFeedback=tx('Unesi broj (npr. 96).','Унеси број (нпр. 96).');
+      }else if(Math.abs(val-ch.ans)<1e-6){
+        streak++;
+        chFeedback=tx(`✅ Tačno! (Prethodni zadatak: ${fmtDec(ch.ans)}) · Niz: ${streak} — Probaj sledeći!`,`✅ Тачно! (Претходни задатак: ${fmtDec(ch.ans)}) · Низ: ${streak} — Пробај следећи!`);
+        nextPpCh(true);
+      }else{
+        streak=0;
+        chFeedback=tx('❌ Pokušaj ponovo! Proveri da li je prizma (2B, B·H) ili piramida (1B, B·H/3).','❌ Покушај поново! Провери да ли је призма (2B, B·H) или пирамида (1B, B·H/3).');
+      }
+      paint();
+    });
+  }
+  paint();
+}
+
 const g8LabsApi={
-  hasLab(id){return SIM_LAB_LESSONS.has(id)||LIN_LAB_LESSONS.has(id)||SYS_LAB_LESSONS.has(id)},
+  hasLab(id){return SIM_LAB_LESSONS.has(id)||LIN_LAB_LESSONS.has(id)||SYS_LAB_LESSONS.has(id)||PRISM_LAB_LESSONS.has(id)},
   mount(id,slot){
     if(SIM_LAB_LESSONS.has(id))mountSimilarityLab(id,slot);
     else if(LIN_LAB_LESSONS.has(id))mountLinearFuncLab(id,slot);
     else if(SYS_LAB_LESSONS.has(id))mountSystemsLab(id,slot);
+    else if(PRISM_LAB_LESSONS.has(id))mountPrismPyramidLab(id,slot);
   }
 };
 if(window.MatematikONGrades?.registerGradeLabs)window.MatematikONGrades.registerGradeLabs(8,g8LabsApi);
