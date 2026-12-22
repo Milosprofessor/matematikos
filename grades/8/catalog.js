@@ -89,8 +89,10 @@ const areas={
   'obrtna-tela':{
     code:'05',
     accent:'divisibility',
-    status:'soon',
+    status:'ready',
     phase:5,
+    script:'/grades/8/area-obrtna-tela.js?v=20261222h',
+    practiceScript:'/grades/8/practice-obrtna-tela.js?v=20261222h',
     title:L('Obrtna tela — valjak, kupa i lopta','Обртна тела — ваљак, купа и лопта'),
     intro:L('Valjak, kupa i lopta — nastanak rotacijom, osni presek, ravnostrani valjak i kupa, razvijanje omotača, površina i zapremina.','Ваљак, купа и лопта — настанак ротацијом, осни пресек, равнострани ваљак и купа, развијање омотача, површина и запремина.'),
     short:L('Valjak, kupa, lopta — osni preseci, površina P i zapremina V preko π.','Ваљак, купа, лопта — осни пресеци, површина P и запремина V преко π.'),
@@ -127,7 +129,7 @@ const areas={
     accent:'initial',
     status:'ready',
     phase:1,
-    script:'/grades/8/exams.js?v=20261222g',
+    script:'/grades/8/exams.js?v=20261222h',
     title:L('Vežbanje i testovi (8. razred)','Вежбање и тестови (8. разред)'),
     intro:L('Inicijalni test (obnova 7. razreda), pripreme za 1.–4. pismeni, završni testovi oblasti i probni testovi Male mature (Grupa A i B · 100 poena · A4 štampa).','Иницијални тест (обнова 7. разреда), припреме за 1.–4. писмени, завршни тестови области и пробни тестови Мале матуре (Група А и Б · 100 поена · А4 штампа).'),
     short:L('Inicijalni test, pripreme za pismene, završni testovi i probna Mala matura.','Иницијални тест, припреме за писмене, завршни тестови и пробна Мала матура.'),
@@ -136,7 +138,8 @@ const areas={
       L('Završni test — Sličnost i Talesova teorema','Завршни тест — Сличност и Талесова теорема'),
       L('Završni test — Linearne jednačine i funkcija','Завршни тест — Линеарне једначине и функција'),
       L('Završni test — Sistemi linearnih jednačina','Завршни тест — Системи линеарних једначина'),
-      L('Završni test — Prizma i piramida','Завршни тест — Призма и пирамида')
+      L('Završni test — Prizma i piramida','Завршни тест — Призма и пирамида'),
+      L('Završni test — Obrtna tela (valjak, kupa i lopta)','Завршни тест — Обртна тела (ваљак, купа и лопта)')
     ],
     items:[]
   }
@@ -149,8 +152,8 @@ const catalog={
   status:'ready',
   heroCta:L('Započni 1. oblast: Sličnost i Talesova teorema <span>→</span>','Започни 1. област: Сличност и Талесова теорема <span>→</span>'),
   heroCtaHref:'/oblast.html?razred=8&oblast=slicnost',
-  labsScript:'/grades/8/labs.js?v=20261222g',
-  examsScript:'/grades/8/exams.js?v=20261222g',
+  labsScript:'/grades/8/labs.js?v=20261222h',
+  examsScript:'/grades/8/exams.js?v=20261222h',
   areaOrder,
   areas,
   lessonsData:{},

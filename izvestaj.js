@@ -72,7 +72,8 @@ const EXAM_LIST_BY_GRADE={
     {id:'g8-test-slicnost',title:['Završni test — Sličnost i Talesova teorema','Завршни тест — Сличност и Талесова теорема']},
     {id:'g8-test-linearne',title:['Završni test — Linearne jednačine i funkcija','Завршни тест — Линеарне једначине и функција']},
     {id:'g8-test-sistemi',title:['Završni test — Sistemi linearnih jednačina','Завршни тест — Системи линеарних једначина']},
-    {id:'g8-test-prizma-piramida',title:['Završni test — Prizma i piramida','Завршни тест — Призма и пирамида']}
+    {id:'g8-test-prizma-piramida',title:['Završni test — Prizma i piramida','Завршни тест — Призма и пирамида']},
+    {id:'g8-test-obrtna-tela',title:['Završni test — Obrtna tela','Завршни тест — Обртна тела']}
   ]
 };
 
@@ -80,7 +81,8 @@ const G8_LESSON_IDS={
   'slicnost':['g8-proporcionalnost-duzi','g8-talesova-teorema','g8-slicnost-trouglova','g8-euklidove-teoreme','g8-obim-povrsina-slicnih','g8-primena-slicnosti'],
   'linearne-funkcije':['g8-linearne-jednacine','g8-linearne-nejednacine','g8-tekstualni-zadaci-jednacine','g8-pojam-funkcije','g8-linearna-funkcija','g8-grafik-nula-znak','g8-tok-paralelne-prave','g8-primena-linearne-funkcije'],
   'sistemi':['g8-jednacina-dve-nepoznate','g8-metoda-zamene','g8-metoda-suprotnih','g8-slozeni-sistemi','g8-diskusija-sistema','g8-primena-sistema'],
-  'prizma-piramida':['g8-tacka-prava-ravan','g8-kocka-kvadar','g8-prava-prizma','g8-pravilna-prizma','g8-piramida-elementi','g8-cetvorostrana-piramida','g8-trostrana-sestostrana-piramida','g8-slozeni-prizma-piramida']
+  'prizma-piramida':['g8-tacka-prava-ravan','g8-kocka-kvadar','g8-prava-prizma','g8-pravilna-prizma','g8-piramida-elementi','g8-cetvorostrana-piramida','g8-trostrana-sestostrana-piramida','g8-slozeni-prizma-piramida'],
+  'obrtna-tela':['g8-valjak','g8-valjak-presek','g8-kupa','g8-kupa-presek','g8-lopta','g8-slozena-obrtna']
 };
 
 const G7_LESSON_IDS={
@@ -105,7 +107,7 @@ const PREP_IDS_BY_GRADE={
   5:['priprema-prvi-pismeni','priprema-drugi-pismeni','priprema-treci-pismeni','priprema-cetvrti-pismeni'],
   6:['g6-priprema-pismeni-1','g6-priprema-pismeni-2','g6-priprema-pismeni-3','g6-priprema-pismeni-4'],
   7:['g7-priprema-pismeni-1','g7-priprema-pismeni-2','g7-priprema-pismeni-3','g7-priprema-pismeni-4'],
-  8:['g8-priprema-pismeni-1','g8-priprema-pismeni-2','g8-priprema-pismeni-3']
+  8:['g8-priprema-pismeni-1','g8-priprema-pismeni-2','g8-priprema-pismeni-3','g8-priprema-pismeni-4']
 };
 
 const EXAM_POINTS=[12,14,16,18,20,20];
@@ -113,7 +115,7 @@ const AREAS_BY_GRADE={
   5:['prirodni','deljivost','skupovi','razlomci','geometrija'],
   6:['celi-brojevi','trougao','racionalni-brojevi','cetvorougao','povrsina','proporcionalnost'],
   7:['realni-brojevi','pitagora','stepeni','mnogougao','polinomi','krug-podaci'],
-  8:['slicnost','linearne-funkcije','sistemi','prizma-piramida']
+  8:['slicnost','linearne-funkcije','sistemi','prizma-piramida','obrtna-tela']
 };
 let statusBanner=null;
 

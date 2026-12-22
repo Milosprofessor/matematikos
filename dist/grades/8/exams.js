@@ -575,6 +575,114 @@ registerExams({
         answer:'a) H = 2 cm, P = (24√3 + 48) cm², V = 16√3 cm³;  b) h = 6 cm.'
       }
     ]
+  },
+
+  'g8-test-obrtna-tela':{
+    title:'Završni test — Obrtna tela (valjak, kupa i lopta · 8. razred)',
+    subtitle:'Valjak i ravnostrani valjak, osni preseci, kupa i kružni isečak omotača, lopta i presek ravni, složena obrtna tela i pretapanje.',
+    durationMin:45,
+    tools:'Sveska u kvadratiće, olovka i geometrijski pribor (bez digitrona)',
+    advice:'Uvek proveri da li je dat poluprečnik r ili prečnik 2r, nacrtaj pravougli trougao za izvodnicu s i presek lopte, i ostavi tačan rezultat sa π!',
+    tasks:[
+      {
+        level:'basic',points:12,topic:'Valjak — površina i zapremina',
+        prompt:'Prečnik osnove valjka je 8 cm, a visina valjka je H = 7 cm. Izračunaj površinu P i zapreminu V valjka (ostavi tačno π).',
+        hint:'Prvo r = 8 / 2 = 4 cm ⇒ P = 2rπ(r + H), V = r²πH!',
+        steps:['r = 4 cm, B = 16π cm², M = 56π cm².','P = 32π + 56π = 88π cm²;  V = 16π · 7 = 112π cm³.'],
+        rubric:'4 poena za r, B i M + 4 poena za P + 4 poena za V.',
+        answer:'P = 88π cm²,  V = 112π cm³.'
+      },
+      {
+        level:'basic',points:14,topic:'Osni presek i ravnostrani valjak',
+        prompt:'a) Površina osnog preseka valjka je 60 cm². Kolika je površina njegovog omotača M?<br>b) Dijagonala osnog preseka ravnostranog valjka je d = 10√2 cm. Izračunaj P i V tog valjka.',
+        hint:'a) M = P_op · π;  b) 2r = 10 ⇒ r = 5 cm, H = 10 cm!',
+        steps:['a) M = 60π cm².','b) r = 5 cm, H = 10 cm ⇒ P = 6 · 25π = 150π cm²;  V = 2 · 125π = 250π cm³.'],
+        rubric:'4 poena za a) + 10 poena za b).',
+        answer:'a) M = 60π cm²;  b) P = 150π cm², V = 250π cm³.'
+      },
+      {
+        level:'medium',points:16,topic:'Kupa — Pitagora, P i V',
+        prompt:'Poluprečnik osnove kupe je r = 6 cm, a visina H = 8 cm. Izračunaj izvodnicu s, površinu P, zapreminu V i centralni ugao α razvijenog omotača.',
+        hint:'s = √(6² + 8²) = 10 cm;  α = (r/s) · 360°!',
+        steps:['s = 10 cm;  P = 6π(6 + 10) = 96π cm²;  V = (36π · 8)/3 = 96π cm³.','α = (6/10) · 360° = 216°.'],
+        rubric:'4 poena za s + 4 poena za P + 4 poena za V + 4 poena za α.',
+        answer:'s = 10 cm,  P = 96π cm²,  V = 96π cm³,  α = 216°.'
+      },
+      {
+        level:'medium',points:18,topic:'Razvijanje omotača kupe i ravnostrana kupa',
+        prompt:'a) Kružni isečak poluprečnika 15 cm i ugla 216° savijen je u omotač kupe. Izračunaj r, H i V kupe.<br>b) Površina ravnostrane kupe je P = 75π cm². Izračunaj poluprečnik r i izvodnicu s.',
+        hint:'a) s = 15, r = 15 · (216/360) = 9 ⇒ H = 12;  b) 3r²π = 75π!',
+        steps:['a) r = 9 cm, H = 12 cm ⇒ V = (81π · 12)/3 = 324π cm³.','b) r² = 25 ⇒ r = 5 cm, s = 2r = 10 cm.'],
+        rubric:'10 poena za a) + 8 poena za b).',
+        answer:'a) r = 9 cm, H = 12 cm, V = 324π cm³;  b) r = 5 cm, s = 10 cm.'
+      },
+      {
+        level:'advanced',points:20,topic:'Lopta i presek ravni',
+        prompt:'a) Zapremina lopte iznosi V = 288π cm³. Izračunaj poluprečnik R i površinu sfere P.<br>b) Lopta poluprečnika R = 13 cm presečena je ravni na rastojanju 5 cm od centra. Izračunaj obim i površinu preseka.',
+        hint:'a) (4/3)R³ = 288 ⇒ R³ = 216 ⇒ R = 6 cm;  b) r_p = √(13² − 5²) = 12 cm!',
+        steps:['a) R = 6 cm ⇒ P = 4 · 36π = 144π cm².','b) r_p = 12 cm ⇒ O_p = 24π cm, P_p = 144π cm².'],
+        rubric:'10 poena za a) + 10 poena za b).',
+        answer:'a) R = 6 cm, P = 144π cm²;  b) O_p = 24π cm, P_p = 144π cm².'
+      },
+      {
+        level:'advanced',points:20,topic:'Složena obrtna tela (silos i pretapanje)',
+        prompt:'a) Silos čine valjak (r = 3 m, H₁ = 6 m) i kupa iste osnove visine H₂ = 4 m. Izračunaj ukupnu površinu P (sa dnom) i zapreminu V.<br>b) Koliko olovnih kuglica poluprečnika 2 cm se može izliti od jedne kugle poluprečnika 6 cm?',
+        hint:'a) s = 5 m, P = B + M_valj + M_kup;  b) n = (6/2)³!',
+        steps:['a) s = 5 m;  P = 9π + 36π + 15π = 60π m²;  V = 54π + 12π = 66π m³.','b) n = 3³ = 27 kuglica.'],
+        rubric:'14 poena za a) + 6 poena za b).',
+        answer:'a) P = 60π m², V = 66π m³;  b) 27 kuglica.'
+      }
+    ],
+    tasksB:[
+      {
+        level:'basic',points:12,topic:'Valjak — površina i zapremina',
+        prompt:'Prečnik osnove valjka je 10 cm, a visina H = 6 cm. Izračunaj površinu P i zapreminu V valjka (ostavi tačno π).',
+        hint:'Prvo r = 5 cm ⇒ P = 2rπ(r + H), V = r²πH!',
+        steps:['r = 5 cm, B = 25π cm², M = 60π cm².','P = 50π + 60π = 110π cm²;  V = 25π · 6 = 150π cm³.'],
+        rubric:'4 poena za r, B i M + 4 poena za P + 4 poena za V.',
+        answer:'P = 110π cm²,  V = 150π cm³.'
+      },
+      {
+        level:'basic',points:14,topic:'Osni presek i ravnostrani valjak',
+        prompt:'a) Površina osnog preseka valjka je 84 cm². Kolika je površina njegovog omotača M?<br>b) Površina osnog preseka ravnostranog valjka je 64 cm². Izračunaj P i V tog valjka.',
+        hint:'a) M = P_op · π;  b) (2r)² = 64 ⇒ r = 4 cm, H = 8 cm!',
+        steps:['a) M = 84π cm².','b) r = 4 cm, H = 8 cm ⇒ P = 6 · 16π = 96π cm²;  V = 2 · 64π = 128π cm³.'],
+        rubric:'4 poena za a) + 10 poena za b).',
+        answer:'a) M = 84π cm²;  b) P = 96π cm², V = 128π cm³.'
+      },
+      {
+        level:'medium',points:16,topic:'Kupa — Pitagora, P i V',
+        prompt:'Poluprečnik osnove kupe je r = 5 cm, a izvodnica s = 13 cm. Izračunaj visinu H, površinu P, zapreminu V i površinu osnog preseka P_op.',
+        hint:'H = √(13² − 5²) = 12 cm;  P_op = r · H!',
+        steps:['H = 12 cm;  P = 5π(5 + 13) = 90π cm²;  V = (25π · 12)/3 = 100π cm³.','P_op = 5 · 12 = 60 cm².'],
+        rubric:'4 poena za H + 4 poena za P + 4 poena za V + 4 poena za P_op.',
+        answer:'H = 12 cm,  P = 90π cm²,  V = 100π cm³,  P_op = 60 cm².'
+      },
+      {
+        level:'medium',points:18,topic:'Razvijanje omotača kupe i ravnostrana kupa',
+        prompt:'a) Kružni isečak poluprečnika 10 cm i ugla 288° savijen je u omotač kupe. Izračunaj r, H i V kupe.<br>b) Površina ravnostrane kupe je P = 108π cm². Izračunaj poluprečnik r i visinu H.',
+        hint:'a) s = 10, r = 10 · (288/360) = 8 ⇒ H = 6;  b) 3r²π = 108π!',
+        steps:['a) r = 8 cm, H = 6 cm ⇒ V = (64π · 6)/3 = 128π cm³.','b) r² = 36 ⇒ r = 6 cm, H = 6√3 cm.'],
+        rubric:'10 poena za a) + 8 poena za b).',
+        answer:'a) r = 8 cm, H = 6 cm, V = 128π cm³;  b) r = 6 cm, H = 6√3 cm.'
+      },
+      {
+        level:'advanced',points:20,topic:'Lopta i presek ravni',
+        prompt:'a) Površina sfere je P = 324π cm². Izračunaj poluprečnik R i zapreminu lopte V.<br>b) Presek lopte ravni na rastojanju 6 cm od centra ima površinu 64π cm². Izračunaj površinu P cele lopte.',
+        hint:'a) 4R² = 324 ⇒ R = 9 cm;  b) r_p = 8 ⇒ R = 10 cm!',
+        steps:['a) R = 9 cm ⇒ V = (4/3) · 729π = 972π cm³.','b) R = √(6² + 8²) = 10 cm ⇒ P = 4 · 100π = 400π cm².'],
+        rubric:'10 poena za a) + 10 poena za b).',
+        answer:'a) R = 9 cm, V = 972π cm³;  b) P = 400π cm².'
+      },
+      {
+        level:'advanced',points:20,topic:'Složena obrtna tela (kapsula i pretapanje)',
+        prompt:'a) Kapsula se sastoji od valjka (r = 3 cm, H = 8 cm) i po jedne polulopte istog poluprečnika na oba kraja. Izračunaj P i V.<br>b) Olovna kugla poluprečnika R = 6 cm pretopi se u valjak poluprečnika r = 6 cm. Kolika je visina H valjka?',
+        hint:'a) Dve polulopte = 1 lopta;  b) 288π = 36πH!',
+        steps:['a) P = 48π + 36π = 84π cm²;  V = 72π + 36π = 108π cm³.','b) (4/3)·216π = 36πH ⇒ 288 = 36H ⇒ H = 8 cm.'],
+        rubric:'14 poena za a) + 6 poena za b).',
+        answer:'a) P = 84π cm², V = 108π cm³;  b) H = 8 cm.'
+      }
+    ]
   }
 });
 
@@ -583,7 +691,8 @@ const testItems=[
   ['g8-test-slicnost',null,L('Završni test — Sličnost i Talesova teorema','Завршни тест — Сличност и Талесова теорема'),'test'],
   ['g8-test-linearne',null,L('Završni test — Linearne jednačine i funkcija','Завршни тест — Линеарне једначине и функција'),'test'],
   ['g8-test-sistemi',null,L('Završni test — Sistemi linearnih jednačina','Завршни тест — Системи линеарних једначина'),'test'],
-  ['g8-test-prizma-piramida',null,L('Završni test — Prizma i piramida','Завршни тест — Призма и пирамида'),'test']
+  ['g8-test-prizma-piramida',null,L('Završni test — Prizma i piramida','Завршни тест — Призма и пирамида'),'test'],
+  ['g8-test-obrtna-tela',null,L('Završni test — Obrtna tela (valjak, kupa i lopta)','Завршни тест — Обртна тела (ваљак, купа и лопта)'),'test']
 ];
 
 const testLessons={};

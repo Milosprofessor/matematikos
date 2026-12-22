@@ -1,7 +1,7 @@
 (function(){
 const L=(lat,cyrl)=>[lat,cyrl];
 
-const AREA_KEYS=['slicnost','linearne-funkcije','sistemi','prizma-piramida'];
+const AREA_KEYS=['slicnost','linearne-funkcije','sistemi','prizma-piramida','obrtna-tela'];
 
 let loaded=false;
 let loadingPromise=null;
@@ -44,9 +44,9 @@ window.MatematikONPodsetnikByGrade[8]={
   grade:8,
   areaKeys:AREA_KEYS,
   eyebrow:L('PODSETNIK ZA 8. RAZRED · SVE NA JEDNOM MESTU','ПОДСЕТНИК ЗА 8. РАЗРЕД · СВЕ НА ЈЕДНОМ МЕСТУ'),
-  lead:L('Pregled najvažnijih formula, pravila i čestih zamki za aktivne oblasti 8. razreda (trenutno 28 lekcija: Sličnost, Linearna funkcija, Sistemi, Prizma i piramida). Idealno za brzo ponavljanje ili A4 štampu.','Преглед најважнијих формула, правила и честих замки за активне области 8. разреда (тренутно 28 лекција: Сличност, Линеарна функција, Системи, Призма и пирамида). Идеално за брзо понављање или А4 штампу.'),
-  searchPlaceholder:L('Filtriraj formulu ili pojam (npr. Tales, y = kx + n, zamena, kocka, prizma, piramida, apotema)...','Филтрирај формулу или појам (нпр. Талес, y = kx + n, замена, коцка, призма, пирамида, апотема)...'),
-  emptyHint:L('Pokušaj sa drugim pojmom (npr. Tales, y = kx + n, sistemi, kvadar, prizma, piramida, tetraedar) ili izaberi „Sve oblasti”.','Покушај са другим појмом (нпр. Талес, y = kx + n, системи, квадар, призма, пирамида, тетраедар) или изабери „Све области”.'),
+  lead:L('Pregled najvažnijih formula, pravila i čestih zamki za aktivne oblasti 8. razreda (trenutno 34 lekcije: Sličnost, Linearna funkcija, Sistemi, Prizma i piramida, Obrtna tela). Idealno za brzo ponavljanje ili A4 štampu.','Преглед најважнијих формула, правила и честих замки за активне области 8. разреда (тренутно 34 лекције: Сличност, Линеарна функција, Системи, Призма и пирамида, Обртна тела). Идеално за брзо понављање или А4 штампу.'),
+  searchPlaceholder:L('Filtriraj formulu ili pojam (npr. Tales, y = kx + n, zamena, prizma, piramida, valjak, kupa, lopta)...','Филтрирај формулу или појам (нпр. Талес, y = kx + n, замена, призма, пирамида, ваљак, купа, лопта)...'),
+  emptyHint:L('Pokušaj sa drugim pojmom (npr. Tales, y = kx + n, sistemi, prizma, piramida, valjak, kupa, lopta) ili izaberi „Sve oblasti”.','Покушај са другим појмом (нпр. Талес, y = kx + n, системи, призма, пирамида, ваљак, купа, лопта) или изабери „Све области”.'),
   ensureLoaded,
   getGroups,
   isLoaded:()=>loaded

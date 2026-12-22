@@ -846,13 +846,225 @@ function mountPrismPyramidLab(lessonId,slot){
   paint();
 }
 
+/* ==================== 5. LABORATORIJA: OBRTNA TELA (VALJAK, KUPA, LOPTA) ==================== */
+const ROT_LAB_LESSONS=new Set([
+  'g8-valjak',
+  'g8-valjak-presek',
+  'g8-kupa',
+  'g8-kupa-presek',
+  'g8-lopta',
+  'g8-slozena-obrtna',
+  'g8-priprema-pismeni-4'
+]);
+
+function mountRotationalLab(lessonId,slot){
+  if(!slot)return;
+  let mode=lessonId==='g8-lopta'?'sphere':(lessonId.includes('kupa')?'cone':'cylinder');
+  let cr=4,cH=8;
+  let kr=6,kH=8;
+  let sR=10,sd=6;
+  let streak=0,ch=null,chFeedback='';
+
+  const POOL=[
+    {q:tx('Valjak ima r = 3 cm i H = 5 cm. Ako je P = k·π cm², koliki je broj k?','Ваљак има r = 3 cm и H = 5 cm. Ако је P = k·π cm², колики је број k?'),ans:48},
+    {q:tx('Površina osnog preseka valjka je 60 cm². Ako je omotač M = k·π cm², koliko je k?','Површина осног пресека ваљка је 60 cm². Ако је омотач M = k·π cm², колико је k?'),ans:60},
+    {q:tx('Ravnostrani valjak ima r = 5 cm. Ako je zapremina V = k·π cm³, koliko je k?','Равнострани ваљак има r = 5 cm. Ако је запремина V = k·π cm³, колико је k?'),ans:250},
+    {q:tx('Kupa ima r = 6 cm i H = 8 cm. Kolika je njena izvodnica s (u cm)?','Купа има r = 6 cm и H = 8 cm. Колика је њена изводница s (у cm)?'),ans:10},
+    {q:tx('Kupa ima r = 3 cm i izvodnicu s = 12 cm. Koliki je centralni ugao α omotača (u °)?','Купа има r = 3 cm и изводницу s = 12 cm. Колики је централни угао α омотача (у °)?'),ans:90},
+    {q:tx('Lopta poluprečnika R = 10 cm presečena je ravni na rastojanju d = 6 cm. Koliki je r_p preseka?','Лопта полупречника R = 10 cm пресечена је равни на растојању d = 6 cm. Колики је r_p пресека?'),ans:8},
+    {q:tx('Lopta ima R = 6 cm. Ako je njena zapremina V = k·π cm³, koliki je broj k?','Лопта има R = 6 cm. Ако је њена запремина V = k·π cm³, колики је број k?'),ans:288},
+    {q:tx('Koliko olovnih kuglica r = 2 cm može da se izlije od jedne kugle R = 6 cm?','Колико оловних куглица r = 2 cm може да се излије од једне кугле R = 6 cm?'),ans:27}
+  ];
+
+  function nextRotCh(keepFeedback=false){
+    const prev=ch;
+    let pick=POOL[Math.floor(Math.random()*POOL.length)];
+    if(prev&&POOL.length>1&&pick.q===prev.q)pick=POOL[(POOL.indexOf(prev)+1)%POOL.length];
+    ch=pick;
+    if(!keepFeedback)chFeedback='';
+  }
+  nextRotCh();
+
+  function buildCylSvg(){
+    const isEq=cH===2*cr;
+    const B=cr*cr, M=2*cr*cH, P=2*B+M, V=B*cH, Pop=2*cr*cH;
+    const dSq=4*cr*cr+cH*cH;
+    return `<svg class="g6-lab-svg" viewBox="0 0 640 228" role="img" aria-label="${tx('3D valjak i osni presek','3D ваљак и осни пресек')}">
+      <ellipse cx="144" cy="54" rx="68" ry="18" fill="rgba(13,110,122,0.16)" stroke="#0d6e7a" stroke-width="2.2"/>
+      <path d="M76,54 L76,184 A68,18 0 0,0 212,184 L212,54" fill="rgba(85,40,201,0.08)" stroke="#5528c9" stroke-width="2.2"/>
+      <rect x="76" y="54" width="136" height="130" fill="rgba(225,29,72,0.15)" stroke="#e11d48" stroke-width="2.2"/>
+      <line x1="76" y1="184" x2="212" y2="54" stroke="#059669" stroke-width="2.2" stroke-dasharray="5 3"/>
+      <line x1="144" y1="184" x2="212" y2="184" stroke="#0d6e7a" stroke-width="2.4"/>
+      <text x="178" y="178" text-anchor="middle" font-size="12" font-weight="800" fill="#0d6e7a">r=${cr}</text>
+      <text x="66" y="124" text-anchor="end" font-size="12.5" font-weight="800" fill="#e11d48">H=${cH}</text>
+      <text x="144" y="216" text-anchor="middle" font-size="12" font-weight="800" fill="#5528c9">2r = ${2*cr}${isEq?' (= H!)':''}</text>
+      <rect x="306" y="14" width="318" height="200" rx="14" fill="rgba(85,40,201,0.08)" stroke="#5528c9" stroke-width="1.6"/>
+      <text x="465" y="40" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5528c9">${isEq?tx('Ravnostrani valjak (H = 2r)','Равнострани ваљак (H = 2r)'):tx('Pravi kružni valjak','Прави кружни ваљак')} (r=${cr}, H=${cH})</text>
+      <text x="465" y="70" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0d6e7a">B = ${B}π   |   M = 2rπH = ${M}π</text>
+      <text x="465" y="102" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">P = 2rπ(r + H) = ${P}π</text>
+      <text x="465" y="134" text-anchor="middle" font-size="14" font-weight="800" fill="#059669">V = r²πH = ${V}π</text>
+      <line x1="330" y1="150" x2="600" y2="150" stroke="currentColor" stroke-width="1" opacity="0.22"/>
+      <text x="465" y="176" text-anchor="middle" font-size="12.5" font-weight="800" fill="#e11d48">${tx('Osni presek','Осни пресек')}: P_op = ${Pop}   |   d = ${fmtSqrt(dSq)}</text>
+      <text x="465" y="200" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">M = P_op · π = ${Pop}π ✓</text>
+    </svg>`;
+  }
+
+  function buildConeSvg(){
+    const sSq=kr*kr+kH*kH, sVal=Math.sqrt(sSq), sExact=Math.abs(sVal-Math.round(sVal))<1e-9;
+    const isEq=sExact&&Math.round(sVal)===2*kr;
+    const B=kr*kr, Mval=kr*sVal, Pval=B+Mval, Vnum=B*kH, vExact=Vnum%3===0;
+    const alpha=(kr/sVal)*360, aExact=Math.abs(alpha-Math.round(alpha))<1e-6;
+    const sStr=sExact?String(Math.round(sVal)):fmtDec(sVal,2);
+    const vStr=vExact?`${Vnum/3}π`:`(${Vnum}/3)π ≈ ${fmtDec(Vnum/3,2)}π`;
+    return `<svg class="g6-lab-svg" viewBox="0 0 640 228" role="img" aria-label="${tx('3D kupa i trougao (r, H, s)','3D купа и троугао (r, H, s)')}">
+      <ellipse cx="144" cy="186" rx="74" ry="18" fill="rgba(13,110,122,0.16)" stroke="#0d6e7a" stroke-width="2.2"/>
+      <polygon points="144,34 144,186 218,186" fill="rgba(225,29,72,0.20)" stroke="#e11d48" stroke-width="2.4"/>
+      <line x1="144" y1="34" x2="70" y2="186" stroke="#5528c9" stroke-width="2.4"/>
+      <line x1="144" y1="34" x2="218" y2="186" stroke="#e11d48" stroke-width="2.6"/>
+      <rect x="144" y="174" width="12" height="12" fill="none" stroke="#e11d48" stroke-width="1.6"/>
+      <text x="136" y="122" text-anchor="end" font-size="12.5" font-weight="800" fill="#e11d48">H=${kH}</text>
+      <text x="180" y="180" text-anchor="middle" font-size="12" font-weight="800" fill="#059669">r=${kr}</text>
+      <text x="194" y="108" font-size="12.5" font-weight="800" fill="#e11d48">s${sExact?'=':'≈'}${sStr}</text>
+      <rect x="306" y="14" width="318" height="200" rx="14" fill="rgba(225,29,72,0.08)" stroke="#e11d48" stroke-width="1.6"/>
+      <text x="465" y="40" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5528c9">${isEq?tx('Ravnostrana kupa (s = 2r)','Равнострана купа (s = 2r)'):tx('Prava kružna kupa','Права кружна купа')} (r=${kr}, H=${kH})</text>
+      <text x="465" y="68" text-anchor="middle" font-size="13" font-weight="800" fill="#e11d48">s = √(${kr}² + ${kH}²) ${sExact?'=':'≈'} ${sStr}</text>
+      <text x="465" y="96" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0d6e7a">B = ${B}π   |   M = rπs ${sExact?'=':'≈'} ${fmtDec(Mval,2)}π</text>
+      <text x="465" y="126" text-anchor="middle" font-size="13.5" font-weight="800" fill="currentColor">P = rπ(r + s) ${sExact?'=':'≈'} ${fmtDec(Pval,2)}π</text>
+      <text x="465" y="156" text-anchor="middle" font-size="13.5" font-weight="800" fill="#059669">V = r²πH / 3 = ${vStr}</text>
+      <text x="465" y="188" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">P_op = rH = ${kr*kH}   |   α ${aExact?'=':'≈'} ${fmtDec(alpha,1)}°</text>
+    </svg>`;
+  }
+
+  function buildSphereSvg(){
+    const dUse=Math.min(sd,sR-1);
+    const rpSq=sR*sR-dUse*dUse, rpVal=Math.sqrt(rpSq), rpExact=Math.abs(rpVal-Math.round(rpVal))<1e-9;
+    const P=4*sR*sR, Vnum=4*sR*sR*sR, vExact=Vnum%3===0;
+    const vStr=vExact?`${Vnum/3}π`:`(${Vnum}/3)π ≈ ${fmtDec(Vnum/3,2)}π`;
+    const cutY=114-(dUse/sR)*68;
+    const cutRx=Math.max(12,(rpVal/sR)*82);
+    return `<svg class="g6-lab-svg" viewBox="0 0 640 228" role="img" aria-label="${tx('3D lopta i presek ravni','3D лопта и пресек равни')}">
+      <circle cx="144" cy="114" r="82" fill="rgba(85,40,201,0.10)" stroke="#5528c9" stroke-width="2.4"/>
+      <ellipse cx="144" cy="114" rx="82" ry="20" fill="none" stroke="#5528c9" stroke-width="1.3" stroke-dasharray="4 3"/>
+      <ellipse cx="144" cy="${cutY.toFixed(1)}" rx="${cutRx.toFixed(1)}" ry="${Math.max(6,cutRx*0.22).toFixed(1)}" fill="rgba(13,110,122,0.24)" stroke="#0d6e7a" stroke-width="2"/>
+      ${dUse>0?`<polygon points="144,114 144,${cutY.toFixed(1)} ${(144+cutRx).toFixed(1)},${cutY.toFixed(1)}" fill="rgba(225,29,72,0.22)" stroke="#e11d48" stroke-width="2.2"/>`:`<line x1="144" y1="114" x2="226" y2="114" stroke="#e11d48" stroke-width="2.4"/>`}
+      <circle cx="144" cy="114" r="3.5" fill="#e11d48"/>
+      <text x="136" y="${((114+cutY)/2+4).toFixed(1)}" text-anchor="end" font-size="12" font-weight="800" fill="#e11d48">${dUse>0?`d=${dUse}`:'O'}</text>
+      <text x="${(144+cutRx/2).toFixed(1)}" y="${(cutY-6).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0d6e7a">r_p${rpExact?'=':'≈'}${fmtDec(rpVal,2)}</text>
+      <text x="144" y="214" text-anchor="middle" font-size="12" font-weight="800" fill="#5528c9">R = ${sR}</text>
+      <rect x="306" y="14" width="318" height="200" rx="14" fill="rgba(5,150,105,0.08)" stroke="#059669" stroke-width="1.6"/>
+      <text x="465" y="40" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5528c9">${tx('Lopta i presek ravni','Лопта и пресек равни')} (R=${sR}, d=${dUse})</text>
+      <text x="465" y="72" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">P = 4R²π = ${P}π</text>
+      <text x="465" y="104" text-anchor="middle" font-size="13.5" font-weight="800" fill="#059669">V = (4/3)R³π = ${vStr}</text>
+      <line x1="330" y1="122" x2="600" y2="122" stroke="currentColor" stroke-width="1" opacity="0.22"/>
+      <text x="465" y="150" text-anchor="middle" font-size="13" font-weight="800" fill="#e11d48">r_p = √(${sR}² − ${dUse}²) ${rpExact?'=':'≈'} ${fmtDec(rpVal,2)}</text>
+      <text x="465" y="180" text-anchor="middle" font-size="13" font-weight="800" fill="#0d6e7a">${dUse===0?tx('VELIKI KRUG','ВЕЛИКИ КРУГ'):tx('Presek','Пресек')}: P_p = r_p²π = ${rpSq}π</text>
+      <text x="465" y="202" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">P_sfera = 4 · P_veliki_krug = 4 · ${sR*sR}π ✓</text>
+    </svg>`;
+  }
+
+  function paint(){
+    const dUse=Math.min(sd,sR-1);
+    slot.innerHTML=`
+      <section id="lekcija-lab" class="studio-section" aria-label="${tx('Interaktivna 3D laboratorija — Obrtna tela','Интерактивна 3D лабораторија — Обртна тела')}">
+        <div class="g6-lab-card">
+          <div class="g6-lab-head">
+            <div>
+              <span class="g6-lab-badge">🧪 ${tx('INTERAKTIVNA 3D LABORATORIJA · 8. RAZRED','ИНТЕРАКТИВНА 3D ЛАБОРАТОРИЈА · 8. РАЗРЕД')}</span>
+              <h2>${tx('Valjak, kupa i lopta — preseci, P i V preko π','Ваљак, купа и лопта — пресеци, P и V преко π')}</h2>
+            </div>
+            <div class="g6-lab-tabs" role="tablist">
+              <button type="button" class="g6-lab-btn ${mode==='cylinder'?'active':''}" data-ot8-mode="cylinder">${tx('Valjak','Ваљак')}</button>
+              <button type="button" class="g6-lab-btn ${mode==='cone'?'active':''}" data-ot8-mode="cone">${tx('Kupa','Купа')}</button>
+              <button type="button" class="g6-lab-btn ${mode==='sphere'?'active':''}" data-ot8-mode="sphere">${tx('Lopta','Лопта')}</button>
+              <button type="button" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-ot8-mode="challenge">🎯 ${tx('Mini-izazov','Мини-изазов')}</button>
+            </div>
+          </div>
+          <div class="g6-lab-body">
+            ${mode==='cylinder'?`
+              ${buildCylSvg()}
+              <div class="g6-lab-controls">
+                <label class="g6-lab-slider"><span>r = <b>${cr}</b></span><input type="range" min="2" max="10" step="1" value="${cr}" data-ot8-cr></label>
+                <label class="g6-lab-slider"><span>H = <b>${cH}</b></span><input type="range" min="2" max="16" step="1" value="${cH}" data-ot8-ch></label>
+                <div class="g6-lab-tabs" style="margin-top:6px">
+                  ${[[5,10,tx('Ravnostrani (r=5, H=10)','Равнострани (r=5, H=10)')],[3,8,'(r=3, H=8) ⇒ d=10'],[4,6,'(r=4, H=6) ⇒ d=10'],[6,5,'(r=6, H=5) ⇒ d=13']].map(([xr,xh,lbl])=>`<button type="button" class="g6-lab-btn ${cr===xr&&cH===xh?'active':''}" data-ot8-cp="${xr},${xh}">${lbl}</button>`).join('')}
+                </div>
+              </div>
+              <p class="g6-lab-readout">${tx('Primetite zlatnu prečicu: površina omotača valjka je UVEK M = P_op · π, a za H = 2r valjak je ravnostrani!','Приметите златну пречицу: површина омотача ваљка је УВЕК M = P_op · π, а за H = 2r ваљак је равнострани!')}</p>
+            `:mode==='cone'?`
+              ${buildConeSvg()}
+              <div class="g6-lab-controls">
+                <label class="g6-lab-slider"><span>r = <b>${kr}</b></span><input type="range" min="3" max="12" step="1" value="${kr}" data-ot8-kr></label>
+                <label class="g6-lab-slider"><span>H = <b>${kH}</b></span><input type="range" min="4" max="15" step="1" value="${kH}" data-ot8-kh></label>
+                <div class="g6-lab-tabs" style="margin-top:6px">
+                  ${[[3,4,'(r=3, H=4) ⇒ s=5'],[6,8,'(r=6, H=8) ⇒ s=10'],[5,12,'(r=5, H=12) ⇒ s=13'],[8,15,'(r=8, H=15) ⇒ s=17']].map(([xr,xh,lbl])=>`<button type="button" class="g6-lab-btn ${kr===xr&&kH===xh?'active':''}" data-ot8-kp="${xr},${xh}">${lbl}</button>`).join('')}
+                </div>
+              </div>
+              <p class="g6-lab-readout">${tx('Crveni trougao (r, H, s) daje izvodnicu s = √(r² + H²), a centralni ugao razvijenog omotača je α = (r/s) · 360°!','Црвени троугао (r, H, s) даје изводницу s = √(r² + H²), а централни угао развијеног омотача је α = (r/s) · 360°!')}</p>
+            `:mode==='sphere'?`
+              ${buildSphereSvg()}
+              <div class="g6-lab-controls">
+                <label class="g6-lab-slider"><span>R = <b>${sR}</b></span><input type="range" min="3" max="13" step="1" value="${sR}" data-ot8-sr></label>
+                <label class="g6-lab-slider"><span>d = <b>${dUse}</b></span><input type="range" min="0" max="${sR-1}" step="1" value="${dUse}" data-ot8-sd></label>
+                <div class="g6-lab-tabs" style="margin-top:6px">
+                  ${[[5,3,'(R=5, d=3) ⇒ r_p=4'],[10,6,'(R=10, d=6) ⇒ r_p=8'],[13,5,'(R=13, d=5) ⇒ r_p=12'],[6,0,tx('Veliki krug (R=6, d=0)','Велики круг (R=6, d=0)')]].map(([xr,xd,lbl])=>`<button type="button" class="g6-lab-btn ${sR===xr&&dUse===xd?'active':''}" data-ot8-sp="${xr},${xd}">${lbl}</button>`).join('')}
+                </div>
+              </div>
+              <p class="g6-lab-readout">${tx('Presek lopte ravni na rastojanju d od centra uvek je krug poluprečnika r_p = √(R² − d²), a za d = 0 dobijaš veliki krug!','Пресек лопте равни на растојању d од центра увек је круг полупречника r_p = √(R² − d²), а за d = 0 добијаш велики круг!')}</p>
+            `:`
+              <div class="g6-lab-challenge">
+                <p class="g6-lab-ch-q"><strong>${tx('Zadatak:','Задатак:')}</strong> ${ch.q}</p>
+                <form class="g6-lab-ch-form" data-ot8-form>
+                  <input type="text" class="g6-lab-input" inputmode="decimal" autocomplete="off" placeholder="${tx('Unesi broj (npr. 48)','Унеси број (нпр. 48)')}" data-ot8-input>
+                  <button type="submit" class="g6-lab-btn active">${tx('Proveri','Провери')}</button>
+                  <button type="button" class="g6-lab-btn" data-ot8-next>↻ ${tx('Sledeći zadatak','Следећи задатак')}</button>
+                </form>
+                <p class="g6-lab-readout">${chFeedback||tx(`Tačan niz pogodaka: ${streak}`,`Тачан низ погодака: ${streak}`)}</p>
+              </div>
+            `}
+          </div>
+        </div>
+      </section>
+    `;
+
+    slot.querySelectorAll('[data-ot8-mode]').forEach(btn=>btn.addEventListener('click',()=>{mode=btn.dataset.ot8Mode;paint()}));
+    slot.querySelector('[data-ot8-cr]')?.addEventListener('input',e=>{cr=Number(e.target.value);paint()});
+    slot.querySelector('[data-ot8-ch]')?.addEventListener('input',e=>{cH=Number(e.target.value);paint()});
+    slot.querySelectorAll('[data-ot8-cp]').forEach(btn=>btn.addEventListener('click',()=>{const [xr,xh]=btn.dataset.ot8Cp.split(',').map(Number);cr=xr;cH=xh;paint()}));
+    slot.querySelector('[data-ot8-kr]')?.addEventListener('input',e=>{kr=Number(e.target.value);paint()});
+    slot.querySelector('[data-ot8-kh]')?.addEventListener('input',e=>{kH=Number(e.target.value);paint()});
+    slot.querySelectorAll('[data-ot8-kp]').forEach(btn=>btn.addEventListener('click',()=>{const [xr,xh]=btn.dataset.ot8Kp.split(',').map(Number);kr=xr;kH=xh;paint()}));
+    slot.querySelector('[data-ot8-sr]')?.addEventListener('input',e=>{sR=Number(e.target.value);if(sd>=sR)sd=sR-1;paint()});
+    slot.querySelector('[data-ot8-sd]')?.addEventListener('input',e=>{sd=Number(e.target.value);paint()});
+    slot.querySelectorAll('[data-ot8-sp]').forEach(btn=>btn.addEventListener('click',()=>{const [xr,xd]=btn.dataset.ot8Sp.split(',').map(Number);sR=xr;sd=xd;paint()}));
+    slot.querySelector('[data-ot8-next]')?.addEventListener('click',()=>{nextRotCh();paint()});
+    slot.querySelector('[data-ot8-form]')?.addEventListener('submit',e=>{
+      e.preventDefault();
+      const raw=(slot.querySelector('[data-ot8-input]')?.value||'').trim().replace(',','.').replace('−','-');
+      const val=Number(raw);
+      if(!raw||!Number.isFinite(val)){
+        chFeedback=tx('Unesi broj (npr. 48).','Унеси број (нпр. 48).');
+      }else if(Math.abs(val-ch.ans)<1e-6){
+        streak++;
+        chFeedback=tx(`✅ Tačno! (Prethodni zadatak: ${fmtDec(ch.ans)}) · Niz: ${streak} — Probaj sledeći!`,`✅ Тачно! (Претходни задатак: ${fmtDec(ch.ans)}) · Низ: ${streak} — Пробај следећи!`);
+        nextRotCh(true);
+      }else{
+        streak=0;
+        chFeedback=tx('❌ Pokušaj ponovo! Proveri poluprečnik r, Pitagoru za s ili faktor /3.','❌ Покушај поново! Провери полупречник r, Питагору за s или фактор /3.');
+      }
+      paint();
+    });
+  }
+  paint();
+}
+
 const g8LabsApi={
-  hasLab(id){return SIM_LAB_LESSONS.has(id)||LIN_LAB_LESSONS.has(id)||SYS_LAB_LESSONS.has(id)||PRISM_LAB_LESSONS.has(id)},
+  hasLab(id){return SIM_LAB_LESSONS.has(id)||LIN_LAB_LESSONS.has(id)||SYS_LAB_LESSONS.has(id)||PRISM_LAB_LESSONS.has(id)||ROT_LAB_LESSONS.has(id)},
   mount(id,slot){
     if(SIM_LAB_LESSONS.has(id))mountSimilarityLab(id,slot);
     else if(LIN_LAB_LESSONS.has(id))mountLinearFuncLab(id,slot);
     else if(SYS_LAB_LESSONS.has(id))mountSystemsLab(id,slot);
     else if(PRISM_LAB_LESSONS.has(id))mountPrismPyramidLab(id,slot);
+    else if(ROT_LAB_LESSONS.has(id))mountRotationalLab(id,slot);
   }
 };
 if(window.MatematikONGrades?.registerGradeLabs)window.MatematikONGrades.registerGradeLabs(8,g8LabsApi);

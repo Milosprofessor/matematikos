@@ -3099,6 +3099,147 @@ console.log(JSON.stringify({ units: allUnits.length, totalSlides, totalExamples,
     )
 
 
+def check_grade8_phase5() -> None:
+    node_code = r"""
+const fs = require('fs');
+const vm = require('vm');
+const path = require('path');
+const root = process.argv[1];
+const storage = new Map();
+const sandbox = {
+  window: {},
+  document: {
+    body: { dataset: { page: 'lesson' } },
+    querySelector: () => null,
+    querySelectorAll: () => [],
+    createElement: () => ({}),
+    getElementById: () => null,
+    documentElement: { setAttribute() {}, lang: 'sr-Cyrl' }
+  },
+  location: { search: '?razred=8&oblast=obrtna-tela', href: 'http://localhost/oblast.html?razred=8&oblast=obrtna-tela', pathname: '/oblast.html', hash: '' },
+  localStorage: {
+    getItem: k => (storage.has(k) ? storage.get(k) : null),
+    setItem: (k, v) => storage.set(k, String(v)),
+    removeItem: k => storage.delete(k)
+  },
+  URLSearchParams,
+  console,
+  getSiteScript: () => 'latn',
+  TextEncoder,
+  Uint8Array,
+  DataView,
+  Math
+};
+sandbox.window = sandbox;
+vm.createContext(sandbox);
+for (const rel of [
+  'grades-registry.js',
+  'workbook-helpers.js',
+  'lesson-studio.js',
+  'smart-practice-core.js',
+  'grades/8/catalog.js',
+  'grades/8/area-obrtna-tela.js',
+  'grades/8/practice-obrtna-tela.js',
+  'grades/8/exams.js',
+  'grades/8/labs.js'
+]) {
+  vm.runInContext(fs.readFileSync(path.join(root, rel), 'utf8'), sandbox, { filename: rel });
+}
+const wbs = sandbox.MatematikONWorkbooks || {};
+const exams = sandbox.MatematikONWrittenExams || {};
+const studio = sandbox.MatematikONLessonStudio;
+const prac = sandbox.MatematikONPracticeAreas?.['obrtna-tela'];
+const labs = sandbox.MatematikONGradeLabs;
+const errs = [];
+
+const expectedLessons = [
+  'g8-valjak',
+  'g8-valjak-presek',
+  'g8-kupa',
+  'g8-kupa-presek',
+  'g8-lopta',
+  'g8-slozena-obrtna'
+];
+const allUnits = [...expectedLessons, 'g8-priprema-pismeni-4'];
+
+let totalSlides = 0, totalExamples = 0, totalTasks = 0;
+const svgs = [];
+for (const id of allUnits) {
+  const wb = wbs[id];
+  if (!wb) { errs.push(`Nedostaje workbook: ${id}`); continue; }
+  const slides = studio.buildSlidesData(wb, id, 'Obrtna tela');
+  if (slides.length !== 9) errs.push(`${id}: ocekivano 9 slajdova, dobijeno ${slides.length}`);
+  totalSlides += slides.length;
+  if ((wb.examples || []).length !== 3) errs.push(`${id}: ocekivano 3 primera, dobijeno ${(wb.examples||[]).length}`);
+  totalExamples += (wb.examples || []).length;
+  if ((wb.tasks || []).length !== 6) errs.push(`${id}: ocekivano 6 zadataka, dobijeno ${(wb.tasks||[]).length}`);
+  totalTasks += (wb.tasks || []).length;
+  const svgFn = wb.svg;
+  if (typeof svgFn !== 'function') errs.push(`${id}: nedostaje SVG funkcija`);
+  else {
+    for (const sc of ['latn', 'cyrl']) svgs.push({ id: `${id}:${sc}`, xml: svgFn(sc) });
+  }
+  if (!labs || !labs.hasLab(id)) errs.push(`${id}: nedostaje 3D Obrtna tela laboratorija`);
+}
+
+const ex = exams['g8-test-obrtna-tela'];
+if (!ex) errs.push('Nedostaje g8-test-obrtna-tela');
+else {
+  if (!ex.subtitle || !ex.subtitle[0]) errs.push('g8-test-obrtna-tela: nedostaje subtitle');
+  for (const grp of ['A', 'B']) {
+    const list = ex.groups?.[grp] || [];
+    if (list.length !== 6) errs.push(`g8-test-obrtna-tela grupa ${grp}: ocekivano 6 zadataka`);
+    const pts = list.reduce((a, b) => a + (b.points || 0), 0);
+    if (pts !== 100) errs.push(`g8-test-obrtna-tela grupa ${grp}: zbir poena ${pts} != 100`);
+    for (const t of list) {
+      if (/\d+p\b/.test(t.rubric?.[0] || '')) errs.push(`g8-test-obrtna-tela grupa ${grp}: skracenica 'p' u rubric`);
+    }
+  }
+}
+
+let variants = 0;
+if (!prac || !prac.templates?.length) errs.push('Nedostaje practice-obrtna-tela.js');
+else {
+  if (!prac.topics || Object.keys(prac.topics).length !== 6) errs.push('practice-obrtna-tela.js: nedostaje topics (6 tema)!');
+  if (prac.testId !== 'g8-test-obrtna-tela') errs.push('practice-obrtna-tela.js: nedostaje testId g8-test-obrtna-tela!');
+  for (const t of prac.templates) {
+    for (let i = 0; i < t.variants.length; i++) {
+      const q = prac.build(t, i);
+      if (!prac.validate(q)) errs.push(`Nevalidna varijanta ${t.id}#${i}`);
+      const ansStr = q.kind === 'number' ? String(q.answer).replace('.', ',') : String(q.answer);
+      if (!sandbox.MatematikONSmartPractice.answerIsCorrect(q, ansStr)) {
+        errs.push(`Parser odbio odgovor u obrtna-tela/${t.id}:${i} -> ${ansStr}`);
+      }
+      variants++;
+    }
+  }
+}
+
+const pptBytes = studio.buildPptxBytes(wbs['g8-kupa'], 'Kupa', 'Obrtna tela', { area: 'obrtna-tela' });
+if (!pptBytes || pptBytes.length < 4000) errs.push('Neuspesan PPTX izvoz za 8. razred Faza 5');
+
+if (errs.length) { console.error(errs.join('\n')); process.exit(1); }
+console.log(JSON.stringify({ units: allUnits.length, totalSlides, totalExamples, totalTasks, variants, svgs }));
+"""
+    res = subprocess.run(["node", "-e", node_code, str(ROOT)], capture_output=True, text=True)
+    if res.returncode != 0:
+        fail(f"Grade 8 Faza 5 QA pao: {res.stderr.strip() or res.stdout.strip()}")
+        return
+    import json, xml.etree.ElementTree as ET
+    d = json.loads(res.stdout)
+    for item in d["svgs"]:
+        try:
+            ET.fromstring(item["xml"])
+        except Exception as exc:
+            fail(f"Nevalidan SVG XML u 8. razredu Faza 5 ({item['id']}): {exc}")
+            return
+    ok(
+        f"8. RAZRED FAZA 5 (OBRTNA TELA + 4. PISMENI) OK: {d['units']} jedinica sa {d['totalSlides']} bogatih slajdova (9/lekciji), "
+        f"{d['totalExamples']} rešenih primera, {d['totalTasks']} zadataka za svesku, Završni test Obrtna tela (A+B · 100p), "
+        f"{d['variants']} varijanti Pametnog vežbanja, {len(d['svgs'])} SVG dijagrama i 9-slajdni PPTX 100% validni"
+    )
+
+
 def check_grade8_site_tools() -> None:
     node_code = r"""
 const fs = require('fs');
@@ -3139,6 +3280,7 @@ for (const rel of [
   'grades/8/area-linearne.js',
   'grades/8/area-sistemi.js',
   'grades/8/area-prizma-piramida.js',
+  'grades/8/area-obrtna-tela.js',
   'grades/8/podsetnik.js',
   'site-search.js',
   'izvestaj.js'
@@ -3151,21 +3293,21 @@ if (!pod8) errs.push('Nedostaje MatematikONPodsetnikByGrade[8]');
 else {
   const groups = pod8.getGroups();
   const totalL = groups.reduce((s, g) => s + g.lessons.length, 0);
-  if (groups.length !== 4 || totalL !== 28) errs.push(`Podsetnik 8: ocekivano 4 oblasti / 28 lekcija, dobijeno ${groups.length} / ${totalL}`);
+  if (groups.length !== 5 || totalL !== 34) errs.push(`Podsetnik 8: ocekivano 5 oblasti / 34 lekcija, dobijeno ${groups.length} / ${totalL}`);
 }
 const rep = sandbox.MatematikONReport?.collectReportData(8);
 if (!rep) errs.push('Izvestaj 8 nije dostupan');
 else {
-  if (rep.totalLessons !== 28) errs.push(`Izvestaj 8: ocekivano 28 lekcija, dobijeno ${rep.totalLessons}`);
-  if (rep.examsTotal !== 5) errs.push(`Izvestaj 8: ocekivano 5 testova, dobijeno ${rep.examsTotal}`);
+  if (rep.totalLessons !== 34) errs.push(`Izvestaj 8: ocekivano 34 lekcija, dobijeno ${rep.totalLessons}`);
+  if (rep.examsTotal !== 6) errs.push(`Izvestaj 8: ocekivano 6 testova, dobijeno ${rep.examsTotal}`);
 }
 const srch = sandbox.MatematikONSearch;
-const hits = srch ? srch.search('piramida') : [];
-if (!hits.some(x => x.id === 'g8-cetvorostrana-piramida' && x.grade === 8)) errs.push('Pretraga 8: nije pronadjena lekcija g8-cetvorostrana-piramida sa grade=8');
-const hits2 = srch ? srch.search('zamene') : [];
-if (!hits2.some(x => x.id === 'g8-metoda-zamene' && x.grade === 8)) errs.push('Pretraga 8: nije pronadjena lekcija g8-metoda-zamene sa grade=8');
+const hits = srch ? srch.search('kupa') : [];
+if (!hits.some(x => x.id === 'g8-kupa' && x.grade === 8)) errs.push('Pretraga 8: nije pronadjena lekcija g8-kupa sa grade=8');
+const hits2 = srch ? srch.search('lopta') : [];
+if (!hits2.some(x => x.id === 'g8-lopta' && x.grade === 8)) errs.push('Pretraga 8: nije pronadjena lekcija g8-lopta sa grade=8');
 if (errs.length) { console.error(errs.join('\n')); process.exit(1); }
-console.log('OK: Podsetnik 8 (28 lekcija), Izveštaj 8 (28 lekcija, 5 testova), Pretraga 8 (Piramida/Zamene)');
+console.log('OK: Podsetnik 8 (34 lekcije), Izveštaj 8 (34 lekcije, 6 testova), Pretraga 8 (Kupa/Lopta)');
 """
     res = subprocess.run(["node", "-e", node_code, str(ROOT)], capture_output=True, text=True)
     if res.returncode != 0:
@@ -3198,6 +3340,7 @@ def main() -> None:
     check_grade8_phase2()
     check_grade8_phase3()
     check_grade8_phase4()
+    check_grade8_phase5()
     check_grade8_site_tools()
     check_math_and_studio_runtime()
     check_build_pages()
