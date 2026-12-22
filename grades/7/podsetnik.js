@@ -1,7 +1,7 @@
 (function(){
 const L=(lat,cyrl)=>[lat,cyrl];
 
-const AREA_KEYS=['realni-brojevi','pitagora','stepeni','mnogougao','polinomi'];
+const AREA_KEYS=['realni-brojevi','pitagora','stepeni','mnogougao','polinomi','krug-podaci'];
 
 let loaded=false;
 let loadingPromise=null;
@@ -44,9 +44,9 @@ window.MatematikONPodsetnikByGrade[7]={
   grade:7,
   areaKeys:AREA_KEYS,
   eyebrow:L('PODSETNIK ZA 7. RAZRED · SVE NA JEDNOM MESTU','ПОДСЕТНИК ЗА 7. РАЗРЕД · СВЕ НА ЈЕДНОМ МЕСТУ'),
-  lead:L('Pregled najvažnijih formula, pravila i čestih zamki za aktivne oblasti 7. razreda (Realni brojevi, Pitagorina teorema, Stepeni i standardni zapis, Mnogougao, Polinomi) — poslednja oblast se dodaje u fazi 6. Idealno za brzo ponavljanje pred pismeni zadatak ili štampu u PDF.','Преглед најважнијих формула, правила и честих замки за активне области 7. разреда (Реални бројеви, Питагорина теорема, Степени и стандардни запис, Многоугао, Полиноми) — последња област се додаје у фази 6. Идеално за брзо понављање пред писмени задатак или штампу у PDF.'),
-  searchPlaceholder:L('Filtriraj formulu ili pojam (npr. koren, hipotenuza, stepen, šestougao, kvadrat binoma)...','Филтрирај формулу или појам (нпр. корен, хипотенуза, степен, шестоугао, квадрат бинома)...'),
-  emptyHint:L('Pokušaj sa drugim pojmom (npr. koren, Pitagora, stepen, dijagonale, binom, razlika kvadrata) ili izaberi „Sve oblasti”.','Покушај са другим појмом (нпр. корен, Питагора, степен, дијагонале, бином, разлика квадрата) или изабери „Све области”.'),
+  lead:L('Kompletan pregled svih najvažnijih formula, pravila i čestih zamki iz svih 6 oblasti 7. razreda (44 lekcije: Realni brojevi, Pitagorina teorema, Stepeni, Mnogougao, Polinomi, Krug, rotacija i podaci). Idealno za brzo ponavljanje pred pismeni zadatak ili štampu u PDF.','Комплетан преглед свих најважнијих формула, правила и честих замки из свих 6 области 7. разреда (44 лекције: Реални бројеви, Питагорина теорема, Степени, Многоугао, Полиноми, Круг, ротација и подаци). Идеално за брзо понављање пред писмени задатак или штампу у PDF.'),
+  searchPlaceholder:L('Filtriraj formulu ili pojam (npr. koren, hipotenuza, stepen, šestougao, binom, tangenta, medijana)...','Филтрирај формулу или појам (нпр. корен, хипотенуза, степен, шестоугао, бином, тангента, медијана)...'),
+  emptyHint:L('Pokušaj sa drugim pojmom (npr. koren, Pitagora, stepen, dijagonale, binom, krug, rotacija, medijana) ili izaberi „Sve oblasti”.','Покушај са другим појмом (нпр. корен, Питагора, степен, дијагонале, бином, круг, ротација, медијана) или изабери „Све области”.'),
   ensureLoaded,
   getGroups,
   isLoaded:()=>loaded

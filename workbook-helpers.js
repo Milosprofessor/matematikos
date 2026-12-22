@@ -18,7 +18,7 @@ const HTML_TAG_RE=/(<\/?(?:span|b|strong|i|em|sup|sub|br|code|small)\b[^>]*>)/gi
 const SERBIAN_ALL_CAPS=/^(?:NE|NI|NA|SVI|SVIH|ZNAK|ALI|IMA|LEVO|CEO|KOJI|PLUS|SAT|MORA|NIJE|NISU|SAMO|NEMA|UVEK|OBIM|TEME|SMER|KRAJ|KOJU|KOJA|ISTI|ISTE|ISTU|ISTA|BILO|ROMB|SAME|SATU|ZBIR|NOVU|SUVA|KOG|KROZ|PRVI|PRVU|DVE|OBE|OBA|SVA|PRE|BEZ|TEK|DOK|JESU|ILI|OKO|SVE|OVO|ONA|ONI|STO|DVA|TRI|PET|BROJ|SKUP|UGAO|KRUG|NULA|PAZI|UVOD|RAD|DOM|SEČE|MOŽE|VIŠE|ISTO|PRVO|ČAK|IPAK|KADA|AKO|ONDA|ZATO|VEĆ)$/;
 
 /* Jedinice mere, nazivi i česte matematičke oznake koje ostaju na latinici */
-const KEEP_TOKEN=/^(?:mm|cm|dm|km|ha|m|kg|g|l|dl|ml|min|sec|din|rsd|const|max|Quotient|Sx|Sy|Ox|Oy|Oz|cm²|m²|dm²|mm²|PowerPoint|MatematikOS|MatematikON|pptx|PDF|vx|vy|vz|ax|ay|bx|by|x|y|z|n|k|a|b|c|d|e|f|g|h|p|q|r|s|t|v|w|A|B|C|D|E|F|G|H|K|L|M|N|O|P|Q|R|S|T|V|X|Y|Z|N₀|OTp|ABCDE|ABCDEF)$/;
+const KEEP_TOKEN=/^(?:mm|cm|dm|km|ha|m|kg|g|l|dl|ml|min|sec|din|rsd|const|max|Quotient|Sx|Sy|Ox|Oy|Oz|cm²|m²|dm²|mm²|PowerPoint|MatematikOS|MatematikON|pptx|PDF|vx|vy|vz|ax|ay|bx|by|ab|ac|ad|bc|bd|xy|xz|yz|abc|xyz|Me|Mo|x|y|z|n|k|a|b|c|d|e|f|g|h|p|q|r|s|t|v|w|A|B|C|D|E|F|G|H|K|L|M|N|O|P|Q|R|S|T|V|X|Y|Z|N₀|OTp|ABCDE|ABCDEF)$/;
 
 function convertWord(word,isGeomContext){
   if(word==='NZD')return 'НЗД';

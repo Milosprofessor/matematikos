@@ -111,8 +111,10 @@ const areas={
   'krug-podaci':{
     code:'06',
     accent:'initial',
-    status:'soon',
+    status:'ready',
     phase:6,
+    script:'/grades/7/area-krug-podaci.js?v=20261222a',
+    practiceScript:'/grades/7/practice-krug-podaci.js?v=20261222a',
     title:L('Krug, rotacija i obrada podataka','Круг, ротација и обрада података'),
     intro:L('Tangenta, centralni i periferijski ugao, broj π, obim i površina kruga, kružni luk, isečak i prsten, rotacija, prosek, medijana i mod.','Тангента, централни и периферијски угао, број π, обим и површина круга, кружни лук, исечак и прстен, ротација, просек, медијана и мод.'),
     short:L('Uglovi u krugu, O = 2rπ, P = r²π, isečak, rotacija i statistika.','Углови у кругу, O = 2rπ, P = r²π, исечак, ротација и статистика.'),
@@ -133,7 +135,7 @@ const areas={
     accent:'initial',
     status:'ready',
     phase:1,
-    script:'/grades/7/exams.js?v=20261221c',
+    script:'/grades/7/exams.js?v=20261222a',
     title:L('Vežbanje i testovi (7. razred)','Вежбање и тестови (7. разред)'),
     intro:L('Inicijalni test (obnova 6. razreda) i završni pismeni testovi 7. razreda sa Grupom A i Grupom B (100 poena · A4 štampa).','Иницијални тест (обнова 6. разреда) и завршни писмени тестови 7. разреда са Групом А и Групом Б (100 поена · А4 штампа).'),
     short:L('Inicijalni test, pripreme za pismene zadatke i završni testovi (Grupa A i B).','Иницијални тест, припреме за писмене задатке и завршни тестови (Група А и Б).'),
@@ -146,7 +148,9 @@ const areas={
       L('Priprema za 2. pismeni zadatak (Stepeni i Mnogougao)','Припрема за 2. писмени задатак (Степени и Многоугао)'),
       L('Završni test — Mnogougao','Завршни тест — Многоугао'),
       L('Priprema za 3. pismeni zadatak (Polinomi i rastavljanje)','Припрема за 3. писмени задатак (Полиноми и растављање)'),
-      L('Završni test — Polinomi','Завршни тест — Полиноми')
+      L('Završni test — Polinomi','Завршни тест — Полиноми'),
+      L('Priprema za 4. pismeni zadatak (Krug, rotacija i podaci)','Припрема за 4. писмени задатак (Круг, ротација и подаци)'),
+      L('Završni test — Krug, rotacija i obrada podataka','Завршни тест — Круг, ротација и обрада података')
     ],
     items:[]
   }
@@ -159,8 +163,8 @@ const catalog={
   status:'ready',
   heroCta:L('Započni 1. oblast: Realni brojevi i koren <span>→</span>','Започни 1. област: Реални бројеви и корен <span>→</span>'),
   heroCtaHref:'/oblast.html?razred=7&oblast=realni-brojevi',
-  labsScript:'/grades/7/labs.js?v=20261221c',
-  examsScript:'/grades/7/exams.js?v=20261221c',
+  labsScript:'/grades/7/labs.js?v=20261222a',
+  examsScript:'/grades/7/exams.js?v=20261222a',
   areaOrder,
   areas,
   lessonsData:{},

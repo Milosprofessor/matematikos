@@ -683,6 +683,114 @@ registerExams({
         answer:'a) x = 3;  b) x ∈ {−5, 0, 5}.'
       }
     ]
+  },
+
+  'g7-test-krug-podaci':{
+    title:'Završni test — Krug, rotacija i obrada podataka',
+    area:'Krug, rotacija i obrada podataka (7. razred)',
+    durationMin:45,
+    tools:'Sveska u kvadratiće, olovka, lenjir i šestar (bez digitrona)',
+    advice:'U zadacima o krugu tačne rezultate ostavljaj sa π (osim kad je traženo π ≈ 3,14), za tangente koristi OT ⊥ t, za medijanu UVEK prvo poređaj niz, a za kružni dijagram pamti da je 1% = 3,6°!',
+    tasks:[
+      {
+        level:'basic',points:12,topic:'Tangenta, tetiva i centralni/periferijski ugao',
+        prompt:'a) Iz tačke M na rastojanju 10 cm od centra kružnice poluprečnika r = 6 cm povučena je tangenta MT. Izračunaj dužinu |MT|.<br>b) Zbir centralnog i odgovarajućeg periferijskog ugla nad lukom AB iznosi 150°. Odredi oba ugla.',
+        hint:'a) OT ⊥ MT ⇒ |MT| = √(10² − 6²);  b) α = 2β ⇒ 3β = 150°!',
+        steps:['a) |MT| = √(100 − 36) = √64 = 8 cm.','b) 2β + β = 150° ⇒ β = 50°;  α = 100°.'],
+        rubric:'6p za a) + 6p za b).',
+        answer:'a) |MT| = 8 cm;  b) β = 50°, α = 100°.'
+      },
+      {
+        level:'basic',points:14,topic:'Obim i površina kruga',
+        prompt:'a) Obim kruga iznosi O = 16π cm. Izračunaj njegov poluprečnik r i površinu P.<br>b) Izračunaj dužinu kružnog luka kružnice poluprečnika r = 12 cm za centralni ugao α = 60°.',
+        hint:'a) 2rπ = 16π ⇒ r = 8 cm;  b) l = (r · π · α) / 180°!',
+        steps:['a) r = 8 cm ⇒ P = 8²π = 64π cm².','b) l = (12 · π · 60°) / 180° = 4π cm.'],
+        rubric:'7p za a) + 7p za b).',
+        answer:'a) r = 8 cm, P = 64π cm²;  b) l = 4π cm.'
+      },
+      {
+        level:'medium',points:16,topic:'Kružni isečak i kružni prsten',
+        prompt:'a) Izračunaj površinu Pᵢ i obim Oᵢ kružnog isečka poluprečnika r = 12 cm i ugla α = 75°.<br>b) Izračunaj površinu kružnog prstena poluprečnika R = 10 cm i r = 6 cm.',
+        hint:'a) Pᵢ = (r²πα)/360°, l = (rπα)/180°, Oᵢ = 2r + l;  b) Pₚ = (R² − r²)π!',
+        steps:['a) Pᵢ = (144π · 75)/360 = 30π cm²;  l = 5π cm ⇒ Oᵢ = 24 + 5π cm.','b) Pₚ = (100 − 36)π = 64π cm².'],
+        rubric:'10p za a) + 6p za b).',
+        answer:'a) Pᵢ = 30π cm², Oᵢ = 24 + 5π cm;  b) Pₚ = 64π cm².'
+      },
+      {
+        level:'medium',points:18,topic:'Rotacija u koordinatnom sistemu',
+        prompt:'Date su tačke A(3, 1) i B(3, 5). Odredi koordinate slika A′ i B′ pri rotaciji R(O, +90°) oko O(0, 0), kao i koordinate A″ pri rotaciji tačke A za 180° oko O.',
+        hint:'+90°: (x, y) → (−y, x);  180°: (x, y) → (−x, −y)!',
+        steps:['R(O, +90°): A′(−1, 3), B′(−5, 3).','R(O, 180°): A″(−3, −1). Provera dužine: |A′B′| = |AB| = 4 ✓.'],
+        rubric:'12p za A′ i B′ + 6p za A″.',
+        answer:'A′(−1, 3), B′(−5, 3),  A″(−3, −1).'
+      },
+      {
+        level:'advanced',points:20,topic:'Prosek, medijana, mod i tabela frekvencija',
+        prompt:'Na kontrolnom zadatku u odeljenju od 20 učenika dobijene su ocene: 2 (2 učenika), 3 (4 učenika), 4 (8 učenika) i 5 (6 učenika).<br>a) Odredi prosek x̄, mod Mo i medijanu Me.<br>b) Izračunaj procenat i ugao sektora na kružnom dijagramu za ocenu 4.',
+        hint:'a) N = 20, Me je prosek 10. i 11. ocene;  b) 1 učenik = 5% = 18°!',
+        steps:['a) x̄ = (4 + 12 + 32 + 30) : 20 = 78 : 20 = 3,9;  Mo = 4;  kumulativno 2(1–2), 3(3–6), 4(7–14) ⇒ Me = 4.','b) Ocena 4: (8/20)·100% = 40%;  ugao = (8/20)·360° = 144°.'],
+        rubric:'12p za a) + 8p za b).',
+        answer:'a) x̄ = 3,9, Mo = 4, Me = 4;  b) 40% i 144°.'
+      },
+      {
+        level:'advanced',points:20,topic:'Složena geometrija kruga',
+        prompt:'a) U kvadrat stranice a = 8 cm upisan je krug. Izračunaj površinu dela kvadrata izvan kruga (tačno preko π).<br>b) Tetiva većeg od dva koncentrična kruga dužine 12 cm dodiruje manji krug. Izračunaj površinu kružnog prstena.',
+        hint:'a) r = a/2 = 4 cm ⇒ P_kv − P_kr;  b) R² − r² = (a/2)² = 6²!',
+        steps:['a) P = 8² − 4²π = 64 − 16π cm².','b) a/2 = 6 cm ⇒ R² − r² = 36 ⇒ Pₚ = 36π cm².'],
+        rubric:'10p za a) + 10p za b).',
+        answer:'a) 64 − 16π cm²;  b) 36π cm².'
+      }
+    ],
+    tasksB:[
+      {
+        level:'basic',points:12,topic:'Tangenta, tetiva i centralni/periferijski ugao',
+        prompt:'a) Iz tačke M na rastojanju 13 cm od centra kružnice poluprečnika r = 5 cm povučena je tangenta MT. Izračunaj dužinu |MT|.<br>b) Zbir centralnog i odgovarajućeg periferijskog ugla nad lukom AB iznosi 162°. Odredi oba ugla.',
+        hint:'a) OT ⊥ MT ⇒ |MT| = √(13² − 5²);  b) α = 2β ⇒ 3β = 162°!',
+        steps:['a) |MT| = √(169 − 25) = √144 = 12 cm.','b) 3β = 162° ⇒ β = 54°;  α = 108°.'],
+        rubric:'6p za a) + 6p za b).',
+        answer:'a) |MT| = 12 cm;  b) β = 54°, α = 108°.'
+      },
+      {
+        level:'basic',points:14,topic:'Obim i površina kruga',
+        prompt:'a) Površina kruga iznosi P = 81π cm². Izračunaj njegov poluprečnik r i obim O.<br>b) Izračunaj dužinu kružnog luka kružnice poluprečnika r = 15 cm za centralni ugao α = 72°.',
+        hint:'a) r = √81 = 9 cm;  b) l = (r · π · α) / 180°!',
+        steps:['a) r = 9 cm ⇒ O = 18π cm.','b) l = (15 · π · 72°) / 180° = 6π cm.'],
+        rubric:'7p za a) + 7p za b).',
+        answer:'a) r = 9 cm, O = 18π cm;  b) l = 6π cm.'
+      },
+      {
+        level:'medium',points:16,topic:'Kružni isečak i kružni prsten',
+        prompt:'a) Izračunaj površinu Pᵢ i obim Oᵢ kružnog isečka poluprečnika r = 6 cm i ugla α = 120°.<br>b) Izračunaj površinu kružnog prstena poluprečnika R = 9 cm i r = 5 cm.',
+        hint:'a) 120°/360° = 1/3;  b) Pₚ = (R² − r²)π!',
+        steps:['a) Pᵢ = 36π / 3 = 12π cm²;  l = 4π cm ⇒ Oᵢ = 12 + 4π cm.','b) Pₚ = (81 − 25)π = 56π cm².'],
+        rubric:'10p za a) + 6p za b).',
+        answer:'a) Pᵢ = 12π cm², Oᵢ = 12 + 4π cm;  b) Pₚ = 56π cm².'
+      },
+      {
+        level:'medium',points:18,topic:'Rotacija u koordinatnom sistemu',
+        prompt:'Date su tačke A(2, 4) i B(6, 4). Odredi koordinate slika A′ i B′ pri rotaciji R(O, −90°) oko O(0, 0), kao i koordinate A″ pri rotaciji tačke A za 180° oko O.',
+        hint:'−90°: (x, y) → (y, −x);  180°: (x, y) → (−x, −y)!',
+        steps:['R(O, −90°): A′(4, −2), B′(4, −6).','R(O, 180°): A″(−2, −4). Provera dužine: |A′B′| = |AB| = 4 ✓.'],
+        rubric:'12p za A′ i B′ + 6p za A″.',
+        answer:'A′(4, −2), B′(4, −6),  A″(−2, −4).'
+      },
+      {
+        level:'advanced',points:20,topic:'Prosek, medijana, mod i tabela frekvencija',
+        prompt:'Na kontrolnom zadatku u odeljenju od 25 učenika dobijene su ocene: 1 (2 učenika), 2 (4 učenika), 3 (6 učenika), 4 (8 učenika) i 5 (5 učenika).<br>a) Odredi prosek x̄, mod Mo i medijanu Me.<br>b) Izračunaj procenat i ugao sektora na kružnom dijagramu za ocenu 5.',
+        hint:'a) N = 25, Me je 13. ocena u uređenom nizu;  b) 5/25 = 20%!',
+        steps:['a) x̄ = (2 + 8 + 18 + 32 + 25) : 25 = 85 : 25 = 3,4;  Mo = 4;  13. učenik ima 4 ⇒ Me = 4.','b) Ocena 5: (5/25)·100% = 20%;  ugao = 20 · 3,6° = 72°.'],
+        rubric:'12p za a) + 8p za b).',
+        answer:'a) x̄ = 3,4, Mo = 4, Me = 4;  b) 20% i 72°.'
+      },
+      {
+        level:'advanced',points:20,topic:'Složena geometrija kruga',
+        prompt:'a) U kvadrat stranice a = 10 cm upisan je krug. Izračunaj površinu dela kvadrata izvan kruga (tačno preko π).<br>b) Tetiva većeg od dva koncentrična kruga dužine 16 cm dodiruje manji krug. Izračunaj površinu kružnog prstena.',
+        hint:'a) r = a/2 = 5 cm ⇒ P_kv − P_kr;  b) R² − r² = (a/2)² = 8²!',
+        steps:['a) P = 10² − 5²π = 100 − 25π cm².','b) a/2 = 8 cm ⇒ R² − r² = 64 ⇒ Pₚ = 64π cm².'],
+        rubric:'10p za a) + 10p za b).',
+        answer:'a) 100 − 25π cm²;  b) 64π cm².'
+      }
+    ]
   }
 });
 
@@ -937,6 +1045,88 @@ register({
       {level:'advanced',prompt:'Reši jednačinu: (x − 3)² − (x + 1)(x − 1) = −2.',hint:'(x² − 6x + 9) − (x² − 1) = −2!',steps:['−6x + 10 = −2 ⇒ −6x = −12 ⇒ x = 2.'],answer:'x = 2.'},
       {level:'advanced',prompt:'Rastavi potpuno: a) x⁴ − 16;  b) a² + 10a + 25 − 4b².',hint:'a) Dvaput razlika kvadrata;  b) grupisanje 3 + 1!',steps:['a) (x² − 4)(x² + 4) = (x − 2)(x + 2)(x² + 4).','b) (a + 5)² − (2b)² = (a + 5 − 2b)(a + 5 + 2b).'],answer:'a) (x−2)(x+2)(x²+4);  b) (a+5−2b)(a+5+2b).'}
     ]
+  },
+
+  /* Priprema za 4. pismeni zadatak — 7. razred (Krug, rotacija i obrada podataka) */
+  'g7-priprema-pismeni-4':{
+    richMode:true,
+    summary:'Kompletna priprema za 4. školski pismeni zadatak u 7. razredu: Kružnica, tangenta, centralni i periferijski ugao, obim i površina kruga, kružni luk, isečak, prsten, rotacija i obrada podataka!',
+    realLife:'Četvrti pismeni je veliko finale 7. razreda — spaja geometriju kruga, rotacije i praktičnu statistiku koju svakodnevno srećemo u grafikonima, ocenama i naukama!',
+    goals:[
+      'Da bez greške primenjuješ OT ⊥ t, α = 2β, Talesovu teoremu i Pitagoru u krugu',
+      'Da nepogrešivo računaš O = 2rπ, P = r²π, luk l, isečak Pᵢ = (r²πα)/360° = (l·r)/2 i prsten Pₚ = (R² − r²)π',
+      'Da sigurno određuješ slike tačaka pri rotaciji (±90°, 180°) i računaš prosek, medijanu, mod, procente i uglove kružnog dijagrama'
+    ],
+    keyIdea:'Šest stubova 4. pismenog u 7. razredu: (1) tangenta/tetiva + Pitagora, (2) centralni i periferijski ugao, (3) obim i površina kruga, (4) kružni luk, isečak i prsten, (5) rotacija R(O, ±90°/180°), (6) tabela frekvencija, prosek, medijana, mod i kružni dijagram!',
+    formula:'α = 2β   |   O = 2rπ   |   P = r²π   |   l = (rπα)/180°   |   Pᵢ = (r²πα)/360°   |   Pₚ = (R² − r²)π   |   α_sektor = (f/N)·360°',
+    keyFacts:[
+      'U zadacima o krugu UVEK razlikuj r (poluprečnik) i d = 2r (prečnik), kao i 180° kod luka (l) naspram 360° kod isečka (Pᵢ)!',
+      'Kružni prsten je UVEK (R² − r²)π — NIKADA (R − r)²π!',
+      'Kod rotacije +90° ide suprotno od kazaljke sata: (x, y) → (−y, x); −90° ide u smeru sata: (x, y) → (y, −x); 180° je (−x, −y)!',
+      'U statistici: za MEDIJANU uvek prvo poređaj niz, za PROSEK iz tabele deli ukupnim N (ne brojem redova!), a na kružnom dijagramu 1% = 3,6°!'
+    ],
+    visualTitle:'Mapa 4. pismenog zadatka (Krug, rotacija i podaci)',
+    visualLead:'Četiri glavne strategije za svih 100 poena:',
+    cases:[
+      {label:'Tangenta i uglovi',rule:'OT ⊥ t (90°); α = 2β nad istim lukom; nad prečnikom je 90°.',example:'|OM| = 17, r = 8 ⇒ |MT| = 15;  α = 116° ⇒ β = 58°'},
+      {label:'Luk, isečak, prsten',rule:'l = (rπα)/180°; Pᵢ = (l·r)/2; Pₚ = (R² − r²)π.',example:'r = 12, α = 60° ⇒ l = 4π, Pᵢ = 24π;  R=9, r=5 ⇒ Pₚ = 56π'},
+      {label:'Rotacija u O(0, 0)',rule:'+90°: (−y, x);  −90°: (y, −x);  180°: (−x, −y).',example:'A(4, −3) za +90° → A′(3, 4)'},
+      {label:'Tabela i dijagram',rule:'N = Σf;  x̄ = Σ(x·f)/N;  α = (f/N)·360°.',example:'f = 9 od N = 30 ⇒ 30% ⇒ α = 108°'}
+    ],
+    strategy:[
+      'Kod kruga prvo skraćuj α sa 180° ili 360°, a rezultat ostavi preko π ako zadatak ne traži π ≈ 3,14.',
+      'U geometrijskim zadacima sa krugom uvek skiciraj poluprečnik do dodirne tačke (OT ⊥ t) ili prečnik (90°).',
+      'U zadacima iz statistike na kraju proveri da li je Σf = N, Σ% = 100% i Σα = 360°!'
+    ],
+    checkTip:'Brza provera pred predaju: (1) da li si u P = r²π koristio r a ne d, (2) da li je u Pₚ razlika kvadrata R² − r², (3) da li je niz poređan pre medijane?',
+    pitfall:'Najčešće greške na 4. pismenom: Pₚ = (R − r)²π, zaboravljeno 2r u obimu isečka, zamenjeni +90° i −90° smerovi rotacije, i medijana iz neuređenog niza!',
+    wrongRight:[
+      {wrong:'l = (r · π · α) / 360°  i  Pₚ = (R − r)²π',right:'l = (r · π · α) / 180°  i  Pₚ = (R² − r²)π!',why:'Kod luka delimo sa 180° (jer se 2 skratilo sa 360°), a prsten je R²π − r²π!'},
+      {wrong:'Za 30% na kružnom dijagramu ugao je 30°.',right:'30% · 3,6° = 108° (jer je 100% = 360°)!',why:'Procente uvek množi sa 3,6° da dobiješ stepene na kružnom dijagramu!'}
+    ],
+    quickChecks:[
+      {q:'Kružni isečak ima luk l = 6π cm i poluprečnik r = 8 cm. Kolika je njegova površina?',a:'Pᵢ = (l · r) / 2 = (6π · 8) / 2 = 24π cm².'},
+      {q:'Koje su koordinate slike tačke M(−2, 5) pri rotaciji R(O, +90°)?',a:'(−y, x) ⇒ M′(−5, −2).'}
+    ],
+    remember:'OT ⊥ t + α = 2β + l/180° + Pᵢ/360° + (R² − r²)π + rotacija + poređaj niz za medijanu = 5 za kraj 7. razreda!',
+    examples:[
+      {
+        title:'Tip 1: Krug, isečak i prsten (Osnovni/Srednji)',
+        statement:'a) Kružni isečak ima r = 12 cm i ugao α = 45°. Izračunaj dužinu luka l, površinu Pᵢ i obim Oᵢ.  b) Oko bazena r = 7 m ide staza širine 3 m. Izračunaj površinu staze.',
+        steps:[
+          'a) l = (12π · 45)/180 = 3π cm;  Pᵢ = (l · r)/2 = 18π cm²;  Oᵢ = 24 + 3π cm.',
+          'b) R = 7 + 3 = 10 m ⇒ Pₚ = (10² − 7²)π = (100 − 49)π = 51π m².'
+        ],
+        answer:'a) l = 3π cm, Pᵢ = 18π cm², Oᵢ = 24 + 3π cm;  b) 51π m².'
+      },
+      {
+        title:'Tip 2: Tangenta, Tales i rotacija (Srednji)',
+        statement:'a) U kružnici prečnika AB = 15 cm leži tačka C sa |AC| = 9 cm. Izračunaj |BC| i površinu △ABC.  b) Odredi slike tačke K(4, −1) za R(O, +90°) i R(O, −90°).',
+        steps:[
+          'a) ∠ACB = 90° ⇒ |BC| = √(15² − 9²) = 12 cm ⇒ P = (9 · 12)/2 = 54 cm².',
+          'b) +90°: (−y, x) ⇒ K₁(1, 4);  −90°: (y, −x) ⇒ K₂(−1, −4).'
+        ],
+        answer:'a) |BC| = 12 cm, P = 54 cm²;  b) K₁(1, 4), K₂(−1, −4).'
+      },
+      {
+        title:'Tip 3: Kompletna statistička obrada (Napredni)',
+        statement:'Broj tačnih zadataka 20 učenika dat je tabelom: 2(3), 3(5), 4(7), 5(5). Odredi prosek x̄, medijanu Me, mod Mo i centralni ugao sektora za 4 tačna zadatka.',
+        steps:[
+          'N = 3 + 5 + 7 + 5 = 20;  x̄ = (6 + 15 + 28 + 25) : 20 = 74 : 20 = 3,7.',
+          'Najveća frekvencija je f = 7 ⇒ Mo = 4;  kumulativno 10. i 11. učenik su u grupi 4 ⇒ Me = 4.',
+          'Ugao za 4 zadatka: (7 / 20) · 360° = 7 · 18° = 126° (35%).'
+        ],
+        answer:'x̄ = 3,7,  Me = 4,  Mo = 4,  α = 126° (35%).'
+      }
+    ],
+    tasks:[
+      {level:'basic',prompt:'Tetiva kružnice poluprečnika r = 17 cm udaljena je 8 cm od centra. Izračunaj dužinu te tetive.',hint:'a/2 = √(17² − 8²) = 15 ⇒ pomnoži sa 2!',steps:['a/2 = 15 cm ⇒ a = 30 cm.'],answer:'a = 30 cm.'},
+      {level:'basic',prompt:'Površina kruga iznosi 144π cm². Izračunaj poluprečnik r, prečnik d i obim O tog kruga.',hint:'r = √144 = 12 cm!',steps:['r = 12 cm, d = 24 cm, O = 24π cm.'],answer:'r = 12 cm, d = 24 cm, O = 24π cm.'},
+      {level:'medium',prompt:'Kružni isečak ima površinu 30π cm² i dužinu luka 6π cm. Odredi poluprečnik r i centralni ugao α.',hint:'Iz Pᵢ = (l·r)/2 dobijaš r = 10 cm, pa iz l = (rπα)/180° nađi α!',steps:['r = 60π / 6π = 10 cm ⇒ 6π = (10πα)/180° ⇒ α = 108°.'],answer:'r = 10 cm,  α = 108°.'},
+      {level:'medium',prompt:'Trougao ima temena A(2, 1), B(6, 1), C(2, 4). Odredi slike temena pri rotaciji R(O, −90°) i površinu dobijenog trougla.',hint:'−90°: (x, y) → (y, −x); rotacija čuva površinu!',steps:['A′(1, −2), B′(1, −6), C′(4, −2);  katete 4 i 3 ⇒ P = 6.'],answer:'A′(1, −2), B′(1, −6), C′(4, −2);  P = 6.'},
+      {level:'advanced',prompt:'Prosek pet brojeva je 16. Kada se jedan broj izbaci, prosek preostala četiri broja postane 15. Koji broj je izbačen?',hint:'Zbir 5 brojeva je 80, zbir 4 broja je 60!',steps:['80 − 60 = 20.'],answer:'20.'},
+      {level:'advanced',prompt:'Na kružnom dijagramu sektor „Plivanje“ ima ugao 54° i predstavlja 9 učenika. Koliko ukupno učenika ima u anketi i koliki procenat čine plivači?',hint:'54° / 360° = 3/20 = 15%!',steps:['15% je 9 učenika ⇒ N = (9 · 360) / 54 = 60 učenika.'],answer:'N = 60 učenika (15%).'}
+    ]
   }
 });
 
@@ -949,7 +1139,9 @@ const testItems=[
   ['g7-priprema-pismeni-2',null,L('Priprema za 2. pismeni zadatak (Stepeni i Mnogougao)','Припрема за 2. писмени задатак (Степени и Многоугао)'),'practice'],
   ['g7-test-mnogougao',null,L('Završni test — Mnogougao (Grupa A i B)','Завршни тест — Многоугао (Група А и Б)'),'test'],
   ['g7-priprema-pismeni-3',null,L('Priprema za 3. pismeni zadatak (Polinomi i rastavljanje)','Припрема за 3. писмени задатак (Полиноми и растављање)'),'practice'],
-  ['g7-test-polinomi',null,L('Završni test — Polinomi (Grupa A i B)','Завршни тест — Полиноми (Група А и Б)'),'test']
+  ['g7-test-polinomi',null,L('Završni test — Polinomi (Grupa A i B)','Завршни тест — Полиноми (Група А и Б)'),'test'],
+  ['g7-priprema-pismeni-4',null,L('Priprema za 4. pismeni zadatak (Krug, rotacija i podaci)','Припрема за 4. писмени задатак (Круг, ротација и подаци)'),'practice'],
+  ['g7-test-krug-podaci',null,L('Završni test — Krug, rotacija i obrada podataka (Grupa A i B)','Завршни тест — Круг, ротација и обрада података (Група А и Б)'),'test']
 ];
 const testLessons={};
 testItems.forEach(([id,,,kind])=>{

@@ -55,7 +55,8 @@ const EXAM_LIST_BY_GRADE={
     {id:'g7-test-pitagora',title:['Završni test — Pitagorina teorema','Завршни тест — Питагорина теорема']},
     {id:'g7-test-stepeni',title:['Završni test — Stepeni i standardni zapis','Завршни тест — Степени и стандардни запис']},
     {id:'g7-test-mnogougao',title:['Završni test — Mnogougao','Завршни тест — Многоугао']},
-    {id:'g7-test-polinomi',title:['Završni test — Polinomi','Завршни тест — Полиноми']}
+    {id:'g7-test-polinomi',title:['Završni test — Polinomi','Завршни тест — Полиноми']},
+    {id:'g7-test-krug-podaci',title:['Završni test — Krug, rotacija i obrada podataka','Завршни тест — Круг, ротација и обрада података']}
   ]
 };
 
@@ -64,7 +65,8 @@ const G7_LESSON_IDS={
   'pitagora':['g7-pitagora-dokaz','g7-pitagora-racunanje','g7-obrnuta-konstrukcija','g7-pitagora-pravougaonik-kvadrat','g7-pitagora-trougao','g7-pitagora-romb','g7-pitagora-trapez','g7-pitagora-koordinate'],
   'stepeni':['g7-stepen-prirodni','g7-mnozenje-deljenje-stepena','g7-stepenovanje-stepena','g7-stepen-celi','g7-standardni-zapis','g7-izrazi-stepeni'],
   'mnogougao':['g7-mnogougao-dijagonale','g7-mnogougao-uglovi','g7-pravilni-mnogougao','g7-kruznice-mnogougla','g7-konstrukcija-mnogougla','g7-povrsina-mnogougla'],
-  'polinomi':['g7-algebarski-izrazi','g7-monomi','g7-polinomi-sabiranje','g7-polinomi-mnozenje','g7-kvadrat-binoma','g7-razlika-kvadrata','g7-rastavljanje-izvlacenje','g7-rastavljanje-formule']
+  'polinomi':['g7-algebarski-izrazi','g7-monomi','g7-polinomi-sabiranje','g7-polinomi-mnozenje','g7-kvadrat-binoma','g7-razlika-kvadrata','g7-rastavljanje-izvlacenje','g7-rastavljanje-formule'],
+  'krug-podaci':['g7-krug-tangenta','g7-centralni-periferijski','g7-obim-kruga-luk','g7-povrsina-kruga','g7-isecak-prsten','g7-rotacija','g7-prosek-medijana-mod','g7-tabele-frekvencija']
 };
 
 const G6_LESSON_IDS={
@@ -79,14 +81,14 @@ const G6_LESSON_IDS={
 const PREP_IDS_BY_GRADE={
   5:['priprema-prvi-pismeni','priprema-drugi-pismeni','priprema-treci-pismeni','priprema-cetvrti-pismeni'],
   6:['g6-priprema-pismeni-1','g6-priprema-pismeni-2','g6-priprema-pismeni-3','g6-priprema-pismeni-4'],
-  7:['g7-priprema-pismeni-1','g7-priprema-pismeni-2','g7-priprema-pismeni-3']
+  7:['g7-priprema-pismeni-1','g7-priprema-pismeni-2','g7-priprema-pismeni-3','g7-priprema-pismeni-4']
 };
 
 const EXAM_POINTS=[12,14,16,18,20,20];
 const AREAS_BY_GRADE={
   5:['prirodni','deljivost','skupovi','razlomci','geometrija'],
   6:['celi-brojevi','trougao','racionalni-brojevi','cetvorougao','povrsina','proporcionalnost'],
-  7:['realni-brojevi','pitagora','stepeni','mnogougao','polinomi']
+  7:['realni-brojevi','pitagora','stepeni','mnogougao','polinomi','krug-podaci']
 };
 let statusBanner=null;
 
@@ -269,7 +271,7 @@ function render(){
   const rep5Url=G?G.buildUrl('/izvestaj.html',{},5):'/izvestaj.html';
   const rep6Url=G?G.buildUrl('/izvestaj.html',{},6):'/izvestaj.html?razred=6';
   const rep7Url=G?G.buildUrl('/izvestaj.html',{},7):'/izvestaj.html?razred=7';
-  const hasOlymp=grade!==7;
+  const hasOlymp=true;
 
   document.title=tx(`Moj izveštaj napretka (${grade}. razred) — MatematikOS`,`Мој извештај напретка (${grade}. разред) — МатематикОШ`);
 

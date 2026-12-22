@@ -150,14 +150,14 @@ const QUICK_CHIPS_G6=[
 
 const QUICK_CHIPS_G7=[
   L('Formule 7.','Формуле 7.'),
+  L('Takmičenje 7.','Такмичење 7.'),
   L('Izveštaj 7.','Извештај 7.'),
   L('Kvadratni koren','Квадратни корен'),
   L('Pitagora','Питагора'),
   L('Stepeni','Степени'),
   L('Mnogougao','Многоугао'),
   L('Polinomi','Полиноми'),
-  L('Kvadrat binoma','Квадрат бинома'),
-  L('Pismeni test','Писмени тест')
+  L('Krug i podaci','Круг и подаци')
 ];
 
 const STOP_WORDS=new Set(['kako','se','sta','je','su','za','od','u','i','na','sa','ili','da','li','koliko','koji','koje','koja','kad','kada','gde','svi','sve']);
@@ -597,18 +597,21 @@ registerItems([
     'pitagora':'pitagorina teorema hipotenuza kateta pitagorine trojke koordinate rastojanje',
     'stepeni':'stepeni stepen izlozilac standardni naucni zapis negativan izlozilac potencija',
     'mnogougao':'mnogougao dijagonale uglovi pravilni karakteristicni trougao opisana upisana kruznica sestougao povrsina konstrukcija',
-    'polinomi':'polinomi monomi algebarski izrazi kvadrat binoma razlika kvadrata rastavljanje na cinioce izvlacenje grupisanje'
+    'polinomi':'polinomi monomi algebarski izrazi kvadrat binoma razlika kvadrata rastavljanje na cinioce izvlacenje grupisanje',
+    'krug-podaci':'krug kruznica tangenta centralni periferijski ugao obim povrsina luk isecak prsten rotacija prosek medijana mod frekvencija dijagram'
   };
   const LESSON_IDS7={
     'realni-brojevi':['g7-kvadrat-broja','g7-kvadratni-koren','g7-iracionalni-realni','g7-priblizne-vrednosti','g7-mnozenje-deljenje-korena','g7-delimicno-korenovanje','g7-racionalisanje-izrazi','g7-jednacine-koren'],
     'pitagora':['g7-pitagora-dokaz','g7-pitagora-racunanje','g7-obrnuta-konstrukcija','g7-pitagora-pravougaonik-kvadrat','g7-pitagora-trougao','g7-pitagora-romb','g7-pitagora-trapez','g7-pitagora-koordinate'],
     'stepeni':['g7-stepen-prirodni','g7-mnozenje-deljenje-stepena','g7-stepenovanje-stepena','g7-stepen-celi','g7-standardni-zapis','g7-izrazi-stepeni'],
     'mnogougao':['g7-mnogougao-dijagonale','g7-mnogougao-uglovi','g7-pravilni-mnogougao','g7-kruznice-mnogougla','g7-konstrukcija-mnogougla','g7-povrsina-mnogougla'],
-    'polinomi':['g7-algebarski-izrazi','g7-monomi','g7-polinomi-sabiranje','g7-polinomi-mnozenje','g7-kvadrat-binoma','g7-razlika-kvadrata','g7-rastavljanje-izvlacenje','g7-rastavljanje-formule']
+    'polinomi':['g7-algebarski-izrazi','g7-monomi','g7-polinomi-sabiranje','g7-polinomi-mnozenje','g7-kvadrat-binoma','g7-razlika-kvadrata','g7-rastavljanje-izvlacenje','g7-rastavljanje-formule'],
+    'krug-podaci':['g7-krug-tangenta','g7-centralni-periferijski','g7-obim-kruga-luk','g7-povrsina-kruga','g7-isecak-prsten','g7-rotacija','g7-prosek-medijana-mod','g7-tabele-frekvencija']
   };
   const items=[
-    {id:'g7-home',url:'/index.html?razred=7',area:'razred7',kind:'area',t:L('7. razred — Pregled aktivnih oblasti','7. разред — Преглед активних области'),k:'sedmi razred 7 razred realni brojevi pitagora stepeni mnogougao polinomi krug'},
-    {id:'g7-podsetnik',url:'/podsetnik.html?razred=7',area:'razred7',kind:'tool',t:L('Podsetnik svih formula 7. razreda','Подсетник свих формула 7. разреда'),k:'formule podsetnik puskice pravila stampa pdf 7 razred sedmi koren pitagora stepeni'},
+    {id:'g7-home',url:'/index.html?razred=7',area:'razred7',kind:'area',t:L('7. razred — Pregled svih 6 oblasti','7. разред — Преглед свих 6 области'),k:'sedmi razred 7 razred realni brojevi pitagora stepeni mnogougao polinomi krug rotacija statistika'},
+    {id:'g7-podsetnik',url:'/podsetnik.html?razred=7',area:'razred7',kind:'tool',t:L('Podsetnik svih formula 7. razreda (44 lekcije)','Подсетник свих формула 7. разреда (44 лекције)'),k:'formule podsetnik puskice pravila stampa pdf 7 razred sedmi koren pitagora stepeni polinomi krug'},
+    {id:'g7-takmicenje',url:'/takmicenje.html?razred=7',area:'razred7',kind:'tool',t:L('Takmičarski kutak — 7. razred (15 zadataka)','Такмичарски кутак — 7. разред (15 задатака)'),k:'takmicenje opstinsko okruzno olimpijada mozgalice daroviti tezi zadaci 7 razred sedmi'},
     {id:'g7-izvestaj',url:'/izvestaj.html?razred=7',area:'razred7',kind:'tool',t:L('Moj izveštaj napretka — 7. razred (A4 + JSON)','Мој извештај напретка — 7. разред (А4 + JSON)'),k:'izvestaj napredak ocene rezultati stampa pdf roditelji export import 7 razred sedmi'},
     {id:'g7-testovi',url:'/oblast.html?razred=7&oblast=testovi',area:'razred7',kind:'area',t:L('7. razred: Vežbanje i testovi','7. разред: Вежбање и тестови'),k:'testovi pismeni zadatak priprema inicijalni zavrsni grupa a b 7 razred'}
   ];
@@ -632,7 +635,9 @@ registerItems([
     {id:'g7-priprema-pismeni-2',url:'/lekcija.html?razred=7&id=g7-priprema-pismeni-2',area:'razred7',kind:'practice',t:P7('Priprema za 2. pismeni zadatak','Припрема за 2. писмени задатак'),k:'2 pismeni zadatak priprema stepeni mnogougao 7 razred'},
     {id:'g7-test-mnogougao',url:'/lekcija.html?razred=7&id=g7-test-mnogougao',area:'razred7',kind:'test',t:P7('Završni test — Mnogougao','Завршни тест — Многоугао'),k:'zavrsni test pismeni mnogougao dijagonale uglovi sestougao 7 razred'},
     {id:'g7-priprema-pismeni-3',url:'/lekcija.html?razred=7&id=g7-priprema-pismeni-3',area:'razred7',kind:'practice',t:P7('Priprema za 3. pismeni zadatak','Припрема за 3. писмени задатак'),k:'3 pismeni zadatak priprema polinomi binom razlika kvadrata rastavljanje 7 razred'},
-    {id:'g7-test-polinomi',url:'/lekcija.html?razred=7&id=g7-test-polinomi',area:'razred7',kind:'test',t:P7('Završni test — Polinomi','Завршни тест — Полиноми'),k:'zavrsni test pismeni polinomi monomi kvadrat binoma razlika kvadrata rastavljanje 7 razred'}
+    {id:'g7-test-polinomi',url:'/lekcija.html?razred=7&id=g7-test-polinomi',area:'razred7',kind:'test',t:P7('Završni test — Polinomi','Завршни тест — Полиноми'),k:'zavrsni test pismeni polinomi monomi kvadrat binoma razlika kvadrata rastavljanje 7 razred'},
+    {id:'g7-priprema-pismeni-4',url:'/lekcija.html?razred=7&id=g7-priprema-pismeni-4',area:'razred7',kind:'practice',t:P7('Priprema za 4. pismeni zadatak','Припрема за 4. писмени задатак'),k:'4 pismeni zadatak priprema krug tangenta luk isecak prsten rotacija medijana 7 razred'},
+    {id:'g7-test-krug-podaci',url:'/lekcija.html?razred=7&id=g7-test-krug-podaci',area:'razred7',kind:'test',t:P7('Završni test — Krug, rotacija i obrada podataka','Завршни тест — Круг, ротација и обрада података'),k:'zavrsni test pismeni krug rotacija prosek medijana mod dijagram 7 razred'}
   );
   registerItems(items);
 })();

@@ -50,6 +50,17 @@ const POLY_ALG_LAB_LESSONS=new Set([
   'g7-rastavljanje-formule'
 ]);
 
+const CIRCLE_DATA_LAB_LESSONS=new Set([
+  'g7-krug-tangenta',
+  'g7-centralni-periferijski',
+  'g7-obim-kruga-luk',
+  'g7-povrsina-kruga',
+  'g7-isecak-prsten',
+  'g7-rotacija',
+  'g7-prosek-medijana-mod',
+  'g7-tabele-frekvencija'
+]);
+
 function sc(){return window.getSiteScript?.()==='latn'?'latn':'cyrl'}
 function tx(l,c){return sc()==='latn'?l:c}
 
@@ -899,14 +910,187 @@ function mountPolynomialLab(lessonId,slot){
   paint();
 }
 
+function mountCircleDataLab(lessonId,slot){
+  if(!slot)return;
+  let mode=(lessonId==='g7-prosek-medijana-mod'||lessonId==='g7-tabele-frekvencija')?'stats':'circle';
+  let r=6,alpha=90;
+  let vals=[3,4,4,5,4];
+  let streak=0,chFeedback='';
+  const challenges=[
+    {q:()=>tx('Centralni ugao je α = 128°. Koliko stepeni iznosi odgovarajući periferijski ugao β?','Централни угао је α = 128°. Колико степени износи одговарајући периферијски угао β?'),ans:64},
+    {q:()=>tx('Iz tačke M na rastojanju 13 cm od centra kružnice r = 5 cm povučena je tangenta MT. Koliko je |MT| (u cm)?','Из тачке M на растојању 13 cm од центра кружнице r = 5 cm повучена је тангента MT. Колико је |MT| (у cm)?'),ans:12},
+    {q:()=>tx('Dužina luka kružnice poluprečnika r = 12 cm za α = 60° iznosi k · π cm. Koliki je broj k?','Дужина лука кружнице полупречника r = 12 cm за α = 60° износи k · π cm. Колики је број k?'),ans:4},
+    {q:()=>tx('Površina kružnog prstena za R = 10 cm i r = 6 cm iznosi k · π cm². Koliki je broj k?','Површина кружног прстена за R = 10 cm и r = 6 cm износи k · π cm². Колики је број k?'),ans:64},
+    {q:()=>tx('Površina kružnog isečka za r = 10 cm i α = 72° iznosi k · π cm². Koliki je broj k?','Површина кружног исечка за r = 10 cm и α = 72° износи k · π cm². Колики је број k?'),ans:20},
+    {q:()=>tx('Za koji najmanji pozitivan ugao se pravilan petougao pri rotaciji poklapa sam sa sobom?','За који најмањи позитиван угао се правилан петоугао при ротацији поклапа сам са собом?'),ans:72},
+    {q:()=>tx('Odredi medijanu niza podataka: 14, 5, 9, 20, 7.','Одреди медијану низа података: 14, 5, 9, 20, 7.'),ans:9},
+    {q:()=>tx('U anketi od N = 20 učenika frekvencija je f = 7. Koliki je centralni ugao sektora (u stepenima)?','У анкети од N = 20 ученика фреквенција је f = 7. Колики је централни угао сектора (у степенима)?'),ans:126}
+  ];
+  let chIdx=0;
+  function nextCdCh(keepFeedback=false){
+    chIdx=(chIdx+1)%challenges.length;
+    if(!keepFeedback)chFeedback='';
+  }
+
+  function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){const t=b;b=a%b;a=t}return a||1}
+  function fmtPiFrac(num,den){
+    const g=gcd(num,den);
+    const n=num/g,d=den/g;
+    if(d===1)return `${n}π`;
+    return `(${n}/${d})π`;
+  }
+
+  function buildCircleSvg(vr,va){
+    const cx=108,cy=108,rad=72;
+    const radAng=va*Math.PI/180;
+    const x1=cx+rad,y1=cy;
+    const x2=cx+rad*Math.cos(-radAng),y2=cy+rad*Math.sin(-radAng);
+    const largeArc=va>180?1:0;
+    const sectorD=`M ${cx} ${cy} L ${x1.toFixed(1)} ${y1.toFixed(1)} A ${rad} ${rad} 0 ${largeArc} 0 ${x2.toFixed(1)} ${y2.toFixed(1)} Z`;
+    const arcD=`M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${rad} ${rad} 0 ${largeArc} 0 ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+    const lStr=fmtPiFrac(vr*va,180);
+    const piStr=fmtPiFrac(vr*vr*va,360);
+    const lDec=fmtDec((vr*Math.PI*va)/180,2);
+    const pDec=fmtDec((vr*vr*Math.PI*va)/360,2);
+    const beta=va/2;
+    return `<svg class="g6-lab-svg" viewBox="0 0 420 220" role="img" aria-label="${tx('Interaktivni model kruga, luka i isečka','Интерактивни модел круга, лука и исечка')}">
+      <circle cx="${cx}" cy="${cy}" r="${rad}" fill="rgba(85,40,201,0.08)" stroke="#5528c9" stroke-width="2"/>
+      <path d="${sectorD}" fill="rgba(5,150,105,0.22)" stroke="#059669" stroke-width="2"/>
+      <path d="${arcD}" fill="none" stroke="#e11d48" stroke-width="4.2"/>
+      <circle cx="${cx}" cy="${cy}" r="3.5" fill="#5528c9"/>
+      <text x="${cx}" y="${cy+rad+18}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#5528c9">r = ${vr} cm  |  α = ${va}°</text>
+
+      <rect x="200" y="16" width="206" height="176" rx="12" fill="rgba(85,40,201,0.07)" stroke="rgba(85,40,201,0.28)" stroke-width="1.5"/>
+      <text x="303" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="#5528c9">${tx('TAČNE VREDNOSTI (π)','ТАЧНЕ ВРЕДНОСТИ (π)')}</text>
+      <text x="214" y="66" font-size="12" font-weight="700" fill="var(--ink)">O = 2rπ = ${2*vr}π cm</text>
+      <text x="214" y="88" font-size="12" font-weight="700" fill="var(--ink)">P = r²π = ${vr*vr}π cm²</text>
+      <text x="214" y="114" font-size="12" font-weight="800" fill="#e11d48">l = ${lStr} ≈ ${lDec} cm</text>
+      <text x="214" y="138" font-size="12" font-weight="800" fill="#059669">Pᵢ = ${piStr} ≈ ${pDec} cm²</text>
+      <text x="214" y="166" font-size="11.5" font-weight="700" fill="#0d6e7a">${tx('Periferijski ugao','Периферијски угао')}: β = ${fmtDec(beta,beta%1?1:0)}°</text>
+    </svg>`;
+  }
+
+  function buildStatsSvg(arr){
+    const sorted=[...arr].sort((x,y)=>x-y);
+    const sum=arr.reduce((a,b)=>a+b,0);
+    const mean=sum/arr.length;
+    const med=sorted[2];
+    const raspon=sorted[sorted.length-1]-sorted[0];
+    const freq={};
+    arr.forEach(x=>{freq[x]=(freq[x]||0)+1});
+    const maxF=Math.max(...Object.values(freq));
+    const modes=maxF>1?Object.keys(freq).filter(k=>freq[k]===maxF).join(', '):tx('nema','нема');
+    const colors=['#5528c9','#0d6e7a','#059669','#e11d48','#d97706'];
+    const bars=arr.map((v,i)=>{
+      const h=Math.round((v/10)*122);
+      const bx=30+i*34;
+      const by=172-h;
+      return `<rect x="${bx}" y="${by}" width="24" height="${h}" rx="4" fill="${colors[i]}"/><text x="${bx+12}" y="${by-5}" text-anchor="middle" font-size="11" font-weight="800" fill="${colors[i]}">${v}</text><text x="${bx+12}" y="188" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">x${i+1}</text>`;
+    }).join('');
+    return `<svg class="g6-lab-svg" viewBox="0 0 420 220" role="img" aria-label="${tx('Statistički stubičasti dijagram','Статистички стубичасти дијаграм')}">
+      <line x1="22" y1="172" x2="202" y2="172" stroke="var(--ink)" stroke-width="1.8"/>
+      <line x1="22" y1="36" x2="22" y2="172" stroke="var(--ink)" stroke-width="1.8"/>
+      ${bars}
+      <rect x="216" y="18" width="190" height="174" rx="12" fill="rgba(5,150,105,0.08)" stroke="rgba(5,150,105,0.32)" stroke-width="1.5"/>
+      <text x="311" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="#059669">${tx('MERE PODATAKA (n = 5)','МЕРЕ ПОДАТАКА (n = 5)')}</text>
+      <text x="228" y="68" font-size="11.5" font-weight="700" fill="var(--muted)">${tx('Uređeno','Уређено')}: ${sorted.join(', ')}</text>
+      <text x="228" y="94" font-size="12.5" font-weight="800" fill="#0d6e7a">${tx('Prosek','Просек')} x̄ = ${fmtDec(mean,2)}</text>
+      <text x="228" y="118" font-size="12.5" font-weight="800" fill="#059669">${tx('Medijana','Медијана')} Me = ${med}</text>
+      <text x="228" y="142" font-size="12.5" font-weight="800" fill="#e11d48">${tx('Mod','Мод')} Mo = ${modes}</text>
+      <text x="228" y="166" font-size="12" font-weight="700" fill="#5528c9">${tx('Raspon','Распон')} = ${raspon}</text>
+      <text x="210" y="210" text-anchor="middle" font-size="10.8" font-weight="700" fill="#5528c9">${tx('Pomeri x₅ na 10: prosek skoči, medijana ostaje ista!','Помери x₅ на 10: просек скочи, медијана остаје иста!')}</text>
+    </svg>`;
+  }
+
+  function paint(){
+    const ch=challenges[chIdx];
+    slot.innerHTML=`
+      <section class="g6-lab-card">
+        <div class="g6-lab-head">
+          <div>
+            <span class="g6-lab-kicker">🧪 ${tx('INTERAKTIVNA LABORATORIJA · 7. RAZRED','ИНТЕРАКТИВНА ЛАБОРАТОРИЈА · 7. РАЗРЕД')}</span>
+            <h3>${tx('Krug, luk, isečak i obrada podataka','Круг, лук, исечак и обрада података')}</h3>
+          </div>
+          <div class="g6-lab-tabs">
+            <button type="button" class="g6-lab-btn ${mode==='circle'?'active':''}" data-cd7-mode="circle">${tx('Krug i isečak','Круг и исечак')}</button>
+            <button type="button" class="g6-lab-btn ${mode==='stats'?'active':''}" data-cd7-mode="stats">${tx('Prosek, medijana, mod','Просек, медијана, мод')}</button>
+            <button type="button" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-cd7-mode="challenge">${tx('Mini-izazov','Мини-изазов')}</button>
+          </div>
+        </div>
+        <div class="g6-lab-body">
+          <div class="g6-lab-stage">
+            ${mode==='challenge'?`
+              <div class="g6-lab-challenge">
+                <p class="g6-lab-ch-q">${ch.q()}</p>
+                <form class="g6-lab-ch-form" data-cd7-form>
+                  <input type="text" inputmode="decimal" data-cd7-input placeholder="${tx('Upiši broj…','Упиши број…')}" autocomplete="off">
+                  <button type="submit" class="g6-lab-btn active">${tx('Proveri','Провери')}</button>
+                  <button type="button" class="g6-lab-btn" data-cd7-next>↻ ${tx('Novi zadatak','Нови задатак')}</button>
+                </form>
+                <p class="g6-lab-readout">${chFeedback||tx(`Niz tačnih pogodaka: ${streak}`,`Низ тачних погодака: ${streak}`)}</p>
+              </div>
+            `:mode==='circle'?`
+              ${buildCircleSvg(r,alpha)}
+              <div class="g6-lab-controls">
+                <label><span>${tx('Poluprečnik','Полупречник')} <b>r = ${r} cm</b></span><input type="range" min="2" max="12" value="${r}" data-cd7-r></label>
+                <label><span>${tx('Centralni ugao','Централни угао')} <b>α = ${alpha}°</b></span><input type="range" min="30" max="330" step="15" value="${alpha}" data-cd7-a></label>
+              </div>
+              <div class="g6-lab-tabs" style="margin-top:8px">
+                ${[60,90,120,180,270].map(ang=>`<button type="button" class="g6-lab-btn ${alpha===ang?'active':''}" data-cd7-ap="${ang}">α = ${ang}°</button>`).join('')}
+              </div>
+              <p class="g6-lab-readout">${tx('Primetite vezu: Pᵢ = (l · r) / 2 važi za svaki ugao α, a za α = 180° periferijski ugao nad prečnikom je tačno 90°!','Приметите везу: Pᵢ = (l · r) / 2 важи за сваки угао α, а за α = 180° периферијски угао над пречником је тачно 90°!')}</p>
+            `:`
+              ${buildStatsSvg(vals)}
+              <div class="g6-lab-controls">
+                ${vals.map((v,i)=>`<label><span>x<sub>${i+1}</sub> = <b>${v}</b></span><input type="range" min="1" max="10" value="${v}" data-cd7-v="${i}"></label>`).join('')}
+              </div>
+              <div class="g6-lab-tabs" style="margin-top:8px">
+                <button type="button" class="g6-lab-btn" data-cd7-sp="3,4,4,5,4">${tx('Ocene (3,4,4,5,4)','Оцене (3,4,4,5,4)')}</button>
+                <button type="button" class="g6-lab-btn" data-cd7-sp="2,3,3,4,10">${tx('Sa ekstremom (10)','Са екстремом (10)')}</button>
+                <button type="button" class="g6-lab-btn" data-cd7-sp="2,2,5,8,8">${tx('Dva moda (2 i 8)','Два мода (2 и 8)')}</button>
+              </div>
+            `}
+          </div>
+        </div>
+      </section>
+    `;
+
+    slot.querySelectorAll('[data-cd7-mode]').forEach(btn=>btn.addEventListener('click',()=>{mode=btn.dataset.cd7Mode;paint()}));
+    slot.querySelector('[data-cd7-r]')?.addEventListener('input',e=>{r=Number(e.target.value);paint()});
+    slot.querySelector('[data-cd7-a]')?.addEventListener('input',e=>{alpha=Number(e.target.value);paint()});
+    slot.querySelectorAll('[data-cd7-ap]').forEach(btn=>btn.addEventListener('click',()=>{alpha=Number(btn.dataset.cd7Ap);paint()}));
+    slot.querySelectorAll('[data-cd7-v]').forEach(inp=>inp.addEventListener('input',e=>{vals[Number(inp.dataset.cd7V)]=Number(e.target.value);paint()}));
+    slot.querySelectorAll('[data-cd7-sp]').forEach(btn=>btn.addEventListener('click',()=>{vals=btn.dataset.cd7Sp.split(',').map(Number);paint()}));
+    slot.querySelector('[data-cd7-next]')?.addEventListener('click',()=>{nextCdCh();paint()});
+    slot.querySelector('[data-cd7-form]')?.addEventListener('submit',e=>{
+      e.preventDefault();
+      const raw=(slot.querySelector('[data-cd7-input]')?.value||'').trim().replace(',','.').replace('−','-');
+      const val=Number(raw);
+      if(!raw||!Number.isFinite(val)){
+        chFeedback=tx('Unesi broj (npr. 64).','Унеси број (нпр. 64).');
+      }else if(Math.abs(val-ch.ans)<1e-6){
+        streak++;
+        chFeedback=tx(`✅ Tačno! Odgovor je ${fmtInt(ch.ans)} · Niz: ${streak}`,`✅ Тачно! Одговор је ${fmtInt(ch.ans)} · Низ: ${streak}`);
+        nextCdCh(true);
+      }else{
+        streak=0;
+        chFeedback=tx('❌ Pokušaj ponovo! Proveri formulu za krug, rotaciju ili statistiku.','❌ Покушај поново! Провери формулу за круг, ротацију или статистику.');
+      }
+      paint();
+    });
+  }
+  paint();
+}
+
 const g7LabsApi={
-  hasLab(id){return REAL_LAB_LESSONS.has(id)||PYTH_LAB_LESSONS.has(id)||POW_LAB_LESSONS.has(id)||POLY_LAB_LESSONS.has(id)||POLY_ALG_LAB_LESSONS.has(id)},
+  hasLab(id){return REAL_LAB_LESSONS.has(id)||PYTH_LAB_LESSONS.has(id)||POW_LAB_LESSONS.has(id)||POLY_LAB_LESSONS.has(id)||POLY_ALG_LAB_LESSONS.has(id)||CIRCLE_DATA_LAB_LESSONS.has(id)},
   mount(id,slot){
     if(REAL_LAB_LESSONS.has(id))mountRealRootLab(id,slot);
     else if(PYTH_LAB_LESSONS.has(id))mountPythagorasLab(id,slot);
     else if(POW_LAB_LESSONS.has(id))mountPowersLab(id,slot);
     else if(POLY_LAB_LESSONS.has(id))mountPolygonLab(id,slot);
     else if(POLY_ALG_LAB_LESSONS.has(id))mountPolynomialLab(id,slot);
+    else if(CIRCLE_DATA_LAB_LESSONS.has(id))mountCircleDataLab(id,slot);
   }
 };
 if(window.MatematikONGrades?.registerGradeLabs)window.MatematikONGrades.registerGradeLabs(7,g7LabsApi);
