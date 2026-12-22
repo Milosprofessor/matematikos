@@ -251,12 +251,121 @@ registerExams({
         answer:'a) 21 m;  b) 600 m².'
       }
     ]
+  },
+
+  'g8-test-linearne':{
+    title:'Završni test — Linearne jednačine, nejednačine i funkcija (8. razred)',
+    subtitle:'Linearne jednačine i nejednačine sa razlomcima, intervali, tekstualni zadaci, linearna funkcija y = kx + n, grafik, nula, znak, tok, paralelne prave i primena.',
+    durationMin:45,
+    tools:'Sveska u kvadratiće, olovka i lenjir (bez digitrona)',
+    advice:'U jednačinama množi sve članove sa NZS, kod nejednačina pazi na obrtanje znaka, a kod površine trougla sa osama uvek koristi apsolutne vrednosti!',
+    tasks:[
+      {
+        level:'basic',points:12,topic:'Linearna jednačina sa razlomcima',
+        prompt:'Reši jednačinu i uradi proveru: (x + 1)/3 − (x − 2)/4 = 1.',
+        hint:'Pomnoži CELU jednačinu sa NZS(3, 4) = 12 (i broj 1 na desnoj strani!) i pazi na minus ispred druge zagrade.',
+        steps:['4(x + 1) − 3(x − 2) = 12 ⇒ 4x + 4 − 3x + 6 = 12.','x + 10 = 12 ⇒ x = 2. Provera: 3/3 − 0/4 = 1 ✓.'],
+        rubric:'6 poena množenje sa 12 i zagrade + 6 poena rešenje i provera.',
+        answer:'x = 2.'
+      },
+      {
+        level:'basic',points:14,topic:'Linearna i dvojna nejednačina (intervali)',
+        prompt:'a) Reši nejednačinu i zapiši interval: 4 − 3x ≥ 19.<br>b) Reši dvojnu nejednačinu −3 < 2x − 1 ≤ 5 i napiši sva njena cela rešenja.',
+        hint:'a) Deljenje sa −3 OKREĆE znak ≥ u ≤!;  b) dodaj +1, pa podeli sa 2.',
+        steps:['a) −3x ≥ 15 ⇒ x ≤ −5 ⇒ x ∈ (−∞, −5].','b) −2 < 2x ≤ 6 ⇒ −1 < x ≤ 3 ⇒ celi brojevi: 0, 1, 2, 3.'],
+        rubric:'6 poena za a) + 8 poena za b).',
+        answer:'a) (−∞, −5];  b) (−1, 3], celi: {0, 1, 2, 3}.'
+      },
+      {
+        level:'medium',points:16,topic:'Tekstualni zadaci (godine i procenti)',
+        prompt:'a) Otac ima 42, a sin 12 godina. Za koliko godina će otac biti 3 puta stariji od sina?<br>b) Patike su poskupele 20%, pa na sniženju pojeftinile 10% i sada koštaju 5 400 din. Kolika je bila početna cena?',
+        hint:'a) 42 + x = 3(12 + x);  b) 1,2 · 0,9 · x = 1,08x = 5 400.',
+        steps:['a) 42 + x = 36 + 3x ⇒ 2x = 6 ⇒ x = 3 godine.','b) 1,08x = 5 400 ⇒ x = 5 000 dinara.'],
+        rubric:'8 poena za a) + 8 poena za b).',
+        answer:'a) Za 3 godine;  b) 5 000 din.'
+      },
+      {
+        level:'medium',points:18,topic:'Linearna funkcija kroz dve tačke',
+        prompt:'Odredi linearnu funkciju y = kx + n čiji grafik prolazi kroz tačke A(1, 2) i B(3, 8), pa proveri da li tačka C(4, 11) pripada tom grafiku.',
+        hint:'k = (y₂ − y₁)/(x₂ − x₁), zatim uvrsti A(1, 2) za n.',
+        steps:['k = (8 − 2) / (3 − 1) = 6 / 2 = 3.','2 = 3 · 1 + n ⇒ n = −1 ⇒ y = 3x − 1.','Provera C(4, 11): 3 · 4 − 1 = 11 ✓ (pripada!).'],
+        rubric:'8 poena za k + 6 poena za n + 4 poena provera tačke C.',
+        answer:'y = 3x − 1; tačka C pripada grafiku.'
+      },
+      {
+        level:'advanced',points:20,topic:'Analiza funkcije, nula, znak i trougao sa osama',
+        prompt:'Data je prava 2x + y − 6 = 0. Prevedi je u eksplicitni oblik y = kx + n, odredi tok, preseke sa osama, nulu, znak funkcije (y > 0, y < 0) i površinu trougla koji grafik gradi sa koordinatnim osama.',
+        hint:'y = −2x + 6 ⇒ k = −2 < 0 (opadajuća!); pazi na znak kod −2x + 6 > 0!',
+        steps:['y = −2x + 6 ⇒ k = −2 (opadajuća), n = 6, Oy: (0, 6).','Nula: −2x + 6 = 0 ⇒ x₀ = 3, Ox: (3, 0).','Znak: y > 0 za x < 3; y < 0 za x > 3.','Površina: P = (|3| · |6|) / 2 = 9.'],
+        rubric:'4 poena oblik i tok + 6 poena preseci i nula + 5 poena znak + 5 poena površina.',
+        answer:'y = −2x + 6, opadajuća, x₀ = 3, (0, 6), y > 0 za x < 3, P = 9.'
+      },
+      {
+        level:'advanced',points:20,topic:'Paralelna prava i poređenje tarifa',
+        prompt:'a) Odredi pravu paralelnu pravoj y = 3x − 4 koja prolazi kroz tačku M(2, 5).<br>b) Paket A košta 400 + 5x din, a paket B 100 + 11x din (x = broj minuta). Za koliko minuta koštaju isto, i koji je povoljniji za 70 minuta?',
+        hint:'a) Paralelne imaju isti k = 3;  b) 400 + 5x = 100 + 11x.',
+        steps:['a) 5 = 3 · 2 + n ⇒ n = −1 ⇒ y = 3x − 1.','b) 300 = 6x ⇒ x = 50 min (oba 650 din); za 70 min: A = 750 din, B = 870 din ⇒ povoljniji paket A.'],
+        rubric:'10 poena za a) + 10 poena za b).',
+        answer:'a) y = 3x − 1;  b) 50 min, za 70 min povoljniji paket A.'
+      }
+    ],
+    tasksB:[
+      {
+        level:'basic',points:12,topic:'Linearna jednačina sa razlomcima',
+        prompt:'Reši jednačinu i uradi proveru: (2x − 1)/3 − (x + 1)/2 = 1.',
+        hint:'Pomnoži celu jednačinu sa NZS(3, 2) = 6: 2(2x − 1) − 3(x + 1) = 6!',
+        steps:['4x − 2 − 3x − 3 = 6 ⇒ x − 5 = 6 ⇒ x = 11.','Provera: 21/3 − 12/2 = 7 − 6 = 1 ✓.'],
+        rubric:'6 poena množenje sa 6 i zagrade + 6 poena rešenje i provera.',
+        answer:'x = 11.'
+      },
+      {
+        level:'basic',points:14,topic:'Linearna i dvojna nejednačina (intervali)',
+        prompt:'a) Reši nejednačinu i zapiši interval: 7 − 2x > 15.<br>b) Reši dvojnu nejednačinu −5 ≤ 3x + 1 < 10 i napiši sva njena cela rešenja.',
+        hint:'a) Deljenje sa −2 okreće > u <;  b) oduzmi 1, pa podeli sa 3.',
+        steps:['a) −2x > 8 ⇒ x < −4 ⇒ x ∈ (−∞, −4).','b) −6 ≤ 3x < 9 ⇒ −2 ≤ x < 3 ⇒ celi: −2, −1, 0, 1, 2.'],
+        rubric:'6 poena za a) + 8 poena za b).',
+        answer:'a) (−∞, −4);  b) [−2, 3), celi: {−2, −1, 0, 1, 2}.'
+      },
+      {
+        level:'medium',points:16,topic:'Tekstualni zadaci (kretanje i procenti)',
+        prompt:'a) Dva automobila kreću istovremeno u susret iz gradova udaljenih 360 km brzinama 70 km/h i 50 km/h. Posle koliko sati se sreću i koliko pređe brži?<br>b) Posle sniženja od 25%, pa još 20%, jakna košta 4 800 din. Kolika je bila početna cena?',
+        hint:'a) 70t + 50t = 360;  b) 0,75 · 0,80 · x = 0,6x = 4 800.',
+        steps:['a) 120t = 360 ⇒ t = 3 h; brži pređe 70 · 3 = 210 km.','b) 0,6x = 4 800 ⇒ x = 8 000 dinara.'],
+        rubric:'8 poena za a) + 8 poena za b).',
+        answer:'a) 3 h, brži 210 km;  b) 8 000 din.'
+      },
+      {
+        level:'medium',points:18,topic:'Linearna funkcija kroz dve tačke',
+        prompt:'Odredi linearnu funkciju y = kx + n čiji grafik prolazi kroz tačke A(−1, 5) i B(2, −1), pa proveri da li tačka C(4, −5) pripada tom grafiku.',
+        hint:'k = (−1 − 5) / (2 − (−1)) = −6 / 3 = −2!',
+        steps:['k = −2; iz A(−1, 5): 5 = (−2)(−1) + n ⇒ n = 3 ⇒ y = −2x + 3.','Provera C(4, −5): −2 · 4 + 3 = −5 ✓ (pripada!).'],
+        rubric:'8 poena za k + 6 poena za n + 4 poena provera tačke C.',
+        answer:'y = −2x + 3; tačka C pripada grafiku.'
+      },
+      {
+        level:'advanced',points:20,topic:'Analiza funkcije, nula, znak i trougao sa osama',
+        prompt:'Data je prava 3x − y − 6 = 0. Prevedi je u eksplicitni oblik y = kx + n, odredi tok, preseke sa osama, nulu, znak funkcije (y > 0, y < 0) i površinu trougla koji grafik gradi sa koordinatnim osama.',
+        hint:'y = 3x − 6 ⇒ k = 3 > 0 (rastuća), n = −6!',
+        steps:['y = 3x − 6 ⇒ k = 3 (rastuća), n = −6, Oy: (0, −6).','Nula: 3x − 6 = 0 ⇒ x₀ = 2, Ox: (2, 0).','Znak: y > 0 za x > 2; y < 0 za x < 2.','Površina: P = (|2| · |−6|) / 2 = 6.'],
+        rubric:'4 poena oblik i tok + 6 poena preseci i nula + 5 poena znak + 5 poena površina.',
+        answer:'y = 3x − 6, rastuća, x₀ = 2, (0, −6), y > 0 za x > 2, P = 6.'
+      },
+      {
+        level:'advanced',points:20,topic:'Paralelna prava i primena (rezervoar)',
+        prompt:'a) Odredi pravu paralelnu pravoj y = −2x + 5 koja prolazi kroz tačku M(3, 1).<br>b) U rezervoaru ima 120 l vode i ističe 15 l/min. Napiši funkciju V(t), koliko ostaje posle 5 min i za koliko min je prazan.',
+        hint:'a) k = −2;  b) V(t) = −15t + 120 (opadajuća!).',
+        steps:['a) 1 = −2 · 3 + n ⇒ n = 7 ⇒ y = −2x + 7.','b) V(t) = −15t + 120; V(5) = 45 l; V(t) = 0 ⇒ t = 8 min.'],
+        rubric:'10 poena za a) + 10 poena za b).',
+        answer:'a) y = −2x + 7;  b) V(t) = −15t + 120, 45 l, 8 min.'
+      }
+    ]
   }
 });
 
 const testItems=[
   ['g8-inicijalni-test',null,L('Inicijalni test — 8. razred (obnova 7. razreda)','Иницијални тест — 8. разред (обнова 7. разреда)'),'test'],
-  ['g8-test-slicnost',null,L('Završni test — Sličnost i Talesova teorema','Завршни тест — Сличност и Талесова теорема'),'test']
+  ['g8-test-slicnost',null,L('Završni test — Sličnost i Talesova teorema','Завршни тест — Сличност и Талесова теорема'),'test'],
+  ['g8-test-linearne',null,L('Završni test — Linearne jednačine i funkcija','Завршни тест — Линеарне једначине и функција'),'test']
 ];
 
 const testLessons={};

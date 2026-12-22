@@ -209,10 +209,217 @@ function mountSimilarityLab(lessonId,slot){
   paint();
 }
 
+/* ==================== 2. LABORATORIJA: LINEARNA FUNKCIJA y = kx + n I NEJEDNAČINE ==================== */
+const LIN_LAB_LESSONS=new Set([
+  'g8-linearne-jednacine',
+  'g8-linearne-nejednacine',
+  'g8-tekstualni-zadaci-jednacine',
+  'g8-pojam-funkcije',
+  'g8-linearna-funkcija',
+  'g8-grafik-nula-znak',
+  'g8-tok-paralelne-prave',
+  'g8-primena-linearne-funkcije',
+  'g8-priprema-pismeni-1'
+]);
+
+function mountLinearFuncLab(lessonId,slot){
+  if(!slot)return;
+  let mode=(lessonId==='g8-linearne-nejednacine'||lessonId==='g8-linearne-jednacine')?'ineq':'graph';
+  let k=2,n=-4;
+  let a=-2,b=6,op='>=';
+  let streak=0,ch=null,chFeedback='';
+  const fmtS=v=>v<0?`−${fmtDec(Math.abs(v))}`:fmtDec(v);
+
+  const POOL=[
+    {q:tx('Izračunaj nulu x₀ funkcije y = 2x − 6.','Израчунај нулу x₀ функције y = 2x − 6.'),ans:3},
+    {q:tx('Izračunaj površinu trougla koji grafik y = −2x + 8 gradi sa osama.','Израчунај површину троугла који график y = −2x + 8 гради са осама.'),ans:16},
+    {q:tx('Reši jednačinu: 5x − 9 = 2x + 6.','Реши једначину: 5x − 9 = 2x + 6.'),ans:5},
+    {q:tx('Odredi koeficijent pravca k prave kroz A(1, 2) i B(3, 8).','Одреди коефицијент правца k праве кроз A(1, 2) и B(3, 8).'),ans:3},
+    {q:tx('Za funkciju f(x) = 3x − 5 izračunaj f(4).','За функцију f(x) = 3x − 5 израчунај f(4).'),ans:7},
+    {q:tx('Odredi najveći ceo broj x za koji važi 4 − 3x ≥ 19.','Одреди највећи цео број x за који важи 4 − 3x ≥ 19.'),ans:-5},
+    {q:tx('Rezervoar od 120 l prazni se 15 l/min. Posle koliko minuta je prazan?','Резервоар од 120 l празни се 15 l/min. После колико минута је празан?'),ans:8},
+    {q:tx('Odredi parametar m tako da y = (m + 1)x − 3 bude paralelna y = 2x + 5.','Одреди параметар m тако да y = (m + 1)x − 3 буде паралелна y = 2x + 5.'),ans:1}
+  ];
+
+  function nextLinCh(keepFeedback=false){
+    const prev=ch;
+    let pick=POOL[Math.floor(Math.random()*POOL.length)];
+    if(prev&&POOL.length>1&&pick.q===prev.q)pick=POOL[(POOL.indexOf(prev)+1)%POOL.length];
+    ch=pick;
+    if(!keepFeedback)chFeedback='';
+  }
+  nextLinCh();
+
+  function eqLabel(kv,nv){
+    if(kv===0)return `y = ${fmtS(nv)}`;
+    const kPart=kv===1?'x':kv===-1?'−x':`${fmtS(kv)}x`;
+    if(nv===0)return `y = ${kPart}`;
+    return `y = ${kPart} ${nv>0?'+ '+fmtDec(nv):'− '+fmtDec(Math.abs(nv))}`;
+  }
+
+  function buildGraphSvg(){
+    const ox=175,oy=114,unit=16;
+    const toX=x=>ox+x*unit;
+    const toY=y=>oy-y*unit;
+    let grid='';
+    for(let i=-6;i<=6;i++){
+      grid+=`<line x1="${toX(i)}" y1="${toY(6)}" x2="${toX(i)}" y2="${toY(-6)}" stroke="currentColor" stroke-width="0.6" opacity="0.16"/>`;
+      grid+=`<line x1="${toX(-6)}" y1="${toY(i)}" x2="${toX(6)}" y2="${toY(i)}" stroke="currentColor" stroke-width="0.6" opacity="0.16"/>`;
+    }
+    const x1=-6,x2=6;
+    const y1=k*x1+n,y2=k*x2+n;
+    const hasZero=Math.abs(k)>1e-9;
+    const x0=hasZero?(-n/k):null;
+    const triArea=(hasZero&&Math.abs(n)>1e-9)?(Math.abs(x0)*Math.abs(n))/2:0;
+    const triPoly=(hasZero&&Math.abs(n)>1e-9&&Math.abs(x0)<=6.2&&Math.abs(n)<=6.2)
+      ? `<polygon points="${ox},${oy} ${toX(x0).toFixed(1)},${oy} ${ox},${toY(n).toFixed(1)}" fill="rgba(13,110,122,0.22)" stroke="none"/>`
+      : '';
+    const tokTxt=k>0?tx('Rastuća ↗ (k > 0)','Растућа ↗ (k > 0)'):k<0?tx('Opadajuća ↘ (k < 0)','Опадајућа ↘ (k < 0)'):tx('Konstantna → (k = 0)','Константна → (k = 0)');
+    const tokCol=k>0?'#059669':k<0?'#e11d48':'#0d6e7a';
+    const signTxt=!hasZero
+      ? (n>0?'y > 0 (svaki x)':n<0?'y < 0 (svaki x)':'y = 0 (svaki x)')
+      : (k>0?`y > 0 za x > ${fmtS(x0)}`:`y > 0 za x < ${fmtS(x0)}`);
+    return `<svg class="g6-lab-svg" viewBox="0 0 640 228" role="img" aria-label="${tx('Interaktivni grafik linearne funkcije','Интерактивни график линеарне функције')}">
+      <defs><clipPath id="lin8-clip"><rect x="${toX(-6)}" y="${toY(6)}" width="${12*unit}" height="${12*unit}"/></clipPath></defs>
+      ${grid}
+      <line x1="${toX(-6.3)}" y1="${oy}" x2="${toX(6.3)}" y2="${oy}" stroke="currentColor" stroke-width="1.6" opacity="0.65"/>
+      <line x1="${ox}" y1="${toY(6.3)}" x2="${ox}" y2="${toY(-6.3)}" stroke="currentColor" stroke-width="1.6" opacity="0.65"/>
+      <text x="${toX(6.1)}" y="${oy-5}" font-size="11" font-weight="800" fill="currentColor">x</text>
+      <text x="${ox+7}" y="${toY(5.6)}" font-size="11" font-weight="800" fill="currentColor">y</text>
+      <g clip-path="url(#lin8-clip)">
+        ${triPoly}
+        <line x1="${toX(x1).toFixed(1)}" y1="${toY(y1).toFixed(1)}" x2="${toX(x2).toFixed(1)}" y2="${toY(y2).toFixed(1)}" stroke="#5528c9" stroke-width="2.8"/>
+      </g>
+      <circle cx="${ox}" cy="${toY(n).toFixed(1)}" r="4.5" fill="#0d6e7a"/>
+      ${hasZero&&Math.abs(x0)<=6?`<circle cx="${toX(x0).toFixed(1)}" cy="${oy}" r="4.5" fill="#e11d48"/>`:''}
+      <rect x="318" y="16" width="304" height="196" rx="14" fill="rgba(85,40,201,0.08)" stroke="#5528c9" stroke-width="1.6"/>
+      <text x="470" y="44" text-anchor="middle" font-size="15.5" font-weight="800" fill="#5528c9">${eqLabel(k,n)}</text>
+      <text x="470" y="72" text-anchor="middle" font-size="12.5" font-weight="800" fill="${tokCol}">${tokTxt}</text>
+      <text x="470" y="100" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0d6e7a">Oy: (0, ${fmtS(n)})   |   Ox: ${hasZero?`(${fmtS(x0)}, 0)`:'—'}</text>
+      <text x="470" y="128" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">${tx('Nula','Нула')}: ${hasZero?`x₀ = ${fmtS(x0)}`:tx('nema (k = 0)','нема (k = 0)')}</text>
+      <text x="470" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">${signTxt.replace('>','&gt;').replace('<','&lt;')}</text>
+      <text x="470" y="186" text-anchor="middle" font-size="13" font-weight="800" fill="#e11d48">${tx('Trougao sa osama','Троугао са осама')}: P = ${fmtDec(triArea,2)}</text>
+    </svg>`;
+  }
+
+  function buildIneqSvg(){
+    const flip=a<0;
+    const flippedOp=flip?({'>':'<','>=':'<=','<':'>','<=':'>='}[op]):op;
+    const bound=b/a;
+    const isRight=flippedOp==='>'||flippedOp==='>=';
+    const isClosed=flippedOp==='>='||flippedOp==='<=';
+    const symMap={'>':'>','>=':'≥','<':'<','<=':'≤'};
+    const origSym=symMap[op], resSym=symMap[flippedOp];
+    const intervalStr=isRight
+      ? `${isClosed?'[':'('}${fmtS(bound)}, +∞)`
+      : `(−∞, ${fmtS(bound)}${isClosed?']':')'}`;
+    const bx=Math.max(54,Math.min(586,320+bound*24));
+    const shadeX1=isRight?bx:44;
+    const shadeX2=isRight?596:bx;
+    return `<svg class="g6-lab-svg" viewBox="0 0 640 216" role="img" aria-label="${tx('Brojevna prava i interval nejednačine','Бројевна права и интервал неједначине')}">
+      <text x="320" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="#5528c9">${fmtS(a)} · x ${origSym.replace('>','&gt;').replace('<','&lt;')} ${fmtS(b)}   ⇒   x ${resSym.replace('>','&gt;').replace('<','&lt;')} ${fmtS(bound)}</text>
+      <text x="320" y="60" text-anchor="middle" font-size="13" font-weight="800" fill="${flip?'#e11d48':'#059669'}">${flip?tx('⚠️ Deljenje NEGATIVNIM brojem OKRENULO je znak nejednakosti!','⚠️ Дељење НЕГАТИВНИМ бројем ОКРЕНУЛО је знак неједнакости!'):tx('✓ Deljenje pozitivnim brojem — znak ostaje ISTI!','✓ Дељење позитивним бројем — знак остаје ИСТИ!')}</text>
+      <line x1="44" y1="124" x2="596" y2="124" stroke="currentColor" stroke-width="2.2" opacity="0.7"/>
+      <line x1="${shadeX1.toFixed(1)}" y1="124" x2="${shadeX2.toFixed(1)}" y2="124" stroke="${flip?'#e11d48':'#059669'}" stroke-width="7" opacity="0.75"/>
+      <circle cx="${bx.toFixed(1)}" cy="124" r="7" fill="${isClosed?(flip?'#e11d48':'#059669'):'var(--ppt-svg-bg,#121826)'}" stroke="${flip?'#e11d48':'#059669'}" stroke-width="3"/>
+      <text x="${bx.toFixed(1)}" y="154" text-anchor="middle" font-size="13.5" font-weight="800" fill="${flip?'#e11d48':'#059669'}">${fmtS(bound)}</text>
+      <text x="320" y="192" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor">${tx('Interval rešenja','Интервал решења')}:  x ∈ ${intervalStr}</text>
+    </svg>`;
+  }
+
+  function paint(){
+    slot.innerHTML=`
+      <section id="lekcija-lab" class="studio-section" aria-label="${tx('Interaktivna laboratorija — Linearna funkcija i nejednačine','Интерактивна лабораторија — Линеарна функција и неједначине')}">
+        <div class="g6-lab-card">
+          <div class="g6-lab-head">
+            <div>
+              <span class="g6-lab-badge">🧪 ${tx('INTERAKTIVNA LABORATORIJA · 8. RAZRED','ИНТЕРАКТИВНА ЛАБОРАТОРИЈА · 8. РАЗРЕД')}</span>
+              <h2>${tx('Grafik funkcije y = kx + n, nula, znak i intervali','График функције y = kx + n, нула, знак и интервали')}</h2>
+            </div>
+            <div class="g6-lab-tabs" role="tablist">
+              <button type="button" class="g6-lab-btn ${mode==='graph'?'active':''}" data-l8-mode="graph">${tx('Grafik y = kx + n','График y = kx + n')}</button>
+              <button type="button" class="g6-lab-btn ${mode==='ineq'?'active':''}" data-l8-mode="ineq">${tx('Nejednačine i intervali','Неједначине и интервали')}</button>
+              <button type="button" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-l8-mode="challenge">🎯 ${tx('Mini-izazov','Мини-изазов')}</button>
+            </div>
+          </div>
+          <div class="g6-lab-body">
+            ${mode==='graph'?`
+              ${buildGraphSvg()}
+              <div class="g6-lab-controls">
+                <label class="g6-lab-slider">
+                  <span>${tx('Nagib k','Нагиб k')}: <b>${fmtS(k)}</b></span>
+                  <input type="range" min="-3" max="3" step="0.5" value="${k}" data-l8-k>
+                </label>
+                <label class="g6-lab-slider">
+                  <span>${tx('Odsečak n','Одсечак n')}: <b>${fmtS(n)}</b></span>
+                  <input type="range" min="-5" max="5" step="1" value="${n}" data-l8-n>
+                </label>
+                <div class="g6-lab-tabs" style="margin-top:8px">
+                  ${[[2,-4,'y = 2x − 4'],[-2,4,'y = −2x + 4'],[1,3,'y = x + 3'],[-1,-2,'y = −x − 2'],[0,3,'y = 3']].map(([pk,pn,lbl])=>`<button type="button" class="g6-lab-btn ${k===pk&&n===pn?'active':''}" data-l8-gp="${pk},${pn}">${lbl}</button>`).join('')}
+                </div>
+              </div>
+              <p class="g6-lab-readout">${tx('Pomeraj k i n: k menja nagib (rast/pad), a n pomera pravu gore-dole i menja površinu trougla P = |x₀|·|n|/2!','Померај k и n: k мења нагиб (раст/пад), а n помера праву горе-доле и мења површину троугла P = |x₀|·|n|/2!')}</p>
+            `:mode==='ineq'?`
+              ${buildIneqSvg()}
+              <div class="g6-lab-controls">
+                <div class="g6-lab-tabs">
+                  ${[-3,-2,-1,1,2,3].map(val=>`<button type="button" class="g6-lab-btn ${a===val?'active':''}" data-l8-a="${val}">a = ${fmtS(val)}</button>`).join('')}
+                </div>
+                <div class="g6-lab-tabs" style="margin-top:6px">
+                  ${[['>','>'],['>=','≥'],['<','<'],['<=','≤']].map(([code,sym])=>`<button type="button" class="g6-lab-btn ${op===code?'active':''}" data-l8-op="${code}">${sym}</button>`).join('')}
+                  ${[-6,0,6,12].map(val=>`<button type="button" class="g6-lab-btn ${b===val?'active':''}" data-l8-b="${val}">b = ${fmtS(val)}</button>`).join('')}
+                </div>
+              </div>
+              <p class="g6-lab-readout">${tx('Isprobaj negativno a (npr. a = −2) i posmatraj kako se strelica i zagrada intervala odmah okreću!','Испробај негативно a (нпр. a = −2) и посматрај како се стрелица и заграда интервала одмах окрећу!')}</p>
+            `:`
+              <div class="g6-lab-challenge">
+                <p class="g6-lab-ch-q"><strong>${tx('Zadatak:','Задатак:')}</strong> ${ch.q}</p>
+                <form class="g6-lab-ch-form" data-l8-form>
+                  <input type="text" class="g6-lab-input" inputmode="decimal" autocomplete="off" placeholder="${tx('Unesi broj (npr. 3 ili -5)','Унеси број (нпр. 3 или -5)')}" data-l8-input>
+                  <button type="submit" class="g6-lab-btn active">${tx('Proveri','Провери')}</button>
+                  <button type="button" class="g6-lab-btn" data-l8-next>↻ ${tx('Sledeći zadatak','Следећи задатак')}</button>
+                </form>
+                <p class="g6-lab-readout">${chFeedback||tx(`Tačan niz pogodaka: ${streak}`,`Тачан низ погодака: ${streak}`)}</p>
+              </div>
+            `}
+          </div>
+        </div>
+      </section>
+    `;
+
+    slot.querySelectorAll('[data-l8-mode]').forEach(btn=>btn.addEventListener('click',()=>{mode=btn.dataset.l8Mode;paint()}));
+    slot.querySelector('[data-l8-k]')?.addEventListener('input',e=>{k=Number(e.target.value);paint()});
+    slot.querySelector('[data-l8-n]')?.addEventListener('input',e=>{n=Number(e.target.value);paint()});
+    slot.querySelectorAll('[data-l8-gp]').forEach(btn=>btn.addEventListener('click',()=>{const [pk,pn]=btn.dataset.l8Gp.split(',').map(Number);k=pk;n=pn;paint()}));
+    slot.querySelectorAll('[data-l8-a]').forEach(btn=>btn.addEventListener('click',()=>{a=Number(btn.dataset.l8A);paint()}));
+    slot.querySelectorAll('[data-l8-b]').forEach(btn=>btn.addEventListener('click',()=>{b=Number(btn.dataset.l8B);paint()}));
+    slot.querySelectorAll('[data-l8-op]').forEach(btn=>btn.addEventListener('click',()=>{op=btn.dataset.l8Op;paint()}));
+    slot.querySelector('[data-l8-next]')?.addEventListener('click',()=>{nextLinCh();paint()});
+    slot.querySelector('[data-l8-form]')?.addEventListener('submit',e=>{
+      e.preventDefault();
+      const raw=(slot.querySelector('[data-l8-input]')?.value||'').trim().replace(',','.').replace('−','-');
+      const val=Number(raw);
+      if(!raw||!Number.isFinite(val)){
+        chFeedback=tx('Unesi broj (npr. 3 ili -5).','Унеси број (нпр. 3 или -5).');
+      }else if(Math.abs(val-ch.ans)<1e-6){
+        streak++;
+        chFeedback=tx(`✅ Tačno! (Prethodni zadatak: ${fmtS(ch.ans)}) · Niz: ${streak} — Probaj sledeći!`,`✅ Тачно! (Претходни задатак: ${fmtS(ch.ans)}) · Низ: ${streak} — Пробај следећи!`);
+        nextLinCh(true);
+      }else{
+        streak=0;
+        chFeedback=tx('❌ Pokušaj ponovo! Proveri znak k, formulu x₀ = −n/k i obrtanje znaka kod nejednačina.','❌ Покушај поново! Провери знак k, формулу x₀ = −n/k и обртање знака код неједначина.');
+      }
+      paint();
+    });
+  }
+  paint();
+}
+
 const g8LabsApi={
-  hasLab(id){return SIM_LAB_LESSONS.has(id)},
+  hasLab(id){return SIM_LAB_LESSONS.has(id)||LIN_LAB_LESSONS.has(id)},
   mount(id,slot){
     if(SIM_LAB_LESSONS.has(id))mountSimilarityLab(id,slot);
+    else if(LIN_LAB_LESSONS.has(id))mountLinearFuncLab(id,slot);
   }
 };
 if(window.MatematikONGrades?.registerGradeLabs)window.MatematikONGrades.registerGradeLabs(8,g8LabsApi);

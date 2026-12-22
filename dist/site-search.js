@@ -165,11 +165,11 @@ const QUICK_CHIPS_G8=[
   L('Formule 8.','Формуле 8.'),
   L('Izveštaj 8.','Извештај 8.'),
   L('Talesova teorema','Талесова теорема'),
-  L('Sličnost trouglova','Сличност троуглова'),
   L('Euklidove teoreme','Еуклидове теореме'),
-  L('Odnos površina','Однос површина'),
-  L('Inicijalni test','Иницијални тест'),
-  L('Razmera','Размера')
+  L('Linearna funkcija','Линеарна функција'),
+  L('Nejednačine','Неједначине'),
+  L('1. pismeni','1. писмени'),
+  L('Paralelne prave','Паралелне праве')
 ];
 
 const STOP_WORDS=new Set(['kako','se','sta','je','su','za','od','u','i','na','sa','ili','da','li','koliko','koji','koje','koja','kad','kada','gde','svi','sve']);
@@ -660,10 +660,12 @@ registerItems([
   if(!cat)return;
   const P8=(lat,cyr)=>L('8. razred: '+lat,'8. разред: '+cyr);
   const AREA_KEYS8={
-    'slicnost':'slicnost talesova teorema proporcionalnost duzi razmera geometrijska sredina UU SUS SSS euklidove teoreme visina projekcija odnos obima povrsina k2 senka ogledalo reka karta'
+    'slicnost':'slicnost talesova teorema proporcionalnost duzi razmera geometrijska sredina UU SUS SSS euklidove teoreme visina projekcija odnos obima povrsina k2 senka ogledalo reka karta',
+    'linearne-funkcije':'linearne jednacine nejednacine diskusija intervali tekstualni zadaci funkcija y kx n koeficijent pravca odsecak grafik nula znak tok rastuca opadajuca paralelne prave tarifa'
   };
   const LESSON_IDS8={
-    'slicnost':['g8-proporcionalnost-duzi','g8-talesova-teorema','g8-slicnost-trouglova','g8-euklidove-teoreme','g8-obim-povrsina-slicnih','g8-primena-slicnosti']
+    'slicnost':['g8-proporcionalnost-duzi','g8-talesova-teorema','g8-slicnost-trouglova','g8-euklidove-teoreme','g8-obim-povrsina-slicnih','g8-primena-slicnosti'],
+    'linearne-funkcije':['g8-linearne-jednacine','g8-linearne-nejednacine','g8-tekstualni-zadaci-jednacine','g8-pojam-funkcije','g8-linearna-funkcija','g8-grafik-nula-znak','g8-tok-paralelne-prave','g8-primena-linearne-funkcije']
   };
   const items=[
     {id:'g8-home',url:'/index.html?razred=8',area:'razred8',kind:'area',t:L('8. razred — Pregled svih 6 oblasti','8. разред — Преглед свих 6 области'),k:'osmi razred 8 razred slicnost tales euklid linearna funkcija sistemi prizma piramida valjak kupa lopta mala matura'},
@@ -683,8 +685,10 @@ registerItems([
     });
   });
   items.push(
+    {id:'g8-priprema-pismeni-1',url:'/lekcija.html?razred=8&id=g8-priprema-pismeni-1',area:'razred8',kind:'practice',t:P8('Priprema za 1. pismeni zadatak','Припрема за 1. писмени задатак'),k:'1 pismeni zadatak priprema slicnost tales euklid linearna funkcija jednacine 8 razred'},
     {id:'g8-inicijalni-test',url:'/lekcija.html?razred=8&id=g8-inicijalni-test',area:'razred8',kind:'test',t:P8('Inicijalni test (Grupa A i B)','Иницијални тест (Група А и Б)'),k:'inicijalni test 8 razred obnova 7 razreda 100 poena'},
-    {id:'g8-test-slicnost',url:'/lekcija.html?razred=8&id=g8-test-slicnost',area:'razred8',kind:'test',t:P8('Završni test — Sličnost i Talesova teorema','Завршни тест — Сличност и Талесова теорема'),k:'zavrsni test pismeni slicnost tales euklid 8 razred'}
+    {id:'g8-test-slicnost',url:'/lekcija.html?razred=8&id=g8-test-slicnost',area:'razred8',kind:'test',t:P8('Završni test — Sličnost i Talesova teorema','Завршни тест — Сличност и Талесова теорема'),k:'zavrsni test pismeni slicnost tales euklid 8 razred'},
+    {id:'g8-test-linearne',url:'/lekcija.html?razred=8&id=g8-test-linearne',area:'razred8',kind:'test',t:P8('Završni test — Linearne jednačine i funkcija','Завршни тест — Линеарне једначине и функција'),k:'zavrsni test pismeni linearne jednacine nejednacine funkcija grafik nula paralelne 8 razred'}
   );
   registerItems(items);
 })();

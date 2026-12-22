@@ -1,7 +1,7 @@
 (function(){
 const L=(lat,cyrl)=>[lat,cyrl];
 
-const AREA_KEYS=['slicnost'];
+const AREA_KEYS=['slicnost','linearne-funkcije'];
 
 let loaded=false;
 let loadingPromise=null;
@@ -44,9 +44,9 @@ window.MatematikONPodsetnikByGrade[8]={
   grade:8,
   areaKeys:AREA_KEYS,
   eyebrow:L('PODSETNIK ZA 8. RAZRED · SVE NA JEDNOM MESTU','ПОДСЕТНИК ЗА 8. РАЗРЕД · СВЕ НА ЈЕДНОМ МЕСТУ'),
-  lead:L('Pregled najvažnijih formula, pravila i čestih zamki za aktivne oblasti 8. razreda (trenutno: Sličnost i Talesova teorema — 6 lekcija; nove oblasti dodajemo po fazama do Male mature). Idealno za brzo ponavljanje ili A4 štampu.','Преглед најважнијих формула, правила и честих замки за активне области 8. разреда (тренутно: Сличност и Талесова теорема — 6 лекција; нове области додајемо по фазама до Мале матуре). Идеално за брзо понављање или А4 штампу.'),
-  searchPlaceholder:L('Filtriraj formulu ili pojam (npr. Tales, sličnost, Euklid, h² = p·q, k², razmera)...','Филтрирај формулу или појам (нпр. Талес, сличност, Еуклид, h² = p·q, k², размера)...'),
-  emptyHint:L('Pokušaj sa drugim pojmom (npr. razmera, Tales, UU, Euklid, površina, senka) ili izaberi „Sve oblasti”.','Покушај са другим појмом (нпр. размера, Талес, УУ, Еуклид, површина, сенка) или изабери „Све области”.'),
+  lead:L('Pregled najvažnijih formula, pravila i čestih zamki za aktivne oblasti 8. razreda (trenutno 14 lekcija: Sličnost i Talesova teorema + Linearne jednačine, nejednačine i funkcija). Idealno za brzo ponavljanje ili A4 štampu.','Преглед најважнијих формула, правила и честих замки за активне области 8. разреда (тренутно 14 лекција: Сличност и Талесова теорема + Линеарне једначине, неједначине и функција). Идеално за брзо понављање или А4 штампу.'),
+  searchPlaceholder:L('Filtriraj formulu ili pojam (npr. Tales, Euklid, k², y = kx + n, nula, paralelne, interval)...','Филтрирај формулу или појам (нпр. Талес, Еуклид, k², y = kx + n, нула, паралелне, интервал)...'),
+  emptyHint:L('Pokušaj sa drugim pojmom (npr. Tales, Euklid, jednačina, interval, y = kx + n, nula, paralelne) ili izaberi „Sve oblasti”.','Покушај са другим појмом (нпр. Талес, Еуклид, једначина, интервал, y = kx + n, нула, паралелне) или изабери „Све области”.'),
   ensureLoaded,
   getGroups,
   isLoaded:()=>loaded

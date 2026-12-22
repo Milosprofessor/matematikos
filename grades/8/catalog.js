@@ -25,8 +25,10 @@ const areas={
   'linearne-funkcije':{
     code:'02',
     accent:'natural',
-    status:'soon',
+    status:'ready',
     phase:2,
+    script:'/grades/8/area-linearne.js?v=20261222e',
+    practiceScript:'/grades/8/practice-linearne.js?v=20261222e',
     title:L('Linearne jednačine, nejednačine i funkcija','Линеарне једначине, неједначине и функција'),
     intro:L('Linearne jednačine i nejednačine, pojam funkcije, linearna funkcija y = kx + n, grafik, nula, znak, tok i paralelne prave.','Линеарне једначине и неједначине, појам функције, линеарна функција y = kx + n, график, нула, знак, ток и паралелне праве.'),
     short:L('Jednačine, nejednačine, linearna funkcija y = kx + n, grafik, nula i tok.','Једначине, неједначине, линеарна функција y = kx + n, график, нула и ток.'),
@@ -121,13 +123,14 @@ const areas={
     accent:'initial',
     status:'ready',
     phase:1,
-    script:'/grades/8/exams.js?v=20261222c',
+    script:'/grades/8/exams.js?v=20261222e',
     title:L('Vežbanje i testovi (8. razred)','Вежбање и тестови (8. разред)'),
     intro:L('Inicijalni test (obnova 7. razreda), pripreme za 1.–4. pismeni, završni testovi oblasti i probni testovi Male mature (Grupa A i B · 100 poena · A4 štampa).','Иницијални тест (обнова 7. разреда), припреме за 1.–4. писмени, завршни тестови области и пробни тестови Мале матуре (Група А и Б · 100 поена · А4 штампа).'),
     short:L('Inicijalni test, pripreme za pismene, završni testovi i probna Mala matura.','Иницијални тест, припреме за писмене, завршни тестови и пробна Мала матура.'),
     plannedLessons:[
       L('Inicijalni test — obnova 7. razreda','Иницијални тест — обнова 7. разреда'),
-      L('Završni test — Sličnost i Talesova teorema','Завршни тест — Сличност и Талесова теорема')
+      L('Završni test — Sličnost i Talesova teorema','Завршни тест — Сличност и Талесова теорема'),
+      L('Završni test — Linearne jednačine i funkcija','Завршни тест — Линеарне једначине и функција')
     ],
     items:[]
   }
@@ -140,8 +143,8 @@ const catalog={
   status:'ready',
   heroCta:L('Započni 1. oblast: Sličnost i Talesova teorema <span>→</span>','Започни 1. област: Сличност и Талесова теорема <span>→</span>'),
   heroCtaHref:'/oblast.html?razred=8&oblast=slicnost',
-  labsScript:'/grades/8/labs.js?v=20261222d',
-  examsScript:'/grades/8/exams.js?v=20261222c',
+  labsScript:'/grades/8/labs.js?v=20261222e',
+  examsScript:'/grades/8/exams.js?v=20261222e',
   areaOrder,
   areas,
   lessonsData:{},
