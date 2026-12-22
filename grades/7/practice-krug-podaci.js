@@ -145,7 +145,10 @@ const templates=[
     prompt:L(`Odredi koordinate slike A′ tačke <b>A(${fmt(v[0])}, ${fmt(v[1])})</b> pri rotaciji <b>R(O, +90°)</b> oko koordinatnog početka O(0, 0). Upiši npr. (−2, 3).`,`Одреди координате слике A′ тачке <b>A(${fmt(v[0])}, ${fmt(v[1])})</b> при ротацији <b>R(O, +90°)</b> око координатног почетка O(0, 0). Упиши нпр. (−2, 3).`),
     answer:[v[2],v[3]],
     hint:L('Za pozitivan smer +90° (suprotno od sata) važi pravilo: (x, y) → (−y, x)!','За позитиван смер +90° (супротно од сата) важи правило: (x, y) → (−y, x)!'),
-    steps:[L(`A(${fmt(v[0])}, ${fmt(v[1])}) → A′(${fmt(v[2])}, ${fmt(v[3])}).`,`A(${fmt(v[0])}, ${fmt(v[1])}) → A′(${fmt(v[2])}, ${fmt(v[3])}).`)]
+    steps:[
+      L('Primenimo pravilo rotacije R(O, +90°): (x, y) → (−y, x).','Применимо правило ротације R(O, +90°): (x, y) → (−y, x).'),
+      L(`A(${fmt(v[0])}, ${fmt(v[1])}) → A′(${fmt(v[2])}, ${fmt(v[3])}).`,`A(${fmt(v[0])}, ${fmt(v[1])}) → A′(${fmt(v[2])}, ${fmt(v[3])}).`)
+    ]
   })),
   CO('kp6-a-cm90','advanced','g7-rotacija',[
     ['−90°',3,2,2,-3,'(x, y) → (y, −x)'],
@@ -157,7 +160,10 @@ const templates=[
     prompt:L(`Odredi koordinate slike A′ tačke <b>A(${fmt(v[1])}, ${fmt(v[2])})</b> pri rotaciji <b>R(O, ${v[0]})</b> oko O(0, 0).`,`Одреди координате слике A′ тачке <b>A(${fmt(v[1])}, ${fmt(v[2])})</b> при ротацији <b>R(O, ${v[0]})</b> око O(0, 0).`),
     answer:[v[3],v[4]],
     hint:L(`Za rotaciju ${v[0]} važi pravilo ${v[5]}!`,`За ротацију ${v[0]} важи правило ${v[5]}!`),
-    steps:[L(`A(${fmt(v[1])}, ${fmt(v[2])}) → A′(${fmt(v[3])}, ${fmt(v[4])}).`,`A(${fmt(v[1])}, ${fmt(v[2])}) → A′(${fmt(v[3])}, ${fmt(v[4])}).`)]
+    steps:[
+      L(`Primenimo pravilo rotacije R(O, ${v[0]}): ${v[5]}.`,`Применимо правило ротације R(O, ${v[0]}): ${v[5]}.`),
+      L(`A(${fmt(v[1])}, ${fmt(v[2])}) → A′(${fmt(v[3])}, ${fmt(v[4])}).`,`A(${fmt(v[1])}, ${fmt(v[2])}) → A′(${fmt(v[3])}, ${fmt(v[4])}).`)
+    ]
   })),
 
   /* 7. Obrada podataka — prosek, medijana i mod */
@@ -242,9 +248,13 @@ function validate(q){
 
 G7.registerAreaModule('krug-podaci',{
   practice:{
+    id:'krug-podaci',
+    grade:7,
     area:'krug-podaci',
     title:L('Pametno vežbanje — Krug, rotacija i obrada podataka (7. razred)','Паметно вежбање — Круг, ротација и обрада података (7. разред)'),
+    topics:topicTitles,
     topicTitles,
+    testId:'g7-test-krug-podaci',
     templates,
     build,
     validate

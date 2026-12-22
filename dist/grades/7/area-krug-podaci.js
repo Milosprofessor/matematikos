@@ -195,7 +195,7 @@ R({
       'Da primeniš osobinu OT ⊥ t i jednakost tangentnih duži |MT₁| = |MT₂| uz Pitagorinu teoremu'
     ],
     keyIdea:'Najvažnije pravilo u zadacima sa tangentom: poluprečnik povučen do dodirne tačke T UVEK gradi prav ugao (90°) sa tangentom (OT ⊥ t) — tu se odmah krije pravougli trougao △OTM za Pitagorinu teoremu!',
-    formula:'d = 2r   |   d(O, t) = r ⇔ OT ⊥ t   |   |MT₁| = |MT₂|   |   |OM|² = r² + |MT|²',
+    formula:'d = 2r   |   d(O, t) = r (T ∈ k) ⇔ OT ⊥ t   |   |MT₁| = |MT₂|   |   |OM|² = r² + |MT|²',
     keyFacts:[
       'Kružnica k(O, r) je samo linija (|OX| = r), a krug K(O, r) uključuje i unutrašnjost (|OX| ≤ r).',
       'Najduža tetiva svake kružnice je njen prečnik d = 2r; svaka druga tetiva kraća je od prečnika.',
@@ -348,7 +348,7 @@ R({
       {level:'medium',prompt:'Tačke A, B, C, D leže redom na kružnici. Ako je ∠BAD = 78° i ∠ABC = 105°, izračunaj preostala dva ugla četvorougla ABCD.',hint:'U tetivnom četvorouglu zbir naspramnih uglova je 180°!',steps:['∠BCD = 180° − 78° = 102°;  ∠ADC = 180° − 105° = 75°.'],answer:'∠C = 102°,  ∠D = 75°.'},
       {level:'medium',prompt:'U kružnicu prečnika 13 cm upisan je trougao ABC čija je stranica AB prečnik, a |AC| = 5 cm. Izračunaj obim i površinu △ABC.',hint:'∠ACB = 90° ⇒ |BC| = √(13² − 5²) = 12 cm!',steps:['|BC| = 12 cm ⇒ O = 5 + 12 + 13 = 30 cm;  P = (5 · 12)/2 = 30 cm².'],answer:'O = 30 cm,  P = 30 cm².'},
       {level:'advanced',prompt:'U trouglu △AOB (O je centar kružnice) ugao ∠OBA iznosi 27°. Izračunaj oba moguća periferijska ugla nad tetivom AB.',hint:'Prvo nađi ∠AOB = 180° − 54° = 126°, pa β₁ = α/2 i β₂ = 180° − β₁!',steps:['∠AOB = 180° − 54° = 126° ⇒ β₁ = 63° (na većem luku).','Na manjem luku: β₂ = 180° − 63° = 117°.'],answer:'63° i 117°.'},
-      {level:'advanced',prompt:'Prečnik AB i tetiva CD seku se pod pravim uglom, a luk AC odgovara centralnom uglu od 70°. Izračunaj uglove △ABC.',hint:'∠ACB = 90° (nad prečnikom AB), a ∠ABC je periferijski nad lukom AC!',steps:['∠ACB = 90°;  ∠ABC = 70° : 2 = 35°;  ∠BAC = 90° − 35° = 55°.'],answer:'35°, 55° i 90°.'}
+      {level:'advanced',prompt:'Na kružnici prečnika AB leži tačka C tako da luk AC odgovara centralnom uglu od 70°. Izračunaj uglove △ABC.',hint:'∠ACB = 90° (nad prečnikom AB), a ∠ABC je periferijski nad lukom AC!',steps:['∠ACB = 90°;  ∠ABC = 70° : 2 = 35°;  ∠BAC = 90° − 35° = 55°.'],answer:'35°, 55° i 90°.'}
     ]
   },
 
@@ -428,7 +428,7 @@ R({
       {level:'basic',prompt:'Obim kruga iznosi 26π cm. Izračunaj njegov poluprečnik r i prečnik d.',hint:'2rπ = 26π ⇒ podeli sa 2π!',steps:['r = 13 cm;  d = 26 cm.'],answer:'r = 13 cm,  d = 26 cm.'},
       {level:'medium',prompt:'Izračunaj dužinu kružnog luka kružnice poluprečnika r = 12 cm ako je centralni ugao: a) 45°;  b) 150°.',hint:'l = (r · π · α) / 180° — skrati 12 i 180 na 1 i 15!',steps:['a) (12π · 45)/180 = 3π cm.','b) (12π · 150)/180 = 10π cm.'],answer:'a) 3π cm;  b) 10π cm.'},
       {level:'medium',prompt:'Dužina kružnog luka je 6π cm, a njegov centralni ugao je 72°. Izračunaj poluprečnik r te kružnice.',hint:'72° / 180° = 2 / 5 ⇒ (2/5) · rπ = 6π!',steps:['r · (2/5) = 6 ⇒ r = 15 cm.'],answer:'r = 15 cm.'},
-      {level:'advanced',prompt:'Izračunaj obim polukruga čiji je prečnik d = 12 cm (tačno preko π i približno za π ≈ 3,14).',hint:'Obim polukruga = rπ + d (luk + prečnik)!',steps:['r = 6 cm ⇒ O = 6π + 12 cm ≈ 18,84 + 12 = 30,84 cm.'],answer:'6π + 12 cm (≈ 30,84 cm).'},
+      {level:'advanced',prompt:'Izračunaj obim polukruga čiji je prečnik d = 12 cm (tačno preko π i približno za π ≈ 3,14).',hint:'Obim polukruga = rπ + d (luk + prečnik)!',steps:['r = 6 cm ⇒ O = (6π + 12) cm ≈ 18,84 + 12 = 30,84 cm.'],answer:'(6π + 12) cm (≈ 30,84 cm).'},
       {level:'advanced',prompt:'Kružnica je upisana u kvadrat čiji je obim 48 cm. Izračunaj obim te kružnice.',hint:'Stranica kvadrata a = 12 cm jednaka je PREČNIKU upisane kružnice (d = a)!',steps:['a = 48 : 4 = 12 cm ⇒ d = 12 cm ⇒ O = 12π cm.'],answer:'12π cm.'}
     ]
   },
@@ -492,9 +492,9 @@ R({
         steps:[
           'Površina kvadrata: P_kv = 10² = 100 cm².',
           'Upisani krug ima poluprečnik r = a / 2 = 5 cm ⇒ P_kr = 25π cm².',
-          'Osenčena površina: P = 100 − 25π cm² ≈ 100 − 78,5 = 21,5 cm².'
+          'Osenčena površina: P = (100 − 25π) cm² ≈ 100 − 78,5 = 21,5 cm².'
         ],
-        answer:'P = 100 − 25π cm² (≈ 21,5 cm²).'
+        answer:'P = (100 − 25π) cm² (≈ 21,5 cm²).'
       },
       {
         title:'Krug opisan oko pravougaonika (Napredni)',
@@ -566,9 +566,9 @@ R({
         steps:[
           'Pᵢ = (12² · π · 75°) / 360° = (144π · 5) / 24 = 6π · 5 = 30π cm².',
           'Dužina luka: l = (12 · π · 75°) / 180° = (12π · 5) / 12 = 5π cm (provera: l·r/2 = 5π·12/2 = 30π ✓).',
-          'Obim isečka: Oᵢ = 2r + l = 24 + 5π cm.'
+          'Obim isečka: Oᵢ = 2r + l = (24 + 5π) cm.'
         ],
-        answer:'Pᵢ = 30π cm²,  Oᵢ = 24 + 5π cm.'
+        answer:'Pᵢ = 30π cm²,  Oᵢ = (24 + 5π) cm.'
       },
       {
         title:'Kružni prsten — staza oko fontane (Srednji)',
@@ -593,7 +593,7 @@ R({
     tasks:[
       {level:'basic',prompt:'Izračunaj površinu kružnog isečka ako je r = 10 cm i α = 72°.',hint:'72° / 360° = 1 / 5!',steps:['Pᵢ = 100π · (1/5) = 20π cm².'],answer:'20π cm².'},
       {level:'basic',prompt:'Izračunaj površinu kružnog prstena ako je R = 9 cm i r = 5 cm.',hint:'Pₚ = (R² − r²)π!',steps:['Pₚ = (81 − 25)π = 56π cm².'],answer:'56π cm².'},
-      {level:'medium',prompt:'Kružni isečak ima poluprečnik r = 8 cm i luk dužine l = 5π cm. Izračunaj njegovu površinu Pᵢ i obim Oᵢ.',hint:'Pᵢ = (l · r) / 2,  Oᵢ = 2r + l!',steps:['Pᵢ = (5π · 8)/2 = 20π cm²;  Oᵢ = 16 + 5π cm.'],answer:'Pᵢ = 20π cm²,  Oᵢ = 16 + 5π cm.'},
+      {level:'medium',prompt:'Kružni isečak ima poluprečnik r = 8 cm i luk dužine l = 5π cm. Izračunaj njegovu površinu Pᵢ i obim Oᵢ.',hint:'Pᵢ = (l · r) / 2,  Oᵢ = 2r + l!',steps:['Pᵢ = (5π · 8)/2 = 20π cm²;  Oᵢ = (16 + 5π) cm.'],answer:'Pᵢ = 20π cm²,  Oᵢ = (16 + 5π) cm.'},
       {level:'medium',prompt:'Površina kružnog prstena iznosi 45π cm², a manji poluprečnik je r = 6 cm. Izračunaj veći poluprečnik R i širinu prstena.',hint:'R² − 36 = 45 ⇒ R² = 81!',steps:['R² = 81 ⇒ R = 9 cm;  širina = 9 − 6 = 3 cm.'],answer:'R = 9 cm, širina 3 cm.'},
       {level:'advanced',prompt:'Kružni isečak ima površinu 18π cm² i centralni ugao 45°. Izračunaj poluprečnik r i dužinu luka l.',hint:'45° / 360° = 1/8 ⇒ r²/8 = 18 ⇒ r² = 144!',steps:['r = 12 cm ⇒ l = (12π · 45)/180 = 3π cm.'],answer:'r = 12 cm,  l = 3π cm.'},
       {level:'advanced',prompt:'Tetiva većeg od dva koncentrična kruga dužine a = 16 cm dodiruje manji krug. Izračunaj površinu kružnog prstena!',hint:'Tangenta na manji krug je normalna na r, pa je R² − r² = (a/2)²!',steps:['a/2 = 8 cm ⇒ R² − r² = 8² = 64 ⇒ Pₚ = 64π cm².'],answer:'Pₚ = 64π cm².'}
@@ -679,7 +679,7 @@ R({
       {level:'medium',prompt:'Tačka M(−3, 4) rotira se oko O(0, 0) za +270°. Koje su koordinate njene slike M′?',hint:'+270° u pozitivnom smeru isto je što i −90°!',steps:['R(O, −90°): (x, y) → (y, −x) ⇒ M′(4, 3).'],answer:'M′(4, 3).'},
       {level:'medium',prompt:'Duž AB sa krajevima A(2, 0) i B(2, 6) rotira se oko O(0, 0) za −90°. Odredi koordinate A′ i B′ i dužinu duži A′B′.',hint:'−90°: (x, y) → (y, −x)!',steps:['A′(0, −2), B′(6, −2);  dužina |A′B′| = |AB| = 6.'],answer:'A′(0, −2), B′(6, −2),  |A′B′| = 6.'},
       {level:'advanced',prompt:'Tačka A(3, 0) rotira se oko O(0, 0) za ugao +90° u tačku A′. Izračunaj dužinu duži AA′.',hint:'A(3, 0) → A′(0, 3) ⇒ pravougli trougao sa katetama 3 i 3!',steps:['A′(0, 3) ⇒ |AA′| = √(3² + 3²) = √18 = 3√2.'],answer:'3√2.'},
-      {level:'advanced',prompt:'Tačka K(5, 2) rotira se oko tačke S(1, 2) za ugao +90°. Odredi koordinate slike K′.',hint:'Pomeri pogled u centar S: vektor SK je (4, 0) — okreni ga za +90° u (0, 4) pa dodaj na S!',steps:['SK = (5 − 1, 2 − 2) = (4, 0) → za +90° postaje (0, 4).','K′ = (1 + 0, 2 + 4) = (1, 6).'],answer:'K′(1, 6).'}
+      {level:'advanced',prompt:'Tačka K(5, 2) rotira se oko tačke S(1, 2) za ugao +90°. Odredi koordinate slike K′.',hint:'Nacrtaj S(1, 2) i K(5, 2): duž SK leži horizontalno udesno od S i ima dužinu 4 — okreni je za +90° (suprotno od sata) uspravno nagore iznad S!',steps:['Tačka K je na istoj visini y = 2 kao S, na rastojanju 5 − 1 = 4 udesno od S.','Rotacijom za +90° (suprotno od sata) duž SK prelazi u vertikalnu duž dužine 4 nagore iznad S ⇒ K′(1, 2 + 4) = K′(1, 6).'],answer:'K′(1, 6).'}
     ]
   },
 

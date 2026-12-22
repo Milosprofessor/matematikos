@@ -204,7 +204,7 @@ R({
     ],
     tasks:[
       {level:'basic',prompt:'Izračunaj dₙ i Dₙ za: a) sedmougao (n = 7);  b) devetougao (n = 9).',hint:'dₙ = n − 3;  Dₙ = n(n − 3)/2.',steps:['a) d₇ = 4, D₇ = 7·4/2 = 14.','b) d₉ = 6, D₉ = 9·6/2 = 27.'],answer:'a) d₇ = 4, D₇ = 14;  b) d₉ = 6, D₉ = 27.'},
-      {level:'basic',prompt:'Iz jednog temena mnogougla povučeno je 6 dijagonala. Kako se zove taj mnogougao i na koliko trouglova ga te dijagonale dele?',hint:'n = dₙ + 3; broj trouglova je n − 2!',steps:['n = 6 + 3 = 9 (devetougao); broj trouglova je 9 − 2 = 7.'],answer:'Devetougao (n = 9); 7 trouglova.'},
+      {level:'basic',prompt:'Iz jednog temena konveksnog mnogougla povučeno je 6 dijagonala. Kako se zove taj mnogougao i na koliko trouglova ga te dijagonale dele?',hint:'n = dₙ + 3; broj trouglova je n − 2!',steps:['n = 6 + 3 = 9 (devetougao); broj trouglova je 9 − 2 = 7.'],answer:'Devetougao (n = 9); 7 trouglova.'},
       {level:'medium',prompt:'Koji mnogougao ima ukupno 35 dijagonala?',hint:'n(n − 3) = 2 · 35 = 70 — dva broja razlike 3!',steps:['70 = 10 · 7 ⇒ n = 10 (desetougao).'],answer:'Desetougao (n = 10).'},
       {level:'medium',prompt:'Koji mnogougao ima 4 puta više dijagonala nego stranica?',hint:'n(n − 3)/2 = 4n ⇒ podeli sa n!',steps:['(n − 3)/2 = 4 ⇒ n − 3 = 8 ⇒ n = 11 (D₁₁ = 44 = 4·11 ✓).'],answer:'Jedanaestougao (n = 11).'},
       {level:'advanced',prompt:'Ako se broj stranica mnogougla poveća za 2, njegov ukupan broj dijagonala poveća se za 15. Koji je to mnogougao?',hint:'Prati tablicu Dₙ: 0, 2, 5, 9, 14, 20, 27, 35, 44… ili koristi Dₙ₊₂ − Dₙ = 2n − 1!',steps:['Dₙ₊₂ − Dₙ = [(n+2)(n−1) − n(n−3)] / 2 = (n² + n − 2 − n² + 3n)/2 = 2n − 1 = 15.','2n = 16 ⇒ n = 8 (provera: D₁₀ − D₈ = 35 − 20 = 15 ✓).'],answer:'Osmougao (n = 8).'},
@@ -292,7 +292,7 @@ R({
       {level:'basic',prompt:'Izračunaj zbir unutrašnjih uglova: a) šestougla;  b) devetougla;  c) petnaestougla.',hint:'Sₙ = (n − 2) · 180°.',steps:['a) 4 · 180° = 720°.','b) 7 · 180° = 1260°.','c) 13 · 180° = 2340°.'],answer:'a) 720°;  b) 1260°;  c) 2340°.'},
       {level:'basic',prompt:'Četiri ugla petougla iznose 95°, 110°, 125° i 100°. Izračunaj peti ugao petougla.',hint:'S₅ = 540°!',steps:['540° − (95° + 110° + 125° + 100°) = 540° − 430° = 110°.'],answer:'110°.'},
       {level:'medium',prompt:'Koji mnogougao ima zbir unutrašnjih uglova 1620°? Koliko dijagonala polazi iz jednog njegovog temena?',hint:'1620° : 180° = 9 ⇒ dodaj 2!',steps:['n − 2 = 9 ⇒ n = 11 ⇒ d₁₁ = 11 − 3 = 8.'],answer:'Jedanaestougao (n = 11),  d₁₁ = 8.'},
-      {level:'medium',prompt:'Zbir svih unutrašnjih i spoljašnjih uglova nekog mnogougla iznosi 1440°. Koji je to mnogougao?',hint:'Sₙ + S′ₙ = n · 180° (ili oduzmi 360° da dobiješ Sₙ)!',steps:['Sₙ = 1440° − 360° = 1080° ⇒ n − 2 = 6 ⇒ n = 8 (ili 1440° : 180° = 8).'],answer:'Osmougao (n = 8).'},
+      {level:'medium',prompt:'Zbir svih unutrašnjih i spoljašnjih uglova nekog konveksnog mnogougla iznosi 1440°. Koji je to mnogougao?',hint:'Sₙ + S′ₙ = n · 180° (ili oduzmi 360° da dobiješ Sₙ)!',steps:['Sₙ = 1440° − 360° = 1080° ⇒ n − 2 = 6 ⇒ n = 8 (ili 1440° : 180° = 8).'],answer:'Osmougao (n = 8).'},
       {level:'advanced',prompt:'Da li postoji konveksan mnogougao čiji je zbir unutrašnjih uglova 2000°? Obrazloži!',hint:'Proveri da li je 2000° deljivo sa 180°!',steps:['2000 : 180 = 11 sa ostatkom 20 (nije ceo broj!) ⇒ NE postoji takav mnogougao.'],answer:'NE postoji (2000° nije deljivo sa 180°).'},
       {level:'advanced',prompt:'Dva ugla šestougla su prava (90°), a preostala četiri ugla su međusobno jednaka. Izračunaj veličinu svakog od ta četiri ugla.',hint:'S₆ = 720°; oduzmi 2 · 90° = 180° pa podeli sa 4!',steps:['720° − 180° = 540° ⇒ x = 540° : 4 = 135°.'],answer:'135°.'}
     ]
@@ -408,7 +408,7 @@ R({
       {label:'Pravilan šestougao (n = 6)',rule:'R = a,  r = (a√3)/2  (karakteristični trougao je jednakostranični!).',example:'a = 8 cm ⇒ R = 8 cm,  r = 4√3 cm'},
       {label:'Kvadrat (n = 4)',rule:'R = d/2 = (a√2)/2,  r = a/2  (R = r√2!).',example:'a = 10 cm ⇒ R = 5√2 cm,  r = 5 cm'},
       {label:'Jednakostranični △ (n = 3)',rule:'R = (2/3)h = (a√3)/3,  r = (1/3)h = (a√3)/6,  R = 2r!',example:'a = 6 cm ⇒ h = 3√3 ⇒ R = 2√3, r = √3'},
-      {label:'Opšti pravilan n-ugao',rule:'Kad su data dva od tri broja (a, R, r), treći daje Pitagora!',example:'R = 13 cm, r = 12 cm ⇒ a/2 = 5 ⇒ a = 10 cm'}
+      {label:'Opšta Pitagora u n-uglu',rule:'U karakterističnom trouglu važi (a/2)² = R² − r²!',example:'Za kvadrat: R = 5√2 cm, r = 5 cm ⇒ a/2 = 5 ⇒ a = 10 cm'}
     ],
     strategy:[
       'Uvek skiciraj jedan karakteristični trougao (kraci R, osnovica a, visina r) — to je sva geometrija ove lekcije!',
@@ -449,13 +449,13 @@ R({
       },
       {
         title:'Jednakostranični trougao i opšta Pitagora (Napredni)',
-        statement:'a) U kružnicu poluprečnika R = 8 cm upisani su jednakostranični trougao i pravilan šestougao. Za koliko je obim šestougla veći od obima trougla?  b) U pravilnom mnogouglu je R = 10 cm i r = 8 cm. Nađi stranicu a.',
+        statement:'a) U kružnicu poluprečnika R = 8 cm upisani su jednakostranični trougao i pravilan šestougao. Za koliko je obim šestougla veći od obima trougla?  b) Pravilan šestougao ima R = 10 cm i r = 5√3 cm. Pomoću Pitagorine teoreme izračunaj stranicu a.',
         steps:[
           'a) Za šestougao: a₆ = R = 8 cm ⇒ O₆ = 48 cm. Za trougao: a₃ = R√3 = 8√3 cm ⇒ O₃ = 24√3 cm.',
-          'a) Razlika: O₆ − O₃ = 48 − 24√3 cm (≈ 6,43 cm).',
-          'b) (a/2)² = R² − r² = 100 − 64 = 36 ⇒ a/2 = 6 ⇒ a = 12 cm.'
+          'a) Razlika: O₆ − O₃ = (48 − 24√3) cm (≈ 6,43 cm).',
+          'b) (a/2)² = R² − r² = 10² − (5√3)² = 100 − 75 = 25 ⇒ a/2 = 5 ⇒ a = 10 cm (potvrđuje R = a ✓).'
         ],
-        answer:'a) (48 − 24√3) cm;  b) a = 12 cm.'
+        answer:'a) (48 − 24√3) cm;  b) a = 10 cm.'
       }
     ],
     tasks:[
@@ -464,7 +464,7 @@ R({
       {level:'medium',prompt:'Poluprečnik opisane kružnice kvadrata iznosi R = 7√2 cm. Izračunaj stranicu a, upisani poluprečnik r i obim kvadrata.',hint:'a = R√2!',steps:['a = 7√2 · √2 = 14 cm;  r = 7 cm;  O = 56 cm.'],answer:'a = 14 cm,  r = 7 cm,  O = 56 cm.'},
       {level:'medium',prompt:'Poluprečnik upisane kružnice jednakostraničnog trougla je r = 4 cm. Izračunaj R, visinu h i stranicu a.',hint:'R = 2r, h = 3r, a = 2r√3!',steps:['R = 8 cm;  h = 12 cm;  a = 24/√3 = 8√3 cm.'],answer:'R = 8 cm,  h = 12 cm,  a = 8√3 cm.'},
       {level:'advanced',prompt:'Poluprečnik upisane kružnice pravilnog šestougla je r = 6 cm. Izračunaj obim kvadrata upisanog u ISTU opisanu kružnicu tog šestougla.',hint:'Iz r = 6 nađi a₆ = R = 4√3 cm, pa a₄ = R√2!',steps:['a₆ = R = 12/√3 = 4√3 cm ⇒ a₄ = R√2 = 4√6 cm ⇒ O₄ = 16√6 cm.'],answer:'O₄ = 16√6 cm.'},
-      {level:'advanced',prompt:'Pravilan mnogougao ima R = 17 cm i r = 15 cm, a obim mu je 160 cm. Koliko stranica ima taj mnogougao?',hint:'Prvo iz R² = r² + (a/2)² nađi a, pa n = O / a!',steps:['a/2 = √(289 − 225) = 8 cm ⇒ a = 16 cm ⇒ n = 160 : 16 = 10.'],answer:'Desetougao (n = 10).' }
+      {level:'advanced',prompt:'Pravilan mnogougao ima R = 8 cm, r = 4√3 cm i obim O = 48 cm. Odredi dužinu njegove stranice a i broj stranica n.',hint:'Prvo iz R² = r² + (a/2)² nađi a, pa n = O / a!',steps:['a/2 = √(8² − (4√3)²) = √(64 − 48) = √16 = 4 cm ⇒ a = 8 cm ⇒ n = 48 : 8 = 6.'],answer:'a = 8 cm, šestougao (n = 6).' }
     ]
   },
 
@@ -551,7 +551,7 @@ R({
       {level:'medium',prompt:'Konstruisan je pravilan šestougao ABCDEF upisan u k(O, 8 cm). Kolika je dužina kraće dijagonale AC, a kolika duže dijagonale AD?',hint:'AC je stranica upisanog jednakostraničnog trougla (R√3), a AD je prečnik (2R)!',steps:['AC = a₃ = R√3 = 8√3 cm;  AD = 2R = 16 cm.'],answer:'AC = 8√3 cm,  AD = 16 cm.'},
       {level:'medium',prompt:'Opiši kako da konstruišeš pravilan šestougao ako je zadata dužina njegove najduže dijagonale d = 10 cm.',hint:'Najduža dijagonala šestougla je prečnik opisane kružnice: d = 2R ⇒ R = 5 cm!',steps:['Nađemo središte O duži d (poluprečnik R = 5 cm), opišemo k(O, 5 cm) i otvorom 5 cm obeležimo ostala temena.'],answer:'R = d/2 = 5 cm, zatim standardna konstrukcija 6-ugla.'},
       {level:'advanced',prompt:'Pravilan osmougao upisan je u kružnicu poluprečnika R = 10 cm. Kolika je dužina dijagonale koja spaja svako drugo teme (npr. A₁A₃)?',hint:'Svako drugo teme osmougla čini KVADRAT upisan u istu kružnicu!',steps:['A₁A₃ je stranica kvadrata upisanog u k(O, 10 cm) ⇒ a₄ = R√2 = 10√2 cm.'],answer:'10√2 cm.'},
-      {level:'advanced',prompt:'Ako od kvadrata stranice a = 10 cm na sva četiri ćoška odsečeš podudarne jednakokrake pravougle trouglove tako da ostane pravilan osmougao, koliki je zbir kateta odsečenog trougla i stranice osmougla? (Opiši vezu sa a!)',hint:'Na svakoj stranici kvadrata leže dva odsečka x i jedna stranica s osmougla: a = 2x + s, pri čemu je s = x√2!',steps:['Na svakoj ivici kvadrata: s + 2x = 10 cm, gde je hipotenuza ugla s = x√2 ⇒ x(2 + √2) = 10.', 'Dužina 2x + s jednaka je tačno stranici kvadrata a = 10 cm!'],answer:'2x + s = 10 cm (uz s = x√2).'}
+      {level:'advanced',prompt:'Ako od kvadrata stranice a = 10 cm na sva četiri ćoška odsečeš podudarne jednakokrake pravougle trouglove tako da ostane pravilan osmougao, koliki je zbir obeju kateta odsečenog trougla i stranice osmougla? (Opiši vezu sa a!)',hint:'Na svakoj stranici kvadrata leže dva odsečka x i jedna stranica s osmougla: a = 2x + s, pri čemu je s = x√2!',steps:['Na svakoj ivici kvadrata: s + 2x = 10 cm, gde je hipotenuza ugla s = x√2 ⇒ x(2 + √2) = 10.', 'Dužina 2x + s jednaka je tačno stranici kvadrata a = 10 cm!'],answer:'2x + s = 10 cm (uz s = x√2).'}
     ]
   },
 
@@ -572,12 +572,12 @@ R({
       'Formula P = (O · r) / 2 radi za SVAKI pravilan mnogougao (pa čak i za svaki mnogougao u koji se može upisati kružnica!): treba ti samo obim O i upisani poluprečnik r!',
       'Pravilan ŠESTOUGAO: P₆ = (3a²√3) / 2. Pošto je a = R, isto važi i P₆ = (3R²√3) / 2!',
       'Pravilan šestougao stranice a ima tačno 6 PUTA veću površinu od jednakostraničnog trougla iste stranice a (ali samo 2 PUTA veću od trougla upisanog u ISTU kružnicu k(O, R)!).',
-      'Pravilan DVOSTRUKI odnos za kvadrat: P₄ = a² = 2R² = 4r².'
+      'Korisni oblici za površinu kvadrata: P₄ = a² = 2R² = 4r².'
     ],
     visualTitle:'Četiri najčešća tipa zadataka za površinu',
     visualLead:'Izaberi najkraću formulu na osnovu datih podataka:',
     cases:[
-      {label:'Dati O i r (svaki n)',rule:'Odmah koristi P = (O · r) / 2 — ne moraš ni znati n!',example:'O = 60 cm, r = 8 cm ⇒ P = (60 · 8)/2 = 240 cm²'},
+      {label:'Dati O i r (svaki n)',rule:'Odmah koristi P = (O · r) / 2 — ne moraš ni znati n!',example:'Kvadrat: O = 64 cm, r = 8 cm ⇒ P = (64 · 8)/2 = 256 cm²'},
       {label:'Šestougao (dato a ili R)',rule:'P₆ = (3a²√3) / 2 (jer je a = R!).',example:'a = 4 cm ⇒ P₆ = (3 · 16 · √3)/2 = 24√3 cm²'},
       {label:'Obrnuti zadatak (P₆ → a)',rule:'Pomnoži sa 2, podeli sa 3√3 da dobiješ a², pa korenuj!',example:'P₆ = 54√3 ⇒ 3a²/2 = 54 ⇒ a² = 36 ⇒ a = 6 cm'},
       {label:'Šestougao (dato r)',rule:'Prvo a = (2r)/√3 = (2r√3)/3, pa P₆ = 2r²√3!',example:'r = 3√3 ⇒ a = 6 ⇒ P₆ = 54√3 cm²'}
@@ -596,18 +596,18 @@ R({
     ],
     quickChecks:[
       {q:'Izračunaj površinu pravilnog šestougla stranice 8 cm.',a:'P₆ = (3 · 64 · √3) / 2 = 96√3 cm².'},
-      {q:'Obim pravilnog desetougla je 50 cm, a poluprečnik upisane kružnice r = 7,7 cm. Kolika je površina?',a:'P = (50 · 7,7) / 2 = 25 · 7,7 = 192,5 cm².'}
+      {q:'Obim pravilnog desetougla je 50 cm, a poluprečnik upisane kružnice r ≈ 7,7 cm. Kolika je približna površina?',a:'P ≈ (50 · 7,7) / 2 = 25 · 7,7 = 192,5 cm².'}
     ],
     remember:'Opšta formula: P = (O · r) / 2; za pravilan šestougao: P₆ = (3a²√3) / 2 = (3R²√3) / 2!',
     examples:[
       {
         title:'Površina pravilnog šestougla i opšta formula (Osnovni)',
-        statement:'a) Izračunaj obim i površinu pravilnog šestougla stranice a = 6 cm.  b) Pravilan osmougao ima stranicu a = 5 cm i poluprečnik upisane kružnice r = 6 cm. Izračunaj njegovu površinu.',
+        statement:'a) Izračunaj obim i površinu pravilnog šestougla stranice a = 6 cm.  b) Pravilan osmougao ima stranicu a = 5 cm i poluprečnik upisane kružnice r ≈ 6 cm. Izračunaj njegovu približnu površinu.',
         steps:[
           'a) O₆ = 6 · 6 = 36 cm;  P₆ = (3 · 6² · √3) / 2 = (3 · 36 · √3) / 2 = 54√3 cm².',
-          'b) O₈ = 8 · 5 = 40 cm ⇒ P₈ = (O₈ · r) / 2 = (40 · 6) / 2 = 120 cm².'
+          'b) O₈ = 8 · 5 = 40 cm ⇒ P₈ ≈ (O₈ · r) / 2 = (40 · 6) / 2 = 120 cm².'
         ],
-        answer:'a) O = 36 cm, P = 54√3 cm²;  b) P = 120 cm².'
+        answer:'a) O = 36 cm, P = 54√3 cm²;  b) P ≈ 120 cm².'
       },
       {
         title:'Obrnuti zadatak — iz površine šestougla nađi O i r (Srednji)',
@@ -632,11 +632,11 @@ R({
     ],
     tasks:[
       {level:'basic',prompt:'Izračunaj obim i površinu pravilnog šestougla čija je stranica: a) a = 4 cm;  b) a = 10 cm.',hint:'P₆ = (3a²√3) / 2.',steps:['a) O = 24 cm;  P = (3 · 16 · √3)/2 = 24√3 cm².','b) O = 60 cm;  P = (3 · 100 · √3)/2 = 150√3 cm².'],answer:'a) O = 24 cm, P = 24√3 cm²;  b) O = 60 cm, P = 150√3 cm².'},
-      {level:'basic',prompt:'Pravilan petougao ima obim 45 cm i poluprečnik upisane kružnice r = 6,2 cm. Izračunaj njegovu površinu.',hint:'P = (O · r) / 2!',steps:['P = (45 · 6,2) / 2 = 45 · 3,1 = 139,5 cm².'],answer:'139,5 cm².'},
+      {level:'basic',prompt:'Pravilan petougao ima obim 45 cm i poluprečnik upisane kružnice r ≈ 6,2 cm. Izračunaj njegovu približnu površinu.',hint:'P = (O · r) / 2!',steps:['P ≈ (45 · 6,2) / 2 = 45 · 3,1 = 139,5 cm².'],answer:'P ≈ 139,5 cm².'},
       {level:'medium',prompt:'Površina pravilnog šestougla iznosi 150√3 cm². Izračunaj njegov obim O i poluprečnik upisane kružnice r.',hint:'(3a²)/2 = 150 ⇒ a² = 100!',steps:['a = 10 cm ⇒ O = 60 cm;  r = 5√3 cm.'],answer:'O = 60 cm,  r = 5√3 cm.'},
       {level:'medium',prompt:'Najduža dijagonala pravilnog šestougla iznosi 16 cm. Izračunaj obim i površinu šestougla.',hint:'Najduža dijagonala je 2R = 2a = 16 cm ⇒ a = 8 cm!',steps:['a = 8 cm ⇒ O = 48 cm;  P₆ = (3 · 64 · √3)/2 = 96√3 cm².'],answer:'O = 48 cm,  P₆ = 96√3 cm².'},
       {level:'advanced',prompt:'Poluprečnik upisane kružnice pravilnog šestougla iznosi r = 6 cm. Izračunaj površinu tog šestougla.',hint:'a = 12/√3 = 4√3 cm ⇒ a² = 48!',steps:['a = 4√3 cm ⇒ P₆ = (3 · 48 · √3) / 2 = 72√3 cm².'],answer:'72√3 cm².'},
-      {level:'advanced',prompt:'Pravilan mnogougao ima površinu 270 cm², stranicu a = 6 cm i poluprečnik upisane kružnice r = 9 cm. Koliko stranica ima taj mnogougao?',hint:'Iz P = n · (a · r) / 2 izračunaj n!',steps:['270 = n · (6 · 9) / 2 = 27n ⇒ n = 10 (desetougao).'],answer:'Desetougao (n = 10).' }
+      {level:'advanced',prompt:'Pravilan mnogougao ima površinu P = 270 cm², a površina jednog njegovog karakterističnog trougla iznosi P△ = 27 cm². Koliko stranica ima taj mnogougao?',hint:'Pravilan n-ugao sastoji se od n podudarnih karakterističnih trouglova: P = n · P△!',steps:['270 = n · 27 ⇒ n = 270 : 27 = 10 (desetougao).'],answer:'Desetougao (n = 10).' }
     ]
   }
 });

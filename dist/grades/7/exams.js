@@ -49,7 +49,7 @@ registerExams({
         prompt:'Izračunaj vrednost izraza: (−4)² − 3 · (7 − 12) + |−18| : (−6) − 2³.',
         hint:'Pazi na redosled operacija: stepeni i zagrada, zatim množenje i deljenje!',
         steps:['(−4)² = 16;  7 − 12 = −5 ⇒ −3·(−5) = +15.','|−18| : (−6) = 18 : (−6) = −3;  2³ = 8.','16 + 15 − 3 − 8 = 20.'],
-        rubric:'6p stepeni i zagrada + 6p konačan rezultat.',
+        rubric:'6 poena stepeni i zagrada + 6 poena konačan rezultat.',
         answer:'20.'
       },
       {
@@ -57,7 +57,7 @@ registerExams({
         prompt:'Izračunaj i skrati rezultat: (−3/4 + 0,5) : (−5/8) + (−1/2)² · 4/5.',
         hint:'0,5 = 1/2 = 2/4;  (−1/2)² = +1/4.',
         steps:['−3/4 + 2/4 = −1/4.','(−1/4) : (−5/8) = +(1/4) · (8/5) = 2/5.','(1/4) · (4/5) = 1/5 ⇒ 2/5 + 1/5 = 3/5 (= 0,6).'],
-        rubric:'6p zagrada i deljenje + 4p stepen i množenje + 4p zbir.',
+        rubric:'6 poena zagrada i deljenje + 4 poena stepen i množenje + 4 poena zbir.',
         answer:'3/5 (ili 0,6).'
       },
       {
@@ -65,7 +65,7 @@ registerExams({
         prompt:'a) Reši jednačinu u skupu Q: (2/3) · x − 1/2 = −5/6.<br>b) Reši nejednačinu u Q i odredi najveći ceo broj: −(3/4) · x > 3/2.',
         hint:'a) Pomnoži sve sa NZS = 6;  b) pri množenju sa −4/3 OKRENI znak > u <!',
         steps:['a) 4x − 3 = −5 ⇒ 4x = −2 ⇒ x = −1/2.','b) x < (3/2) · (−4/3) = −2 ⇒ najveći ceo broj je −3.'],
-        rubric:'8p za a) + 8p za b).',
+        rubric:'8 poena za a) + 8 poena za b).',
         answer:'a) x = −1/2;  b) x < −2, najveći ceo −3.'
       },
       {
@@ -73,7 +73,7 @@ registerExams({
         prompt:'a) U trouglu ABC spoljašnji ugao kod temena C je 126°, a α = 54°. Odredi uglove β i γ.<br>b) Srednja linija trapeza je 15 cm, a manja osnovica 11 cm. Izračunaj veću osnovicu a.',
         hint:'a) γ = 180° − 126° i β = 126° − 54°;  b) a + b = 2m.',
         steps:['a) γ = 54°, β = 72° (provera: 54° + 72° + 54° = 180° ✓).','b) a + 11 = 30 ⇒ a = 19 cm.'],
-        rubric:'10p za a) + 8p za b).',
+        rubric:'10 poena za a) + 8 poena za b).',
         answer:'a) β = 72°, γ = 54°;  b) a = 19 cm.'
       },
       {
@@ -81,7 +81,7 @@ registerExams({
         prompt:'a) Katete pravouglog trougla su 6 cm i 8 cm, a hipotenuza 10 cm. Izračunaj površinu P i visinu h_c.<br>b) Romb ima obim 40 cm i dijagonale 16 cm i 12 cm. Izračunaj visinu h romba.',
         hint:'a) P = ab/2, h_c = ab/c;  b) a = O/4, P = d₁·d₂/2, h = P/a.',
         steps:['a) P = (6 · 8)/2 = 24 cm²;  h_c = 48 : 10 = 4,8 cm.','b) a = 10 cm;  P = (16 · 12)/2 = 96 cm² ⇒ h = 96 : 10 = 9,6 cm.'],
-        rubric:'10p za a) + 10p za b).',
+        rubric:'10 poena za a) + 10 poena za b).',
         answer:'a) P = 24 cm², h_c = 4,8 cm;  b) h = 9,6 cm.'
       },
       {
@@ -89,7 +89,7 @@ registerExams({
         prompt:'a) Osam radnika završi posao za 15 dana. Za koliko dana bi isti posao završilo 12 radnika?<br>b) Posle popusta od 20% jakna košta 6 400 din. Kolika je bila njena cena pre popusta?',
         hint:'a) Obrnuta proporcionalnost: 8 · 15 = 12 · x;  b) 80% = 6 400 din.',
         steps:['a) 12x = 120 ⇒ x = 10 dana.','b) 1% = 6 400 : 80 = 80 ⇒ 100% = 8 000 din.'],
-        rubric:'10p za a) + 10p za b).',
+        rubric:'10 poena za a) + 10 poena za b).',
         answer:'a) 10 dana;  b) 8 000 din.'
       }
     ],
@@ -99,7 +99,7 @@ registerExams({
         prompt:'Izračunaj vrednost izraza: (−5)² − 4 · (6 − 11) + |−21| : (−7) − 3².',
         hint:'(−5)² = 25, 3² = 9; prvo zagrada i deljenje!',
         steps:['25 − 4·(−5) + (−3) − 9 = 25 + 20 − 3 − 9 = 33.'],
-        rubric:'6p stepeni i zagrada + 6p konačan rezultat.',
+        rubric:'6 poena stepeni i zagrada + 6 poena konačan rezultat.',
         answer:'33.'
       },
       {
@@ -107,7 +107,7 @@ registerExams({
         prompt:'Izračunaj i skrati rezultat: (−2/3 + 0,5) : (−5/6) + (−1/3)² · 9/5.',
         hint:'0,5 = 1/2 = 3/6;  (−1/3)² = +1/9.',
         steps:['−4/6 + 3/6 = −1/6.','(−1/6) : (−5/6) = 1/5.','(1/9) · (9/5) = 1/5 ⇒ 1/5 + 1/5 = 2/5 (= 0,4).'],
-        rubric:'6p zagrada i deljenje + 4p stepen i množenje + 4p zbir.',
+        rubric:'6 poena zagrada i deljenje + 4 poena stepen i množenje + 4 poena zbir.',
         answer:'2/5 (ili 0,4).'
       },
       {
@@ -115,7 +115,7 @@ registerExams({
         prompt:'a) Reši jednačinu u skupu Q: (3/4) · x − 1/2 = −5/4.<br>b) Reši nejednačinu u Q i odredi najveći ceo broj: −(2/5) · x > 6/5.',
         hint:'a) Pomnoži sve sa 4;  b) pomnoži sa −5/2 i OKRENI znak > u <!',
         steps:['a) 3x − 2 = −5 ⇒ 3x = −3 ⇒ x = −1.','b) x < (6/5) · (−5/2) = −3 ⇒ najveći ceo broj je −4.'],
-        rubric:'8p za a) + 8p za b).',
+        rubric:'8 poena za a) + 8 poena za b).',
         answer:'a) x = −1;  b) x < −3, najveći ceo −4.'
       },
       {
@@ -123,7 +123,7 @@ registerExams({
         prompt:'a) U trouglu ABC spoljašnji ugao kod temena C je 132°, a β = 64°. Odredi uglove α i γ.<br>b) Srednja linija trapeza je 17 cm, a veća osnovica 22 cm. Izračunaj manju osnovicu b.',
         hint:'a) γ = 180° − 132°, α = 132° − 64°;  b) a + b = 2m.',
         steps:['a) γ = 48°, α = 68° (provera: 68° + 64° + 48° = 180° ✓).','b) 22 + b = 34 ⇒ b = 12 cm.'],
-        rubric:'10p za a) + 8p za b).',
+        rubric:'10 poena za a) + 8 poena za b).',
         answer:'a) α = 68°, γ = 48°;  b) b = 12 cm.'
       },
       {
@@ -131,7 +131,7 @@ registerExams({
         prompt:'a) Katete pravouglog trougla su 9 cm i 12 cm, a hipotenuza 15 cm. Izračunaj površinu P i visinu h_c.<br>b) Romb ima obim 20 cm i dijagonale 8 cm i 6 cm. Izračunaj visinu h romba.',
         hint:'a) P = ab/2, h_c = ab/c;  b) a = 5 cm, P = d₁·d₂/2.',
         steps:['a) P = 54 cm²;  h_c = 108 : 15 = 7,2 cm.','b) a = 5 cm;  P = 24 cm² ⇒ h = 24 : 5 = 4,8 cm.'],
-        rubric:'10p za a) + 10p za b).',
+        rubric:'10 poena za a) + 10 poena za b).',
         answer:'a) P = 54 cm², h_c = 7,2 cm;  b) h = 4,8 cm.'
       },
       {
@@ -139,7 +139,7 @@ registerExams({
         prompt:'a) Šest pumpi napuni bazen za 10 sati. Za koliko sati bi isti bazen napunilo 15 pumpi?<br>b) Posle popusta od 25% ranac košta 3 600 din. Kolika je bila njegova cena pre popusta?',
         hint:'a) Obrnuta proporcionalnost: 6 · 10 = 15 · x;  b) 75% = 3 600 din.',
         steps:['a) 15x = 60 ⇒ x = 4 sata.','b) 1% = 3 600 : 75 = 48 ⇒ 100% = 4 800 din.'],
-        rubric:'10p za a) + 10p za b).',
+        rubric:'10 poena za a) + 10 poena za b).',
         answer:'a) 4 sata;  b) 4 800 din.'
       }
     ]
@@ -157,7 +157,7 @@ registerExams({
         prompt:'Izračunaj vrednost izraza: (−1 1/2)² − √(2 1/4) + √((−5)²) − 10 · √0,04.',
         hint:'Pretvori mešovite brojeve u neprave (3/2 i 9/4) i koristi √(a²) = |a|!',
         steps:['(−3/2)² = 9/4 = 2,25;  √(9/4) = 3/2 = 1,5.','√((−5)²) = 5;  10 · 0,2 = 2.','2,25 − 1,5 + 5 − 2 = 3,75 (= 15/4).'],
-        rubric:'6p kvadrati i koreni + 6p konačan rezultat.',
+        rubric:'6 poena kvadrati i koreni + 6 poena konačan rezultat.',
         answer:'3,75 (ili 15/4).'
       },
       {
@@ -165,7 +165,7 @@ registerExams({
         prompt:'a) Izdvoj iracionalne brojeve iz skupa: {−7; √13; √0,36; 0,(5); √(18/50); −√5; π}.<br>b) Poređaj od najmanjeg do najvećeg: 5;  2√7;  3√3;  √26.',
         hint:'a) Skrati 18/50 = 9/25;  b) unesi cele brojeve pod koren!',
         steps:['a) √0,36 = 0,6 ∈ Q, 0,(5) ∈ Q, √(9/25) = 3/5 ∈ Q ⇒ iracionalni su √13, −√5 i π.','b) √25, √28, √27, √26 ⇒ 5 < √26 < 3√3 < 2√7.'],
-        rubric:'7p za a) + 7p za b).',
+        rubric:'7 poena za a) + 7 poena za b).',
         answer:'a) √13, −√5, π;  b) 5 < √26 < 3√3 < 2√7.'
       },
       {
@@ -173,7 +173,7 @@ registerExams({
         prompt:'Izračunaj bez množenja velikih brojeva:<br>a) √(18 · 32) − √108 : √3;<br>b) √(13² − 5²) + √(0,18 · 0,5).',
         hint:'a) 18 = 9·2, 32 = 2·16;  b) 169 − 25 = 144, a 0,18 · 0,5 = 0,09!',
         steps:['a) √(9 · 4 · 16) − √36 = 24 − 6 = 18.','b) √144 + √0,09 = 12 + 0,3 = 12,3.'],
-        rubric:'8p za a) + 8p za b).',
+        rubric:'8 poena za a) + 8 poena za b).',
         answer:'a) 18;  b) 12,3.'
       },
       {
@@ -181,7 +181,7 @@ registerExams({
         prompt:'Uprosti izraze:<br>a) 2√18 − √50 + 3√8 − √2;<br>b) √3 · (√27 − √12) + √5 · (√20 − √5).',
         hint:'a) Svi koreni svode se na √2;  b) prvo uprosti korene u zagradama!',
         steps:['a) 6√2 − 5√2 + 6√2 − √2 = 6√2.','b) √3 · (3√3 − 2√3) + √5 · (2√5 − √5) = √3 · √3 + √5 · √5 = 3 + 5 = 8.'],
-        rubric:'9p za a) + 9p za b).',
+        rubric:'9 poena za a) + 9 poena za b).',
         answer:'a) 6√2;  b) 8.'
       },
       {
@@ -189,7 +189,7 @@ registerExams({
         prompt:'a) Racionališi imenilac i uprosti: 12 / √18 + 10 / √2 − √32.<br>b) Oslobodi se apsolutnih zagrada i izračunaj: |√7 − 3| + |√7 − 2|.',
         hint:'a) √18 = 3√2, √32 = 4√2;  b) 2 < √7 < 3.',
         steps:['a) 12/(3√2) = 4/√2 = 2√2;  10/√2 = 5√2;  2√2 + 5√2 − 4√2 = 3√2.','b) (3 − √7) + (√7 − 2) = 1.'],
-        rubric:'12p za a) + 8p za b).',
+        rubric:'12 poena za a) + 8 poena za b).',
         answer:'a) 3√2;  b) 1.'
       },
       {
@@ -197,7 +197,7 @@ registerExams({
         prompt:'Reši jednačine u skupu R:<br>a) (x − 3)² = 25;<br>b) 2 · √(3 · x + 4) − 3 = 7;<br>c) √(x + 2) = −4.',
         hint:'a) Dva slučaja (±5);  b) odvoji koren pa kvadriraj;  c) proveri znak desne strane!',
         steps:['a) x − 3 = 5 ⇒ x₁ = 8;  x − 3 = −5 ⇒ x₂ = −2.','b) √(3x + 4) = 5 ⇒ 3x + 4 = 25 ⇒ x = 7 (provera: 2·5 − 3 = 7 ✓).','c) Kvadratni koren ne može biti negativan ⇒ S = ∅.'],
-        rubric:'8p za a) + 8p za b) + 4p za c).',
+        rubric:'8 poena za a) + 8 poena za b) + 4 poena za c).',
         answer:'a) x ∈ {−2, 8};  b) x = 7;  c) S = ∅.'
       }
     ],
@@ -207,7 +207,7 @@ registerExams({
         prompt:'Izračunaj vrednost izraza: (−2 1/2)² − √(6 1/4) + √((−4)²) − 10 · √0,09.',
         hint:'2 1/2 = 5/2, 6 1/4 = 25/4;  √((−4)²) = 4.',
         steps:['(−5/2)² = 25/4 = 6,25;  √(25/4) = 5/2 = 2,5.','4 − 10 · 0,3 = 4 − 3 = 1.','6,25 − 2,5 + 1 = 4,75 (= 19/4).'],
-        rubric:'6p kvadrati i koreni + 6p konačan rezultat.',
+        rubric:'6 poena kvadrati i koreni + 6 poena konačan rezultat.',
         answer:'4,75 (ili 19/4).'
       },
       {
@@ -215,7 +215,7 @@ registerExams({
         prompt:'a) Izdvoj iracionalne brojeve iz skupa: {−9; √11; √0,49; 0,(7); √(20/45); −√3; π}.<br>b) Poređaj od najmanjeg do najvećeg: 4;  2√5;  3√2;  √17.',
         hint:'a) Skrati 20/45 = 4/9;  b) unesi cele brojeve pod koren!',
         steps:['a) √0,49 = 0,7 ∈ Q, 0,(7) ∈ Q, √(4/9) = 2/3 ∈ Q ⇒ iracionalni su √11, −√3 i π.','b) √16, √20, √18, √17 ⇒ 4 < √17 < 3√2 < 2√5.'],
-        rubric:'7p za a) + 7p za b).',
+        rubric:'7 poena za a) + 7 poena za b).',
         answer:'a) √11, −√3, π;  b) 4 < √17 < 3√2 < 2√5.'
       },
       {
@@ -223,7 +223,7 @@ registerExams({
         prompt:'Izračunaj bez množenja velikih brojeva:<br>a) √(12 · 27) − √98 : √2;<br>b) √(10² − 6²) + √(0,32 · 0,5).',
         hint:'a) 12 = 4·3, 27 = 3·9;  b) 100 − 36 = 64, a 0,32 · 0,5 = 0,16!',
         steps:['a) √(4 · 9 · 9) − √49 = 18 − 7 = 11.','b) √64 + √0,16 = 8 + 0,4 = 8,4.'],
-        rubric:'8p za a) + 8p za b).',
+        rubric:'8 poena za a) + 8 poena za b).',
         answer:'a) 11;  b) 8,4.'
       },
       {
@@ -231,7 +231,7 @@ registerExams({
         prompt:'Uprosti izraze:<br>a) 3√12 − √27 + 2√48 − 4√3;<br>b) √2 · (√18 − √8) + √3 · (√27 − √12).',
         hint:'a) Svi koreni svode se na √3;  b) uprosti korene u zagradama!',
         steps:['a) 6√3 − 3√3 + 8√3 − 4√3 = 7√3.','b) √2 · (3√2 − 2√2) + √3 · (3√3 − 2√3) = 2 + 3 = 5.'],
-        rubric:'9p za a) + 9p za b).',
+        rubric:'9 poena za a) + 9 poena za b).',
         answer:'a) 7√3;  b) 5.'
       },
       {
@@ -239,7 +239,7 @@ registerExams({
         prompt:'a) Racionališi imenilac i uprosti: 18 / √27 + 9 / √3 − √48.<br>b) Oslobodi se apsolutnih zagrada i izračunaj: |√10 − 4| + |√10 − 3|.',
         hint:'a) √27 = 3√3, √48 = 4√3;  b) 3 < √10 < 4.',
         steps:['a) 18/(3√3) = 6/√3 = 2√3;  9/√3 = 3√3;  2√3 + 3√3 − 4√3 = √3.','b) (4 − √10) + (√10 − 3) = 1.'],
-        rubric:'12p za a) + 8p za b).',
+        rubric:'12 poena za a) + 8 poena za b).',
         answer:'a) √3;  b) 1.'
       },
       {
@@ -247,7 +247,7 @@ registerExams({
         prompt:'Reši jednačine u skupu R:<br>a) (x + 2)² = 36;<br>b) 3 · √(2 · x − 1) − 4 = 11;<br>c) x² + 9 = 0.',
         hint:'a) Dva slučaja (±6);  b) odvoji koren = 5 pa kvadriraj;  c) x² = −9!',
         steps:['a) x + 2 = 6 ⇒ x₁ = 4;  x + 2 = −6 ⇒ x₂ = −8.','b) √(2x − 1) = 5 ⇒ 2x − 1 = 25 ⇒ x = 13 (provera: 3·5 − 4 = 11 ✓).','c) Kvadrat realnog broja ne može biti negativan ⇒ S = ∅.'],
-        rubric:'8p za a) + 8p za b) + 4p za c).',
+        rubric:'8 poena za a) + 8 poena za b) + 4 poena za c).',
         answer:'a) x ∈ {−8, 4};  b) x = 13;  c) S = ∅.'
       }
     ]
@@ -265,7 +265,7 @@ registerExams({
         prompt:'a) U pravouglom trouglu hipotenuza iznosi 17 cm, a jedna kateta 8 cm. Izračunaj drugu katetu i površinu trougla.<br>b) Ispitaj da li je trougao sa stranicama 9 cm, 12 cm i 15 cm pravougli.',
         hint:'a) Kateta se dobija oduzimanjem (17² − 8²);  b) uporedi 9² + 12² sa 15².',
         steps:['a) b = √(289 − 64) = √225 = 15 cm;  P = (8 · 15) / 2 = 60 cm².','b) 81 + 144 = 225 = 15² ✓ ⇒ DA, trougao je pravougli.'],
-        rubric:'6p za a) + 6p za b).',
+        rubric:'6 poena za a) + 6 poena za b).',
         answer:'a) b = 15 cm, P = 60 cm²;  b) DA, pravougli je.'
       },
       {
@@ -273,7 +273,7 @@ registerExams({
         prompt:'a) Dijagonala pravougaonika je 13 cm, a jedna stranica 5 cm. Izračunaj obim i površinu pravougaonika.<br>b) Dijagonala kvadrata iznosi 14 cm. Izračunaj stranicu i površinu kvadrata.',
         hint:'a) Trojka (5, 12, 13);  b) a = d / √2 = (d√2)/2, P = d² / 2.',
         steps:['a) b = √(169 − 25) = 12 cm ⇒ O = 34 cm, P = 60 cm².','b) a = 14 / √2 = 7√2 cm;  P = 14² / 2 = 98 cm².'],
-        rubric:'7p za a) + 7p za b).',
+        rubric:'7 poena za a) + 7 poena za b).',
         answer:'a) O = 34 cm, P = 60 cm²;  b) a = 7√2 cm, P = 98 cm².'
       },
       {
@@ -281,7 +281,7 @@ registerExams({
         prompt:'a) Osnovica jednakokrakog trougla je 16 cm, a krak 10 cm. Izračunaj visinu na osnovicu i površinu trougla.<br>b) Površina jednakostraničnog trougla je 25√3 cm². Izračunaj visinu h i obim O.',
         hint:'a) a/2 = 8 cm;  b) (a²√3)/4 = 25√3 ⇒ a² = 100!',
         steps:['a) hₐ = √(10² − 8²) = 6 cm ⇒ P = (16 · 6) / 2 = 48 cm².','b) a = 10 cm ⇒ h = 5√3 cm, O = 30 cm.'],
-        rubric:'8p za a) + 8p za b).',
+        rubric:'8 poena za a) + 8 poena za b).',
         answer:'a) hₐ = 6 cm, P = 48 cm²;  b) h = 5√3 cm, O = 30 cm.'
       },
       {
@@ -289,7 +289,7 @@ registerExams({
         prompt:'Obim romba iznosi 40 cm, a jedna njegova dijagonala 12 cm. Izračunaj drugu dijagonalu d₂, površinu P i visinu h romba.',
         hint:'a = 10 cm, d₁/2 = 6 cm ⇒ nađi d₂/2, pomnoži sa 2, pa P = (d₁·d₂)/2 i h = P / a!',
         steps:['a = 10 cm, d₁/2 = 6 cm ⇒ d₂/2 = √(100 − 36) = 8 cm ⇒ d₂ = 16 cm.','P = (12 · 16) / 2 = 96 cm² ⇒ h = 96 : 10 = 9,6 cm.'],
-        rubric:'8p za d₂ + 5p za P + 5p za h.',
+        rubric:'8 poena za d₂ + 5 poena za P + 5 poena za h.',
         answer:'d₂ = 16 cm,  P = 96 cm²,  h = 9,6 cm.'
       },
       {
@@ -297,7 +297,7 @@ registerExams({
         prompt:'Jednakokraki trapez ima osnovice a = 22 cm i b = 12 cm i krak c = 13 cm. Izračunaj visinu h, površinu P i dužinu dijagonale d trapeza.',
         hint:'x = (22 − 12)/2 = 5 cm; za dijagonalu je m = (22 + 12)/2 = 17 cm!',
         steps:['x = 5 cm ⇒ h = √(13² − 5²) = 12 cm.','m = 17 cm ⇒ P = m · h = 17 · 12 = 204 cm².','d = √(h² + m²) = √(144 + 289) = √433 cm.'],
-        rubric:'8p za h + 6p za P + 6p za d.',
+        rubric:'8 poena za h + 6 poena za P + 6 poena za d.',
         answer:'h = 12 cm,  P = 204 cm²,  d = √433 cm.'
       },
       {
@@ -305,7 +305,7 @@ registerExams({
         prompt:'a) Izračunaj rastojanje tačaka A(−3, 2) i B(5, −4) u koordinatnom sistemu.<br>b) Opiši konstrukciju tačke √10 na brojevnoj pravoj.',
         hint:'a) Δx = 5 − (−3) = 8, Δy = −4 − 2 = −6;  b) 10 = 3² + 1².',
         steps:['a) d(A, B) = √(8² + (−6)²) = √(64 + 36) = 10.','b) Na brojevnoj pravoj od 0 do 3 uzmemo katetu 3, podignemo normalu dužine 1 ⇒ hipotenuza je √10; šestarom iz 0 prenesemo udesno na pravu.'],
-        rubric:'10p za a) + 10p za b).',
+        rubric:'10 poena za a) + 10 poena za b).',
         answer:'a) d(A, B) = 10;  b) katete 3 i 1, šestarom iz 0.'
       }
     ],
@@ -315,7 +315,7 @@ registerExams({
         prompt:'a) U pravouglom trouglu hipotenuza iznosi 25 cm, a jedna kateta 7 cm. Izračunaj drugu katetu i površinu trougla.<br>b) Ispitaj da li je trougao sa stranicama 6 cm, 8 cm i 11 cm pravougli.',
         hint:'a) Trojka (7, 24, 25);  b) uporedi 6² + 8² sa 11².',
         steps:['a) b = √(625 − 49) = √576 = 24 cm;  P = (7 · 24) / 2 = 84 cm².','b) 36 + 64 = 100 ≠ 121 ⇒ NE, trougao nije pravougli.'],
-        rubric:'6p za a) + 6p za b).',
+        rubric:'6 poena za a) + 6 poena za b).',
         answer:'a) b = 24 cm, P = 84 cm²;  b) NE, nije pravougli.'
       },
       {
@@ -323,7 +323,7 @@ registerExams({
         prompt:'a) Dijagonala pravougaonika je 20 cm, a jedna stranica 12 cm. Izračunaj obim i površinu pravougaonika.<br>b) Dijagonala kvadrata iznosi 12 cm. Izračunaj stranicu i površinu kvadrata.',
         hint:'a) Trojka (12, 16, 20);  b) a = 12 / √2 = 6√2, P = d² / 2.',
         steps:['a) b = √(400 − 144) = 16 cm ⇒ O = 56 cm, P = 192 cm².','b) a = 6√2 cm;  P = 12² / 2 = 72 cm².'],
-        rubric:'7p za a) + 7p za b).',
+        rubric:'7 poena za a) + 7 poena za b).',
         answer:'a) O = 56 cm, P = 192 cm²;  b) a = 6√2 cm, P = 72 cm².'
       },
       {
@@ -331,7 +331,7 @@ registerExams({
         prompt:'a) Osnovica jednakokrakog trougla je 10 cm, a krak 13 cm. Izračunaj visinu na osnovicu i površinu trougla.<br>b) Površina jednakostraničnog trougla je 16√3 cm². Izračunaj visinu h i obim O.',
         hint:'a) a/2 = 5 cm;  b) (a²√3)/4 = 16√3 ⇒ a² = 64!',
         steps:['a) hₐ = √(13² − 5²) = 12 cm ⇒ P = (10 · 12) / 2 = 60 cm².','b) a = 8 cm ⇒ h = 4√3 cm, O = 24 cm.'],
-        rubric:'8p za a) + 8p za b).',
+        rubric:'8 poena za a) + 8 poena za b).',
         answer:'a) hₐ = 12 cm, P = 60 cm²;  b) h = 4√3 cm, O = 24 cm.'
       },
       {
@@ -339,7 +339,7 @@ registerExams({
         prompt:'Obim romba iznosi 60 cm, a jedna njegova dijagonala 18 cm. Izračunaj drugu dijagonalu d₂, površinu P i visinu h romba.',
         hint:'a = 15 cm, d₁/2 = 9 cm ⇒ trojka (9, 12, 15)!',
         steps:['a = 15 cm, d₁/2 = 9 cm ⇒ d₂/2 = √(225 − 81) = 12 cm ⇒ d₂ = 24 cm.','P = (18 · 24) / 2 = 216 cm² ⇒ h = 216 : 15 = 14,4 cm.'],
-        rubric:'8p za d₂ + 5p za P + 5p za h.',
+        rubric:'8 poena za d₂ + 5 poena za P + 5 poena za h.',
         answer:'d₂ = 24 cm,  P = 216 cm²,  h = 14,4 cm.'
       },
       {
@@ -347,7 +347,7 @@ registerExams({
         prompt:'Pravougli trapez ima osnovice a = 15 cm i b = 9 cm i kosi krak c = 10 cm. Izračunaj visinu h, površinu P i kraću dijagonalu d₂ trapeza.',
         hint:'x = 15 − 9 = 6 cm; kraća dijagonala je d₂ = √(b² + h²)!',
         steps:['h = √(10² − 6²) = 8 cm.','P = ((15 + 9) · 8) / 2 = 96 cm².','d₂ = √(9² + 8²) = √(81 + 64) = √145 cm.'],
-        rubric:'8p za h + 6p za P + 6p za d₂.',
+        rubric:'8 poena za h + 6 poena za P + 6 poena za d₂.',
         answer:'h = 8 cm,  P = 96 cm²,  d₂ = √145 cm.'
       },
       {
@@ -355,7 +355,7 @@ registerExams({
         prompt:'a) Izračunaj rastojanje tačaka A(−2, −3) i B(3, 9) u koordinatnom sistemu.<br>b) Opiši konstrukciju tačke √13 na brojevnoj pravoj.',
         hint:'a) Δx = 3 − (−2) = 5, Δy = 9 − (−3) = 12;  b) 13 = 3² + 2².',
         steps:['a) d(A, B) = √(5² + 12²) = √(25 + 144) = 13.','b) Na brojevnoj pravoj od 0 do 3 uzmemo katetu 3, podignemo normalu dužine 2 ⇒ hipotenuza je √13; šestarom iz 0 prenesemo udesno na pravu.'],
-        rubric:'10p za a) + 10p za b).',
+        rubric:'10 poena za a) + 10 poena za b).',
         answer:'a) d(A, B) = 13;  b) katete 3 i 2, šestarom iz 0.'
       }
     ]
@@ -373,7 +373,7 @@ registerExams({
         prompt:'Izračunaj vrednost izraza: (−2)⁴ − 2⁴ + (−3)³ + (−1)²⁰²⁶ − (−5)⁰.',
         hint:'Pazi na zagrade: (−2)⁴ = 16, dok je −2⁴ = −16, a (−5)⁰ = 1!',
         steps:['(−2)⁴ = 16;  2⁴ = 16;  (−3)³ = −27;  (−1)²⁰²⁶ = 1;  (−5)⁰ = 1.','16 − 16 + (−27) + 1 − 1 = −27.'],
-        rubric:'6p pojedinačni stepeni + 6p tačan rezultat.',
+        rubric:'6 poena pojedinačni stepeni + 6 poena tačan rezultat.',
         answer:'−27.'
       },
       {
@@ -381,7 +381,7 @@ registerExams({
         prompt:'Uprosti koristeći pravila stepena i izračunaj:<br>a) (2⁷ · 2⁴) : 2⁸;<br>b) (3²)³ : 3⁴ + 14³ : 7³.',
         hint:'a) Saberi pa oduzmi izložioce;  b) (3²)³ = 3⁶, a 14³ : 7³ = (14 : 7)³!',
         steps:['a) 2¹¹ : 2⁸ = 2³ = 8.','b) 3⁶ : 3⁴ + 2³ = 3² + 8 = 9 + 8 = 17.'],
-        rubric:'6p za a) + 8p za b).',
+        rubric:'6 poena za a) + 8 poena za b).',
         answer:'a) 8;  b) 17.'
       },
       {
@@ -389,7 +389,7 @@ registerExams({
         prompt:'Izračunaj vrednost izraza:<br>a) 2⁻³ + (1/2)⁻³ − 7⁰;<br>b) (3/4)⁻² : (4/3)³ + (−2)⁻² · 12.',
         hint:'a) 2⁻³ = 1/8, (1/2)⁻³ = 8;  b) (3/4)⁻² = (4/3)²!',
         steps:['a) 1/8 + 8 − 1 = 7 1/8 (ili 7,125).','b) (4/3)² : (4/3)³ + (1/4) · 12 = (4/3)⁻¹ + 3 = 3/4 + 3 = 3,75 (ili 15/4).'],
-        rubric:'7p za a) + 9p za b).',
+        rubric:'7 poena za a) + 9 poena za b).',
         answer:'a) 7 1/8 (7,125);  b) 15/4 (3,75).'
       },
       {
@@ -397,7 +397,7 @@ registerExams({
         prompt:'a) Zapiši u standardnom zapisu: 64 000 000 i 0,000048.<br>b) Izračunaj i rezultat napiši u standardnom zapisu: (4 · 10⁵) · (6 · 10⁻²) : (2 · 10⁶).',
         hint:'a) 1 ≤ a < 10;  b) grupiši (4 · 6 : 2) i stepene desetke, pa normalizuj 12 = 1,2 · 10¹!',
         steps:['a) 64 000 000 = 6,4 · 10⁷;  0,000048 = 4,8 · 10⁻⁵.','b) (24 : 2) · 10⁵⁻²⁻⁶ = 12 · 10⁻³ = 1,2 · 10⁻².'],
-        rubric:'8p za a) + 10p za b).',
+        rubric:'8 poena za a) + 10 poena za b).',
         answer:'a) 6,4 · 10⁷ i 4,8 · 10⁻⁵;  b) 1,2 · 10⁻².'
       },
       {
@@ -405,7 +405,7 @@ registerExams({
         prompt:'Izračunaj vrednost izraza:<br>a) (4⁶ · 9⁴) : (6⁶ · 2⁴);<br>b) (3¹⁰ − 3⁸) : (3⁹ + 3⁸).',
         hint:'a) Svedi sve na proste osnove 2 i 3;  b) izvuci 3⁸ u brojiocu i imeniocu!',
         steps:['a) (2¹² · 3⁸) : (2⁶ · 3⁶ · 2⁴) = (2¹² · 3⁸) : (2¹⁰ · 3⁶) = 2² · 3² = 36.','b) [3⁸ · (3² − 1)] : [3⁸ · (3 + 1)] = (9 − 1) : (3 + 1) = 8 : 4 = 2.'],
-        rubric:'10p za a) + 10p za b).',
+        rubric:'10 poena za a) + 10 poena za b).',
         answer:'a) 36;  b) 2.'
       },
       {
@@ -413,7 +413,7 @@ registerExams({
         prompt:'a) Izračunaj: (2⁻¹ + 3⁻¹)⁻¹ + (5⁻¹ − 10⁻¹)⁻¹.<br>b) Koliko cifara ima broj 2¹⁴ · 5¹¹?',
         hint:'a) Prvo saberi/oduzmi razlomke u zagradama pa okreni;  b) odvoji 2³ · (2¹¹ · 5¹¹)!',
         steps:['a) (5/6)⁻¹ + (1/10)⁻¹ = 6/5 + 10 = 1,2 + 10 = 11,2 (ili 56/5).','b) 2¹⁴ · 5¹¹ = 2³ · 10¹¹ = 8 · 10¹¹ ⇒ cifra 8 i 11 nula = 12 cifara!'],
-        rubric:'10p za a) + 10p za b).',
+        rubric:'10 poena za a) + 10 poena za b).',
         answer:'a) 11,2 (56/5);  b) 12 cifara.'
       }
     ],
@@ -423,7 +423,7 @@ registerExams({
         prompt:'Izračunaj vrednost izraza: (−3)⁴ − 3⁴ + (−2)⁵ − (−1)²⁰²⁵ + (−8)⁰.',
         hint:'Pazi na zagrade: (−3)⁴ = 81, dok je −3⁴ = −81, a (−1)²⁰²⁵ = −1!',
         steps:['(−3)⁴ = 81;  3⁴ = 81;  (−2)⁵ = −32;  (−1)²⁰²⁵ = −1;  (−8)⁰ = 1.','81 − 81 + (−32) − (−1) + 1 = −32 + 1 + 1 = −30.'],
-        rubric:'6p pojedinačni stepeni + 6p tačan rezultat.',
+        rubric:'6 poena pojedinačni stepeni + 6 poena tačan rezultat.',
         answer:'−30.'
       },
       {
@@ -431,7 +431,7 @@ registerExams({
         prompt:'Uprosti koristeći pravila stepena i izračunaj:<br>a) (5⁸ · 5³) : 5⁹;<br>b) (2³)² : 2⁴ + 18³ : 6³.',
         hint:'a) Saberi pa oduzmi izložioce;  b) (2³)² = 2⁶, a 18³ : 6³ = (18 : 6)³!',
         steps:['a) 5¹¹ : 5⁹ = 5² = 25.','b) 2⁶ : 2⁴ + 3³ = 4 + 27 = 31.'],
-        rubric:'6p za a) + 8p za b).',
+        rubric:'6 poena za a) + 8 poena za b).',
         answer:'a) 25;  b) 31.'
       },
       {
@@ -439,7 +439,7 @@ registerExams({
         prompt:'Izračunaj vrednost izraza:<br>a) 3⁻² + (1/3)⁻² − 9⁰;<br>b) (2/5)⁻² : (5/2)³ + (−3)⁻² · 18.',
         hint:'a) 3⁻² = 1/9, (1/3)⁻² = 9;  b) (2/5)⁻² = (5/2)²!',
         steps:['a) 1/9 + 9 − 1 = 8 1/9 (ili 73/9).','b) (5/2)² : (5/2)³ + (1/9) · 18 = (5/2)⁻¹ + 2 = 2/5 + 2 = 2,4 (ili 12/5).'],
-        rubric:'7p za a) + 9p za b).',
+        rubric:'7 poena za a) + 9 poena za b).',
         answer:'a) 8 1/9 (73/9);  b) 12/5 (2,4).'
       },
       {
@@ -447,7 +447,7 @@ registerExams({
         prompt:'a) Zapiši u standardnom zapisu: 82 500 000 i 0,000037.<br>b) Izračunaj i rezultat napiši u standardnom zapisu: (5 · 10⁶) · (6 · 10⁻³) : (2 · 10⁷).',
         hint:'a) 1 ≤ a < 10;  b) grupiši (5 · 6 : 2) i stepene desetke, pa normalizuj 15 = 1,5 · 10¹!',
         steps:['a) 82 500 000 = 8,25 · 10⁷;  0,000037 = 3,7 · 10⁻⁵.','b) (30 : 2) · 10⁶⁻³⁻⁷ = 15 · 10⁻⁴ = 1,5 · 10⁻³.'],
-        rubric:'8p za a) + 10p za b).',
+        rubric:'8 poena za a) + 10 poena za b).',
         answer:'a) 8,25 · 10⁷ i 3,7 · 10⁻⁵;  b) 1,5 · 10⁻³.'
       },
       {
@@ -455,7 +455,7 @@ registerExams({
         prompt:'Izračunaj vrednost izraza:<br>a) (8⁴ · 9³) : (6⁶ · 2⁴);<br>b) (2¹¹ − 2⁹) : (2¹⁰ + 2⁹).',
         hint:'a) Svedi sve na proste osnove 2 i 3;  b) izvuci 2⁹ u brojiocu i imeniocu!',
         steps:['a) (2¹² · 3⁶) : (2⁶ · 3⁶ · 2⁴) = (2¹² · 3⁶) : (2¹⁰ · 3⁶) = 2² = 4.','b) [2⁹ · (2² − 1)] : [2⁹ · (2 + 1)] = (4 − 1) : (2 + 1) = 3 : 3 = 1.'],
-        rubric:'10p za a) + 10p za b).',
+        rubric:'10 poena za a) + 10 poena za b).',
         answer:'a) 4;  b) 1.'
       },
       {
@@ -463,7 +463,7 @@ registerExams({
         prompt:'a) Izračunaj: (3⁻¹ + 6⁻¹)⁻¹ + (2⁻¹ − 4⁻¹)⁻¹.<br>b) Koliko cifara ima broj 4⁶ · 5⁹?',
         hint:'a) Prvo saberi/oduzmi razlomke u zagradama pa okreni;  b) 4⁶ = 2¹² = 2³ · 2⁹!',
         steps:['a) (3/6)⁻¹ + (1/4)⁻¹ = 2 + 4 = 6.','b) 4⁶ · 5⁹ = 2¹² · 5⁹ = 2³ · 10⁹ = 8 · 10⁹ ⇒ cifra 8 i 9 nula = 10 cifara!'],
-        rubric:'10p za a) + 10p za b).',
+        rubric:'10 poena za a) + 10 poena za b).',
         answer:'a) 6;  b) 10 cifara.'
       }
     ]
@@ -481,7 +481,7 @@ registerExams({
         prompt:'a) Za konveksni devetougao (n = 9) izračunaj broj dijagonala iz jednog temena d₉, ukupan broj dijagonala D₉ i zbir unutrašnjih uglova S₉.<br>b) Koji konveksan mnogougao ima zbir unutrašnjih uglova 1620°?',
         hint:'a) dₙ = n − 3, Dₙ = n(n − 3)/2, Sₙ = (n − 2) · 180°;  b) podeli sa 180° pa dodaj 2!',
         steps:['a) d₉ = 6;  D₉ = (9 · 6) / 2 = 27;  S₉ = 7 · 180° = 1260°.','b) n − 2 = 1620° : 180° = 9 ⇒ n = 11 (jedanaestougao).'],
-        rubric:'6p za a) + 6p za b).',
+        rubric:'6 poena za a) + 6 poena za b).',
         answer:'a) d₉ = 6, D₉ = 27, S₉ = 1260°;  b) n = 11.'
       },
       {
@@ -489,7 +489,7 @@ registerExams({
         prompt:'a) Koji konveksan mnogougao ima ukupno 35 dijagonala?<br>b) Koji mnogougao ima 4 puta više dijagonala nego stranica?',
         hint:'a) n(n − 3) = 70 (dva broja razlike 3);  b) n(n − 3)/2 = 4n ⇒ podeli sa n!',
         steps:['a) n(n − 3) = 70 = 10 · 7 ⇒ n = 10 (desetougao).','b) (n − 3)/2 = 4 ⇒ n − 3 = 8 ⇒ n = 11 (jedanaestougao).'],
-        rubric:'7p za a) + 7p za b).',
+        rubric:'7 poena za a) + 7 poena za b).',
         answer:'a) n = 10;  b) n = 11.'
       },
       {
@@ -497,7 +497,7 @@ registerExams({
         prompt:'a) Izračunaj centralni (φ₈), unutrašnji (α₈) i uglove karakterističnog trougla pravilnog osmougla.<br>b) Unutrašnji ugao pravilnog mnogougla je 5 puta veći od njegovog spoljašnjeg ugla. Odredi n.',
         hint:'a) φ₈ = 360° : 8 = 45°;  b) 5α₁ + α₁ = 180°!',
         steps:['a) φ₈ = 45°;  α₈ = 180° − 45° = 135°;  karakteristični trougao: 45°, 67,5°, 67,5°.','b) 6α₁ = 180° ⇒ α₁ = 30° ⇒ n = 360° : 30° = 12 (dvanaestougao).'],
-        rubric:'8p za a) + 8p za b).',
+        rubric:'8 poena za a) + 8 poena za b).',
         answer:'a) 45°, 135° (45°, 67,5°, 67,5°);  b) n = 12.'
       },
       {
@@ -505,24 +505,24 @@ registerExams({
         prompt:'a) Obim pravilnog šestougla iznosi 48 cm. Izračunaj poluprečnik opisane (R) i upisane kružnice (r).<br>b) Poluprečnik opisane kružnice kvadrata je R = 6√2 cm. Izračunaj stranicu a, upisani poluprečnik r i površinu P kvadrata.',
         hint:'a) a = 8 cm, R = a, r = (a√3)/2;  b) a = R√2, r = a/2!',
         steps:['a) a = 48 : 6 = 8 cm ⇒ R = 8 cm;  r = 4√3 cm.','b) a = 6√2 · √2 = 12 cm;  r = 6 cm;  P = 12² = 144 cm².'],
-        rubric:'8p za a) + 10p za b).',
+        rubric:'8 poena za a) + 10 poena za b).',
         answer:'a) R = 8 cm, r = 4√3 cm;  b) a = 12 cm, r = 6 cm, P = 144 cm².'
       },
       {
         level:'advanced',points:20,topic:'Površina pravilnog šestougla i n-ugla',
-        prompt:'a) Površina pravilnog šestougla iznosi 96√3 cm². Izračunaj stranicu a, obim O i poluprečnik upisane kružnice r.<br>b) Pravilan mnogougao ima površinu P = 270 cm², stranicu a = 6 cm i upisani poluprečnik r = 9 cm. Koliko stranica ima taj mnogougao?',
-        hint:'a) (3a²√3)/2 = 96√3 ⇒ a² = 64;  b) P = n · (a · r) / 2!',
-        steps:['a) 3a²/2 = 96 ⇒ a² = 64 ⇒ a = 8 cm;  O = 48 cm;  r = 4√3 cm.','b) P△ = (6 · 9) / 2 = 27 cm² ⇒ n = 270 : 27 = 10 (desetougao).'],
-        rubric:'12p za a) + 8p za b).',
+        prompt:'a) Površina pravilnog šestougla iznosi 96√3 cm². Izračunaj stranicu a, obim O i poluprečnik upisane kružnice r.<br>b) Pravilan mnogougao ima površinu P = 270 cm², a površina jednog njegovog karakterističnog trougla iznosi P△ = 27 cm². Koliko stranica ima taj mnogougao?',
+        hint:'a) (3a²√3)/2 = 96√3 ⇒ a² = 64;  b) P = n · P△!',
+        steps:['a) 3a²/2 = 96 ⇒ a² = 64 ⇒ a = 8 cm;  O = 48 cm;  r = 4√3 cm.','b) n = 270 : 27 = 10 (desetougao).'],
+        rubric:'12 poena za a) + 8 poena za b).',
         answer:'a) a = 8 cm, O = 48 cm, r = 4√3 cm;  b) n = 10.'
       },
       {
         level:'advanced',points:20,topic:'Pitagora u mnogouglu i konstrukcija',
-        prompt:'a) Pravilan mnogougao ima R = 17 cm, r = 15 cm i obim O = 160 cm. Odredi broj stranica n i površinu P tog mnogougla.<br>b) Opiši postupak konstrukcije pravilnog osmougla upisanog u kružnicu k(O, 5 cm).',
+        prompt:'a) Pravilan mnogougao ima R = 8 cm, r = 4√3 cm i obim O = 48 cm. Odredi stranicu a, broj stranica n i površinu P tog mnogougla.<br>b) Opiši postupak konstrukcije pravilnog osmougla upisanog u kružnicu k(O, 5 cm).',
         hint:'a) Iz R² = r² + (a/2)² nađi a, pa n = O/a i P = (O · r)/2;  b) 2 normalna prečnika + simetrale pravih uglova!',
-        steps:['a) a/2 = √(289 − 225) = 8 cm ⇒ a = 16 cm ⇒ n = 160 : 16 = 10;  P = (160 · 15) / 2 = 1200 cm².','b) Nacrtamo k(O, 5 cm), dva normalna prečnika AC ⊥ BD (kvadrat), pa simetrale dva susedna prava ugla kroz O do preseka sa kružnicom; spojimo 8 tačaka!'],
-        rubric:'12p za a) + 8p za b).',
-        answer:'a) n = 10, P = 1200 cm²;  b) dva normalna prečnika + dve simetrale pravih uglova.'
+        steps:['a) a/2 = √(64 − 48) = 4 cm ⇒ a = 8 cm ⇒ n = 48 : 8 = 6 (šestougao);  P = (48 · 4√3) / 2 = 96√3 cm².','b) Nacrtamo k(O, 5 cm), dva normalna prečnika AC ⊥ BD (kvadrat), pa simetrale dva susedna prava ugla kroz O do preseka sa kružnicom; spojimo 8 tačaka!'],
+        rubric:'12 poena za a) + 8 poena za b).',
+        answer:'a) a = 8 cm, n = 6, P = 96√3 cm²;  b) dva normalna prečnika + dve simetrale pravih uglova.'
       }
     ],
     tasksB:[
@@ -531,23 +531,23 @@ registerExams({
         prompt:'a) Za konveksni desetougao (n = 10) izračunaj broj dijagonala iz jednog temena d₁₀, ukupan broj dijagonala D₁₀ i zbir unutrašnjih uglova S₁₀.<br>b) Koji konveksan mnogougao ima zbir unutrašnjih uglova 1980°?',
         hint:'a) dₙ = n − 3, Dₙ = n(n − 3)/2, Sₙ = (n − 2) · 180°;  b) podeli sa 180° pa dodaj 2!',
         steps:['a) d₁₀ = 7;  D₁₀ = (10 · 7) / 2 = 35;  S₁₀ = 8 · 180° = 1440°.','b) n − 2 = 1980° : 180° = 11 ⇒ n = 13 (trinaestougao).'],
-        rubric:'6p za a) + 6p za b).',
+        rubric:'6 poena za a) + 6 poena za b).',
         answer:'a) d₁₀ = 7, D₁₀ = 35, S₁₀ = 1440°;  b) n = 13.'
       },
       {
         level:'basic',points:14,topic:'Obrnuti zadaci sa dijagonalama',
-        prompt:'a) Koji konveksan mnogougao ima ukupno 27 dijagonala?<br>b) Koji mnogougao ima 3 puta više dijagonala nego stranica?',
-        hint:'a) n(n − 3) = 54 (dva broja razlike 3);  b) n(n − 3)/2 = 3n ⇒ podeli sa n!',
-        steps:['a) n(n − 3) = 54 = 9 · 6 ⇒ n = 9 (devetougao).','b) (n − 3)/2 = 3 ⇒ n − 3 = 6 ⇒ n = 9 (devetougao).'],
-        rubric:'7p za a) + 7p za b).',
-        answer:'a) n = 9;  b) n = 9.'
+        prompt:'a) Koji konveksan mnogougao ima ukupno 27 dijagonala?<br>b) Koji konveksan mnogougao ima 2 puta više dijagonala nego stranica?',
+        hint:'a) n(n − 3) = 54 (dva broja razlike 3);  b) n(n − 3)/2 = 2n ⇒ podeli sa n!',
+        steps:['a) n(n − 3) = 54 = 9 · 6 ⇒ n = 9 (devetougao).','b) (n − 3)/2 = 2 ⇒ n − 3 = 4 ⇒ n = 7 (sedmougao).'],
+        rubric:'7 poena za a) + 7 poena za b).',
+        answer:'a) n = 9;  b) n = 7.'
       },
       {
         level:'medium',points:16,topic:'Pravilni mnogouglovi i karakteristični trougao',
         prompt:'a) Izračunaj centralni (φ₁₀), unutrašnji (α₁₀) i uglove karakterističnog trougla pravilnog desetougla.<br>b) Unutrašnji ugao pravilnog mnogougla je 3 puta veći od njegovog spoljašnjeg ugla. Odredi n.',
         hint:'a) φ₁₀ = 360° : 10 = 36°;  b) 3α₁ + α₁ = 180°!',
         steps:['a) φ₁₀ = 36°;  α₁₀ = 180° − 36° = 144°;  karakteristični trougao: 36°, 72°, 72°.','b) 4α₁ = 180° ⇒ α₁ = 45° ⇒ n = 360° : 45° = 8 (osmougao).'],
-        rubric:'8p za a) + 8p za b).',
+        rubric:'8 poena za a) + 8 poena za b).',
         answer:'a) 36°, 144° (36°, 72°, 72°);  b) n = 8.'
       },
       {
@@ -555,31 +555,31 @@ registerExams({
         prompt:'a) Obim pravilnog šestougla iznosi 60 cm. Izračunaj poluprečnik opisane (R) i upisane kružnice (r).<br>b) Poluprečnik upisane kružnice jednakostraničnog trougla je r = 4 cm. Izračunaj R, visinu h i stranicu a trougla.',
         hint:'a) a = 10 cm, R = a, r = (a√3)/2;  b) R = 2r, h = 3r, a = (2h)/√3!',
         steps:['a) a = 60 : 6 = 10 cm ⇒ R = 10 cm;  r = 5√3 cm.','b) R = 8 cm;  h = 12 cm;  a = 24 / √3 = 8√3 cm.'],
-        rubric:'8p za a) + 10p za b).',
+        rubric:'8 poena za a) + 10 poena za b).',
         answer:'a) R = 10 cm, r = 5√3 cm;  b) R = 8 cm, h = 12 cm, a = 8√3 cm.'
       },
       {
         level:'advanced',points:20,topic:'Površina pravilnog šestougla i n-ugla',
-        prompt:'a) Površina pravilnog šestougla iznosi 54√3 cm². Izračunaj stranicu a, obim O i poluprečnik upisane kružnice r.<br>b) Pravilan mnogougao ima površinu P = 168 cm², stranicu a = 7 cm i upisani poluprečnik r = 6 cm. Koliko stranica ima taj mnogougao?',
-        hint:'a) (3a²√3)/2 = 54√3 ⇒ a² = 36;  b) P = n · (a · r) / 2!',
-        steps:['a) 3a²/2 = 54 ⇒ a² = 36 ⇒ a = 6 cm;  O = 36 cm;  r = 3√3 cm.','b) P△ = (7 · 6) / 2 = 21 cm² ⇒ n = 168 : 21 = 8 (osmougao).'],
-        rubric:'12p za a) + 8p za b).',
+        prompt:'a) Površina pravilnog šestougla iznosi 54√3 cm². Izračunaj stranicu a, obim O i poluprečnik upisane kružnice r.<br>b) Pravilan mnogougao ima površinu P = 168 cm², a površina jednog njegovog karakterističnog trougla iznosi P△ = 21 cm². Koliko stranica ima taj mnogougao?',
+        hint:'a) (3a²√3)/2 = 54√3 ⇒ a² = 36;  b) P = n · P△!',
+        steps:['a) 3a²/2 = 54 ⇒ a² = 36 ⇒ a = 6 cm;  O = 36 cm;  r = 3√3 cm.','b) n = 168 : 21 = 8 (osmougao).'],
+        rubric:'12 poena za a) + 8 poena za b).',
         answer:'a) a = 6 cm, O = 36 cm, r = 3√3 cm;  b) n = 8.'
       },
       {
         level:'advanced',points:20,topic:'Pitagora u mnogouglu i konstrukcija',
-        prompt:'a) Pravilan mnogougao ima R = 13 cm, r = 12 cm i obim O = 80 cm. Odredi broj stranica n i površinu P tog mnogougla.<br>b) Opiši postupak konstrukcije pravilnog dvanaestougla upisanog u kružnicu k(O, 6 cm).',
+        prompt:'a) Pravilan mnogougao ima R = 10 cm, r = 5√3 cm i obim O = 60 cm. Odredi stranicu a, broj stranica n i površinu P tog mnogougla.<br>b) Opiši postupak konstrukcije pravilnog dvanaestougla upisanog u kružnicu k(O, 6 cm).',
         hint:'a) Iz R² = r² + (a/2)² nađi a, pa n = O/a i P = (O · r)/2;  b) 6-ugao otvorom R + simetrale 3 susedna centralna ugla kroz O!',
-        steps:['a) a/2 = √(169 − 144) = 5 cm ⇒ a = 10 cm ⇒ n = 80 : 10 = 8;  P = (80 · 12) / 2 = 480 cm².','b) Nacrtamo k(O, 6 cm), otvorom 6 cm obeležimo 6 temena šestougla, pa konstruišemo simetrale 3 susedna centralna ugla od 60° kroz O do preseka sa kružnicom; spojimo svih 12 tačaka!'],
-        rubric:'12p za a) + 8p za b).',
-        answer:'a) n = 8, P = 480 cm²;  b) 6-ugao otvorom R + simetrale 3 susedna ugla od 60° kroz O.'
+        steps:['a) a/2 = √(100 − 75) = 5 cm ⇒ a = 10 cm ⇒ n = 60 : 10 = 6 (šestougao);  P = (60 · 5√3) / 2 = 150√3 cm².','b) Nacrtamo k(O, 6 cm), otvorom 6 cm obeležimo 6 temena šestougla, pa konstruišemo simetrale 3 susedna centralna ugla od 60° kroz O do preseka sa kružnicom; spojimo svih 12 tačaka!'],
+        rubric:'12 poena za a) + 8 poena za b).',
+        answer:'a) a = 10 cm, n = 6, P = 150√3 cm²;  b) 6-ugao otvorom R + simetrale 3 susedna ugla od 60° kroz O.'
       }
     ]
   },
 
   'g7-test-polinomi':{
-    title:'Završni test — Celi algebarski izrazi i polinomi',
-    area:'Celi algebarski izrazi i polinomi (7. razred)',
+    title:'Završni test — Celi algebarski izrazi i polinomi (7. razred)',
+    subtitle:'Pravi školski pismeni test (Grupa A i Grupa B · 100 poena · ocena 1–5): algebarski izrazi, monomi, sabiranje, oduzimanje i množenje polinoma, kvadrat binoma, razlika kvadrata i rastavljanje na činioce.',
     durationMin:45,
     tools:'Sveska u kvadratiće i olovka (bez digitrona)',
     advice:'Kod zamene negativnih brojeva UVEK piši zagrade, minus ispred zagrade ili proizvoda prvo zadrži u zagradi, kod (a ± b)² ne zaboravi 2ab, a kod rastavljanja na činioce UVEK prvo proveri zajednički činilac!',
@@ -589,7 +589,7 @@ registerExams({
         prompt:'a) Izračunaj brojevnu vrednost izraza A(x) = 2x² − 3x + 5 za x = −2.<br>b) Pomnoži i stepenuj monome: (−3x²y) · (2xy³) i (−2ab²)³.',
         hint:'a) Zameni x = (−2) u zagradama;  b) saberi izložioce pri množenju, a pomnoži ih pri stepenovanju!',
         steps:['a) A(−2) = 2·(−2)² − 3·(−2) + 5 = 2·4 + 6 + 5 = 19.','b) (−3x²y)·(2xy³) = −6x³y⁴;  (−2ab²)³ = −8a³b⁶.'],
-        rubric:'6p za a) + 6p za b).',
+        rubric:'6 poena za a) + 6 poena za b).',
         answer:'a) 19;  b) −6x³y⁴ i −8a³b⁶.'
       },
       {
@@ -597,7 +597,7 @@ registerExams({
         prompt:'Dati su polinomi P(x) = 4x² − 3x + 2 i Q(x) = 2x² + 5x − 6. Izračunaj P(x) + Q(x) i P(x) − Q(x), pa odredi stepen dobijenih polinoma.',
         hint:'Kod P(x) − Q(x) stavi Q(x) u zagradu i promeni sve znake unutar nje!',
         steps:['P(x) + Q(x) = (4x² + 2x²) + (−3x + 5x) + (2 − 6) = 6x² + 2x − 4 (stepen 2).','P(x) − Q(x) = 4x² − 3x + 2 − 2x² − 5x + 6 = 2x² − 8x + 8 (stepen 2).'],
-        rubric:'7p za zbir + 7p za razliku i stepene.',
+        rubric:'7 poena za zbir + 7 poena za razliku i stepene.',
         answer:'P + Q = 6x² + 2x − 4 (stepen 2);  P − Q = 2x² − 8x + 8 (stepen 2).'
       },
       {
@@ -605,7 +605,7 @@ registerExams({
         prompt:'Pomnoži i sredi algebarski izraz: (2x − 3)(x + 4) − 2x(x − 1).',
         hint:'Prvo pomnoži svaki sa svakim u prvom proizvodu, a pazi na −2x · (−1) = +2x!',
         steps:['(2x − 3)(x + 4) = 2x² + 8x − 3x − 12 = 2x² + 5x − 12.','−2x(x − 1) = −2x² + 2x ⇒ (2x² − 2x²) + (5x + 2x) − 12 = 7x − 12.'],
-        rubric:'8p za prvi proizvod + 8p za drugi i sređivanje.',
+        rubric:'8 poena za prvi proizvod + 8 poena za drugi i sređivanje.',
         answer:'7x − 12.'
       },
       {
@@ -613,7 +613,7 @@ registerExams({
         prompt:'Uprosti izraz i pokaži da njegova vrednost ne zavisi od x: (3x − 2)² − (3x − 1)(3x + 1) + 12x.',
         hint:'(3x − 2)² = 9x² − 12x + 4;  (3x − 1)(3x + 1) = 9x² − 1 — drži u zagradi zbog minusa!',
         steps:['(9x² − 12x + 4) − (9x² − 1) + 12x = 9x² − 12x + 4 − 9x² + 1 + 12x.','Članovi sa x² i x se potiru ⇒ ostaje 4 + 1 = 5 (ne zavisi od x).'],
-        rubric:'8p za kvadrat binoma + 6p za razliku kvadrata + 4p za sređivanje.',
+        rubric:'8 poena za kvadrat binoma + 6 poena za razliku kvadrata + 4 poena za sređivanje.',
         answer:'5 (ne zavisi od x).'
       },
       {
@@ -621,7 +621,7 @@ registerExams({
         prompt:'Rastavi potpuno na činioce:<br>a) 12x³ − 18x² + 30x;   b) 3a² − 27;<br>c) x² − 10x + 25;   d) ax − ay + 2x − 2y.',
         hint:'a) Izvuci NZD = 6x;  b) izvuci 3 pa razlika kvadrata;  c) kvadrat binoma;  d) grupisanje!',
         steps:['a) 6x(2x² − 3x + 5).  b) 3(a² − 9) = 3(a − 3)(a + 3).','c) (x − 5)².  d) a(x − y) + 2(x − y) = (x − y)(a + 2).'],
-        rubric:'Po 5p za svaki tačno rastavljen podzadatak (a–d).',
+        rubric:'Po 5 poena za svaki tačno rastavljen podzadatak (a–d).',
         answer:'a) 6x(2x²−3x+5);  b) 3(a−3)(a+3);  c) (x−5)²;  d) (x−y)(a+2).'
       },
       {
@@ -629,7 +629,7 @@ registerExams({
         prompt:'a) Reši jednačinu: (x + 4)² − (x − 2)(x + 2) = 36.<br>b) Rastavljanjem na činioce reši jednačinu u skupu R: x³ − 16x = 0.',
         hint:'a) Razvij oba dela — x² se potire;  b) izvuci x, pa primeni razliku kvadrata!',
         steps:['a) (x² + 8x + 16) − (x² − 4) = 36 ⇒ 8x + 20 = 36 ⇒ 8x = 16 ⇒ x = 2.','b) x(x² − 16) = 0 ⇒ x(x − 4)(x + 4) = 0 ⇒ x ∈ {−4, 0, 4}.'],
-        rubric:'10p za a) + 10p za b).',
+        rubric:'10 poena za a) + 10 poena za b).',
         answer:'a) x = 2;  b) x ∈ {−4, 0, 4}.'
       }
     ],
@@ -639,7 +639,7 @@ registerExams({
         prompt:'a) Izračunaj brojevnu vrednost izraza B(x) = 3x² − 2x − 4 za x = −2.<br>b) Pomnoži i stepenuj monome: (−4x³y) · (2xy²) i (−3a²b)³.',
         hint:'a) Zameni x = (−2) u zagradama;  b) saberi izložioce pri množenju, a pomnoži ih pri stepenovanju!',
         steps:['a) B(−2) = 3·(−2)² − 2·(−2) − 4 = 12 + 4 − 4 = 12.','b) (−4x³y)·(2xy²) = −8x⁴y³;  (−3a²b)³ = −27a⁶b³.'],
-        rubric:'6p za a) + 6p za b).',
+        rubric:'6 poena za a) + 6 poena za b).',
         answer:'a) 12;  b) −8x⁴y³ i −27a⁶b³.'
       },
       {
@@ -647,7 +647,7 @@ registerExams({
         prompt:'Dati su polinomi P(x) = 5x² − 4x + 1 i Q(x) = 3x² + 2x − 5. Izračunaj P(x) + Q(x) i P(x) − Q(x), pa odredi stepen dobijenih polinoma.',
         hint:'Kod P(x) − Q(x) stavi Q(x) u zagradu i promeni sve znake unutar nje!',
         steps:['P(x) + Q(x) = 8x² − 2x − 4 (stepen 2).','P(x) − Q(x) = 5x² − 4x + 1 − 3x² − 2x + 5 = 2x² − 6x + 6 (stepen 2).'],
-        rubric:'7p za zbir + 7p za razliku i stepene.',
+        rubric:'7 poena za zbir + 7 poena za razliku i stepene.',
         answer:'P + Q = 8x² − 2x − 4 (stepen 2);  P − Q = 2x² − 6x + 6 (stepen 2).'
       },
       {
@@ -655,7 +655,7 @@ registerExams({
         prompt:'Pomnoži i sredi algebarski izraz: (3x − 2)(x + 5) − 3x(x + 1).',
         hint:'Prvo pomnoži svaki sa svakim u prvom proizvodu, pa oduzmi 3x² + 3x!',
         steps:['(3x − 2)(x + 5) = 3x² + 15x − 2x − 10 = 3x² + 13x − 10.','3x² + 13x − 10 − 3x² − 3x = 10x − 10.'],
-        rubric:'8p za prvi proizvod + 8p za drugi i sređivanje.',
+        rubric:'8 poena za prvi proizvod + 8 poena za drugi i sređivanje.',
         answer:'10x − 10.'
       },
       {
@@ -663,7 +663,7 @@ registerExams({
         prompt:'Uprosti izraz i pokaži da njegova vrednost ne zavisi od x: (2x + 3)² − (2x − 5)(2x + 5) − 12x.',
         hint:'(2x + 3)² = 4x² + 12x + 9;  (2x − 5)(2x + 5) = 4x² − 25 — drži u zagradi zbog minusa!',
         steps:['(4x² + 12x + 9) − (4x² − 25) − 12x = 4x² + 12x + 9 − 4x² + 25 − 12x.','Članovi sa x² i x se potiru ⇒ ostaje 9 + 25 = 34 (ne zavisi od x).'],
-        rubric:'8p za kvadrat binoma + 6p za razliku kvadrata + 4p za sređivanje.',
+        rubric:'8 poena za kvadrat binoma + 6 poena za razliku kvadrata + 4 poena za sređivanje.',
         answer:'34 (ne zavisi od x).'
       },
       {
@@ -671,7 +671,7 @@ registerExams({
         prompt:'Rastavi potpuno na činioce:<br>a) 15x³ − 10x² + 25x;   b) 2a² − 32;<br>c) x² + 12x + 36;   d) bx + by − 3x − 3y.',
         hint:'a) Izvuci NZD = 5x;  b) izvuci 2 pa razlika kvadrata;  c) kvadrat binoma;  d) grupisanje!',
         steps:['a) 5x(3x² − 2x + 5).  b) 2(a² − 16) = 2(a − 4)(a + 4).','c) (x + 6)².  d) b(x + y) − 3(x + y) = (x + y)(b − 3).'],
-        rubric:'Po 5p za svaki tačno rastavljen podzadatak (a–d).',
+        rubric:'Po 5 poena za svaki tačno rastavljen podzadatak (a–d).',
         answer:'a) 5x(3x²−2x+5);  b) 2(a−4)(a+4);  c) (x+6)²;  d) (x+y)(b−3).'
       },
       {
@@ -679,15 +679,15 @@ registerExams({
         prompt:'a) Reši jednačinu: (x − 5)² − (x − 3)(x + 3) = 4.<br>b) Rastavljanjem na činioce reši jednačinu u skupu R: x³ − 25x = 0.',
         hint:'a) Razvij oba dela — x² se potire;  b) izvuci x, pa primeni razliku kvadrata!',
         steps:['a) (x² − 10x + 25) − (x² − 9) = 4 ⇒ −10x + 34 = 4 ⇒ −10x = −30 ⇒ x = 3.','b) x(x² − 25) = 0 ⇒ x(x − 5)(x + 5) = 0 ⇒ x ∈ {−5, 0, 5}.'],
-        rubric:'10p za a) + 10p za b).',
+        rubric:'10 poena za a) + 10 poena za b).',
         answer:'a) x = 3;  b) x ∈ {−5, 0, 5}.'
       }
     ]
   },
 
   'g7-test-krug-podaci':{
-    title:'Završni test — Krug, rotacija i obrada podataka',
-    area:'Krug, rotacija i obrada podataka (7. razred)',
+    title:'Završni test — Krug, rotacija i obrada podataka (7. razred)',
+    subtitle:'Pravi školski pismeni test (Grupa A i Grupa B · 100 poena · ocena 1–5): kružnica i tangenta, centralni i periferijski ugao, obim i površina kruga, isečak i prsten, rotacija i statistika.',
     durationMin:45,
     tools:'Sveska u kvadratiće, olovka, lenjir i šestar (bez digitrona)',
     advice:'U zadacima o krugu tačne rezultate ostavljaj sa π (osim kad je traženo π ≈ 3,14), za tangente koristi OT ⊥ t, za medijanu UVEK prvo poređaj niz, a za kružni dijagram pamti da je 1% = 3,6°!',
@@ -697,7 +697,7 @@ registerExams({
         prompt:'a) Iz tačke M na rastojanju 10 cm od centra kružnice poluprečnika r = 6 cm povučena je tangenta MT. Izračunaj dužinu |MT|.<br>b) Zbir centralnog i odgovarajućeg periferijskog ugla nad lukom AB iznosi 150°. Odredi oba ugla.',
         hint:'a) OT ⊥ MT ⇒ |MT| = √(10² − 6²);  b) α = 2β ⇒ 3β = 150°!',
         steps:['a) |MT| = √(100 − 36) = √64 = 8 cm.','b) 2β + β = 150° ⇒ β = 50°;  α = 100°.'],
-        rubric:'6p za a) + 6p za b).',
+        rubric:'6 poena za a) + 6 poena za b).',
         answer:'a) |MT| = 8 cm;  b) β = 50°, α = 100°.'
       },
       {
@@ -705,23 +705,23 @@ registerExams({
         prompt:'a) Obim kruga iznosi O = 16π cm. Izračunaj njegov poluprečnik r i površinu P.<br>b) Izračunaj dužinu kružnog luka kružnice poluprečnika r = 12 cm za centralni ugao α = 60°.',
         hint:'a) 2rπ = 16π ⇒ r = 8 cm;  b) l = (r · π · α) / 180°!',
         steps:['a) r = 8 cm ⇒ P = 8²π = 64π cm².','b) l = (12 · π · 60°) / 180° = 4π cm.'],
-        rubric:'7p za a) + 7p za b).',
+        rubric:'7 poena za a) + 7 poena za b).',
         answer:'a) r = 8 cm, P = 64π cm²;  b) l = 4π cm.'
       },
       {
         level:'medium',points:16,topic:'Kružni isečak i kružni prsten',
         prompt:'a) Izračunaj površinu Pᵢ i obim Oᵢ kružnog isečka poluprečnika r = 12 cm i ugla α = 75°.<br>b) Izračunaj površinu kružnog prstena poluprečnika R = 10 cm i r = 6 cm.',
         hint:'a) Pᵢ = (r²πα)/360°, l = (rπα)/180°, Oᵢ = 2r + l;  b) Pₚ = (R² − r²)π!',
-        steps:['a) Pᵢ = (144π · 75)/360 = 30π cm²;  l = 5π cm ⇒ Oᵢ = 24 + 5π cm.','b) Pₚ = (100 − 36)π = 64π cm².'],
-        rubric:'10p za a) + 6p za b).',
-        answer:'a) Pᵢ = 30π cm², Oᵢ = 24 + 5π cm;  b) Pₚ = 64π cm².'
+        steps:['a) Pᵢ = (144π · 75)/360 = 30π cm²;  l = 5π cm ⇒ Oᵢ = (24 + 5π) cm.','b) Pₚ = (100 − 36)π = 64π cm².'],
+        rubric:'10 poena za a) + 6 poena za b).',
+        answer:'a) Pᵢ = 30π cm², Oᵢ = (24 + 5π) cm;  b) Pₚ = 64π cm².'
       },
       {
         level:'medium',points:18,topic:'Rotacija u koordinatnom sistemu',
         prompt:'Date su tačke A(3, 1) i B(3, 5). Odredi koordinate slika A′ i B′ pri rotaciji R(O, +90°) oko O(0, 0), kao i koordinate A″ pri rotaciji tačke A za 180° oko O.',
         hint:'+90°: (x, y) → (−y, x);  180°: (x, y) → (−x, −y)!',
         steps:['R(O, +90°): A′(−1, 3), B′(−5, 3).','R(O, 180°): A″(−3, −1). Provera dužine: |A′B′| = |AB| = 4 ✓.'],
-        rubric:'12p za A′ i B′ + 6p za A″.',
+        rubric:'12 poena za A′ i B′ + 6 poena za A″.',
         answer:'A′(−1, 3), B′(−5, 3),  A″(−3, −1).'
       },
       {
@@ -729,16 +729,16 @@ registerExams({
         prompt:'Na kontrolnom zadatku u odeljenju od 20 učenika dobijene su ocene: 2 (2 učenika), 3 (4 učenika), 4 (8 učenika) i 5 (6 učenika).<br>a) Odredi prosek x̄, mod Mo i medijanu Me.<br>b) Izračunaj procenat i ugao sektora na kružnom dijagramu za ocenu 4.',
         hint:'a) N = 20, Me je prosek 10. i 11. ocene;  b) 1 učenik = 5% = 18°!',
         steps:['a) x̄ = (4 + 12 + 32 + 30) : 20 = 78 : 20 = 3,9;  Mo = 4;  kumulativno 2(1–2), 3(3–6), 4(7–14) ⇒ Me = 4.','b) Ocena 4: (8/20)·100% = 40%;  ugao = (8/20)·360° = 144°.'],
-        rubric:'12p za a) + 8p za b).',
+        rubric:'12 poena za a) + 8 poena za b).',
         answer:'a) x̄ = 3,9, Mo = 4, Me = 4;  b) 40% i 144°.'
       },
       {
         level:'advanced',points:20,topic:'Složena geometrija kruga',
         prompt:'a) U kvadrat stranice a = 8 cm upisan je krug. Izračunaj površinu dela kvadrata izvan kruga (tačno preko π).<br>b) Tetiva većeg od dva koncentrična kruga dužine 12 cm dodiruje manji krug. Izračunaj površinu kružnog prstena.',
         hint:'a) r = a/2 = 4 cm ⇒ P_kv − P_kr;  b) R² − r² = (a/2)² = 6²!',
-        steps:['a) P = 8² − 4²π = 64 − 16π cm².','b) a/2 = 6 cm ⇒ R² − r² = 36 ⇒ Pₚ = 36π cm².'],
-        rubric:'10p za a) + 10p za b).',
-        answer:'a) 64 − 16π cm²;  b) 36π cm².'
+        steps:['a) P = 8² − 4²π = (64 − 16π) cm².','b) a/2 = 6 cm ⇒ R² − r² = 36 ⇒ Pₚ = 36π cm².'],
+        rubric:'10 poena za a) + 10 poena za b).',
+        answer:'a) (64 − 16π) cm²;  b) 36π cm².'
       }
     ],
     tasksB:[
@@ -747,7 +747,7 @@ registerExams({
         prompt:'a) Iz tačke M na rastojanju 13 cm od centra kružnice poluprečnika r = 5 cm povučena je tangenta MT. Izračunaj dužinu |MT|.<br>b) Zbir centralnog i odgovarajućeg periferijskog ugla nad lukom AB iznosi 162°. Odredi oba ugla.',
         hint:'a) OT ⊥ MT ⇒ |MT| = √(13² − 5²);  b) α = 2β ⇒ 3β = 162°!',
         steps:['a) |MT| = √(169 − 25) = √144 = 12 cm.','b) 3β = 162° ⇒ β = 54°;  α = 108°.'],
-        rubric:'6p za a) + 6p za b).',
+        rubric:'6 poena za a) + 6 poena za b).',
         answer:'a) |MT| = 12 cm;  b) β = 54°, α = 108°.'
       },
       {
@@ -755,23 +755,23 @@ registerExams({
         prompt:'a) Površina kruga iznosi P = 81π cm². Izračunaj njegov poluprečnik r i obim O.<br>b) Izračunaj dužinu kružnog luka kružnice poluprečnika r = 15 cm za centralni ugao α = 72°.',
         hint:'a) r = √81 = 9 cm;  b) l = (r · π · α) / 180°!',
         steps:['a) r = 9 cm ⇒ O = 18π cm.','b) l = (15 · π · 72°) / 180° = 6π cm.'],
-        rubric:'7p za a) + 7p za b).',
+        rubric:'7 poena za a) + 7 poena za b).',
         answer:'a) r = 9 cm, O = 18π cm;  b) l = 6π cm.'
       },
       {
         level:'medium',points:16,topic:'Kružni isečak i kružni prsten',
         prompt:'a) Izračunaj površinu Pᵢ i obim Oᵢ kružnog isečka poluprečnika r = 6 cm i ugla α = 120°.<br>b) Izračunaj površinu kružnog prstena poluprečnika R = 9 cm i r = 5 cm.',
         hint:'a) 120°/360° = 1/3;  b) Pₚ = (R² − r²)π!',
-        steps:['a) Pᵢ = 36π / 3 = 12π cm²;  l = 4π cm ⇒ Oᵢ = 12 + 4π cm.','b) Pₚ = (81 − 25)π = 56π cm².'],
-        rubric:'10p za a) + 6p za b).',
-        answer:'a) Pᵢ = 12π cm², Oᵢ = 12 + 4π cm;  b) Pₚ = 56π cm².'
+        steps:['a) Pᵢ = 36π / 3 = 12π cm²;  l = 4π cm ⇒ Oᵢ = (12 + 4π) cm.','b) Pₚ = (81 − 25)π = 56π cm².'],
+        rubric:'10 poena za a) + 6 poena za b).',
+        answer:'a) Pᵢ = 12π cm², Oᵢ = (12 + 4π) cm;  b) Pₚ = 56π cm².'
       },
       {
         level:'medium',points:18,topic:'Rotacija u koordinatnom sistemu',
         prompt:'Date su tačke A(2, 4) i B(6, 4). Odredi koordinate slika A′ i B′ pri rotaciji R(O, −90°) oko O(0, 0), kao i koordinate A″ pri rotaciji tačke A za 180° oko O.',
         hint:'−90°: (x, y) → (y, −x);  180°: (x, y) → (−x, −y)!',
         steps:['R(O, −90°): A′(4, −2), B′(4, −6).','R(O, 180°): A″(−2, −4). Provera dužine: |A′B′| = |AB| = 4 ✓.'],
-        rubric:'12p za A′ i B′ + 6p za A″.',
+        rubric:'12 poena za A′ i B′ + 6 poena za A″.',
         answer:'A′(4, −2), B′(4, −6),  A″(−2, −4).'
       },
       {
@@ -779,16 +779,16 @@ registerExams({
         prompt:'Na kontrolnom zadatku u odeljenju od 25 učenika dobijene su ocene: 1 (2 učenika), 2 (4 učenika), 3 (6 učenika), 4 (8 učenika) i 5 (5 učenika).<br>a) Odredi prosek x̄, mod Mo i medijanu Me.<br>b) Izračunaj procenat i ugao sektora na kružnom dijagramu za ocenu 5.',
         hint:'a) N = 25, Me je 13. ocena u uređenom nizu;  b) 5/25 = 20%!',
         steps:['a) x̄ = (2 + 8 + 18 + 32 + 25) : 25 = 85 : 25 = 3,4;  Mo = 4;  13. učenik ima 4 ⇒ Me = 4.','b) Ocena 5: (5/25)·100% = 20%;  ugao = 20 · 3,6° = 72°.'],
-        rubric:'12p za a) + 8p za b).',
+        rubric:'12 poena za a) + 8 poena za b).',
         answer:'a) x̄ = 3,4, Mo = 4, Me = 4;  b) 20% i 72°.'
       },
       {
         level:'advanced',points:20,topic:'Složena geometrija kruga',
         prompt:'a) U kvadrat stranice a = 10 cm upisan je krug. Izračunaj površinu dela kvadrata izvan kruga (tačno preko π).<br>b) Tetiva većeg od dva koncentrična kruga dužine 16 cm dodiruje manji krug. Izračunaj površinu kružnog prstena.',
         hint:'a) r = a/2 = 5 cm ⇒ P_kv − P_kr;  b) R² − r² = (a/2)² = 8²!',
-        steps:['a) P = 10² − 5²π = 100 − 25π cm².','b) a/2 = 8 cm ⇒ R² − r² = 64 ⇒ Pₚ = 64π cm².'],
-        rubric:'10p za a) + 10p za b).',
-        answer:'a) 100 − 25π cm²;  b) 64π cm².'
+        steps:['a) P = 10² − 5²π = (100 − 25π) cm².','b) a/2 = 8 cm ⇒ R² − r² = 64 ⇒ Pₚ = 64π cm².'],
+        rubric:'10 poena za a) + 10 poena za b).',
+        answer:'a) (100 − 25π) cm²;  b) 64π cm².'
       }
     ]
   }
@@ -959,7 +959,7 @@ register({
       {level:'medium',prompt:'Izračunaj: (3¹¹ − 3⁹) : (3¹⁰ + 3⁹) + (2⁻⁴ · 8²) : 2.',hint:'Izvuci 3⁹ u prvom sabirku; u drugom 8² = 2⁶!',steps:['[3⁹(9−1)]/[3⁹(3+1)] + 2² : 2¹ = 8/4 + 2 = 4.'],answer:'4.'},
       {level:'medium',prompt:'Unutrašnji ugao pravilnog mnogougla iznosi 150°. Odredi broj stranica n, broj dijagonala Dₙ i zbir unutrašnjih uglova Sₙ.',hint:'α₁ = 180° − 150° = 30° ⇒ n = 12!',steps:['n = 12;  D₁₂ = 12·9/2 = 54;  S₁₂ = 10·180° = 1800°.'],answer:'n = 12,  D₁₂ = 54,  S₁₂ = 1800°.'},
       {level:'advanced',prompt:'Poluprečnik upisane kružnice pravilnog šestougla je r = 6√3 cm. Izračunaj obim i površinu tog šestougla.',hint:'r = (a√3)/2 = 6√3 ⇒ a = 12 cm!',steps:['a = 12 cm ⇒ O = 72 cm;  P₆ = (3 · 144 · √3)/2 = 216√3 cm².'],answer:'O = 72 cm,  P₆ = 216√3 cm².'},
-      {level:'advanced',prompt:'Pravilan mnogougao ima R = 10 cm, r = 8 cm i površinu P = 384 cm². Odredi stranicu a, obim O i broj stranica n.',hint:'Prvo iz R² = r² + (a/2)² nađi a = 12 cm, pa iz P = n·(a·r)/2 nađi n!',steps:['a/2 = √(100 − 64) = 6 ⇒ a = 12 cm;  P△ = (12 · 8)/2 = 48 cm².','n = 384 : 48 = 8 (osmougao);  O = 8 · 12 = 96 cm.'],answer:'a = 12 cm,  O = 96 cm,  n = 8.'}
+      {level:'advanced',prompt:'Pravilan mnogougao ima R = 6 cm, r = 3√3 cm i površinu P = 54√3 cm². Odredi stranicu a, broj stranica n i obim O tog mnogougla.',hint:'Prvo iz R² = r² + (a/2)² nađi a = 6 cm, pa iz P = n·(a·r)/2 nađi n!',steps:['a/2 = √(36 − 27) = 3 ⇒ a = 6 cm;  P△ = (6 · 3√3)/2 = 9√3 cm².','n = 54√3 : 9√3 = 6 (pravilan šestougao);  O = 6 · 6 = 36 cm.'],answer:'a = 6 cm,  n = 6,  O = 36 cm.'}
     ]
   },
 

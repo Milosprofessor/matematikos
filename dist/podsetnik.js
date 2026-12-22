@@ -144,9 +144,9 @@ function render(){
     </section>
 
     <section class="podsetnik-controls" aria-label="${tx('Filteri i pretraga formula','Филтери и претрага формула')}">
-      <div class="podsetnik-filter-row" role="tablist" aria-label="${tx('Izbor oblasti','Избор области')}">
-        <button type="button" role="tab" aria-selected="${activeArea==='all'}" class="podsetnik-tab ${activeArea==='all'?'active':''}" data-podsetnik-area="all">${tx('Sve oblasti','Све области')} <small>(${totalAll})</small></button>
-        ${groups.map(g=>`<button type="button" role="tab" aria-selected="${activeArea===g.key}" class="podsetnik-tab ${activeArea===g.key?'active':''}" data-podsetnik-area="${g.key}">${g.code} ${pick(g.title)} <small>(${g.lessons.length})</small></button>`).join('')}
+      <div class="podsetnik-filter-row" role="group" aria-label="${tx('Izbor oblasti','Избор области')}">
+        <button type="button" aria-pressed="${activeArea==='all'}" class="podsetnik-tab ${activeArea==='all'?'active':''}" data-podsetnik-area="all">${tx('Sve oblasti','Све области')} <small>(${totalAll})</small></button>
+        ${groups.map(g=>`<button type="button" aria-pressed="${activeArea===g.key}" class="podsetnik-tab ${activeArea===g.key?'active':''}" data-podsetnik-area="${g.key}">${g.code} ${pick(g.title)} <small>(${g.lessons.length})</small></button>`).join('')}
       </div>
       <div class="podsetnik-search-row">
         <div class="podsetnik-search-box">

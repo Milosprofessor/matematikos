@@ -76,11 +76,11 @@ function formatMath(input,isFormula=false){
     /* 1. (izraz)/(izraz) */
     s=s.replace(/\(([^()<>]{1,64})\)\s*\/\s*\(([^()<>]{1,64})\)/g,(_,a,b)=>fracHtml(a,b));
     /* 2. (izraz)/atom */
-    s=s.replace(/\(([^()<>]{1,64})\)\s*\/\s*(~~?\d{1,4}[\^_]\d{1,4}|\d{1,4}[a-z]?|[a-zA-Zαβγ]|imenilac|именилац)(?![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])/g,(_,a,b)=>fracHtml(a,b));
+    s=s.replace(/\(([^()<>]{1,64})\)\s*\/\s*(~~?\d{1,4}[\^_]\d{1,4}|\d{1,4}°?[a-z]?|[a-zA-Zαβγ]|imenilac|именилац)(?![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])/g,(_,a,b)=>fracHtml(a,b));
     /* 3. atom/(izraz) */
-    s=s.replace(/(?<![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/~])(\|[A-Z]{2}\||~~?\d{1,4}[\^_]\d{1,4}|\d{1,4}[a-z]?|[a-zA-Zαβγ])\s*\/\s*\(([^()<>]{1,64})\)/g,(_,a,b)=>fracHtml(a,b));
-    /* 4. atom/atom (npr. 3/4, 1/1000, a/c, ~15^1/~~4_1, 3k/5k, |AB|/2, α/2) */
-    s=s.replace(/(?<![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/~])(\|[A-Z]{2}\||~~?\d{1,4}[\^_]\d{1,4}|\d{1,4}[a-z]?|[a-zαβγ])\/(~~?\d{1,4}[\^_]\d{1,4}|\d{1,4}[a-z]?|[a-zαβγ])(?![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])/g,(_,a,b)=>fracHtml(a,b));
+    s=s.replace(/(?<![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/~])(\|[A-Z]{2}\||~~?\d{1,4}[\^_]\d{1,4}|\d{1,4}°?[a-z]?|[a-zA-Zαβγ])\s*\/\s*\(([^()<>]{1,64})\)/g,(_,a,b)=>fracHtml(a,b));
+    /* 4. atom/atom (npr. 3/4, 1/1000, a/c, ~15^1/~~4_1, 3k/5k, |AB|/2, α/2, 72°/360°) */
+    s=s.replace(/(?<![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/~])(\|[A-Z]{2}\||~~?\d{1,4}[\^_]\d{1,4}|\d{1,4}°?[a-z]?|[a-zαβγ])\/(~~?\d{1,4}[\^_]\d{1,4}|\d{1,4}°?[a-z]?|[a-zαβγ])(?![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])/g,(_,a,b)=>fracHtml(a,b));
     /* 5. Spreči prelamanje mešovitog broja (npr. "1 7/8") i zaostale tačke/zareza iza razlomka */
     const FRAC_RE='<span class="math-fraction"><span>[^<]*<\\/span><span>[^<]*<\\/span><\\/span>';
     s=s.replace(new RegExp('(^|[\\s(„])(\\d{1,3})\\s+('+FRAC_RE+')([.,;:?!])?','g'),(_,pre,whole,fr,punct)=>`${pre}<span class="math-nowrap">${whole} ${fr}${punct||''}</span>`);

@@ -209,7 +209,7 @@ function mountRealRootLab(lessonId,slot){
         chFeedback=tx('Unesi broj (npr. 15).','Унеси број (нпр. 15).');
       }else if(Math.abs(val-challenge.ans)<1e-6){
         streak++;
-        chFeedback=tx(`✅ Tačno! Odgovor je ${challenge.ans} · Niz: ${streak}`,`✅ Тачно! Одговор је ${challenge.ans} · Низ: ${streak}`);
+        chFeedback=tx(`✅ Tačno! (Prethodni zadatak: ${challenge.ans}) · Niz: ${streak} — Probaj sledeći!`,`✅ Тачно! (Претходни задатак: ${challenge.ans}) · Низ: ${streak} — Пробај следећи!`);
         nextChallenge(true);
       }else{
         streak=0;
@@ -361,7 +361,7 @@ function mountPythagorasLab(lessonId,slot){
         chFeedback=tx('Unesi broj (npr. 10).','Унеси број (нпр. 10).');
       }else if(Math.abs(val-challenge.ans)<1e-6){
         streak++;
-        chFeedback=tx(`✅ Tačno! Odgovor je ${challenge.ans} · Niz: ${streak}`,`✅ Тачно! Одговор је ${challenge.ans} · Низ: ${streak}`);
+        chFeedback=tx(`✅ Tačno! (Prethodni zadatak: ${challenge.ans}) · Niz: ${streak} — Probaj sledeći!`,`✅ Тачно! (Претходни задатак: ${challenge.ans}) · Низ: ${streak} — Пробај следећи!`);
         nextPythCh(true);
       }else{
         streak=0;
@@ -539,7 +539,7 @@ function mountPowersLab(lessonId,slot){
         chFeedback=tx('Unesi ceo broj (npr. 8 ili -4).','Унеси цео број (нпр. 8 или -4).');
       }else if(Math.abs(val-challenge.ans)<1e-6){
         streak++;
-        chFeedback=tx(`✅ Tačno! Odgovor je ${fmtInt(challenge.ans)} · Niz: ${streak}`,`✅ Тачно! Одговор је ${fmtInt(challenge.ans)} · Низ: ${streak}`);
+        chFeedback=tx(`✅ Tačno! (Prethodni zadatak: ${fmtInt(challenge.ans)}) · Niz: ${streak} — Probaj sledeći!`,`✅ Тачно! (Претходни задатак: ${fmtInt(challenge.ans)}) · Низ: ${streak} — Пробај следећи!`);
         nextPowCh(true);
       }else{
         streak=0;
@@ -566,8 +566,8 @@ function mountPolygonLab(lessonId,slot){
       {q:tx('Koliki je unutrašnji ugao pravilnog osmougla (u °)?','Колики је унутрашњи угао правилног осмоугла (у °)?'),ans:135},
       {q:tx('Unutrašnji ugao pravilnog mnogougla je 144°. Koliko stranica n ima?','Унутрашњи угао правилног многоугла је 144°. Колико страница n има?'),ans:10},
       {q:tx('Obim pravilnog šestougla je 48 cm. Koliki je poluprečnik opisane kružnice R?','Обим правилног шестоугла је 48 cm. Колики је полупречник описане кружнице R?'),ans:8},
-      {q:tx('Pravilan mnogougao ima R = 13 cm i r = 12 cm. Kolika je stranica a?','Правилан многоугао има R = 13 cm и r = 12 cm. Колика је страница a?'),ans:10},
-      {q:tx('Obim pravilnog mnogougla je 50 cm, a upisani poluprečnik r = 6 cm. Kolika je površina P?','Обим правилног многоугла је 50 cm, а уписани полупречник r = 6 cm. Колика је површина P?'),ans:150},
+      {q:tx('Poluprečnik opisane kružnice kvadrata je R = 5√2 cm (r = 5 cm). Kolika je stranica a?','Полупречник описане кружнице квадрата је R = 5√2 cm (r = 5 cm). Колика је страница a?'),ans:10},
+      {q:tx('Obim kvadrata je O = 48 cm, a upisani poluprečnik r = 6 cm. Kolika je površina P?','Обим квадрата је O = 48 cm, а уписани полупречник r = 6 cm. Колика је површина P?'),ans:144},
       {q:tx('Koliki je centralni ugao pravilnog dvanaestougla (u °)?','Колики је централни угао правилног дванаестоугла (у °)?'),ans:30}
     ];
     challenge=pool[Math.floor(Math.random()*pool.length)];
@@ -607,7 +607,7 @@ function mountPolygonLab(lessonId,slot){
     const dots=pts.map((p,i)=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${i===0&&diagView==='one'?5:3.5}" fill="${i===0&&diagView==='one'?'#e11d48':'#5528c9'}"/>`).join('');
     const d1=sides-3,D=(sides*(sides-3))/2,Sn=(sides-2)*180;
     const phi=360/sides,alpha=180-phi;
-    const fmtAng=v=>Number.isInteger(v)?`${v}°`:`${fmtDec(v,1)}°`;
+    const fmtAng=v=>Number.isInteger(v)?`= ${v}°`:`≈ ${fmtDec(v,1)}°`;
     return `<svg class="g6-lab-svg" viewBox="0 0 640 228" role="img" aria-label="${tx('Interaktivni pravilni mnogougao','Интерактивни правилни многоугао')}">
       <circle cx="${cx}" cy="${cy}" r="${rad}" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.3"/>
       <polygon points="${polyStr}" fill="rgba(85,40,201,0.12)" stroke="#5528c9" stroke-width="2.4"/>
@@ -616,8 +616,8 @@ function mountPolygonLab(lessonId,slot){
       <text x="467" y="48" text-anchor="middle" font-size="14.5" font-weight="800" fill="#5528c9">${tx(`Pravilan ${sides}-ugao`,`Правилан ${sides}-угао`)}</text>
       <text x="467" y="78" text-anchor="middle" font-size="13.5" font-weight="700" fill="currentColor">dₙ = ${d1}   |   Dₙ = ${D}</text>
       <text x="467" y="106" text-anchor="middle" font-size="13.5" font-weight="700" fill="currentColor">Sₙ = (${sides} − 2)·180° = ${Sn}°</text>
-      <text x="467" y="136" text-anchor="middle" font-size="14" font-weight="800" fill="#e11d48">${tx('Centralni','Централни')}: φ = ${fmtAng(phi)}</text>
-      <text x="467" y="164" text-anchor="middle" font-size="14" font-weight="800" fill="#059669">${tx('Unutrašnji','Унутрашњи')}: α = ${fmtAng(alpha)}</text>
+      <text x="467" y="136" text-anchor="middle" font-size="14" font-weight="800" fill="#e11d48">${tx('Centralni','Централни')}: φ ${fmtAng(phi)}</text>
+      <text x="467" y="164" text-anchor="middle" font-size="14" font-weight="800" fill="#059669">${tx('Unutrašnji','Унутрашњи')}: α ${fmtAng(alpha)}</text>
       <text x="467" y="192" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" opacity="0.8">${tx('Zbir spoljašnjih','Збир спољашњих')}: S′ₙ = 360°</text>
     </svg>`;
   }
@@ -629,21 +629,22 @@ function mountPolygonLab(lessonId,slot){
     const pts=polyPts(sides,cx,cy,rad,rot);
     const polyStr=pts.map(p=>`${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
     const midX=(pts[0][0]+pts[1][0])/2,midY=(pts[0][1]+pts[1][1])/2;
+    const fmtRad=(coef,sym)=>coef==='1'||coef===1?sym:`${coef}${sym}`;
     let rExact='',Rexact='',pExact='';
     if(sides===6){
       Rexact=`${aVal} cm`;
-      rExact=`${aVal%2===0?aVal/2:`${aVal}/2`}√3 cm`;
+      rExact=`${fmtRad(aVal%2===0?aVal/2:`${aVal}/2`,'√3')} cm`;
       const num=3*aVal*aVal;
-      pExact=`${num%2===0?num/2:`${num}/2`}√3 cm²`;
+      pExact=`${fmtRad(num%2===0?num/2:`${num}/2`,'√3')} cm²`;
     }else if(sides===4){
-      Rexact=`${aVal%2===0?aVal/2:`${aVal}/2`}√2 cm`;
+      Rexact=`${fmtRad(aVal%2===0?aVal/2:`${aVal}/2`,'√2')} cm`;
       rExact=`${aVal%2===0?aVal/2:fmtDec(aVal/2,1)} cm`;
       pExact=`${aVal*aVal} cm²`;
     }else{
-      Rexact=`${aVal%3===0?aVal/3:`${aVal}/3`}√3 cm`;
-      rExact=`${aVal%6===0?aVal/6:aVal%3===0?`${aVal/3}/2`:aVal%2===0?`${aVal/2}/3`:`${aVal}/6`}√3 cm`;
+      Rexact=`${fmtRad(aVal%3===0?aVal/3:`${aVal}/3`,'√3')} cm`;
+      rExact=`${fmtRad(aVal%6===0?aVal/6:aVal%3===0?`${aVal/3}/2`:aVal%2===0?`${aVal/2}/3`:`${aVal}/6`,'√3')} cm`;
       const a2=aVal*aVal;
-      pExact=`${a2%4===0?a2/4:a2%2===0?`${a2/2}/2`:`${a2}/4`}√3 cm²`;
+      pExact=`${fmtRad(a2%4===0?a2/4:a2%2===0?`${a2/2}/2`:`${a2}/4`,'√3')} cm²`;
     }
     const name=sides===6?tx('Pravilan šestougao (n = 6)','Правилан шестоугао (n = 6)'):sides===4?tx('Kvadrat (n = 4)','Квадрат (n = 4)'):tx('Jednakostranični △ (n = 3)','Једнакостранични △ (n = 3)');
     return `<svg class="g6-lab-svg" viewBox="0 0 640 228" role="img" aria-label="${tx('Opisana i upisana kružnica pravilnog mnogougla','Описана и уписана кружница правилног многоугла')}">
@@ -735,7 +736,7 @@ function mountPolygonLab(lessonId,slot){
         chFeedback=tx('Unesi broj (npr. 135).','Унеси број (нпр. 135).');
       }else if(Math.abs(val-challenge.ans)<1e-6){
         streak++;
-        chFeedback=tx(`✅ Tačno! Odgovor je ${fmtInt(challenge.ans)} · Niz: ${streak}`,`✅ Тачно! Одговор је ${fmtInt(challenge.ans)} · Низ: ${streak}`);
+        chFeedback=tx(`✅ Tačno! (Prethodni zadatak: ${fmtInt(challenge.ans)}) · Niz: ${streak} — Probaj sledeći!`,`✅ Тачно! (Претходни задатак: ${fmtInt(challenge.ans)}) · Низ: ${streak} — Пробај следећи!`);
         nextPolyCh(true);
       }else{
         streak=0;
@@ -836,7 +837,8 @@ function mountPolynomialLab(lessonId,slot){
     if(db>=da)db=da-1;
     const ch=challenges[chIdx];
     slot.innerHTML=`
-      <section class="g6-lab-card">
+      <section id="lekcija-lab" class="studio-section" aria-label="${tx('Interaktivna laboratorija: Polinomi','Интерактивна лабораторија: Полиноми')}">
+      <div class="g6-lab-card">
         <div class="g6-lab-head">
           <div>
             <span class="g6-lab-kicker">🧪 ${tx('INTERAKTIVNA LABORATORIJA · 7. RAZRED','ИНТЕРАКТИВНА ЛАБОРАТОРИЈА · 7. РАЗРЕД')}</span>
@@ -866,7 +868,7 @@ function mountPolynomialLab(lessonId,slot){
                 <label><span>${tx('Prvi član','Први члан')} <b>a = ${a}</b></span><input type="range" min="2" max="10" value="${a}" data-p7-a></label>
                 <label><span>${tx('Drugi član','Други члан')} <b>b = ${b}</b></span><input type="range" min="1" max="6" value="${b}" data-p7-b></label>
               </div>
-              <p class="g6-lab-readout">${tx('Pomeraj klizače a i b i prati kako površina celog kvadrata (a + b)² uvek jednaka zbiru sva četiri dela: a² + ab + ab + b²!','Померај клизаче a и b и прати како је површина целог квадрата (a + b)² увек једнака збиру сва четири дела: a² + ab + ab + b²!')}</p>
+              <p class="g6-lab-readout">${tx('Pomeraj klizače a i b i prati kako je površina celog kvadrata (a + b)² uvek jednaka zbiru sva četiri dela: a² + ab + ab + b²!','Померај клизаче a и b и прати како је површина целог квадрата (a + b)² увек једнака збиру сва четири дела: a² + ab + ab + b²!')}</p>
             `:`
               ${buildDiffSvg(da,db)}
               <div class="g6-lab-controls">
@@ -880,6 +882,7 @@ function mountPolynomialLab(lessonId,slot){
             `}
           </div>
         </div>
+      </div>
       </section>
     `;
 
@@ -898,7 +901,7 @@ function mountPolynomialLab(lessonId,slot){
         chFeedback=tx('Unesi broj (npr. 400).','Унеси број (нпр. 400).');
       }else if(Math.abs(val-ch.ans)<1e-6){
         streak++;
-        chFeedback=tx(`✅ Tačno! Odgovor je ${fmtInt(ch.ans)} · Niz: ${streak}`,`✅ Тачно! Одговор је ${fmtInt(ch.ans)} · Низ: ${streak}`);
+        chFeedback=tx(`✅ Tačno! (Prethodni zadatak: ${fmtInt(ch.ans)}) · Niz: ${streak} — Probaj sledeći!`,`✅ Тачно! (Претходни задатак: ${fmtInt(ch.ans)}) · Низ: ${streak} — Пробај следећи!`);
         nextAlgCh(true);
       }else{
         streak=0;
@@ -936,7 +939,7 @@ function mountCircleDataLab(lessonId,slot){
   function fmtPiFrac(num,den){
     const g=gcd(num,den);
     const n=num/g,d=den/g;
-    if(d===1)return `${n}π`;
+    if(d===1)return n===1?'π':`${n}π`;
     return `(${n}/${d})π`;
   }
 
@@ -1005,7 +1008,8 @@ function mountCircleDataLab(lessonId,slot){
   function paint(){
     const ch=challenges[chIdx];
     slot.innerHTML=`
-      <section class="g6-lab-card">
+      <section id="lekcija-lab" class="studio-section" aria-label="${tx('Interaktivna laboratorija: Krug i obrada podataka','Интерактивна лабораторија: Круг и обрада података')}">
+      <div class="g6-lab-card">
         <div class="g6-lab-head">
           <div>
             <span class="g6-lab-kicker">🧪 ${tx('INTERAKTIVNA LABORATORIJA · 7. RAZRED','ИНТЕРАКТИВНА ЛАБОРАТОРИЈА · 7. РАЗРЕД')}</span>
@@ -1052,6 +1056,7 @@ function mountCircleDataLab(lessonId,slot){
             `}
           </div>
         </div>
+      </div>
       </section>
     `;
 
@@ -1070,7 +1075,7 @@ function mountCircleDataLab(lessonId,slot){
         chFeedback=tx('Unesi broj (npr. 64).','Унеси број (нпр. 64).');
       }else if(Math.abs(val-ch.ans)<1e-6){
         streak++;
-        chFeedback=tx(`✅ Tačno! Odgovor je ${fmtInt(ch.ans)} · Niz: ${streak}`,`✅ Тачно! Одговор је ${fmtInt(ch.ans)} · Низ: ${streak}`);
+        chFeedback=tx(`✅ Tačno! (Prethodni zadatak: ${fmtInt(ch.ans)}) · Niz: ${streak} — Probaj sledeći!`,`✅ Тачно! (Претходни задатак: ${fmtInt(ch.ans)}) · Низ: ${streak} — Пробај следећи!`);
         nextCdCh(true);
       }else{
         streak=0;

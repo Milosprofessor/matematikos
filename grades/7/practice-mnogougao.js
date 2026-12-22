@@ -85,13 +85,12 @@ const templates=[
     hint:L('Kod pravilnog šestougla poluprečnik opisane kružnice JEDNAK je stranici: R = a = O / 6!','Код правилног шестоугла полупречник описане кружнице ЈЕДНАК је страници: R = a = O / 6!'),
     steps:[L(`R = a = ${v[0]} : 6 = ${v[1]} cm.`,`R = a = ${v[0]} : 6 = ${v[1]} cm.`)]
   })),
-  N('m4-m-pyth','medium','g7-kruznice-mnogougla',[[5,4,6],[10,8,12],[13,12,10],[17,15,16],[25,24,14]],v=>({
-    prompt:L(`Pravilan mnogougao ima poluprečnik opisane kružnice <b>R = ${v[0]} cm</b> i upisane kružnice <b>r = ${v[1]} cm</b>. Izračunaj dužinu njegove stranice <b>a</b> (u cm).`,`Правилан многоугао има полупречник описане кружнице <b>R = ${v[0]} cm</b> и уписане кружнице <b>r = ${v[1]} cm</b>. Израчунај дужину његове странице <b>a</b> (у cm).`),
-    answer:v[2],unit:'cm',
-    hint:L('Iz karakterističnog trougla važi (a/2)² = R² − r² — ne zaboravi na kraju da pomnožiš sa 2!','Из карактеристичног троугла важи (a/2)² = R² − r² — не заборави на крају да помножиш са 2!'),
+  N('m4-m-pyth','medium','g7-kruznice-mnogougla',[[5,10],[6,12],[7,14],[9,18],[11,22]],v=>({
+    prompt:L(`Poluprečnik opisane kružnice kvadrata iznosi <b>R = ${v[0]}√2 cm</b>. Izračunaj dužinu njegove stranice <b>a</b> (u cm).`,`Полупречник описане кружнице квадрата износи <b>R = ${v[0]}√2 cm</b>. Израчунај дужину његове странице <b>a</b> (у cm).`),
+    answer:v[1],unit:'cm',
+    hint:L('Za kvadrat važi a = R√2 (odnosno r = a/2 i (a/2)² = R² − r²)!','За квадрат важи a = R√2 (односно r = a/2 и (a/2)² = R² − r²)!'),
     steps:[
-      L(`a/2 = √(${v[0]}² − ${v[1]}²) = √${v[0]*v[0]-v[1]*v[1]} = ${v[2]/2} cm.`,`a/2 = √(${v[0]}² − ${v[1]}²) = √${v[0]*v[0]-v[1]*v[1]} = ${v[2]/2} cm.`),
-      L(`a = 2 · ${v[2]/2} = ${v[2]} cm.`,`a = 2 · ${v[2]/2} = ${v[2]} cm.`)
+      L(`a = R√2 = ${v[0]}√2 · √2 = ${v[0]} · 2 = ${v[1]} cm (upisani poluprečnik r = ${v[0]} cm).`,`a = R√2 = ${v[0]}√2 · √2 = ${v[0]} · 2 = ${v[1]} cm (уписани полупречник r = ${v[0]} cm).`)
     ]
   })),
   N('m4-a-tri','advanced','g7-kruznice-mnogougla',[[3,9],[4,12],[5,15],[6,18],[7,21]],v=>({
@@ -154,8 +153,8 @@ const templates=[
   })),
 
   /* 6. Obim i površina pravilnog mnogougla */
-  N('m6-b-or','basic','g7-povrsina-mnogougla',[[40,6,120],[50,8,200],[60,7,210],[36,5,90],[45,6.2,139.5]],v=>({
-    prompt:L(`Obim pravilnog mnogougla je <b>O = ${v[0]} cm</b>, a poluprečnik upisane kružnice <b>r = ${fmtDec(v[1])} cm</b>. Izračunaj njegovu površinu <b>P</b> (u cm²).`,`Обим правилног многоугла је <b>O = ${v[0]} cm</b>, а полупречник уписане кружнице <b>r = ${fmtDec(v[1])} cm</b>. Израчунај његову површину <b>P</b> (у cm²).`),
+  N('m6-b-or','basic','g7-povrsina-mnogougla',[[48,6,144],[56,8,224],[60,7,210],[36,5,90],[70,8,280]],v=>({
+    prompt:L(`Mnogougao u koji je upisana kružnica ima obim <b>O = ${v[0]} cm</b> i poluprečnik upisane kružnice <b>r = ${fmtDec(v[1])} cm</b>. Izračunaj njegovu površinu <b>P</b> (u cm²).`,`Многоугао у који је уписана кружница има обим <b>O = ${v[0]} cm</b> и полупречник уписане кружнице <b>r = ${fmtDec(v[1])} cm</b>. Израчунај његову површину <b>P</b> (у cm²).`),
     answer:v[2],unit:'cm²',
     hint:L('Koristi opštu formulu P = (O · r) / 2!','Користи општу формулу P = (O · r) / 2!'),
     steps:[L(`P = (${v[0]} · ${fmtDec(v[1])}) / 2 = ${fmtDec(v[2])} cm².`,`P = (${v[0]} · ${fmtDec(v[1])}) / 2 = ${fmtDec(v[2])} cm².`)]
@@ -166,11 +165,11 @@ const templates=[
     hint:L(`Iz P₆ = (3a²√3) / 2 = ${v[0]}√3 skrati √3 i reši (3a²)/2 = ${v[0]}!`,`Из P₆ = (3a²√3) / 2 = ${v[0]}√3 скрати √3 и реши (3a²)/2 = ${v[0]}!`),
     steps:[L(`3a² / 2 = ${v[0]} ⇒ a² = ${(2*v[0])/3} ⇒ a = ${v[1]} cm.`,`3a² / 2 = ${v[0]} ⇒ a² = ${(2*v[0])/3} ⇒ a = ${v[1]} cm.`)]
   })),
-  N('m6-a-findn','advanced','g7-povrsina-mnogougla',[[270,6,9,10],[168,7,6,8],[180,5,6,12],[210,6,7,10],[192,8,6,8]],v=>({
-    prompt:L(`Pravilan mnogougao ima površinu <b>P = ${v[0]} cm²</b>, stranicu <b>a = ${v[1]} cm</b> i poluprečnik upisane kružnice <b>r = ${v[2]} cm</b>. Odredi broj stranica <b>n</b> tog mnogougla.`,`Правилан многоугао има површину <b>P = ${v[0]} cm²</b>, страницу <b>a = ${v[1]} cm</b> и полупречник уписане кружнице <b>r = ${v[2]} cm</b>. Одреди број страница <b>n</b> тог многоугла.`),
-    answer:v[3],
-    hint:L(`Jedan karakteristični trougao ima površinu P△ = (a · r) / 2 = ${(v[1]*v[2])/2} cm² ⇒ podeli P sa P△!`,`Један карактеристични троугао има површину P△ = (a · r) / 2 = ${(v[1]*v[2])/2} cm² ⇒ подели P са P△!`),
-    steps:[L(`P△ = (${v[1]} · ${v[2]}) / 2 = ${(v[1]*v[2])/2} cm² ⇒ n = ${v[0]} : ${(v[1]*v[2])/2} = ${v[3]}.`,`P△ = (${v[1]} · ${v[2]}) / 2 = ${(v[1]*v[2])/2} cm² ⇒ n = ${v[0]} : ${(v[1]*v[2])/2} = ${v[3]}.`)]
+  N('m6-a-findn','advanced','g7-povrsina-mnogougla',[[270,27,10],[168,21,8],[180,15,12],[210,21,10],[144,16,9]],v=>({
+    prompt:L(`Pravilan mnogougao ima površinu <b>P = ${v[0]} cm²</b>, a površina jednog njegovog karakterističnog trougla iznosi <b>P△ = ${v[1]} cm²</b>. Odredi broj stranica <b>n</b> tog mnogougla.`,`Правилан многоугао има површину <b>P = ${v[0]} cm²</b>, а површина једног његовог карактеристичног троугла износи <b>P△ = ${v[1]} cm²</b>. Одреди број страница <b>n</b> тог многоугла.`),
+    answer:v[2],
+    hint:L('Pravilan n-ugao sastoji se od n podudarnih karakterističnih trouglova: n = P : P△!','Правилан n-угао састоји се од n подударних карактеристичних троуглова: n = P : P△!'),
+    steps:[L(`n = ${v[0]} : ${v[1]} = ${v[2]}.`,`n = ${v[0]} : ${v[1]} = ${v[2]}.`)]
   }))
 ];
 

@@ -223,7 +223,7 @@ const RAW_TASKS=[
       'Unutar trougla leže tri kružna isečka poluprečnika r = 6 cm sa uglovima od po 60°. Zajedno čine ugao 3 · 60° = 180° — tačno POLOVINU kruga!',
       'Površina tri isečka: P_3i = (r²π) / 2 = 18π cm² ⇒ tražena površina je P = 36√3 − 18π cm² (≈ 5,8 cm²).'
     ],
-    answer:'P = 36√3 − 18π cm² (ili 18(2√3 − π) cm²).'
+    answer:'P = (36√3 − 18π) cm² (ili 18(2√3 − π) cm²).'
   }
 ];
 

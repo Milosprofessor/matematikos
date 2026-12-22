@@ -111,6 +111,12 @@ function summarizeExamMap(m){
   return {earned,graded,total:EXAM_POINTS.length,complete:graded===EXAM_POINTS.length,grade};
 }
 
+function pluralMistakes(n){
+  const m10=n%10,m100=n%100;
+  if(m10===1&&m100!==11)return tx('greška','грешка');
+  if(m10>=2&&m10<=4&&(m100<12||m100>14))return tx('greške','грешке');
+  return tx('grešaka','грешака');
+}
 function formatExamCell(sum){
   if(!sum.graded)return `<span class="report-grade none">${tx('Nije rađeno','Није рађено')}</span>`;
   if(!sum.complete)return `<span class="report-grade mid">${tx('U toku','У току')}: ${sum.graded}/6 (${sum.earned}${tx('p','п')})</span>`;
@@ -333,7 +339,7 @@ function render(){
       <article class="report-kpi">
         <span>${hasOlymp?'🏆 '+tx('Takmičenje & Greške','Такмичење & Грешке'):'🔁 '+tx('Greške za ponavljanje','Грешке за понављање')}</span>
         <strong>${hasOlymp?d.olympDone+'/15':d.mistakesCount}</strong>
-        <small>${d.mistakesCount?`🔁 ${d.mistakesCount} ${tx('grešaka za ponavljanje','грешака за понављање')}`:`✓ ${tx('0 otvorenih grešaka','0 отворених грешака')}`}</small>
+        <small>${d.mistakesCount?`🔁 ${d.mistakesCount} ${pluralMistakes(d.mistakesCount)} ${tx('za ponavljanje','за понављање')}`:`✓ ${tx('0 otvorenih grešaka','0 отворених грешака')}`}</small>
       </article>
     </section>
 
@@ -354,7 +360,7 @@ function render(){
               <span class="report-pill">📘 ${a.doneL}/${a.totalL} ${tx('lekcija','лекција')}</span>
               <span class="report-pill">📓 ${a.doneNb}/${a.totalNb} ${tx('u svesci','у свесци')}</span>
               ${a.pAcc!==null?`<span class="report-pill ${a.pAcc>=80?'good':''}">✦ ${a.pAcc}% (${a.pCor}/${a.pAtt})</span>`:''}
-              ${a.areaMistakes?`<span class="report-pill warn">🔁 ${a.areaMistakes} ${tx('grešaka','грешака')}</span>`:''}
+              ${a.areaMistakes?`<span class="report-pill warn">🔁 ${a.areaMistakes} ${pluralMistakes(a.areaMistakes)}</span>`:''}
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
               ${a.areaMistakes?`<a class="report-btn" href="${mistakesHref}">🔁 ${tx('Ponovi greške','Понови грешке')}</a>`:''}

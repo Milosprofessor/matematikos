@@ -206,7 +206,7 @@ R({
       },
       {
         title:'Sastavljanje i izračunavanje geometrijskog izraza (Napredni)',
-        statement:'Pravougaonik ima stranice dužine (2x + 3) cm i (x + 1) cm. a) Napiši izraz za obim O pravougaonika.  b) Izračunaj obim i površinu za x = 4.',
+        statement:'Pravougaonik ima stranice dužine (2x + 3) cm i (x + 1) cm (x > −1). a) Napiši izraz za obim O pravougaonika.  b) Izračunaj obim i površinu za x = 4.',
         steps:[
           'a) O = 2 · (2x + 3) + 2 · (x + 1) = 4x + 6 + 2x + 2 = 6x + 8.',
           'b) Za x = 4: stranice su 2·4 + 3 = 11 cm i 4 + 1 = 5 cm.',
@@ -430,7 +430,7 @@ R({
       'Proveri rezultat brzom zamenom x = 1 u početni i krajnji izraz!'
     ],
     checkTip:'Brza provera za (2x − 3)(x + 5) = 2x² + 7x − 15: za x = 1 levo je (−1)·6 = −6, desno je 2 + 7 − 15 = −6 ✓!',
-    pitfall:'Najopasnija greška u 7. razredu: x² − (x + 2)(x − 1) napisano kao x² − x² − x + 2 − 2 bez zagrade! Uvek piši x² − (x² + x − 2) = −x + 2!',
+    pitfall:'Najopasnija greška u 7. razredu: x² − (x + 2)(x − 1) napisano kao x² − x² − x + 2x − 2 bez zagrade! Uvek piši x² − (x² + x − 2) = −x + 2!',
     wrongRight:[
       {wrong:'(x + 2)(x + 3) = x² + 6.',right:'(x + 2)(x + 3) = x² + 3x + 2x + 6 = x² + 5x + 6!',why:'Mora se množiti SVAKI sa SVAKIM (4 proizvoda, ne samo prvi sa prvim i drugi sa drugim)!'},
       {wrong:'10 − (x − 2)(x + 1) = 10 − x² − x − 2.',right:'10 − (x² − x − 2) = 10 − x² + x + 2 = −x² + x + 12!',why:'Minus deluje na SVE članove dobijenog proizvoda, zato je zagrada obavezna!'}
@@ -649,7 +649,7 @@ R({
       {level:'medium',prompt:'Uprosti: (3x + 2)(3x − 2) − (3x − 1)².',hint:'Kvadrat binoma posle minusa stavi u zagradu!',steps:['(9x² − 4) − (9x² − 6x + 1) = 6x − 5.'],answer:'6x − 5.'},
       {level:'medium',prompt:'Reši jednačinu: (x − 4)(x + 4) − (x − 2)² = 12.',hint:'Kvadrati x² se poništavaju!',steps:['(x² − 16) − (x² − 4x + 4) = 12 ⇒ 4x − 20 = 12 ⇒ 4x = 32 ⇒ x = 8.'],answer:'x = 8.'},
       {level:'advanced',prompt:'Izračunaj tačnu vrednost izraza: (√13 − √5)(√13 + √5) + (2√3 + 1)(2√3 − 1).',hint:'Oba proizvoda su čiste razlike kvadrata!',steps:['(13 − 5) + (12 − 1) = 8 + 11 = 19.'],answer:'19.'},
-      {level:'advanced',prompt:'Izračunaj: (1 − 1/2)(1 + 1/2) · (1 + 1/4) · (1 + 1/16) — ili uprosti (a − 2)(a + 2)(a² + 4).',hint:'Lančano: (a − 2)(a + 2) = a² − 4 ⇒ (a² − 4)(a² + 4) = a⁴ − 16! A u prvom delu (1 − 1/4)(1 + 1/4)(1 + 1/16) = 1 − 1/256!',steps:['Prvi deo: 1 − 1/256 = 255/256.','Drugi deo: (a² − 4)(a² + 4) = a⁴ − 16.'],answer:'255/256;  a⁴ − 16.'}
+      {level:'advanced',prompt:'a) Izračunaj: (1 − 1/2)(1 + 1/2) · (1 + 1/4) · (1 + 1/16).  b) Uprosti: (a − 2)(a + 2)(a² + 4).',hint:'Lančano: u a) (1 − 1/4)(1 + 1/4)(1 + 1/16) = 1 − 1/256; u b) (a − 2)(a + 2) = a² − 4 ⇒ (a² − 4)(a² + 4) = a⁴ − 16!',steps:['a) (1 − 1/4)(1 + 1/4)(1 + 1/16) = (1 − 1/16)(1 + 1/16) = 1 − 1/256 = 255/256.','b) (a² − 4)(a² + 4) = a⁴ − 16.'],answer:'a) 255/256;  b) a⁴ − 16.'}
     ]
   },
 
@@ -741,7 +741,7 @@ R({
     richMode:true,
     svg:SVGS['g7-rastavljanje-formule'],
     summary:'Kompletna strategija rastavljanja polinoma spaja SVA 3 alata: (1) prvo izvuci zajednički činilac, (2) 2 člana → razlika kvadrata a² − b², (3) 3 člana → kvadrat binoma a² ± 2ab + b²!',
-    realLife:'Ovaj postupak je temelj za skraćivanje algebarskih razlomaka u 8. razredu i rešavanje kvadratnih jednačina u srednjoj školi!',
+    realLife:'Ovaj postupak je temelj za rešavanje složenijih jednačina i za skraćivanje algebarskih razlomaka u srednjoj školi!',
     goals:[
       'Da rastaviš binom primenom razlike kvadrata a² − b² = (a − b)(a + b) (uključujući rastavljanje do kraja, npr. x⁴ − 16)',
       'Da prepoznaš potpun kvadrat trinom a² ± 2ab + b² i zapišeš ga kao (a ± b)²',
