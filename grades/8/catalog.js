@@ -47,8 +47,10 @@ const areas={
   'sistemi':{
     code:'03',
     accent:'fractions',
-    status:'soon',
+    status:'ready',
     phase:3,
+    script:'/grades/8/area-sistemi.js?v=20261222f',
+    practiceScript:'/grades/8/practice-sistemi.js?v=20261222f',
     title:L('Sistemi linearnih jednačina','Системи линеарних једначина'),
     intro:L('Grafičko rešavanje sistema, metoda zamene, metoda suprotnih koeficijenata, složeni sistemi, diskusija broja rešenja i tekstualni problemi.','Графичко решавање система, метода замене, метода супротних коефицијената, сложени системи, дискусија броја решења и текстуални проблеми.'),
     short:L('Grafičko rešavanje, zamena, suprotni koeficijenti, diskusija i primene.','Графичко решавање, замена, супротни коефицијенти, дискусија и примене.'),
@@ -123,14 +125,15 @@ const areas={
     accent:'initial',
     status:'ready',
     phase:1,
-    script:'/grades/8/exams.js?v=20261222e',
+    script:'/grades/8/exams.js?v=20261222f',
     title:L('Vežbanje i testovi (8. razred)','Вежбање и тестови (8. разред)'),
     intro:L('Inicijalni test (obnova 7. razreda), pripreme za 1.–4. pismeni, završni testovi oblasti i probni testovi Male mature (Grupa A i B · 100 poena · A4 štampa).','Иницијални тест (обнова 7. разреда), припреме за 1.–4. писмени, завршни тестови области и пробни тестови Мале матуре (Група А и Б · 100 поена · А4 штампа).'),
     short:L('Inicijalni test, pripreme za pismene, završni testovi i probna Mala matura.','Иницијални тест, припреме за писмене, завршни тестови и пробна Мала матура.'),
     plannedLessons:[
       L('Inicijalni test — obnova 7. razreda','Иницијални тест — обнова 7. разреда'),
       L('Završni test — Sličnost i Talesova teorema','Завршни тест — Сличност и Талесова теорема'),
-      L('Završni test — Linearne jednačine i funkcija','Завршни тест — Линеарне једначине и функција')
+      L('Završni test — Linearne jednačine i funkcija','Завршни тест — Линеарне једначине и функција'),
+      L('Završni test — Sistemi linearnih jednačina','Завршни тест — Системи линеарних једначина')
     ],
     items:[]
   }
@@ -143,8 +146,8 @@ const catalog={
   status:'ready',
   heroCta:L('Započni 1. oblast: Sličnost i Talesova teorema <span>→</span>','Започни 1. област: Сличност и Талесова теорема <span>→</span>'),
   heroCtaHref:'/oblast.html?razred=8&oblast=slicnost',
-  labsScript:'/grades/8/labs.js?v=20261222e',
-  examsScript:'/grades/8/exams.js?v=20261222e',
+  labsScript:'/grades/8/labs.js?v=20261222f',
+  examsScript:'/grades/8/exams.js?v=20261222f',
   areaOrder,
   areas,
   lessonsData:{},

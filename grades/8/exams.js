@@ -359,13 +359,122 @@ registerExams({
         answer:'a) y = −2x + 7;  b) V(t) = −15t + 120, 45 l, 8 min.'
       }
     ]
+  },
+
+  'g8-test-sistemi':{
+    title:'Završni test — Sistemi linearnih jednačina (8. razred)',
+    subtitle:'Metoda zamene, metoda suprotnih koeficijenata, složeni sistemi sa zagradama i razlomcima, diskusija broja rešenja sa parametrima i tekstualni problemi.',
+    durationMin:45,
+    tools:'Sveska u kvadratiće, olovka i lenjir (bez digitrona)',
+    advice:'Kod složenih sistema prvo obe jednačine svedi na ax + by = c, a na kraju svako rešenje (x, y) proveri u OBE početne jednačine!',
+    tasks:[
+      {
+        level:'basic',points:12,topic:'Metoda zamene',
+        prompt:'Reši sistem metodom zamene i proveri rešenje: y = 2x − 1 i 3x + y = 14.',
+        hint:'Zameni y = 2x − 1 u drugu jednačinu i reši po x!',
+        steps:['3x + (2x − 1) = 14 ⇒ 5x = 15 ⇒ x = 3.','y = 2 · 3 − 1 = 5. Provera: 3·3 + 5 = 14 ✓.'],
+        rubric:'6 poena zamena i x + 6 poena y i provera.',
+        answer:'(3, 5).'
+      },
+      {
+        level:'basic',points:14,topic:'Metoda suprotnih koeficijenata',
+        prompt:'Reši sistem metodom suprotnih koeficijenata: 3x + 4y = 18 i 2x + 5y = 19.',
+        hint:'Pomnoži prvu sa 2, a drugu sa (−3) da eliminišeš x (+6x i −6x)!',
+        steps:['6x + 8y = 36 i −6x − 15y = −57 ⇒ −7y = −21 ⇒ y = 3.','3x + 12 = 18 ⇒ x = 2. Provera: 4 + 15 = 19 ✓.'],
+        rubric:'8 poena eliminacija i y + 6 poena za x i proveru.',
+        answer:'(2, 3).'
+      },
+      {
+        level:'medium',points:16,topic:'Složeni sistem sa zagradama',
+        prompt:'Sredi jednačine u kanonski oblik i reši sistem: 2(x + 1) − 3(y − 1) = 4 i 3(x − 2) + 2(y + 1) = 14.',
+        hint:'I: 2x − 3y = −1;  II: 3x + 2y = 18 ⇒ pomnoži I sa 2, II sa 3!',
+        steps:['I: 2x − 3y = −1;  II: 3x + 2y = 18.','I·2 + II·3: (4x − 6y = −2) + (9x + 6y = 54) ⇒ 13x = 52 ⇒ x = 4, y = 3.'],
+        rubric:'6 poena kanonski oblik + 10 poena tačno rešenje.',
+        answer:'(4, 3).'
+      },
+      {
+        level:'medium',points:18,topic:'Složeni sistem sa razlomcima',
+        prompt:'Reši sistem: (x + 1)/2 + (y − 1)/3 = 3 i (x + 1)/4 − (y − 2)/2 = 0.',
+        hint:'I pomnoži sa 6 (i desnu stranu 3!), a II sa 4 (pazi na minus ispred druge zagrade!).',
+        steps:['I(·6): 3x + 3 + 2y − 2 = 18 ⇒ 3x + 2y = 17.','II(·4): x + 1 − 2y + 4 = 0 ⇒ x − 2y = −5.','Sabiranjem: 4x = 12 ⇒ x = 3;  3 − 2y = −5 ⇒ y = 4.'],
+        rubric:'8 poena oslobađanje od razlomaka + 10 poena rešenje.',
+        answer:'(3, 4).'
+      },
+      {
+        level:'advanced',points:20,topic:'Diskusija sistema sa parametrima',
+        prompt:'a) Odredi m tako da sistem 3x + 2y = 7 i 6x + my = 10 NEMA rešenja.<br>b) Odredi m i n tako da sistem 2x − 3y = 5 i mx + 9y = n ima BESKONAČNO mnogo rešenja.',
+        hint:'a) a₁/a₂ = b₁/b₂ ≠ c₁/c₂;  b) 2/m = (−3)/9 = 5/n = −1/3.',
+        steps:['a) 3/6 = 2/m ⇒ m = 4 (7/10 ≠ 1/2 ✓).','b) (−3)/9 = −1/3 ⇒ 2/m = −1/3 ⇒ m = −6;  5/n = −1/3 ⇒ n = −15.'],
+        rubric:'8 poena za a) + 12 poena za b).',
+        answer:'a) m = 4;  b) m = −6, n = −15.'
+      },
+      {
+        level:'advanced',points:20,topic:'Tekstualni problemi (cene i čamac)',
+        prompt:'a) Tri sveske i dve olovke koštaju 410 din, a dve sveske i pet olovaka 420 din. Koliko košta sveska, a koliko olovka?<br>b) Čamac niz reku za 2 h pređe 44 km, a uz reku za 3 h pređe 42 km. Odredi brzinu čamca v i reke r.',
+        hint:'a) 3x + 2y = 410 i 2x + 5y = 420;  b) v + r = 22 i v − r = 14.',
+        steps:['a) 6x + 4y = 820 i −6x − 15y = −1 260 ⇒ −11y = −440 ⇒ y = 40 din, x = 110 din.','b) v + r = 22, v − r = 14 ⇒ 2v = 36 ⇒ v = 18 km/h, r = 4 km/h.'],
+        rubric:'10 poena za a) + 10 poena za b).',
+        answer:'a) sveska 110 din, olovka 40 din;  b) v = 18 km/h, r = 4 km/h.'
+      }
+    ],
+    tasksB:[
+      {
+        level:'basic',points:12,topic:'Metoda zamene',
+        prompt:'Reši sistem metodom zamene i proveri rešenje: x − 2y = 1 i 3x + 4y = 13.',
+        hint:'Iz prve izrazi x = 2y + 1 i zameni u zagradama u drugu!',
+        steps:['3(2y + 1) + 4y = 13 ⇒ 10y = 10 ⇒ y = 1.','x = 2 · 1 + 1 = 3. Provera: 9 + 4 = 13 ✓.'],
+        rubric:'6 poena zamena i y + 6 poena x i provera.',
+        answer:'(3, 1).'
+      },
+      {
+        level:'basic',points:14,topic:'Metoda suprotnih koeficijenata',
+        prompt:'Reši sistem metodom suprotnih koeficijenata: 4x + 3y = 10 i 3x + 5y = 13.',
+        hint:'Pomnoži prvu sa 3, drugu sa (−4) da dobiješ +12x i −12x!',
+        steps:['12x + 9y = 30 i −12x − 20y = −52 ⇒ −11y = −22 ⇒ y = 2.','4x + 6 = 10 ⇒ x = 1. Provera: 3 + 10 = 13 ✓.'],
+        rubric:'8 poena eliminacija i y + 6 poena za x i proveru.',
+        answer:'(1, 2).'
+      },
+      {
+        level:'medium',points:16,topic:'Složeni sistem sa zagradama',
+        prompt:'Sredi jednačine u kanonski oblik i reši sistem: 3(x + 1) − 2(y − 2) = 12 i 2(x − 1) + (y + 3) = 9.',
+        hint:'I: 3x − 2y = 5;  II: 2x + y = 8 ⇒ pomnoži II sa 2!',
+        steps:['I: 3x − 2y = 5;  II: 2x + y = 8.','II·2: 4x + 2y = 16; sabiranjem sa I: 7x = 21 ⇒ x = 3, y = 2.'],
+        rubric:'6 poena kanonski oblik + 10 poena tačno rešenje.',
+        answer:'(3, 2).'
+      },
+      {
+        level:'medium',points:18,topic:'Složeni sistem sa razlomcima',
+        prompt:'Reši sistem: x/2 + y/3 = 5 i x/4 − y/6 = 1/2.',
+        hint:'I pomnoži sa 6, a II sa 12 ⇒ suprotni koeficijenti +2y i −2y!',
+        steps:['I(·6): 3x + 2y = 30;  II(·12): 3x − 2y = 6.','Sabiranjem: 6x = 36 ⇒ x = 6;  18 + 2y = 30 ⇒ y = 6.'],
+        rubric:'8 poena oslobađanje od razlomaka + 10 poena rešenje.',
+        answer:'(6, 6).'
+      },
+      {
+        level:'advanced',points:20,topic:'Diskusija sistema sa parametrima',
+        prompt:'a) Odredi m tako da sistem 4x − 2y = 6 i 2x + my = 5 NEMA rešenja.<br>b) Odredi m i n tako da sistem 3x − y = 4 i mx + 3y = n ima BESKONAČNO mnogo rešenja.',
+        hint:'a) 4/2 = (−2)/m;  b) 3/m = (−1)/3 = 4/n.',
+        steps:['a) 2 = −2/m ⇒ m = −1 (6/5 ≠ 2 ✓).','b) 3/m = −1/3 ⇒ m = −9;  4/n = −1/3 ⇒ n = −12.'],
+        rubric:'8 poena za a) + 12 poena za b).',
+        answer:'a) m = −1;  b) m = −9, n = −12.'
+      },
+      {
+        level:'advanced',points:20,topic:'Tekstualni problemi (cifre i ulaznice)',
+        prompt:'a) Zbir cifara dvocifrenog broja je 11. Zamenom mesta cifara dobija se broj za 27 veći od početnog. Odredi taj broj.<br>b) Prodato je 150 ulaznica za 51 000 din (dečje 300 din, odrasli 400 din). Koliko je prodato kojih?',
+        hint:'a) x + y = 11 i y − x = 3;  b) x + y = 150 i 3x + 4y = 510.',
+        steps:['a) 2y = 14 ⇒ y = 7, x = 4 ⇒ broj 47 (provera: 74 − 47 = 27 ✓).','b) (3x + 4y = 510) − (3x + 3y = 450) ⇒ y = 60 (odrasli), x = 90 (dečje).'],
+        rubric:'10 poena za a) + 10 poena za b).',
+        answer:'a) 47;  b) 90 dečjih i 60 za odrasle.'
+      }
+    ]
   }
 });
 
 const testItems=[
   ['g8-inicijalni-test',null,L('Inicijalni test — 8. razred (obnova 7. razreda)','Иницијални тест — 8. разред (обнова 7. разреда)'),'test'],
   ['g8-test-slicnost',null,L('Završni test — Sličnost i Talesova teorema','Завршни тест — Сличност и Талесова теорема'),'test'],
-  ['g8-test-linearne',null,L('Završni test — Linearne jednačine i funkcija','Завршни тест — Линеарне једначине и функција'),'test']
+  ['g8-test-linearne',null,L('Završni test — Linearne jednačine i funkcija','Завршни тест — Линеарне једначине и функција'),'test'],
+  ['g8-test-sistemi',null,L('Završni test — Sistemi linearnih jednačina','Завршни тест — Системи линеарних једначина'),'test']
 ];
 
 const testLessons={};

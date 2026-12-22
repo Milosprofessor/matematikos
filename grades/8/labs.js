@@ -277,8 +277,8 @@ function mountLinearFuncLab(lessonId,slot){
     const tokTxt=k>0?tx('Rastuća ↗ (k > 0)','Растућа ↗ (k > 0)'):k<0?tx('Opadajuća ↘ (k < 0)','Опадајућа ↘ (k < 0)'):tx('Konstantna → (k = 0)','Константна → (k = 0)');
     const tokCol=k>0?'#059669':k<0?'#e11d48':'#0d6e7a';
     const signTxt=!hasZero
-      ? (n>0?'y > 0 (svaki x)':n<0?'y < 0 (svaki x)':'y = 0 (svaki x)')
-      : (k>0?`y > 0 za x > ${fmtS(x0)}`:`y > 0 za x < ${fmtS(x0)}`);
+      ? (n>0?tx('y > 0 (svaki x)','y > 0 (сваки x)'):n<0?tx('y < 0 (svaki x)','y < 0 (сваки x)'):tx('y = 0 (svaki x)','y = 0 (сваки x)'))
+      : (k>0?`y > 0 ${tx('za','за')} x > ${fmtS(x0)}`:`y > 0 ${tx('za','за')} x < ${fmtS(x0)}`);
     return `<svg class="g6-lab-svg" viewBox="0 0 640 228" role="img" aria-label="${tx('Interaktivni grafik linearne funkcije','Интерактивни график линеарне функције')}">
       <defs><clipPath id="lin8-clip"><rect x="${toX(-6)}" y="${toY(6)}" width="${12*unit}" height="${12*unit}"/></clipPath></defs>
       ${grid}
@@ -415,11 +415,243 @@ function mountLinearFuncLab(lessonId,slot){
   paint();
 }
 
+/* ==================== 3. LABORATORIJA: SISTEMI LINEARNIH JEDNAČINA (PRESEK 2 PRAVE) ==================== */
+const SYS_LAB_LESSONS=new Set([
+  'g8-jednacina-dve-nepoznate',
+  'g8-metoda-zamene',
+  'g8-metoda-suprotnih',
+  'g8-slozeni-sistemi',
+  'g8-diskusija-sistema',
+  'g8-primena-sistema',
+  'g8-priprema-pismeni-2'
+]);
+
+function mountSystemsLab(lessonId,slot){
+  if(!slot)return;
+  let mode=(lessonId==='g8-metoda-zamene'||lessonId==='g8-metoda-suprotnih'||lessonId==='g8-slozeni-sistemi')?'steps':'intersect';
+  let k1=1,n1=-1,k2=-1,n2=5;
+  let stepIdx=0;
+  let streak=0,ch=null,chFeedback='';
+  const fmtS=v=>v<0?`−${fmtDec(Math.abs(v))}`:fmtDec(v);
+  const eqLabel=(kv,nv)=>{
+    if(kv===0)return `y = ${fmtS(nv)}`;
+    const kp=kv===1?'x':kv===-1?'−x':`${fmtS(kv)}x`;
+    if(nv===0)return `y = ${kp}`;
+    return `y = ${kp} ${nv>0?'+ '+fmtDec(nv):'− '+fmtDec(Math.abs(nv))}`;
+  };
+
+  const STEP_DEMOS=[
+    {
+      title:tx('Zamena (koef. 1)','Замена (коеф. 1)'),
+      eq1:'x − 2y = 1', eq2:'3x + 4y = 13',
+      method:tx('Metoda zamene','Метода замене'),
+      lines:[
+        tx('1. Iz prve izrazimo x: x = 2y + 1','1. Из прве изразимо x: x = 2y + 1'),
+        tx('2. Zamenimo u drugu: 3(2y + 1) + 4y = 13 ⇒ 10y = 10 ⇒ y = 1','2. Заменимо у другу: 3(2y + 1) + 4y = 13 ⇒ 10y = 10 ⇒ y = 1'),
+        tx('3. Vratimo: x = 2·1 + 1 = 3 ⇒ Rešenje (3, 1) ✓','3. Вратимо: x = 2·1 + 1 = 3 ⇒ Решење (3, 1) ✓')
+      ]
+    },
+    {
+      title:tx('Suprotni (+2y, −2y)','Супротни (+2y, −2y)'),
+      eq1:'3x + 2y = 13', eq2:'5x − 2y = 11',
+      method:tx('Metoda suprotnih koeficijenata','Метода супротних коефицијената'),
+      lines:[
+        tx('1. Sabiramo direktno (+2y − 2y = 0): 8x = 24 ⇒ x = 3','1. Сабирамо директно (+2y − 2y = 0): 8x = 24 ⇒ x = 3'),
+        tx('2. Vratimo u prvu: 3·3 + 2y = 13 ⇒ 2y = 4 ⇒ y = 2','2. Вратимо у прву: 3·3 + 2y = 13 ⇒ 2y = 4 ⇒ y = 2'),
+        tx('3. Provera: 5·3 − 2·2 = 11 ✓ ⇒ Rešenje (3, 2)','3. Провера: 5·3 − 2·2 = 11 ✓ ⇒ Решење (3, 2)')
+      ]
+    },
+    {
+      title:tx('Razlomci (×NZS)','Разломци (×НЗС)'),
+      eq1:'x/2 + y/3 = 5', eq2:'x/4 − y/6 = 1/2',
+      method:tx('Oslobađanje od razlomaka','Ослобађање од разломака'),
+      lines:[
+        tx('1. I (·6) ⇒ 3x + 2y = 30;   II (·12) ⇒ 3x − 2y = 6','1. I (·6) ⇒ 3x + 2y = 30;   II (·12) ⇒ 3x − 2y = 6'),
+        tx('2. Sabiranjem: 6x = 36 ⇒ x = 6;   18 + 2y = 30 ⇒ y = 6','2. Сабирањем: 6x = 36 ⇒ x = 6;   18 + 2y = 30 ⇒ y = 6'),
+        tx('3. Provera: 6/2 + 6/3 = 5 ✓  i  6/4 − 6/6 = 0,5 ✓','3. Провера: 6/2 + 6/3 = 5 ✓  и  6/4 − 6/6 = 0,5 ✓')
+      ]
+    },
+    {
+      title:tx('Diskusija (∅)','Дискусија (∅)'),
+      eq1:'2x + 3y = 5', eq2:'4x + 6y = 7',
+      method:tx('Diskusija koeficijenata','Дискусија коефицијената'),
+      lines:[
+        tx('1. Uporedimo: a₁/a₂ = 2/4 = 1/2  i  b₁/b₂ = 3/6 = 1/2','1. Упоредимо: a₁/a₂ = 2/4 = 1/2  и  b₁/b₂ = 3/6 = 1/2'),
+        tx('2. Slobodni članovi: c₁/c₂ = 5/7 ≠ 1/2','2. Слободни чланови: c₁/c₂ = 5/7 ≠ 1/2'),
+        tx('3. Prave su PARALELNE ⇒ sistem NEMA REŠENJA (S = ∅)!','3. Праве су ПАРАЛЕЛНЕ ⇒ систем НЕМА РЕШЕЊА (S = ∅)!')
+      ]
+    }
+  ];
+
+  const POOL=[
+    {q:tx('Zbir dva broja je 48, a razlika 14. Koliki je veći broj?','Збир два броја је 48, а разлика 14. Колики је већи број?'),ans:31},
+    {q:tx('Reši sistem 3x + 2y = 13 i 5x − 2y = 11. Koliko je x?','Реши систем 3x + 2y = 13 и 5x − 2y = 11. Колико је x?'),ans:3},
+    {q:tx('Za koje m sistem 3x + 2y = 7 i 6x + my = 10 nema rešenja?','За које m систем 3x + 2y = 7 и 6x + my = 10 нема решења?'),ans:4},
+    {q:tx('Čamac niz reku ide 22 km/h, a uz reku 14 km/h. Kolika je brzina čamca v?','Чамац низ реку иде 22 km/h, а уз реку 14 km/h. Колика је брзина чамца v?'),ans:18},
+    {q:tx('Reši sistem y = 2x − 1 i 3x + y = 14. Koliko je y?','Реши систем y = 2x − 1 и 3x + y = 14. Колико је y?'),ans:5},
+    {q:tx('Zbir cifara dvocifrenog broja je 11, a zamenom cifara dobija se za 27 veći broj. Koji je to broj?','Збир цифара двоцифреног броја је 11, а заменом цифара добија се за 27 већи број. Који је то број?'),ans:47},
+    {q:tx('Na parkingu ima 20 bicikala i auta sa ukupno 56 točkova. Koliko ima automobila?','На паркингу има 20 бицикала и аута са укупно 56 точкова. Колико има аутомобила?'),ans:8},
+    {q:tx('Za koje m sistem 2x + my = 6 i 4x − 10y = 12 ima beskonačno rešenja?','За које m систем 2x + my = 6 и 4x − 10y = 12 има бесконачно решења?'),ans:-5}
+  ];
+
+  function nextSysCh(keepFeedback=false){
+    const prev=ch;
+    let pick=POOL[Math.floor(Math.random()*POOL.length)];
+    if(prev&&POOL.length>1&&pick.q===prev.q)pick=POOL[(POOL.indexOf(prev)+1)%POOL.length];
+    ch=pick;
+    if(!keepFeedback)chFeedback='';
+  }
+  nextSysCh();
+
+  function buildIntersectSvg(){
+    const ox=175,oy=114,unit=16;
+    const toX=x=>ox+x*unit, toY=y=>oy-y*unit;
+    let grid='';
+    for(let i=-6;i<=6;i++){
+      grid+=`<line x1="${toX(i)}" y1="${toY(6)}" x2="${toX(i)}" y2="${toY(-6)}" stroke="currentColor" stroke-width="0.6" opacity="0.16"/>`;
+      grid+=`<line x1="${toX(-6)}" y1="${toY(i)}" x2="${toX(6)}" y2="${toY(i)}" stroke="currentColor" stroke-width="0.6" opacity="0.16"/>`;
+    }
+    const sameK=Math.abs(k1-k2)<1e-9;
+    const sameN=Math.abs(n1-n2)<1e-9;
+    let statusTitle,statusCol,solText,dotSvg='';
+    if(!sameK){
+      const sx=(n2-n1)/(k1-k2), sy=k1*sx+n1;
+      statusTitle=tx('1 JEDINSTVENO REŠENJE','1 ЈЕДИНСТВЕНО РЕШЕЊЕ');
+      statusCol='#059669';
+      solText=`S(${fmtS(sx)}, ${fmtS(sy)})`;
+      if(Math.abs(sx)<=6&&Math.abs(sy)<=6){
+        dotSvg=`<circle cx="${toX(sx).toFixed(1)}" cy="${toY(sy).toFixed(1)}" r="5.5" fill="#e11d48"/>`;
+      }
+    }else if(sameN){
+      statusTitle=tx('BESKONAČNO REŠENJA (∞)','БЕСКОНАЧНО РЕШЕЊА (∞)');
+      statusCol='#5528c9';
+      solText=tx('Prave se POKLAPAJU!','Праве се ПОКЛАПАЈУ!');
+    }else{
+      statusTitle=tx('NEMA REŠENJA (S = ∅)','НЕМА РЕШЕЊА (S = ∅)');
+      statusCol='#e11d48';
+      solText=tx('Prave su PARALELNE!','Праве су ПАРАЛЕЛНЕ!');
+    }
+    return `<svg class="g6-lab-svg" viewBox="0 0 640 228" role="img" aria-label="${tx('Grafičko rešavanje sistema dve prave','Графичко решавање система две праве')}">
+      <defs><clipPath id="sys8-clip"><rect x="${toX(-6)}" y="${toY(6)}" width="${12*unit}" height="${12*unit}"/></clipPath></defs>
+      ${grid}
+      <line x1="${toX(-6.3)}" y1="${oy}" x2="${toX(6.3)}" y2="${oy}" stroke="currentColor" stroke-width="1.6" opacity="0.65"/>
+      <line x1="${ox}" y1="${toY(6.3)}" x2="${ox}" y2="${toY(-6.3)}" stroke="currentColor" stroke-width="1.6" opacity="0.65"/>
+      <text x="${toX(6.1)}" y="${oy-5}" font-size="11" font-weight="800" fill="currentColor">x</text>
+      <text x="${ox+7}" y="${toY(5.6)}" font-size="11" font-weight="800" fill="currentColor">y</text>
+      <g clip-path="url(#sys8-clip)">
+        <line x1="${toX(-6).toFixed(1)}" y1="${toY(k1*-6+n1).toFixed(1)}" x2="${toX(6).toFixed(1)}" y2="${toY(k1*6+n1).toFixed(1)}" stroke="#5528c9" stroke-width="2.8"/>
+        <line x1="${toX(-6).toFixed(1)}" y1="${toY(k2*-6+n2).toFixed(1)}" x2="${toX(6).toFixed(1)}" y2="${toY(k2*6+n2).toFixed(1)}" stroke="#0d6e7a" stroke-width="2.8" stroke-dasharray="${sameK&&sameN?'6 4':'none'}"/>
+      </g>
+      ${dotSvg}
+      <rect x="318" y="16" width="304" height="196" rx="14" fill="rgba(85,40,201,0.08)" stroke="#5528c9" stroke-width="1.6"/>
+      <text x="470" y="46" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5528c9">p₁: ${eqLabel(k1,n1)}</text>
+      <text x="470" y="74" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0d6e7a">p₂: ${eqLabel(k2,n2)}</text>
+      <line x1="342" y1="92" x2="598" y2="92" stroke="currentColor" stroke-width="1" opacity="0.25"/>
+      <text x="470" y="124" text-anchor="middle" font-size="13" font-weight="800" fill="${statusCol}">${statusTitle}</text>
+      <text x="470" y="160" text-anchor="middle" font-size="16" font-weight="800" fill="currentColor">${solText}</text>
+      <text x="470" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="currentColor">${sameK?`k₁ = k₂ = ${fmtS(k1)}`:`k₁ = ${fmtS(k1)} ≠ ${fmtS(k2)} = k₂`}</text>
+    </svg>`;
+  }
+
+  function paint(){
+    const demo=STEP_DEMOS[stepIdx];
+    slot.innerHTML=`
+      <section id="lekcija-lab" class="studio-section" aria-label="${tx('Interaktivna laboratorija — Sistemi linearnih jednačina','Интерактивна лабораторија — Системи линеарних једначина')}">
+        <div class="g6-lab-card">
+          <div class="g6-lab-head">
+            <div>
+              <span class="g6-lab-badge">🧪 ${tx('INTERAKTIVNA LABORATORIJA · 8. RAZRED','ИНТЕРАКТИВНА ЛАБОРАТОРИЈА · 8. РАЗРЕД')}</span>
+              <h2>${tx('Presek dve prave, metode rešavanja i diskusija sistema','Пресек две праве, методе решавања и дискусија система')}</h2>
+            </div>
+            <div class="g6-lab-tabs" role="tablist">
+              <button type="button" class="g6-lab-btn ${mode==='intersect'?'active':''}" data-sy8-mode="intersect">${tx('Presek 2 prave','Пресек 2 праве')}</button>
+              <button type="button" class="g6-lab-btn ${mode==='steps'?'active':''}" data-sy8-mode="steps">${tx('Korak po korak','Корак по корак')}</button>
+              <button type="button" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-sy8-mode="challenge">🎯 ${tx('Mini-izazov','Мини-изазов')}</button>
+            </div>
+          </div>
+          <div class="g6-lab-body">
+            ${mode==='intersect'?`
+              ${buildIntersectSvg()}
+              <div class="g6-lab-controls">
+                <label class="g6-lab-slider">
+                  <span>p₁: k₁ = <b>${fmtS(k1)}</b></span>
+                  <input type="range" min="-2" max="2" step="1" value="${k1}" data-sy8-k1>
+                </label>
+                <label class="g6-lab-slider">
+                  <span>p₁: n₁ = <b>${fmtS(n1)}</b></span>
+                  <input type="range" min="-4" max="4" step="1" value="${n1}" data-sy8-n1>
+                </label>
+                <label class="g6-lab-slider">
+                  <span>p₂: k₂ = <b>${fmtS(k2)}</b></span>
+                  <input type="range" min="-2" max="2" step="1" value="${k2}" data-sy8-k2>
+                </label>
+                <label class="g6-lab-slider">
+                  <span>p₂: n₂ = <b>${fmtS(n2)}</b></span>
+                  <input type="range" min="-4" max="5" step="1" value="${n2}" data-sy8-n2>
+                </label>
+                <div class="g6-lab-tabs" style="margin-top:8px">
+                  ${[[1,-1,-1,5,tx('Presek (3, 2)','Пресек (3, 2)')],[2,-1,-1,5,tx('Presek (2, 3)','Пресек (2, 3)')],[2,-1,2,3,tx('Paralelne (∅)','Паралелне (∅)')],[-1,2,-1,2,tx('Poklapaju se (∞)','Поклапају се (∞)')]].map(([a1,b1,a2,b2,lbl])=>`<button type="button" class="g6-lab-btn ${k1===a1&&n1===b1&&k2===a2&&n2===b2?'active':''}" data-sy8-p="${a1},${b1},${a2},${b2}">${lbl}</button>`).join('')}
+                </div>
+              </div>
+              <p class="g6-lab-readout">${tx('Uporedi sva 3 slučaja: različiti nagibi k₁ ≠ k₂ daju tačan presek S(x, y), a isti nagibi paralelne prave (∅) ili poklapanje (∞)!','Упореди сва 3 случаја: различити нагиби k₁ ≠ k₂ дају тачан пресек S(x, y), а исти нагиби паралелне праве (∅) или поклапање (∞)!')}</p>
+            `:mode==='steps'?`
+              <div class="g6-lab-tabs" style="margin-bottom:12px">
+                ${STEP_DEMOS.map((d,i)=>`<button type="button" class="g6-lab-btn ${stepIdx===i?'active':''}" data-sy8-step="${i}">${d.title}</button>`).join('')}
+              </div>
+              <div class="g6-lab-readout" style="text-align:left;line-height:1.7">
+                <strong>${demo.method}:</strong> &nbsp; <code>${demo.eq1}</code> &nbsp;|&nbsp; <code>${demo.eq2}</code>
+                <ol style="margin:8px 0 0;padding-left:20px">${demo.lines.map(ln=>`<li>${ln}</li>`).join('')}</ol>
+              </div>
+            `:`
+              <div class="g6-lab-challenge">
+                <p class="g6-lab-ch-q"><strong>${tx('Zadatak:','Задатак:')}</strong> ${ch.q}</p>
+                <form class="g6-lab-ch-form" data-sy8-form>
+                  <input type="text" class="g6-lab-input" inputmode="decimal" autocomplete="off" placeholder="${tx('Unesi broj (npr. 31 ili -5)','Унеси број (нпр. 31 или -5)')}" data-sy8-input>
+                  <button type="submit" class="g6-lab-btn active">${tx('Proveri','Провери')}</button>
+                  <button type="button" class="g6-lab-btn" data-sy8-next>↻ ${tx('Sledeći zadatak','Следећи задатак')}</button>
+                </form>
+                <p class="g6-lab-readout">${chFeedback||tx(`Tačan niz pogodaka: ${streak}`,`Тачан низ погодака: ${streak}`)}</p>
+              </div>
+            `}
+          </div>
+        </div>
+      </section>
+    `;
+
+    slot.querySelectorAll('[data-sy8-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.sy8Mode;paint()}));
+    slot.querySelector('[data-sy8-k1]')?.addEventListener('input',e=>{k1=Number(e.target.value);paint()});
+    slot.querySelector('[data-sy8-n1]')?.addEventListener('input',e=>{n1=Number(e.target.value);paint()});
+    slot.querySelector('[data-sy8-k2]')?.addEventListener('input',e=>{k2=Number(e.target.value);paint()});
+    slot.querySelector('[data-sy8-n2]')?.addEventListener('input',e=>{n2=Number(e.target.value);paint()});
+    slot.querySelectorAll('[data-sy8-p]').forEach(b=>b.addEventListener('click',()=>{const [a1,b1,a2,b2]=b.dataset.sy8P.split(',').map(Number);k1=a1;n1=b1;k2=a2;n2=b2;paint()}));
+    slot.querySelectorAll('[data-sy8-step]').forEach(b=>b.addEventListener('click',()=>{stepIdx=Number(b.dataset.sy8Step);paint()}));
+    slot.querySelector('[data-sy8-next]')?.addEventListener('click',()=>{nextSysCh();paint()});
+    slot.querySelector('[data-sy8-form]')?.addEventListener('submit',e=>{
+      e.preventDefault();
+      const raw=(slot.querySelector('[data-sy8-input]')?.value||'').trim().replace(',','.').replace('−','-');
+      const val=Number(raw);
+      if(!raw||!Number.isFinite(val)){
+        chFeedback=tx('Unesi broj (npr. 31 ili -5).','Унеси број (нпр. 31 или -5).');
+      }else if(Math.abs(val-ch.ans)<1e-6){
+        streak++;
+        chFeedback=tx(`✅ Tačno! (Prethodni zadatak: ${fmtS(ch.ans)}) · Niz: ${streak} — Probaj sledeći!`,`✅ Тачно! (Претходни задатак: ${fmtS(ch.ans)}) · Низ: ${streak} — Пробај следећи!`);
+        nextSysCh(true);
+      }else{
+        streak=0;
+        chFeedback=tx('❌ Pokušaj ponovo! Proveri znakove i uvrsti rešenje u obe jednačine.','❌ Покушај поново! Провери знакове и уврсти решење у обе једначине.');
+      }
+      paint();
+    });
+  }
+  paint();
+}
+
 const g8LabsApi={
-  hasLab(id){return SIM_LAB_LESSONS.has(id)||LIN_LAB_LESSONS.has(id)},
+  hasLab(id){return SIM_LAB_LESSONS.has(id)||LIN_LAB_LESSONS.has(id)||SYS_LAB_LESSONS.has(id)},
   mount(id,slot){
     if(SIM_LAB_LESSONS.has(id))mountSimilarityLab(id,slot);
     else if(LIN_LAB_LESSONS.has(id))mountLinearFuncLab(id,slot);
+    else if(SYS_LAB_LESSONS.has(id))mountSystemsLab(id,slot);
   }
 };
 if(window.MatematikONGrades?.registerGradeLabs)window.MatematikONGrades.registerGradeLabs(8,g8LabsApi);
