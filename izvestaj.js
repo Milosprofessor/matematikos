@@ -23,13 +23,22 @@ const KEYS_BY_GRADE={
     olympiad:'matematikon-g7-olympiad-v1',
     mistakes:'matematikon-g7-mistakes-v1',
     student:'matematikon-student-name'
+  },
+  8:{
+    learning:'matematikon-g8-learning-v1',
+    notebook:'matematikon-g8-notebook-v1',
+    exams:'matematikon-g8-exams-v1',
+    olympiad:'matematikon-g8-olympiad-v1',
+    mistakes:'matematikon-g8-mistakes-v1',
+    student:'matematikon-student-name'
   }
 };
 
 const ALL_BACKUP_KEYS=Array.from(new Set([
   ...Object.values(KEYS_BY_GRADE[5]),
   ...Object.values(KEYS_BY_GRADE[6]),
-  ...Object.values(KEYS_BY_GRADE[7])
+  ...Object.values(KEYS_BY_GRADE[7]),
+  ...Object.values(KEYS_BY_GRADE[8])
 ]));
 
 const EXAM_LIST_BY_GRADE={
@@ -57,7 +66,15 @@ const EXAM_LIST_BY_GRADE={
     {id:'g7-test-mnogougao',title:['Završni test — Mnogougao','Завршни тест — Многоугао']},
     {id:'g7-test-polinomi',title:['Završni test — Polinomi','Завршни тест — Полиноми']},
     {id:'g7-test-krug-podaci',title:['Završni test — Krug, rotacija i obrada podataka','Завршни тест — Круг, ротација и обрада података']}
+  ],
+  8:[
+    {id:'g8-inicijalni-test',title:['Inicijalni test (8. razred)','Иницијални тест (8. разред)']},
+    {id:'g8-test-slicnost',title:['Završni test — Sličnost i Talesova teorema','Завршни тест — Сличност и Талесова теорема']}
   ]
+};
+
+const G8_LESSON_IDS={
+  'slicnost':['g8-proporcionalnost-duzi','g8-talesova-teorema','g8-slicnost-trouglova','g8-euklidove-teoreme','g8-obim-povrsina-slicnih','g8-primena-slicnosti']
 };
 
 const G7_LESSON_IDS={
@@ -81,14 +98,16 @@ const G6_LESSON_IDS={
 const PREP_IDS_BY_GRADE={
   5:['priprema-prvi-pismeni','priprema-drugi-pismeni','priprema-treci-pismeni','priprema-cetvrti-pismeni'],
   6:['g6-priprema-pismeni-1','g6-priprema-pismeni-2','g6-priprema-pismeni-3','g6-priprema-pismeni-4'],
-  7:['g7-priprema-pismeni-1','g7-priprema-pismeni-2','g7-priprema-pismeni-3','g7-priprema-pismeni-4']
+  7:['g7-priprema-pismeni-1','g7-priprema-pismeni-2','g7-priprema-pismeni-3','g7-priprema-pismeni-4'],
+  8:[]
 };
 
 const EXAM_POINTS=[12,14,16,18,20,20];
 const AREAS_BY_GRADE={
   5:['prirodni','deljivost','skupovi','razlomci','geometrija'],
   6:['celi-brojevi','trougao','racionalni-brojevi','cetvorougao','povrsina','proporcionalnost'],
-  7:['realni-brojevi','pitagora','stepeni','mnogougao','polinomi','krug-podaci']
+  7:['realni-brojevi','pitagora','stepeni','mnogougao','polinomi','krug-podaci'],
+  8:['slicnost']
 };
 let statusBanner=null;
 
@@ -148,7 +167,7 @@ function collectReportData(grade=5){
       lessonIds=items.filter(x=>!x[3]).map(x=>x[0]);
       nbLessonIds=items.filter(x=>x[3]!=='test').map(x=>x[0]);
     }else{
-      lessonIds=(g===7?G7_LESSON_IDS:G6_LESSON_IDS)[aid]||[];
+      lessonIds=(g===8?G8_LESSON_IDS:(g===7?G7_LESSON_IDS:G6_LESSON_IDS))[aid]||[];
       nbLessonIds=lessonIds;
     }
     const doneL=lessonIds.filter(id=>learning.completed?.[id]).length;
@@ -202,7 +221,7 @@ function exportBackup(){
   const payload={
     app:'matematikos',
     schemaVersion:2,
-    grades:[5,6,7],
+    grades:[5,6,7,8],
     exportedAt:new Date().toISOString(),
     data:{}
   };
@@ -222,7 +241,7 @@ function exportBackup(){
   a.click();
   a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),1500);
-  statusBanner={ok:true,msg:tx('Kopija napretka (5., 6. i 7. razred) je uspešno preuzeta (.json). Možeš je učitati na bilo kom drugom uređaju!','Копија напретка (5., 6. и 7. разред) је успешно преузета (.json). Можеш је учитати на било ком другом уређају!')};
+  statusBanner={ok:true,msg:tx('Kopija napretka (5–8. razred) je uspešno preuzeta (.json). Možeš je učitati na bilo kom drugom uređaju!','Копија напретка (5–8. разред) је успешно преузета (.json). Можеш је учитати на било ком другом уређају!')};
   render();
 }
 
@@ -277,7 +296,8 @@ function render(){
   const rep5Url=G?G.buildUrl('/izvestaj.html',{},5):'/izvestaj.html';
   const rep6Url=G?G.buildUrl('/izvestaj.html',{},6):'/izvestaj.html?razred=6';
   const rep7Url=G?G.buildUrl('/izvestaj.html',{},7):'/izvestaj.html?razred=7';
-  const hasOlymp=true;
+  const rep8Url=G?G.buildUrl('/izvestaj.html',{},8):'/izvestaj.html?razred=8';
+  const hasOlymp=grade!==8;
 
   document.title=tx(`Moj izveštaj napretka (${grade}. razred) — MatematikOS`,`Мој извештај напретка (${grade}. разред) — МатематикОШ`);
 
@@ -295,11 +315,11 @@ function render(){
       <div>
         <p class="eyebrow">${tx(`PREGLED RADA ZA UČENIKA, RODITELJA I NASTAVNIKA · ${grade}. RAZRED`,`ПРЕГЛЕД РАДА ЗА УЧЕНИКА, РОДИТЕЉА И НАСТАВНИКА · ${grade}. РАЗРЕД`)}</p>
         <h1>📊 ${tx('Moj izveštaj napretka','Мој извештај напретка')}</h1>
-        <p>${tx(`Na jednom mestu prati sve završene lekcije ${grade}. razreda, zadatke urađene u svesci, ocene sa pismenih testova, takmičarske zadatke i greške za ponavljanje. Kopija (.json) čuva napredak za sva tri razreda odjednom!`,`На једном месту прати све завршене лекције ${grade}. разреда, задатке урађене у свесци, оцене са писмених тестова, такмичарске задатке и грешке за понављање. Копија (.json) чува напредак за сва три разреда одједном!`)}</p>
+        <p>${tx(`Na jednom mestu prati sve završene lekcije ${grade}. razreda, zadatke urađene u svesci, ocene sa pismenih testova, takmičarske zadatke i greške za ponavljanje. Kopija (.json) čuva napredak za sve razrede (5–8.) odjednom!`,`На једном месту прати све завршене лекције ${grade}. разреда, задатке урађене у свесци, оцене са писмених тестова, такмичарске задатке и грешке за понављање. Копија (.json) чува напредак за све разреде (5–8.) одједном!`)}</p>
       </div>
       <div class="report-student-box">
         <label for="report-student-name">${tx('Ime učenika (za A4 štampu)','Име ученика (за А4 штампу)')}</label>
-        <input id="report-student-name" type="text" maxlength="60" value="${escHtml(d.studentName)}" placeholder="${grade===7?tx('Npr. Jovana Ilić, VII-1','Нпр. Јована Илић, VII-1'):grade===6?tx('Npr. Ana Nikolić, VI-2','Нпр. Ана Николић, VI-2'):tx('Npr. Marko Petrović, V-2','Нпр. Марко Петровић, V-2')}">
+        <input id="report-student-name" type="text" maxlength="60" value="${escHtml(d.studentName)}" placeholder="${grade===8?tx('Npr. Luka Marković, VIII-2','Нпр. Лука Марковић, VIII-2'):grade===7?tx('Npr. Jovana Ilić, VII-1','Нпр. Јована Илић, VII-1'):grade===6?tx('Npr. Ana Nikolić, VI-2','Нпр. Ана Николић, VI-2'):tx('Npr. Marko Petrović, V-2','Нпр. Марко Петровић, V-2')}">
       </div>
     </section>
 
@@ -308,6 +328,7 @@ function render(){
         <a class="report-btn ${grade===5?'primary':''}" href="${rep5Url}">5. ${tx('razred','разред')}</a>
         <a class="report-btn ${grade===6?'primary':''}" href="${rep6Url}">6. ${tx('razred','разред')}</a>
         <a class="report-btn ${grade===7?'primary':''}" href="${rep7Url}">7. ${tx('razred','разред')}</a>
+        <a class="report-btn ${grade===8?'primary':''}" href="${rep8Url}">8. ${tx('razred','разред')}</a>
         <button type="button" class="report-btn primary" data-report-print>🖨 ${tx('Odštampaj A4 izveštaj (PDF)','Одштампај А4 извештај (PDF)')}</button>
         <button type="button" class="report-btn" data-report-export>⬇ ${tx('Sačuvaj kopiju (.json)','Сачувај копију (.json)')}</button>
         <label class="report-btn" style="margin:0">

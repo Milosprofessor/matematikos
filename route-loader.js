@@ -44,7 +44,7 @@ async function ensureGradeAreaLoaded(g,areaKey){
   const areaObj=cat?.areas?.[areaKey];
   if(areaObj?.script&&!areaObj.loaded){
     if(window.MatematikONWorkbookHelpers===undefined){
-      try{await G.loadModuleScript('/workbook-helpers.js?v=20261216i')}catch(e){}
+      try{await G.loadModuleScript('/workbook-helpers.js?v=20261222b')}catch(e){}
     }
     try{await G.loadModuleScript(areaObj.script)}catch(e){}
   }
@@ -72,6 +72,9 @@ function renderComingSoonArea(g,areaKey,data){
     if(g===7){
       goAlt.setAttribute('href',G.areaUrl('realni-brojevi',7));
       goAlt.textContent=tx('Otvori aktivne oblasti 7. razreda →','Отвори активне области 7. разреда →',script);
+    }else if(g===8){
+      goAlt.setAttribute('href',G.areaUrl('slicnost',8));
+      goAlt.textContent=tx('Otvori aktivne oblasti 8. razreda →','Отвори активне области 8. разреда →',script);
     }else{
       goAlt.textContent=tx('Otvori 5. razred →','Отвори 5. разред →',script);
     }

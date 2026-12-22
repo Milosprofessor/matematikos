@@ -1,0 +1,221 @@
+(function(){
+function sc(){return window.getSiteScript&&window.getSiteScript()==='latn'?'latn':'cyrl'}
+function tx(l,c){return sc()==='latn'?l:c}
+function fmtDec(n,digits=2){
+  const rounded=Math.round(n*Math.pow(10,digits))/Math.pow(10,digits);
+  if(Math.abs(rounded-Math.round(rounded))<1e-9)return String(Math.round(rounded));
+  return String(rounded).replace('.',',');
+}
+function fmtSqrt(n){
+  const r=Math.round(Math.sqrt(n));
+  if(r*r===n)return String(r);
+  let out=1,rem=n;
+  for(let f=2;f*f<=rem;f++){
+    while(rem%(f*f)===0){out*=f;rem/=f*f}
+  }
+  return out===1?`√${rem}`:`${out}√${rem}`;
+}
+
+/* ==================== 1. LABORATORIJA: SLIČNOST, TALES I EUKLID (8. razred) ==================== */
+const SIM_LAB_LESSONS=new Set([
+  'g8-proporcionalnost-duzi',
+  'g8-talesova-teorema',
+  'g8-slicnost-trouglova',
+  'g8-euklidove-teoreme',
+  'g8-obim-povrsina-slicnih',
+  'g8-primena-slicnosti'
+]);
+
+function mountSimilarityLab(lessonId,slot){
+  if(!slot)return;
+  let mode=lessonId==='g8-euklidove-teoreme'?'euclid':'sim';
+  let k=2;
+  let baseKey='345';
+  const BASES={
+    '345':{a:3,b:4,c:5,P:6,label:'3–4–5'},
+    '6810':{a:6,b:8,c:10,P:24,label:'6–8–10'},
+    '51213':{a:5,b:12,c:13,P:30,label:'5–12–13'}
+  };
+  let p=9,q=16;
+  let streak=0,ch=null,chFeedback='';
+
+  const POOL=[
+    {q:tx('Dva trougla su slična sa k = 3, a površina manjeg je 15 cm². Kolika je površina većeg (u cm²)?','Два троугла су слична са k = 3, а површина мањег је 15 cm². Колика је површина већег (у cm²)?'),ans:135},
+    {q:tx('U pravouglom trouglu odsečci na hipotenuzi su p = 4 cm i q = 9 cm. Kolika je visina h (u cm)?','У правоуглом троуглу одсечци на хипотенузи су p = 4 cm и q = 9 cm. Колика је висина h (у cm)?'),ans:6},
+    {q:tx('Odsečci na hipotenuzi su p = 9 cm i q = 16 cm. Kolika je kateta a uz odsečak p (u cm)?','Одсечци на хипотенузи су p = 9 cm и q = 16 cm. Колика је катета a уз одсечак p (у cm)?'),ans:15},
+    {q:tx('U △ABC je MN ∥ BC, |AM| = 4, |MB| = 6 i |MN| = 6. Koliko je |BC|?','У △ABC је MN ∥ BC, |AM| = 4, |MB| = 6 и |MN| = 6. Колико је |BC|?'),ans:15},
+    {q:tx('Površine dva slična trougla su 16 cm² i 36 cm². Ako je obim većeg 45 cm, koliki je obim manjeg?','Површине два слична троугла су 16 cm² и 36 cm². Ако је обим већег 45 cm, колики је обим мањег?'),ans:30},
+    {q:tx('Štap visok 2 m baca senku 3 m. Koliko je visoko drvo koje u isto vreme baca senku 18 m?','Штап висок 2 m баца сенку 3 m. Колико је високо дрво које у исто време баца сенку 18 m?'),ans:12},
+    {q:tx('Izračunaj geometrijsku sredinu duži a = 3 cm i b = 12 cm.','Израчунај геометријску средину дужи a = 3 cm и b = 12 cm.'),ans:6},
+    {q:tx('Površina △ABC je 64 cm². Kolika je površina trapeza ispod srednje linije MN (u cm²)?','Површина △ABC је 64 cm². Колика је површина трапеза испод средње линије MN (у cm²)?'),ans:48}
+  ];
+
+  function nextSimCh(keepFeedback=false){
+    const prev=ch;
+    let pick=POOL[Math.floor(Math.random()*POOL.length)];
+    if(prev&&POOL.length>1&&pick.q===prev.q)pick=POOL[(POOL.indexOf(prev)+1)%POOL.length];
+    ch=pick;
+    if(!keepFeedback)chFeedback='';
+  }
+  nextSimCh();
+
+  function buildSimSvg(){
+    const bs=BASES[baseKey];
+    const O=bs.a+bs.b+bs.c;
+    const O1=O*k,P1=bs.P*k*k;
+    const h1=46,w1=60;
+    const scaleVis=Math.min(Math.max(k,0.5),3);
+    const h2=Math.min(138,Math.round(h1*scaleVis*0.95));
+    const w2=Math.min(180,Math.round(w1*scaleVis*0.95));
+    const x1=42,yBase=192;
+    const x2=174;
+    return `<svg class="g6-lab-svg" viewBox="0 0 640 228" role="img" aria-label="${tx('Interaktivni slični trouglovi','Интерактивни слични троуглови')}">
+      <polygon points="${x1},${yBase} ${x1+w1},${yBase} ${x1},${yBase-h1}" fill="rgba(85,40,201,0.16)" stroke="#5528c9" stroke-width="2.4"/>
+      <text x="${x1+w1/2}" y="${yBase+18}" text-anchor="middle" font-size="12" font-weight="800" fill="#5528c9">b = ${bs.b}</text>
+      <text x="${x1-14}" y="${yBase-h1/2+4}" text-anchor="middle" font-size="12" font-weight="800" fill="#5528c9">a = ${bs.a}</text>
+      <text x="${x1+w1/2+12}" y="${yBase-h1/2-6}" font-size="11.5" font-weight="800" fill="#5528c9">c = ${bs.c}</text>
+      <text x="136" y="160" text-anchor="middle" font-size="22" font-weight="800" fill="#e11d48">∼</text>
+      <polygon points="${x2},${yBase} ${x2+w2},${yBase} ${x2},${yBase-h2}" fill="rgba(13,110,122,0.16)" stroke="#0d6e7a" stroke-width="2.6"/>
+      <text x="${x2+w2/2}" y="${yBase+18}" text-anchor="middle" font-size="12" font-weight="800" fill="#0d6e7a">b′ = ${fmtDec(bs.b*k)}</text>
+      <text x="${x2-6}" y="${yBase-h2-8}" font-size="12" font-weight="800" fill="#0d6e7a">a′ = ${fmtDec(bs.a*k)} | c′ = ${fmtDec(bs.c*k)}</text>
+      <rect x="380" y="18" width="242" height="192" rx="14" fill="rgba(85,40,201,0.08)" stroke="#5528c9" stroke-width="1.6"/>
+      <text x="501" y="46" text-anchor="middle" font-size="14" font-weight="800" fill="#5528c9">k = ${fmtDec(k)}   |   k² = ${fmtDec(k*k)}</text>
+      <text x="501" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">O = ${O}  →  O′ = ${fmtDec(O1)}</text>
+      <text x="501" y="108" text-anchor="middle" font-size="13" font-weight="800" fill="#e11d48">P = ${bs.P}  →  P′ = ${fmtDec(P1)}</text>
+      <text x="501" y="142" text-anchor="middle" font-size="12" font-weight="700" fill="#0d6e7a">O′ / O = ${fmtDec(k)}</text>
+      <text x="501" y="168" text-anchor="middle" font-size="12" font-weight="800" fill="#059669">P′ / P = ${fmtDec(k*k)}</text>
+      <text x="501" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">${tx('Obim × k, površina × k²!','Обим × k, површина × k²!')}</text>
+    </svg>`;
+  }
+
+  function buildEuclidSvg(){
+    const c=p+q;
+    const hVal=Math.sqrt(p*q),aVal=Math.sqrt(c*p),bVal=Math.sqrt(c*q);
+    const Pval=(c*hVal)/2;
+    const xA=44,xB=344,yBase=188;
+    const span=xB-xA;
+    const xD=xA+span*(q/c);
+    const rVis=span/2;
+    const hVis=Math.min(126,Math.max(36,Math.sqrt(Math.max(1,(xD-xA)*(xB-xD)))));
+    const yC=yBase-hVis;
+    return `<svg class="g6-lab-svg" viewBox="0 0 640 228" role="img" aria-label="${tx('Euklidove teoreme u pravouglom trouglu','Еуклидове теореме у правоуглом троуглу')}">
+      <polygon points="${xA},${yBase} ${xB},${yBase} ${xD.toFixed(1)},${yC.toFixed(1)}" fill="rgba(13,110,122,0.12)" stroke="#0d6e7a" stroke-width="2.4"/>
+      <line x1="${xD.toFixed(1)}" y1="${yC.toFixed(1)}" x2="${xD.toFixed(1)}" y2="${yBase}" stroke="#e11d48" stroke-width="2.6"/>
+      <rect x="${xD.toFixed(1)}" y="${yBase-11}" width="11" height="11" fill="none" stroke="#e11d48" stroke-width="1.6"/>
+      <text x="${xA-12}" y="${yBase+16}" font-size="12" font-weight="800" fill="#0d6e7a">A</text>
+      <text x="${xB+6}" y="${yBase+16}" font-size="12" font-weight="800" fill="#0d6e7a">B</text>
+      <text x="${xD.toFixed(1)}" y="${(yC-10).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="#5528c9">C (90°)</text>
+      <text x="${((xA+xD)/2).toFixed(1)}" y="${yBase+18}" text-anchor="middle" font-size="12" font-weight="800" fill="#0d6e7a">q = ${q}</text>
+      <text x="${((xD+xB)/2).toFixed(1)}" y="${yBase+18}" text-anchor="middle" font-size="12" font-weight="800" fill="#059669">p = ${p}</text>
+      <text x="${(xD+10).toFixed(1)}" y="${((yC+yBase)/2).toFixed(1)}" font-size="12.5" font-weight="800" fill="#e11d48">h</text>
+      <rect x="372" y="18" width="250" height="192" rx="14" fill="rgba(225,29,72,0.08)" stroke="#e11d48" stroke-width="1.6"/>
+      <text x="497" y="44" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5528c9">c = p + q = ${c}</text>
+      <text x="497" y="74" text-anchor="middle" font-size="13.5" font-weight="800" fill="#e11d48">h = √(${p}·${q}) = ${fmtSqrt(p*q)}</text>
+      <text x="497" y="104" text-anchor="middle" font-size="13" font-weight="800" fill="#059669">a = √(${c}·${p}) = ${fmtSqrt(c*p)}</text>
+      <text x="497" y="134" text-anchor="middle" font-size="13" font-weight="800" fill="#0d6e7a">b = √(${c}·${q}) = ${fmtSqrt(c*q)}</text>
+      <text x="497" y="164" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">P = c·h/2 ≈ ${fmtDec(Pval,2)}</text>
+      <text x="497" y="192" text-anchor="middle" font-size="11" font-weight="700" fill="#059669">a² + b² = ${c*p} + ${c*q} = ${c*c} = c² ✓</text>
+    </svg>`;
+  }
+
+  function paint(){
+    slot.innerHTML=`
+      <section id="lekcija-lab" class="studio-section" aria-label="${tx('Interaktivna laboratorija — Sličnost i Euklid','Интерактивна лабораторија — Сличност и Еуклид')}">
+        <div class="g6-lab-card">
+          <div class="g6-lab-head">
+            <div>
+              <span class="g6-lab-badge">🧪 ${tx('INTERAKTIVNA LABORATORIJA · 8. RAZRED','ИНТЕРАКТИВНА ЛАБОРАТОРИЈА · 8. РАЗРЕД')}</span>
+              <h2>${tx('Slični trouglovi, koeficijent k i Euklidove teoreme','Слични троуглови, коефицијент k и Еуклидове теореме')}</h2>
+            </div>
+            <div class="g6-lab-tabs" role="tablist">
+              <button type="button" class="g6-lab-tab ${mode==='sim'?'active':''}" data-s8-mode="sim">${tx('Sličnost (k i k²)','Сличност (k и k²)')}</button>
+              <button type="button" class="g6-lab-tab ${mode==='euclid'?'active':''}" data-s8-mode="euclid">${tx('Euklidove teoreme','Еуклидове теореме')}</button>
+              <button type="button" class="g6-lab-tab ${mode==='challenge'?'active':''}" data-s8-mode="challenge">🎯 ${tx('Mini-izazov','Мини-изазов')}</button>
+            </div>
+          </div>
+          <div class="g6-lab-body">
+            ${mode==='sim'?`
+              ${buildSimSvg()}
+              <div class="g6-lab-controls">
+                <label class="g6-lab-slider">
+                  <span>${tx('Koeficijent sličnosti k','Коефицијент сличности k')}: <b>${fmtDec(k)}</b></span>
+                  <input type="range" min="0.5" max="3" step="0.25" value="${k}" data-s8-k>
+                </label>
+                <div class="g6-lab-presets">
+                  ${[0.5,1,1.5,2,2.5,3].map(val=>`<button type="button" class="g6-lab-btn ${Math.abs(k-val)<1e-6?'active':''}" data-s8-kp="${val}">k = ${fmtDec(val)}</button>`).join('')}
+                </div>
+                <div class="g6-lab-presets">
+                  ${Object.entries(BASES).map(([bk,bv])=>`<button type="button" class="g6-lab-btn ${baseKey===bk?'active':''}" data-s8-base="${bk}">△ ${bv.label}</button>`).join('')}
+                </div>
+              </div>
+              <p class="g6-lab-readout">${tx('Prati kako obim raste k puta, dok površina raste čak k² puta (za k = 2 površina je 4× veća, a za k = 3 čak 9× veća)!','Прати како обим расте k пута, док површина расте чак k² пута (за k = 2 површина је 4× већа, а за k = 3 чак 9× већа)!')}</p>
+            `:mode==='euclid'?`
+              ${buildEuclidSvg()}
+              <div class="g6-lab-controls">
+                <label class="g6-lab-slider">
+                  <span>${tx('Projekcija p','Пројекција p')}: <b>${p}</b></span>
+                  <input type="range" min="1" max="16" step="1" value="${p}" data-s8-p>
+                </label>
+                <label class="g6-lab-slider">
+                  <span>${tx('Projekcija q','Пројекција q')}: <b>${q}</b></span>
+                  <input type="range" min="1" max="16" step="1" value="${q}" data-s8-q>
+                </label>
+                <div class="g6-lab-presets">
+                  ${[[4,9,'(4, 9) ⇒ h=6'],[9,16,'(9, 16) ⇒ 15–20–25'],[2,8,'(2, 8) ⇒ h=4'],[3,12,'(3, 12) ⇒ h=6'],[4,16,'(4, 16) ⇒ h=8']].map(([pp,qq,lbl])=>`<button type="button" class="g6-lab-btn ${p===pp&&q===qq?'active':''}" data-s8-ep="${pp},${qq}">${lbl}</button>`).join('')}
+                </div>
+              </div>
+              <p class="g6-lab-readout">${tx('Za svaki par (p, q) važe sve tri Euklidove teoreme i Pitagorina provera a² + b² = c²!','За сваки пар (p, q) важе све три Еуклидове теореме и Питагорина провера a² + b² = c²!')}</p>
+            `:`
+              <div class="g6-lab-challenge">
+                <p class="g6-lab-ch-q"><strong>${tx('Zadatak:','Задатак:')}</strong> ${ch.q}</p>
+                <form class="g6-lab-ch-form" data-s8-form>
+                  <input type="text" class="g6-lab-input" inputmode="decimal" autocomplete="off" placeholder="${tx('Unesi broj (npr. 15)','Унеси број (нпр. 15)')}" data-s8-input>
+                  <button type="submit" class="g6-lab-btn primary">${tx('Proveri','Провери')}</button>
+                  <button type="button" class="g6-lab-btn" data-s8-next>${tx('Sledeći zadatak','Следећи задатак')} →</button>
+                </form>
+                <p class="g6-lab-ch-meta">${tx('Tačan niz','Тачан низ')}: <b>${streak}</b></p>
+                ${chFeedback?`<p class="g6-lab-feedback">${chFeedback}</p>`:''}
+              </div>
+            `}
+          </div>
+        </div>
+      </section>
+    `;
+
+    slot.querySelectorAll('[data-s8-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.s8Mode;paint()}));
+    slot.querySelector('[data-s8-k]')?.addEventListener('input',e=>{k=Number(e.target.value);paint()});
+    slot.querySelectorAll('[data-s8-kp]').forEach(b=>b.addEventListener('click',()=>{k=Number(b.dataset.s8Kp);paint()}));
+    slot.querySelectorAll('[data-s8-base]').forEach(b=>b.addEventListener('click',()=>{baseKey=b.dataset.s8Base;paint()}));
+    slot.querySelector('[data-s8-p]')?.addEventListener('input',e=>{p=Number(e.target.value);paint()});
+    slot.querySelector('[data-s8-q]')?.addEventListener('input',e=>{q=Number(e.target.value);paint()});
+    slot.querySelectorAll('[data-s8-ep]').forEach(b=>b.addEventListener('click',()=>{const [pp,qq]=b.dataset.s8Ep.split(',').map(Number);p=pp;q=qq;paint()}));
+    slot.querySelector('[data-s8-next]')?.addEventListener('click',()=>{nextSimCh();paint()});
+    slot.querySelector('[data-s8-form]')?.addEventListener('submit',e=>{
+      e.preventDefault();
+      const raw=(slot.querySelector('[data-s8-input]')?.value||'').trim().replace(',','.').replace('−','-');
+      const val=Number(raw);
+      if(!raw||!Number.isFinite(val)){
+        chFeedback=tx('Unesi broj (npr. 15).','Унеси број (нпр. 15).');
+      }else if(Math.abs(val-ch.ans)<1e-6){
+        streak++;
+        chFeedback=tx(`✅ Tačno! (Prethodni zadatak: ${fmtDec(ch.ans)}) · Niz: ${streak} — Probaj sledeći!`,`✅ Тачно! (Претходни задатак: ${fmtDec(ch.ans)}) · Низ: ${streak} — Пробај следећи!`);
+        nextSimCh(true);
+      }else{
+        streak=0;
+        chFeedback=tx('❌ Pokušaj ponovo! Proveri da li ide k ili k² i da li si uzeo celu stranicu |AB|.','❌ Покушај поново! Провери да ли иде k или k² и да ли си узео целу страницу |AB|.');
+      }
+      paint();
+    });
+  }
+  paint();
+}
+
+const g8LabsApi={
+  hasLab(id){return SIM_LAB_LESSONS.has(id)},
+  mount(id,slot){
+    if(SIM_LAB_LESSONS.has(id))mountSimilarityLab(id,slot);
+  }
+};
+if(window.MatematikONGrades?.registerGradeLabs)window.MatematikONGrades.registerGradeLabs(8,g8LabsApi);
+else window.MatematikONGradeLabs=g8LabsApi;
+})();

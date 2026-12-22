@@ -12,7 +12,8 @@ const AREAS={
   takmicenje:L('Takmičarski kutak','Такмичарски кутак'),
   izvestaj:L('Izveštaj','Извештај'),
   razred6:L('6. razred','6. разред'),
-  razred7:L('7. razred','7. разред')
+  razred7:L('7. razred','7. разред'),
+  razred8:L('8. razred','8. разред')
 };
 
 const CYR_TO_LAT={
@@ -160,6 +161,17 @@ const QUICK_CHIPS_G7=[
   L('Krug i podaci','Круг и подаци')
 ];
 
+const QUICK_CHIPS_G8=[
+  L('Formule 8.','Формуле 8.'),
+  L('Izveštaj 8.','Извештај 8.'),
+  L('Talesova teorema','Талесова теорема'),
+  L('Sličnost trouglova','Сличност троуглова'),
+  L('Euklidove teoreme','Еуклидове теореме'),
+  L('Odnos površina','Однос површина'),
+  L('Inicijalni test','Иницијални тест'),
+  L('Razmera','Размера')
+];
+
 const STOP_WORDS=new Set(['kako','se','sta','je','su','za','od','u','i','na','sa','ili','da','li','koliko','koji','koje','koja','kad','kada','gde','svi','sve']);
 function stemWord(w){
   if(w.startsWith('razlom'))return 'razlom';
@@ -212,7 +224,7 @@ function indexOne(item){
   const nAll=norm(`${item.t[0]} ${areaLabel} ${item.k||''}`);
   const tokens=Array.from(new Set(nAll.split(' ').filter(Boolean)));
   const stems=new Set(tokens.map(stemWord));
-  const grade=item.grade||(item.area==='razred7'||String(item.url||'').includes('razred=7')?7:(item.area==='razred6'||String(item.url||'').includes('razred=6')?6:5));
+  const grade=item.grade||(item.area==='razred8'||String(item.url||'').includes('razred=8')?8:(item.area==='razred7'||String(item.url||'').includes('razred=7')?7:(item.area==='razred6'||String(item.url||'').includes('razred=6')?6:5)));
   return Object.assign({},item,{grade,nTitle,nArea,nAll,tokens,stems});
 }
 const INDEX=ITEMS.map(indexOne);
@@ -361,7 +373,7 @@ function renderModalCopy(){
   const foot=modalBackdrop.querySelector('.search-modal-foot');
   if(foot)foot.innerHTML=`<span>↑↓ ${tx('izbor','избор')}</span><span>↵ ${tx('otvori','отвори')}</span><span>Esc ${tx('zatvori','затвори')}</span>`;
   if(chipsEl){
-    const chips=activeGrade()===7?QUICK_CHIPS_G7:activeGrade()===6?QUICK_CHIPS_G6:QUICK_CHIPS;
+    const chips=activeGrade()===8?QUICK_CHIPS_G8:activeGrade()===7?QUICK_CHIPS_G7:activeGrade()===6?QUICK_CHIPS_G6:QUICK_CHIPS;
     chipsEl.innerHTML=chips.map(c=>`<button type="button" class="search-chip" data-search-chip="${pick(c)}">${pick(c)}</button>`).join('');
     chipsEl.querySelectorAll('[data-search-chip]').forEach(btn=>btn.addEventListener('click',()=>{
       if(!inputEl)return;
@@ -638,6 +650,41 @@ registerItems([
     {id:'g7-test-polinomi',url:'/lekcija.html?razred=7&id=g7-test-polinomi',area:'razred7',kind:'test',t:P7('Završni test — Polinomi','Завршни тест — Полиноми'),k:'zavrsni test pismeni polinomi monomi kvadrat binoma razlika kvadrata rastavljanje 7 razred'},
     {id:'g7-priprema-pismeni-4',url:'/lekcija.html?razred=7&id=g7-priprema-pismeni-4',area:'razred7',kind:'practice',t:P7('Priprema za 4. pismeni zadatak','Припрема за 4. писмени задатак'),k:'4 pismeni zadatak priprema krug tangenta luk isecak prsten rotacija medijana 7 razred'},
     {id:'g7-test-krug-podaci',url:'/lekcija.html?razred=7&id=g7-test-krug-podaci',area:'razred7',kind:'test',t:P7('Završni test — Krug, rotacija i obrada podataka','Завршни тест — Круг, ротација и обрада података'),k:'zavrsni test pismeni krug rotacija prosek medijana mod dijagram 7 razred'}
+  );
+  registerItems(items);
+})();
+
+/* Kompletan indeks za 8. razred (aktivne oblasti, lekcije, testovi, vežbanje i alati) */
+(function registerGrade8(){
+  const cat=window.MatematikONG8Catalog;
+  if(!cat)return;
+  const P8=(lat,cyr)=>L('8. razred: '+lat,'8. разред: '+cyr);
+  const AREA_KEYS8={
+    'slicnost':'slicnost talesova teorema proporcionalnost duzi razmera geometrijska sredina UU SUS SSS euklidove teoreme visina projekcija odnos obima povrsina k2 senka ogledalo reka karta'
+  };
+  const LESSON_IDS8={
+    'slicnost':['g8-proporcionalnost-duzi','g8-talesova-teorema','g8-slicnost-trouglova','g8-euklidove-teoreme','g8-obim-povrsina-slicnih','g8-primena-slicnosti']
+  };
+  const items=[
+    {id:'g8-home',url:'/index.html?razred=8',area:'razred8',kind:'area',t:L('8. razred — Pregled svih 6 oblasti','8. разред — Преглед свих 6 области'),k:'osmi razred 8 razred slicnost tales euklid linearna funkcija sistemi prizma piramida valjak kupa lopta mala matura'},
+    {id:'g8-podsetnik',url:'/podsetnik.html?razred=8',area:'razred8',kind:'tool',t:L('Podsetnik svih formula 8. razreda','Подсетник свих формула 8. разреда'),k:'formule podsetnik puskice pravila stampa pdf 8 razred osmi slicnost tales euklid'},
+    {id:'g8-izvestaj',url:'/izvestaj.html?razred=8',area:'razred8',kind:'tool',t:L('Moj izveštaj napretka — 8. razred (A4 + JSON)','Мој извештај напретка — 8. разред (А4 + JSON)'),k:'izvestaj napredak ocene rezultati stampa pdf roditelji export import 8 razred osmi'},
+    {id:'g8-testovi',url:'/oblast.html?razred=8&oblast=testovi',area:'razred8',kind:'area',t:L('8. razred: Vežbanje i testovi','8. разред: Вежбање и тестови'),k:'testovi pismeni zadatak priprema inicijalni zavrsni grupa a b 8 razred mala matura'}
+  ];
+  Object.entries(LESSON_IDS8).forEach(([areaKey,ids])=>{
+    const a=cat.areas?.[areaKey];
+    if(!a)return;
+    items.push({id:'g8-area-'+areaKey,url:`/oblast.html?razred=8&oblast=${areaKey}`,area:'razred8',kind:'area',t:P8(a.title[0],a.title[1]),k:AREA_KEYS8[areaKey]+' 8 razred'});
+    items.push({id:'g8-sp-'+areaKey,url:`/pametno-vezbanje.html?razred=8&oblast=${areaKey}`,area:'razred8',kind:'smart',t:P8('Pametno vežbanje — '+a.title[0],'Паметно вежбање — '+a.title[1]),k:'pametno vezbanje '+AREA_KEYS8[areaKey]+' 8 razred'});
+    ids.forEach((id,i)=>{
+      const pl=a.plannedLessons?.[i];
+      if(!pl)return;
+      items.push({id,url:`/lekcija.html?razred=8&id=${id}`,area:'razred8',kind:'lesson',t:P8(pl[0],pl[1]),k:AREA_KEYS8[areaKey]+' 8 razred'});
+    });
+  });
+  items.push(
+    {id:'g8-inicijalni-test',url:'/lekcija.html?razred=8&id=g8-inicijalni-test',area:'razred8',kind:'test',t:P8('Inicijalni test (Grupa A i B)','Иницијални тест (Група А и Б)'),k:'inicijalni test 8 razred obnova 7 razreda 100 poena'},
+    {id:'g8-test-slicnost',url:'/lekcija.html?razred=8&id=g8-test-slicnost',area:'razred8',kind:'test',t:P8('Završni test — Sličnost i Talesova teorema','Завршни тест — Сличност и Талесова теорема'),k:'zavrsni test pismeni slicnost tales euklid 8 razred'}
   );
   registerItems(items);
 })();

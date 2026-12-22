@@ -56,12 +56,15 @@ function renderGradeBar(){
   const g6Ready=g6Cat&&g6Cat.areaOrder&&g6Cat.areaOrder.some(k=>g6Cat.areas[k]?.status==='ready');
   const g7Cat=G.getCatalogFor(7);
   const g7Ready=g7Cat&&g7Cat.areaOrder&&g7Cat.areaOrder.some(k=>g7Cat.areas[k]?.status==='ready');
+  const g8Cat=G.getCatalogFor(8);
+  const g8Ready=g8Cat&&g8Cat.areaOrder&&g8Cat.areaOrder.some(k=>g8Cat.areas[k]?.status==='ready');
   if(g6Ready)grades[1].tag=g7Ready?null:tx('novo','ново');
-  if(g7Ready)grades[2].tag=tx('novo','ново');
+  if(g7Ready)grades[2].tag=g8Ready?null:tx('novo','ново');
+  if(g8Ready)grades[3].tag=tx('novo','ново');
 
   gradeBar.innerHTML=`<div class="grade-bar-inner" role="navigation" aria-label="${tx('Izbor razreda','Избор разреда')}"><span class="grade-bar-label">${tx('Razred:','Разред:')}</span><div class="grade-pills">${grades.map(g=>{
     const active=g.id===activeGrade;
-    const isSoon=(g.id===7&&!g7Ready)||g.id>=8;
+    const isSoon=(g.id===7&&!g7Ready)||(g.id===8&&!g8Ready);
     return `<button type="button" class="grade-pill${active?' active':''}${isSoon?' is-soon':''}" data-grade-pick="${g.id}" aria-pressed="${active}"><b>${g.id}.</b> <span>${tx('razred','разред')}</span>${g.tag?`<em class="grade-tag">${g.tag}</em>`:''}</button>`;
   }).join('')}</div></div>`;
 
@@ -131,6 +134,15 @@ function renderSiteMenuForGrade(){
       {key:'mnogougao',lbl:tx('Mnogougao','Многоугао')},
       {key:'polinomi',lbl:tx('Polinomi','Полиноми')},
       {key:'krug-podaci',lbl:tx('Krug','Круг')},
+      {key:'testovi',lbl:tx('Testovi','Тестови')}
+    ],
+    8:[
+      {key:'slicnost',lbl:tx('Sličnost','Сличност')},
+      {key:'linearne-funkcije',lbl:tx('Funkcije','Функције')},
+      {key:'sistemi',lbl:tx('Sistemi','Системи')},
+      {key:'prizma-piramida',lbl:tx('Prizma','Призма')},
+      {key:'obrtna-tela',lbl:tx('Obrtna','Обртна')},
+      {key:'mala-matura',lbl:tx('Matura','Матура')},
       {key:'testovi',lbl:tx('Testovi','Тестови')}
     ]
   };
@@ -203,7 +215,9 @@ function renderHomeForGrade(){
     const promoHtml=(g===6||g===7)
       ? `<a class="podsetnik-promo-card" href="${G.buildUrl('/podsetnik.html',{},g)}"><div class="podsetnik-promo-left"><span class="podsetnik-promo-icon" aria-hidden="true">📐</span><div><h3>${tx(`Podsetnik svih formula ${g}. razreda`,`Подсетник свих формула ${g}. разреда`)}</h3><p>${tx(`Sve ključne formule, pravila i zamke iz svih 6 oblasti ${g}. razreda na jednoj A4 stranici.`,`Све кључне формуле, правила и замке из свих 6 области ${g}. разреда на једној А4 страници.`)}</p></div></div><span class="podsetnik-promo-cta">${tx('Otvori podsetnik →','Отвори подсетник →')}</span></a>
   <a class="podsetnik-promo-card olymp-promo" href="${G.buildUrl('/takmicenje.html',{},g)}"><div class="podsetnik-promo-left"><span class="podsetnik-promo-icon olymp-icon" aria-hidden="true">🏆</span><div><h3>${tx(`Takmičarski kutak (${g}. razred)`,`Такмичарски кутак (${g}. разред)`)}</h3><p>${tx(`15 autorskih zadataka ranga Opštinskog i Okružnog takmičenja za ${g}. razred sa dokazima i A4 štampom.`,`15 ауторских задатака ранга Општинског и Окружног такмичења за ${g}. разред са доказима и А4 штампом.`)}</p></div></div><span class="podsetnik-promo-cta">${tx('Otvori takmičarski kutak →','Отвори такмичарски кутак →')}</span></a>`
-      : '';
+      : g===8
+        ? `<a class="podsetnik-promo-card" href="${G.buildUrl('/podsetnik.html',{},8)}"><div class="podsetnik-promo-left"><span class="podsetnik-promo-icon" aria-hidden="true">📐</span><div><h3>${tx('Podsetnik formula 8. razreda','Подсетник формула 8. разреда')}</h3><p>${tx('Sve ključne formule, pravila i zamke iz aktivnih oblasti 8. razreda na jednom mestu (A4 štampa).','Све кључне формуле, правила и замке из активних области 8. разреда на једном месту (А4 штампа).')}</p></div></div><span class="podsetnik-promo-cta">${tx('Otvori podsetnik →','Отвори подсетник →')}</span></a>`
+        : '';
 
     main.innerHTML=`
 <section class="home-hero"><div class="wrap home-hero-grid"><div>

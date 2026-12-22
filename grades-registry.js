@@ -74,21 +74,23 @@ const registry={
   },
   8:{
     id:8,
-    status:'soon',
+    status:'ready',
     short:L('8. razred','8. разред'),
-    eyebrow:L('MATEMATIKA ZA 8. RAZRED · U PRIPREMI','МАТЕМАТИКА ЗА 8. РАЗРЕД · У ПРИПРЕМИ'),
-    heroTitle:L('Osmi razred.<br><em>Dolazi uskoro.</em>','Осми разред.<br><em>Долази ускоро.</em>'),
-    heroLead:L('Pripremamo kompletno gradivo 8. razreda i pripremu za završni ispit: sličnost, linearne jednačine i funkcije, sistemi, prizma, piramida i obrtna tela.','Припремамо комплетно градиво 8. разреда и припрему за завршни испит: сличност, линеарне једначине и функције, системи, призма, пирамида и обртна тела.'),
-    plannedAreas:[
-      L('Sličnost i Talesova teorema','Сличност и Талесова теорема'),
-      L('Tačka, prava i ravan u prostoru','Тачка, права и раван у простору'),
-      L('Linearne jednačine, nejednačine i funkcija','Линеарне једначине, неједначине и функција'),
-      L('Sistemi linearnih jednačina','Системи линеарних једначина'),
-      L('Prizma, piramida, valjak, kupa i lopta','Призма, пирамида, ваљак, купа и лопта'),
-      L('Priprema za završni ispit (probni testovi)','Припрема за завршни испит (пробни тестови)')
-    ],
+    eyebrow:L('MATEMATIKA ZA 8. RAZRED','МАТЕМАТИКА ЗА 8. РАЗРЕД'),
+    heroTitle:L('Osmi razred.<br><em>Korak po korak do Male mature.</em>','Осми разред.<br><em>Корак по корак до Мале матуре.</em>'),
+    heroLead:L('Sličnost i Talesova teorema, linearne jednačine i funkcije, sistemi, prizma, piramida, obrtna tela i kompletna priprema za Završni ispit — po standardu platforme MatematikOS.','Сличност и Талесова теорема, линеарне једначине и функције, системи, призма, пирамида, обртна тела и комплетна припрема за Завршни испит — по стандарду платформе МатематикОШ.'),
+    heroCta:L('Pregledaj oblasti 8. razreda <span>↓</span>','Прегледај области 8. разреда <span>↓</span>'),
+    heroCtaHref:'#oblasti',
     symbols:['∼','y=kx','V','8.'],
-    navAreas:[]
+    navAreas:[
+      {key:'slicnost',shell:'g8-slicnost',label:L('Sličnost','Сличност')},
+      {key:'linearne-funkcije',shell:'g8-linearne',label:L('Funkcije','Функције')},
+      {key:'sistemi',shell:'g8-sistemi',label:L('Sistemi','Системи')},
+      {key:'prizma-piramida',shell:'g8-prizma',label:L('Prizma','Призма')},
+      {key:'obrtna-tela',shell:'g8-obrtna',label:L('Obrtna','Обртна')},
+      {key:'mala-matura',shell:'g8-matura',label:L('Matura','Матура')},
+      {key:'testovi',shell:'tests',label:L('Testovi','Тестови')}
+    ]
   }
 };
 
