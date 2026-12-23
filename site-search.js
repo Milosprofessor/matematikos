@@ -163,14 +163,14 @@ const QUICK_CHIPS_G7=[
 
 const QUICK_CHIPS_G8=[
   L('Formule 8.','Формуле 8.'),
+  L('Takmičenje 8.','Такмичење 8.'),
   L('Izveštaj 8.','Извештај 8.'),
-  L('Euklidove teoreme','Еуклидове теореме'),
+  L('Mala matura','Мала матура'),
+  L('Sličnost','Сличност'),
   L('Linearna funkcija','Линеарна функција'),
   L('Sistemi jednačina','Системи једначина'),
   L('Prizma i piramida','Призма и пирамида'),
-  L('Valjak i kupa','Ваљак и купа'),
-  L('Lopta','Лопта'),
-  L('4. pismeni','4. писмени')
+  L('Valjak i kupa','Ваљак и купа')
 ];
 
 const STOP_WORDS=new Set(['kako','se','sta','je','su','za','od','u','i','na','sa','ili','da','li','koliko','koji','koje','koja','kad','kada','gde','svi','sve']);
@@ -665,18 +665,21 @@ registerItems([
     'linearne-funkcije':'linearne jednacine nejednacine diskusija intervali tekstualni zadaci funkcija y kx n koeficijent pravca odsecak grafik nula znak tok rastuca opadajuca paralelne prave tarifa',
     'sistemi':'sistemi linearnih jednacina dve nepoznate graficko resavanje presek pravih metoda zamene metoda suprotnih koeficijenata slozeni razlomci diskusija parametar dvocifreni camac reka',
     'prizma-piramida':'prostor tacka prava ravan mimoilazne projekcija kocka kvadar prostorna dijagonala prizma pravilna trostrana cetvorostrana sestostrana piramida apotema tetraedar zapremina povrsina',
-    'obrtna-tela':'obrtna tela valjak kupa lopta sfera osni presek ravnostrani valjak ravnostrana kupa izvodnica kruzni isecak omotac presek ravni veliki krug polulopta silos kapsula pretapanje pi'
+    'obrtna-tela':'obrtna tela valjak kupa lopta sfera osni presek ravnostrani valjak ravnostrana kupa izvodnica kruzni isecak omotac presek ravni veliki krug polulopta silos kapsula pretapanje pi',
+    'mala-matura':'mala matura zavrsni ispit probni test sistematizacija brojevi procenti stepeni koreni algebra polinomi funkcija sistemi planimetrija stereometrija merenje jedinice litri podaci medijana mod strategija'
   };
   const LESSON_IDS8={
     'slicnost':['g8-proporcionalnost-duzi','g8-talesova-teorema','g8-slicnost-trouglova','g8-euklidove-teoreme','g8-obim-povrsina-slicnih','g8-primena-slicnosti'],
     'linearne-funkcije':['g8-linearne-jednacine','g8-linearne-nejednacine','g8-tekstualni-zadaci-jednacine','g8-pojam-funkcije','g8-linearna-funkcija','g8-grafik-nula-znak','g8-tok-paralelne-prave','g8-primena-linearne-funkcije'],
     'sistemi':['g8-jednacina-dve-nepoznate','g8-metoda-zamene','g8-metoda-suprotnih','g8-slozeni-sistemi','g8-diskusija-sistema','g8-primena-sistema'],
     'prizma-piramida':['g8-tacka-prava-ravan','g8-kocka-kvadar','g8-prava-prizma','g8-pravilna-prizma','g8-piramida-elementi','g8-cetvorostrana-piramida','g8-trostrana-sestostrana-piramida','g8-slozeni-prizma-piramida'],
-    'obrtna-tela':['g8-valjak','g8-valjak-presek','g8-kupa','g8-kupa-presek','g8-lopta','g8-slozena-obrtna']
+    'obrtna-tela':['g8-valjak','g8-valjak-presek','g8-kupa','g8-kupa-presek','g8-lopta','g8-slozena-obrtna'],
+    'mala-matura':['g8-mm-brojevi','g8-mm-algebra','g8-mm-planimetrija','g8-mm-stereometrija','g8-mm-podaci','g8-mm-strategija']
   };
   const items=[
     {id:'g8-home',url:'/index.html?razred=8',area:'razred8',kind:'area',t:L('8. razred — Pregled svih 6 oblasti','8. разред — Преглед свих 6 области'),k:'osmi razred 8 razred slicnost tales euklid linearna funkcija sistemi prizma piramida valjak kupa lopta mala matura'},
-    {id:'g8-podsetnik',url:'/podsetnik.html?razred=8',area:'razred8',kind:'tool',t:L('Podsetnik svih formula 8. razreda','Подсетник свих формула 8. разреда'),k:'formule podsetnik puskice pravila stampa pdf 8 razred osmi slicnost tales euklid'},
+    {id:'g8-podsetnik',url:'/podsetnik.html?razred=8',area:'razred8',kind:'tool',t:L('Podsetnik svih formula 8. razreda (40 lekcija)','Подсетник свих формула 8. разреда (40 лекција)'),k:'formule podsetnik puskice pravila stampa pdf 8 razred osmi slicnost tales euklid prizma piramida valjak kupa lopta mala matura'},
+    {id:'g8-takmicenje',url:'/takmicenje.html?razred=8',area:'razred8',kind:'tool',t:L('Takmičarski kutak — 8. razred (15 zadataka)','Такмичарски кутак — 8. разред (15 задатака)'),k:'takmicenje opstinsko okruzno olimpijada mozgalice daroviti tezi zadaci 8 razred osmi'},
     {id:'g8-izvestaj',url:'/izvestaj.html?razred=8',area:'razred8',kind:'tool',t:L('Moj izveštaj napretka — 8. razred (A4 + JSON)','Мој извештај напретка — 8. разред (А4 + JSON)'),k:'izvestaj napredak ocene rezultati stampa pdf roditelji export import 8 razred osmi'},
     {id:'g8-testovi',url:'/oblast.html?razred=8&oblast=testovi',area:'razred8',kind:'area',t:L('8. razred: Vežbanje i testovi','8. разред: Вежбање и тестови'),k:'testovi pismeni zadatak priprema inicijalni zavrsni grupa a b 8 razred mala matura'}
   ];
@@ -701,7 +704,8 @@ registerItems([
     {id:'g8-test-linearne',url:'/lekcija.html?razred=8&id=g8-test-linearne',area:'razred8',kind:'test',t:P8('Završni test — Linearne jednačine i funkcija','Завршни тест — Линеарне једначине и функција'),k:'zavrsni test pismeni linearne jednacine nejednacine funkcija grafik nula paralelne 8 razred'},
     {id:'g8-test-sistemi',url:'/lekcija.html?razred=8&id=g8-test-sistemi',area:'razred8',kind:'test',t:P8('Završni test — Sistemi linearnih jednačina','Завршни тест — Системи линеарних једначина'),k:'zavrsni test pismeni sistemi zamena suprotni koeficijenti diskusija 8 razred'},
     {id:'g8-test-prizma-piramida',url:'/lekcija.html?razred=8&id=g8-test-prizma-piramida',area:'razred8',kind:'test',t:P8('Završni test — Prizma i piramida','Завршни тест — Призма и пирамида'),k:'zavrsni test pismeni kocka kvadar prizma piramida apotema tetraedar 8 razred'},
-    {id:'g8-test-obrtna-tela',url:'/lekcija.html?razred=8&id=g8-test-obrtna-tela',area:'razred8',kind:'test',t:P8('Završni test — Obrtna tela','Завршни тест — Обртна тела'),k:'zavrsni test pismeni obrtna tela valjak kupa lopta sfera isecak silos kapsula 8 razred'}
+    {id:'g8-test-obrtna-tela',url:'/lekcija.html?razred=8&id=g8-test-obrtna-tela',area:'razred8',kind:'test',t:P8('Završni test — Obrtna tela','Завршни тест — Обртна тела'),k:'zavrsni test pismeni obrtna tela valjak kupa lopta sfera isecak silos kapsula 8 razred'},
+    {id:'g8-probni-mala-matura',url:'/lekcija.html?razred=8&id=g8-probni-mala-matura',area:'razred8',kind:'test',t:P8('Probni završni ispit — Mala matura (Komplet A i B)','Пробни завршни испит — Мала матура (Комплет А и Б)'),k:'probni zavrsni ispit mala matura komplet a b 20 bodova 100 poena 8 razred'}
   );
   registerItems(items);
 })();

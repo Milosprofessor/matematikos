@@ -210,14 +210,14 @@ function renderHomeForGrade(){
           ? tx(`✓ Kompletan 6. razred (${readyCount} od ${areaKeys.length} oblasti · 48 lekcija · 720 zadataka · 6 laboratorija · 4 pismena · Podsetnik i Takmičarski kutak).`, `✓ Комплетан 6. разред (${readyCount} од ${areaKeys.length} области · 48 лекција · 720 задатака · 6 лабораторија · 4 писмена · Подсетник и Такмичарски кутак).`)
           : g===7
             ? tx(`✓ Kompletan 7. razred (${readyCount} od ${areaKeys.length} oblasti · 44 lekcije · 660 zadataka · 6 laboratorija · 4 pismena · Podsetnik i Takmičarski kutak).`, `✓ Комплетан 7. разред (${readyCount} од ${areaKeys.length} области · 44 лекције · 660 задатака · 6 лабораторија · 4 писмена · Подсетник и Такмичарски кутак).`)
-            : tx(`✓ Kompletan ${g}. razred (${readyCount} od ${areaKeys.length} oblasti spremno za učenje i vežbanje).`, `✓ Комплетан ${g}. разред (${readyCount} од ${areaKeys.length} области спремно за учење и вежбање).`))
+            : g===8
+              ? tx(`✓ Kompletan 8. razred (${readyCount} od ${areaKeys.length} oblasti · 40 lekcija · 600 zadataka · 6 laboratorija · 4 pismena + Probna Mala matura · Podsetnik i Takmičarski kutak).`, `✓ Комплетан 8. разред (${readyCount} од ${areaKeys.length} области · 40 лекција · 600 задатака · 6 лабораторија · 4 писмена + Пробна Мала матура · Подсетник и Такмичарски кутак).`)
+              : tx(`✓ Kompletan ${g}. razred (${readyCount} od ${areaKeys.length} oblasti spremno za učenje i vežbanje).`, `✓ Комплетан ${g}. разред (${readyCount} од ${areaKeys.length} области спремно за учење и вежбање).`))
       : tx(`Trenutno aktivnih oblasti (${g}. razred): ${readyCount} od ${areaKeys.length}. Ostale oblasti dodajemo redom po fazama.`, `Тренутно активних области (${g}. разред): ${readyCount} од ${areaKeys.length}. Остале области додајемо редом по фазама.`);
-    const promoHtml=(g===6||g===7)
+    const promoHtml=(g===6||g===7||g===8)
       ? `<a class="podsetnik-promo-card" href="${G.buildUrl('/podsetnik.html',{},g)}"><div class="podsetnik-promo-left"><span class="podsetnik-promo-icon" aria-hidden="true">📐</span><div><h3>${tx(`Podsetnik svih formula ${g}. razreda`,`Подсетник свих формула ${g}. разреда`)}</h3><p>${tx(`Sve ključne formule, pravila i zamke iz svih 6 oblasti ${g}. razreda na jednoj A4 stranici.`,`Све кључне формуле, правила и замке из свих 6 области ${g}. разреда на једној А4 страници.`)}</p></div></div><span class="podsetnik-promo-cta">${tx('Otvori podsetnik →','Отвори подсетник →')}</span></a>
   <a class="podsetnik-promo-card olymp-promo" href="${G.buildUrl('/takmicenje.html',{},g)}"><div class="podsetnik-promo-left"><span class="podsetnik-promo-icon olymp-icon" aria-hidden="true">🏆</span><div><h3>${tx(`Takmičarski kutak (${g}. razred)`,`Такмичарски кутак (${g}. разред)`)}</h3><p>${tx(`15 autorskih zadataka ranga Opštinskog i Okružnog takmičenja za ${g}. razred sa dokazima i A4 štampom.`,`15 ауторских задатака ранга Општинског и Окружног такмичења за ${g}. разред са доказима и А4 штампом.`)}</p></div></div><span class="podsetnik-promo-cta">${tx('Otvori takmičarski kutak →','Отвори такмичарски кутак →')}</span></a>`
-      : g===8
-        ? `<a class="podsetnik-promo-card" href="${G.buildUrl('/podsetnik.html',{},8)}"><div class="podsetnik-promo-left"><span class="podsetnik-promo-icon" aria-hidden="true">📐</span><div><h3>${tx('Podsetnik formula 8. razreda','Подсетник формула 8. разреда')}</h3><p>${tx('Sve ključne formule, pravila i zamke iz aktivnih oblasti 8. razreda na jednom mestu (A4 štampa).','Све кључне формуле, правила и замке из активних области 8. разреда на једном месту (А4 штампа).')}</p></div></div><span class="podsetnik-promo-cta">${tx('Otvori podsetnik →','Отвори подсетник →')}</span></a>`
-        : '';
+      : '';
 
     main.innerHTML=`
 <section class="home-hero"><div class="wrap home-hero-grid"><div>

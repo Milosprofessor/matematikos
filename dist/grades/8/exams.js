@@ -683,6 +683,114 @@ registerExams({
         answer:'a) P = 84π cm², V = 108π cm³;  b) H = 8 cm.'
       }
     ]
+  },
+
+  'g8-probni-mala-matura':{
+    title:'Probni završni ispit — Mala matura (Komplet A i Komplet B · 100 poena / 20 bodova)',
+    subtitle:'Kompletna simulacija Završnog ispita iz matematike (5–8. razred) kroz svih 5 ispitnih oblasti: Brojevi, Algebra i funkcije, Geometrija u ravni, Stereometrija i merenje, i Obrada podataka.',
+    durationMin:120,
+    tools:'Plava hemijska olovka, grafitna olovka, gumica, lenjir, trougao i šestar (bez digitrona)',
+    advice:'Rasporedi 120 minuta u 3 prolaza, proveri sve merne jedinice, uvrsti rešenja jednačina nazad radi provere i na kraju prepiši sve odgovore hemijskom olovkom!',
+    tasks:[
+      {
+        level:'basic',points:12,topic:'Domen 1 — Brojevi, procenti i stepeni',
+        prompt:'a) Izračunaj tačnu vrednost: (3/4 − 0,5) : (1/2)² + (−2)³ · (1/4).<br>b) Posle sniženja od 20%, a zatim još 10%, bicikl košta 21 600 din. Kolika je bila početna cena?',
+        hint:'a) 1/4 : 1/4 = 1;  b) 0,8 · 0,9 · x = 0,72x = 21 600!',
+        steps:['a) 1 + (−2) = −1.','b) 0,72x = 21 600 ⇒ x = 30 000 dinara.'],
+        rubric:'6 poena za a) + 6 poena za b).',
+        answer:'a) −1;  b) 30 000 dinara.'
+      },
+      {
+        level:'basic',points:14,topic:'Domen 2 — Polinomi i linearna nejednačina',
+        prompt:'a) Sredi izraz P(x) = (x + 3)² − (x − 2)(x + 2) i izračunaj P(−2).<br>b) Reši nejednačinu 7 − 2x > 13 i zapiši najveće celo rešenje.',
+        hint:'a) Pazi na minus ispred (x² − 4);  b) deljenje sa −2 okreće znak!',
+        steps:['a) P(x) = x² + 6x + 9 − x² + 4 = 6x + 13 ⇒ P(−2) = 1.','b) −2x > 6 ⇒ x < −3 ⇒ najveći ceo broj je −4.'],
+        rubric:'8 poena za a) + 6 poena za b).',
+        answer:'a) P(x) = 6x + 13, P(−2) = 1;  b) x < −3 (najveći ceo: −4).'
+      },
+      {
+        level:'medium',points:16,topic:'Domen 2 — Linearna funkcija i sistem jednačina',
+        prompt:'a) Odredi preseke prave 2x + y − 6 = 0 sa koordinatnim osama i površinu trougla koji gradi sa osama.<br>b) Reši sistem jednačina: 3x + 2y = 13 i 5x − 2y = 11.',
+        hint:'a) y = −2x + 6 ⇒ (0, 6) i (3, 0);  b) saberi jednačine direktno!',
+        steps:['a) A(3, 0), B(0, 6) ⇒ P = (3 · 6) / 2 = 9.','b) 8x = 24 ⇒ x = 3;  9 + 2y = 13 ⇒ y = 2 ⇒ (3, 2).'],
+        rubric:'8 poena za a) + 8 poena za b).',
+        answer:'a) A(3, 0), B(0, 6), P = 9;  b) (3, 2).'
+      },
+      {
+        level:'medium',points:18,topic:'Domen 3 — Geometrija u ravni (trapez, krug, sličnost)',
+        prompt:'a) Jednakokraki trapez ima osnovice a = 18 cm, b = 6 cm i krak c = 10 cm. Izračunaj površinu P.<br>b) Odnos obima dva slična trougla je 2 : 3. Ako je površina manjeg 20 cm², kolika je površina većeg?',
+        hint:'a) x = (18 − 6)/2 = 6 ⇒ h = 8 cm;  b) P₁ / P₂ = k² = 4 / 9!',
+        steps:['a) h = √(100 − 36) = 8 cm ⇒ P = ((18 + 6)/2) · 8 = 96 cm².','b) 20 / P₂ = 4 / 9 ⇒ P₂ = 45 cm².'],
+        rubric:'10 poena za a) + 8 poena za b).',
+        answer:'a) P = 96 cm²;  b) P₂ = 45 cm².'
+      },
+      {
+        level:'advanced',points:20,topic:'Domen 4 — Stereometrija i merenje (piramida, kupa, litri)',
+        prompt:'a) Akvarijum dimenzija 80 cm × 50 cm × 40 cm napunjen je do 75% visine. Koliko litara vode ima u njemu?<br>b) Pravilna četvorostrana piramida ima a = 10 cm i H = 12 cm. Izračunaj površinu P i zapreminu V.',
+        hint:'a) 8 × 5 × 4 dm = 160 l;  b) h = √(12² + 5²) = 13 cm!',
+        steps:['a) 0,75 · 160 = 120 litara.','b) h = 13 cm ⇒ P = 100 + 260 = 360 cm²;  V = (100 · 12)/3 = 400 cm³.'],
+        rubric:'8 poena za a) + 12 poena za b).',
+        answer:'a) 120 l;  b) P = 360 cm², V = 400 cm³.'
+      },
+      {
+        level:'advanced',points:20,topic:'Domen 5 — Obrada podataka i složeno obrtno telo',
+        prompt:'a) Na kružnom dijagramu ankete 120 učenika sektor za košarku ima ugao 108°. Koliko učenika i koliko % bira košarku?<br>b) Silos čine valjak (r = 3 m, H₁ = 6 m) i kupa (r = 3 m, H₂ = 4 m). Izračunaj ukupnu površinu P (sa dnom) i zapreminu V.',
+        hint:'a) 108 / 3,6 = 30%;  b) s = 5 m, P = B + M_valj + M_kup!',
+        steps:['a) 108 / 3,6 = 30% ⇒ 0,30 · 120 = 36 učenika.','b) s = 5 m ⇒ P = 9π + 36π + 15π = 60π m²;  V = 54π + 12π = 66π m³.'],
+        rubric:'8 poena za a) + 12 poena za b).',
+        answer:'a) 30% (36 učenika);  b) P = 60π m², V = 66π m³.'
+      }
+    ],
+    tasksB:[
+      {
+        level:'basic',points:12,topic:'Domen 1 — Brojevi, koreni i procenti',
+        prompt:'a) Izračunaj tačnu vrednost: √50 + √32 − 10/√2.<br>b) Posle poskupljenja od 25% ulaznica košta 1 500 din. Koliko je koštala pre poskupljenja?',
+        hint:'a) 5√2 + 4√2 − 5√2;  b) 1,25 · x = 1 500!',
+        steps:['a) 5√2 + 4√2 − 5√2 = 4√2.','b) x = 1 500 / 1,25 = 1 200 din.'],
+        rubric:'6 poena za a) + 6 poena za b).',
+        answer:'a) 4√2;  b) 1 200 din.'
+      },
+      {
+        level:'basic',points:14,topic:'Domen 2 — Rastavljanje polinoma i jednačina sa razlomcima',
+        prompt:'a) Rastavi potpuno na činioce: 5a² − 20.<br>b) Reši jednačinu: (x + 2)/3 − (x − 1)/4 = 2.',
+        hint:'a) Izvuci 5, pa razlika kvadrata;  b) pomnoži sve sa 12!',
+        steps:['a) 5(a² − 4) = 5(a − 2)(a + 2).','b) 4(x + 2) − 3(x − 1) = 24 ⇒ x + 11 = 24 ⇒ x = 13.'],
+        rubric:'6 poena za a) + 8 poena za b).',
+        answer:'a) 5(a − 2)(a + 2);  b) x = 13.'
+      },
+      {
+        level:'medium',points:16,topic:'Domen 2 — Linearna funkcija i tekstualni sistem',
+        prompt:'a) Odredi linearnu funkciju paralelnu pravoj y = 3x − 1 koja prolazi kroz tačku M(2, 8).<br>b) U kutiji ima 24 olovke (60 din) i flomastera (110 din) ukupne vrednosti 1 940 din. Koliko ima kojih?',
+        hint:'a) k = 3 ⇒ 8 = 6 + n;  b) x + y = 24 i 6x + 11y = 194!',
+        steps:['a) n = 2 ⇒ y = 3x + 2.','b) 5y = 50 ⇒ y = 10 flomastera, x = 14 olovaka.'],
+        rubric:'6 poena za a) + 10 poena za b).',
+        answer:'a) y = 3x + 2;  b) 14 olovaka i 10 flomastera.'
+      },
+      {
+        level:'medium',points:18,topic:'Domen 3 — Geometrija u ravni (romb, Euklid, krug)',
+        prompt:'a) Romb ima dijagonale d₁ = 10 cm i d₂ = 24 cm. Izračunaj obim O i površinu P romba.<br>b) U pravouglom trouglu visina na hipotenuzu deli hipotenuzu na p = 9 cm i q = 16 cm. Izračunaj visinu h i katete a, b.',
+        hint:'a) Polovine su 5 i 12 ⇒ a = 13;  b) h² = pq, a² = cp, b² = cq!',
+        steps:['a) a = 13 cm ⇒ O = 52 cm, P = 120 cm².','b) c = 25 ⇒ h = 12 cm, a = 15 cm, b = 20 cm.'],
+        rubric:'8 poena za a) + 10 poena za b).',
+        answer:'a) O = 52 cm, P = 120 cm²;  b) h = 12 cm, a = 15 cm, b = 20 cm.'
+      },
+      {
+        level:'advanced',points:20,topic:'Domen 4 — Stereometrija i merenje (brzina, kupa, lopta)',
+        prompt:'a) Voz se kreće brzinom 108 km/h. Izrazi brzinu u m/s i izračunaj pređeni put za 25 minuta.<br>b) Kupa ima poluprečnik r = 6 cm i visinu H = 8 cm. Izračunaj s, P, V i ugao razvijenog omotača α.',
+        hint:'a) 108/3,6 = 30 m/s, 25 min = 5/12 h;  b) s = 10 cm, α = (6/10)·360°!',
+        steps:['a) 30 m/s;  s = 108 · (5/12) = 45 km.','b) s = 10 cm;  P = 96π cm²;  V = 96π cm³;  α = 216°.'],
+        rubric:'8 poena za a) + 12 poena za b).',
+        answer:'a) 30 m/s, 45 km;  b) s = 10 cm, P = 96π cm², V = 96π cm³, α = 216°.'
+      },
+      {
+        level:'advanced',points:20,topic:'Domen 5 — Obrada podataka i lopta',
+        prompt:'a) Prosek 4 broja je 15, a prosek druga 2 broja je 21. Izračunaj prosek svih 6 brojeva i medijanu niza 14, 9, 20, 11, 16, 10.<br>b) Presek lopte ravni na rastojanju 6 cm od centra ima površinu 64π cm². Izračunaj R i površinu cele sfere P.',
+        hint:'a) (60 + 42)/6; sortiraj niz za medijanu;  b) r_p = 8 ⇒ R = 10!',
+        steps:['a) Prosek = 102 / 6 = 17;  sortirano 9,10,11,14,16,20 ⇒ medijana = 12,5.','b) r_p = 8 cm ⇒ R = √(36 + 64) = 10 cm ⇒ P = 400π cm².'],
+        rubric:'10 poena za a) + 10 poena za b).',
+        answer:'a) prosek 17, medijana 12,5;  b) R = 10 cm, P = 400π cm².'
+      }
+    ]
   }
 });
 
@@ -692,7 +800,8 @@ const testItems=[
   ['g8-test-linearne',null,L('Završni test — Linearne jednačine i funkcija','Завршни тест — Линеарне једначине и функција'),'test'],
   ['g8-test-sistemi',null,L('Završni test — Sistemi linearnih jednačina','Завршни тест — Системи линеарних једначина'),'test'],
   ['g8-test-prizma-piramida',null,L('Završni test — Prizma i piramida','Завршни тест — Призма и пирамида'),'test'],
-  ['g8-test-obrtna-tela',null,L('Završni test — Obrtna tela (valjak, kupa i lopta)','Завршни тест — Обртна тела (ваљак, купа и лопта)'),'test']
+  ['g8-test-obrtna-tela',null,L('Završni test — Obrtna tela (valjak, kupa i lopta)','Завршни тест — Обртна тела (ваљак, купа и лопта)'),'test'],
+  ['g8-probni-mala-matura',null,L('Probni završni ispit — Mala matura (Komplet A i B)','Пробни завршни испит — Мала матура (Комплет А и Б)'),'test']
 ];
 
 const testLessons={};

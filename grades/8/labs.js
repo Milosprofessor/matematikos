@@ -1057,14 +1057,182 @@ function mountRotationalLab(lessonId,slot){
   paint();
 }
 
+/* ==================== 6. LABORATORIJA: TRENAŽER ZA MALU MATURU ==================== */
+const MM_LAB_LESSONS=new Set([
+  'g8-mm-brojevi',
+  'g8-mm-algebra',
+  'g8-mm-planimetrija',
+  'g8-mm-stereometrija',
+  'g8-mm-podaci',
+  'g8-mm-strategija'
+]);
+
+function mountMalaMaturaLab(lessonId,slot){
+  if(!slot)return;
+  let mode=lessonId==='g8-mm-strategija'?'sim':'trainer';
+  let domFilter=lessonId==='g8-mm-brojevi'?'brojevi':lessonId==='g8-mm-algebra'?'algebra':lessonId==='g8-mm-planimetrija'?'geo':lessonId==='g8-mm-stereometrija'?'3d':lessonId==='g8-mm-podaci'?'podaci':'all';
+  let sBasic=8,sMed=6,sAdv=3;
+  let streak=0,solvedTotal=0,ch=null,chFeedback='';
+  const checks=[false,false,false,false,false,false];
+
+  const DOM_LABELS={
+    all:tx('Sve oblasti','Све области'),
+    brojevi:tx('Brojevi','Бројеви'),
+    algebra:tx('Algebra','Алгебра'),
+    geo:tx('Geometrija','Геометрија'),
+    '3d':tx('3D i mere','3D и мере'),
+    podaci:tx('Podaci','Подаци')
+  };
+
+  const BANK=[
+    {dom:'brojevi',q:tx('Posle popusta od 20% jakna košta 4 000 din. Kolika je bila početna cena (u din)?','После попуста од 20% јакна кошта 4 000 дин. Колика је била почетна цена (у дин)?'),ans:5000},
+    {dom:'brojevi',q:tx('Cena je snižena 20%, pa još 10%. Za koliko % je ukupno snižena?','Цена је снижена 20%, па још 10%. За колико % је укупно снижена?'),ans:28},
+    {dom:'brojevi',q:tx('Izračunaj tačnu vrednost: (2⁶ · 2⁻¹) / 2².','Израчунај тачну вредност: (2⁶ · 2⁻¹) / 2².'),ans:8},
+    {dom:'algebra',q:tx('Odredi nulu x₀ linearne funkcije y = 3x − 15.','Одреди нулу x₀ линеарне функције y = 3x − 15.'),ans:5},
+    {dom:'algebra',q:tx('Ako je a + b = 10 i ab = 21, koliko je a² + b²?','Ако је a + b = 10 и ab = 21, колико је a² + b²?'),ans:58},
+    {dom:'algebra',q:tx('Površina trougla koji prava y = −2x + 6 gradi sa koordinatnim osama je:','Површина троугла који права y = −2x + 6 гради са координатним осама је:'),ans:9},
+    {dom:'geo',q:tx('Dijagonale romba su 12 cm i 16 cm. Kolika je površina P romba (u cm²)?','Дијагонале ромба су 12 cm и 16 cm. Колика је површина P ромба (у cm²)?'),ans:96},
+    {dom:'geo',q:tx('Odnos stranica dva slična trougla je 2 : 3. Ako je P₁ = 20 cm², kolika je P₂?','Однос страница два слична троугла је 2 : 3. Ако је P₁ = 20 cm², колика је P₂?'),ans:45},
+    {dom:'geo',q:tx('U pravouglom trouglu visina deli hipotenuzu na p = 4 i q = 9. Kolika je visina h?','У правоуглом троуглу висина дели хипотенузу на p = 4 и q = 9. Колика је висина h?'),ans:6},
+    {dom:'3d',q:tx('Koliko litara vode staje u akvarijum 80 cm × 50 cm × 40 cm?','Колико литара воде стаје у акваријум 80 cm × 50 cm × 40 cm?'),ans:160},
+    {dom:'3d',q:tx('Pravilna četvorostrana piramida ima a = 10 cm i H = 12 cm. Kolika je V (u cm³)?','Правилна четворострана пирамида има a = 10 cm и H = 12 cm. Колика је V (у cm³)?'),ans:400},
+    {dom:'3d',q:tx('Izrazi brzinu 90 km/h u m/s.','Изрази брзину 90 km/h у m/s.'),ans:25},
+    {dom:'podaci',q:tx('Odredi medijanu niza: 14, 7, 19, 11, 15.','Одреди медијану низа: 14, 7, 19, 11, 15.'),ans:14},
+    {dom:'podaci',q:tx('Na kružnom dijagramu sektor ima ugao 108°. Koji je to procenat celine?','На кружном дијаграму сектор има угао 108°. Који је то проценат целине?'),ans:30},
+    {dom:'podaci',q:tx('Prosek 4 broja je 15, a druga 2 broja 21. Koliki je prosek svih 6 brojeva?','Просек 4 броја је 15, а друга 2 броја 21. Колики је просек свих 6 бројева?'),ans:17}
+  ];
+
+  const CHECKLIST=[
+    tx('Pročitao sam POSLEDNJU rečenicu svakog zadatka (r vs 2r, popust vs cena, x vs y)','Прочитао сам ПОСЛЕДЊУ реченицу сваког задатка (r vs 2r, попуст vs цена, x vs y)'),
+    tx('Proverio sam sve merne jedinice (cm/dm/m, litri, sati u minute ×60)','Проверио сам све мерне јединице (cm/dm/m, литри, сати у минуте ×60)'),
+    tx('Proverio sam znakove (− ispred zagrade, obrtanje znaka kod nejednačine)','Проверио сам знакове (− испред заграде, обртање знака код неједначине)'),
+    tx('Uvrstio sam rešenja jednačina i sistema nazad u početni tekst','Уврстио сам решења једначина и система назад у почетни текст'),
+    tx('Proverio sam faktor /3 kod piramide, kupe i lopte i tačan zapis sa π','Проверио сам фактор /3 код пирамиде, купе и лопте и тачан запис са π'),
+    tx('Svi konačni odgovori su čitko prepisani PLAVOM HEMIJSKOM olovkom','Сви коначни одговори су читко преписани ПЛАВОМ ХЕМИЈСКОМ оловком')
+  ];
+
+  function filteredBank(){return domFilter==='all'?BANK:BANK.filter(x=>x.dom===domFilter)}
+  function nextMmCh(keepFeedback=false){
+    const pool=filteredBank();
+    const prev=ch;
+    let pick=pool[Math.floor(Math.random()*pool.length)];
+    if(prev&&pool.length>1&&pick.q===prev.q)pick=pool[(pool.indexOf(prev)+1)%pool.length];
+    ch=pick;
+    if(!keepFeedback)chFeedback='';
+  }
+  nextMmCh();
+
+  function buildSimSvg(){
+    const total=sBasic+sMed+sAdv;
+    const pct=Math.round((total/20)*100);
+    const barW=Math.round((total/20)*260);
+    const status=total>=18?tx('ODLIČNA SPREMNOST (18–20/20)!','ОДЛИЧНА СПРЕМНОСТ (18–20/20)!'):total>=14?tx('VRLO DOBRA SPREMNOST (14–17/20)!','ВРЛО ДОБРА СПРЕМНОСТ (14–17/20)!'):total>=10?tx('SOLIDNA OSNOVA — VEŽBAJ SREDNJI NIVO!','СОЛИДНА ОСНОВА — ВЕЖБАЈ СРЕДЊИ НИВО!'):tx('FOKUSIRAJ SE PRVO NA OSNOVNI NIVO!','ФОКУСИРАЈ СЕ ПРВО НА ОСНОВНИ НИВО!');
+    const col=total>=18?'#059669':total>=14?'#0d6e7a':total>=10?'#5528c9':'#e11d48';
+    return `<svg class="g6-lab-svg" viewBox="0 0 640 216" role="img" aria-label="${tx('Simulacija rezultata na Maloj maturi','Симулација резултата на Малој матури')}">
+      <rect x="20" y="18" width="280" height="180" rx="14" fill="rgba(85,40,201,0.08)" stroke="#5528c9" stroke-width="1.6"/>
+      <text x="160" y="46" text-anchor="middle" font-size="13" font-weight="800" fill="#5528c9">${tx('RASPORED 20 MATURSKIH ZADATAKA','РАСПОРЕД 20 МАТУРСКИХ ЗАДАТАКА')}</text>
+      <text x="40" y="84" font-size="12.5" font-weight="800" fill="#059669">${tx('Osnovni','Основни')}: ${sBasic} / 9</text>
+      <rect x="160" y="72" width="120" height="14" rx="7" fill="rgba(5,150,105,0.16)"/><rect x="160" y="72" width="${Math.round((sBasic/9)*120)}" height="14" rx="7" fill="#059669"/>
+      <text x="40" y="122" font-size="12.5" font-weight="800" fill="#5528c9">${tx('Srednji','Средњи')}: ${sMed} / 7</text>
+      <rect x="160" y="110" width="120" height="14" rx="7" fill="rgba(85,40,201,0.16)"/><rect x="160" y="110" width="${Math.round((sMed/7)*120)}" height="14" rx="7" fill="#5528c9"/>
+      <text x="40" y="160" font-size="12.5" font-weight="800" fill="#e11d48">${tx('Napredni','Напредни')}: ${sAdv} / 4</text>
+      <rect x="160" y="148" width="120" height="14" rx="7" fill="rgba(225,29,72,0.16)"/><rect x="160" y="148" width="${Math.round((sAdv/4)*120)}" height="14" rx="7" fill="#e11d48"/>
+      <rect x="318" y="18" width="302" height="180" rx="14" fill="rgba(5,150,105,0.08)" stroke="${col}" stroke-width="1.8"/>
+      <text x="469" y="54" text-anchor="middle" font-size="13" font-weight="800" fill="currentColor">${tx('PROCENJENI REZULTAT','ПРОЦЕЊЕНИ РЕЗУЛТАТ')}</text>
+      <text x="469" y="102" text-anchor="middle" font-size="30" font-weight="800" fill="${col}">${total} / 20  (${pct}%)</text>
+      <rect x="339" y="120" width="260" height="16" rx="8" fill="rgba(128,128,128,0.18)"/><rect x="339" y="120" width="${barW}" height="16" rx="8" fill="${col}"/>
+      <text x="469" y="166" text-anchor="middle" font-size="11.8" font-weight="800" fill="${col}">${status}</text>
+      <text x="469" y="186" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">${tx('Svaki zadatak = 1 bod (5% testa) · 120 min','Сваки задатак = 1 бод (5% теста) · 120 мин')}</text>
+    </svg>`;
+  }
+
+  function paint(){
+    const checkedCnt=checks.filter(Boolean).length;
+    slot.innerHTML=`
+      <section id="lekcija-lab" class="studio-section" aria-label="${tx('Interaktivni trenažer za Malu maturu','Интерактивни тренажер за Малу матуру')}">
+        <div class="g6-lab-card">
+          <div class="g6-lab-head">
+            <div>
+              <span class="g6-lab-badge">🎓 ${tx('MATURSKI TRENAŽER · 8. RAZRED','МАТУРСКИ ТРЕНАЖЕР · 8. РАЗРЕД')}</span>
+              <h2>${tx('Završni ispit — brzi trenažer svih 5 oblasti i simulator bodova','Завршни испит — брзи тренажер свих 5 области и симулатор бодова')}</h2>
+            </div>
+            <div class="g6-lab-tabs" role="tablist">
+              <button type="button" class="g6-lab-btn ${mode==='trainer'?'active':''}" data-mm8-mode="trainer">🎯 ${tx('Brzi trenažer','Брзи тренажер')}</button>
+              <button type="button" class="g6-lab-btn ${mode==='sim'?'active':''}" data-mm8-mode="sim">📊 ${tx('Simulator bodova','Симулатор бодова')}</button>
+              <button type="button" class="g6-lab-btn ${mode==='check'?'active':''}" data-mm8-mode="check">✓ ${tx('Kontrolna lista','Контролна листа')}</button>
+            </div>
+          </div>
+          <div class="g6-lab-body">
+            ${mode==='trainer'?`
+              <div class="g6-lab-tabs" style="margin-bottom:12px">
+                ${Object.entries(DOM_LABELS).map(([k,lbl])=>`<button type="button" class="g6-lab-btn ${domFilter===k?'active':''}" data-mm8-dom="${k}">${lbl}</button>`).join('')}
+              </div>
+              <div class="g6-lab-challenge">
+                <p class="g6-lab-ch-q"><strong>[${DOM_LABELS[ch.dom]}]</strong> ${ch.q}</p>
+                <form class="g6-lab-ch-form" data-mm8-form>
+                  <input type="text" class="g6-lab-input" inputmode="decimal" autocomplete="off" placeholder="${tx('Unesi broj (npr. 28)','Унеси број (нпр. 28)')}" data-mm8-input>
+                  <button type="submit" class="g6-lab-btn active">${tx('Proveri','Провери')}</button>
+                  <button type="button" class="g6-lab-btn" data-mm8-next>↻ ${tx('Sledeći zadatak','Следећи задатак')}</button>
+                </form>
+                <p class="g6-lab-readout">${chFeedback||tx(`Tačan niz pogodaka: ${streak} · Ukupno rešeno u sesiji: ${solvedTotal}`,`Тачан низ погодака: ${streak} · Укупно решено у сесији: ${solvedTotal}`)}</p>
+              </div>
+            `:mode==='sim'?`
+              ${buildSimSvg()}
+              <div class="g6-lab-controls">
+                <label class="g6-lab-slider"><span>${tx('Osnovni nivo','Основни ниво')} (0–9): <b>${sBasic}</b></span><input type="range" min="0" max="9" step="1" value="${sBasic}" data-mm8-b></label>
+                <label class="g6-lab-slider"><span>${tx('Srednji nivo','Средњи ниво')} (0–7): <b>${sMed}</b></span><input type="range" min="0" max="7" step="1" value="${sMed}" data-mm8-m></label>
+                <label class="g6-lab-slider"><span>${tx('Napredni nivo','Напредни ниво')} (0–4): <b>${sAdv}</b></span><input type="range" min="0" max="4" step="1" value="${sAdv}" data-mm8-a></label>
+              </div>
+              <p class="g6-lab-readout">${tx('Primetite koliko vredi savršen osnovni + srednji nivo: 9 + 7 = 16/20 (80%) čak i pre naprednih zadataka!','Приметите колико вреди савршен основни + средњи ниво: 9 + 7 = 16/20 (80%) чак и пре напредних задатака!')}</p>
+            `:`
+              <div class="g6-lab-readout" style="text-align:left;line-height:1.8">
+                <strong>${tx(`Kontrolna lista pre predaje testa (${checkedCnt}/6):`,`Контролна листа пре предаје теста (${checkedCnt}/6):`)}</strong>
+                <div style="margin-top:8px;display:grid;gap:8px">
+                  ${CHECKLIST.map((txt,idx)=>`<label style="display:flex;align-items:flex-start;gap:10px;cursor:pointer"><input type="checkbox" data-mm8-chk="${idx}" ${checks[idx]?'checked':''} style="margin-top:4px;width:18px;height:18px"><span>${txt}</span></label>`).join('')}
+                </div>
+              </div>
+            `}
+          </div>
+        </div>
+      </section>
+    `;
+
+    slot.querySelectorAll('[data-mm8-mode]').forEach(btn=>btn.addEventListener('click',()=>{mode=btn.dataset.mm8Mode;paint()}));
+    slot.querySelectorAll('[data-mm8-dom]').forEach(btn=>btn.addEventListener('click',()=>{domFilter=btn.dataset.mm8Dom;nextMmCh();paint()}));
+    slot.querySelector('[data-mm8-b]')?.addEventListener('input',e=>{sBasic=Number(e.target.value);paint()});
+    slot.querySelector('[data-mm8-m]')?.addEventListener('input',e=>{sMed=Number(e.target.value);paint()});
+    slot.querySelector('[data-mm8-a]')?.addEventListener('input',e=>{sAdv=Number(e.target.value);paint()});
+    slot.querySelectorAll('[data-mm8-chk]').forEach(el=>el.addEventListener('change',e=>{checks[Number(e.target.dataset.mm8Chk)]=e.target.checked;paint()}));
+    slot.querySelector('[data-mm8-next]')?.addEventListener('click',()=>{nextMmCh();paint()});
+    slot.querySelector('[data-mm8-form]')?.addEventListener('submit',e=>{
+      e.preventDefault();
+      const raw=(slot.querySelector('[data-mm8-input]')?.value||'').trim().replace(',','.').replace('−','-');
+      const val=Number(raw);
+      if(!raw||!Number.isFinite(val)){
+        chFeedback=tx('Unesi broj (npr. 28).','Унеси број (нпр. 28).');
+      }else if(Math.abs(val-ch.ans)<1e-6){
+        streak++; solvedTotal++;
+        chFeedback=tx(`✅ Tačno! (Prethodni zadatak: ${fmtDec(ch.ans)}) · Niz: ${streak} · Ukupno: ${solvedTotal} — Probaj sledeći!`,`✅ Тачно! (Претходни задатак: ${fmtDec(ch.ans)}) · Низ: ${streak} · Укупно: ${solvedTotal} — Пробај следећи!`);
+        nextMmCh(true);
+      }else{
+        streak=0;
+        chFeedback=tx('❌ Pokušaj ponovo! Proveri formulu, merne jedinice i šta tačno pita zadatak.','❌ Покушај поново! Провери формулу, мерне јединице и шта тачно пита задатак.');
+      }
+      paint();
+    });
+  }
+  paint();
+}
+
 const g8LabsApi={
-  hasLab(id){return SIM_LAB_LESSONS.has(id)||LIN_LAB_LESSONS.has(id)||SYS_LAB_LESSONS.has(id)||PRISM_LAB_LESSONS.has(id)||ROT_LAB_LESSONS.has(id)},
+  hasLab(id){return SIM_LAB_LESSONS.has(id)||LIN_LAB_LESSONS.has(id)||SYS_LAB_LESSONS.has(id)||PRISM_LAB_LESSONS.has(id)||ROT_LAB_LESSONS.has(id)||MM_LAB_LESSONS.has(id)},
   mount(id,slot){
     if(SIM_LAB_LESSONS.has(id))mountSimilarityLab(id,slot);
     else if(LIN_LAB_LESSONS.has(id))mountLinearFuncLab(id,slot);
     else if(SYS_LAB_LESSONS.has(id))mountSystemsLab(id,slot);
     else if(PRISM_LAB_LESSONS.has(id))mountPrismPyramidLab(id,slot);
     else if(ROT_LAB_LESSONS.has(id))mountRotationalLab(id,slot);
+    else if(MM_LAB_LESSONS.has(id))mountMalaMaturaLab(id,slot);
   }
 };
 if(window.MatematikONGrades?.registerGradeLabs)window.MatematikONGrades.registerGradeLabs(8,g8LabsApi);

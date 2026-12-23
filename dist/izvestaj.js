@@ -73,7 +73,8 @@ const EXAM_LIST_BY_GRADE={
     {id:'g8-test-linearne',title:['Završni test — Linearne jednačine i funkcija','Завршни тест — Линеарне једначине и функција']},
     {id:'g8-test-sistemi',title:['Završni test — Sistemi linearnih jednačina','Завршни тест — Системи линеарних једначина']},
     {id:'g8-test-prizma-piramida',title:['Završni test — Prizma i piramida','Завршни тест — Призма и пирамида']},
-    {id:'g8-test-obrtna-tela',title:['Završni test — Obrtna tela','Завршни тест — Обртна тела']}
+    {id:'g8-test-obrtna-tela',title:['Završni test — Obrtna tela','Завршни тест — Обртна тела']},
+    {id:'g8-probni-mala-matura',title:['Probni završni ispit — Mala matura','Пробни завршни испит — Мала матура']}
   ]
 };
 
@@ -82,7 +83,8 @@ const G8_LESSON_IDS={
   'linearne-funkcije':['g8-linearne-jednacine','g8-linearne-nejednacine','g8-tekstualni-zadaci-jednacine','g8-pojam-funkcije','g8-linearna-funkcija','g8-grafik-nula-znak','g8-tok-paralelne-prave','g8-primena-linearne-funkcije'],
   'sistemi':['g8-jednacina-dve-nepoznate','g8-metoda-zamene','g8-metoda-suprotnih','g8-slozeni-sistemi','g8-diskusija-sistema','g8-primena-sistema'],
   'prizma-piramida':['g8-tacka-prava-ravan','g8-kocka-kvadar','g8-prava-prizma','g8-pravilna-prizma','g8-piramida-elementi','g8-cetvorostrana-piramida','g8-trostrana-sestostrana-piramida','g8-slozeni-prizma-piramida'],
-  'obrtna-tela':['g8-valjak','g8-valjak-presek','g8-kupa','g8-kupa-presek','g8-lopta','g8-slozena-obrtna']
+  'obrtna-tela':['g8-valjak','g8-valjak-presek','g8-kupa','g8-kupa-presek','g8-lopta','g8-slozena-obrtna'],
+  'mala-matura':['g8-mm-brojevi','g8-mm-algebra','g8-mm-planimetrija','g8-mm-stereometrija','g8-mm-podaci','g8-mm-strategija']
 };
 
 const G7_LESSON_IDS={
@@ -115,7 +117,7 @@ const AREAS_BY_GRADE={
   5:['prirodni','deljivost','skupovi','razlomci','geometrija'],
   6:['celi-brojevi','trougao','racionalni-brojevi','cetvorougao','povrsina','proporcionalnost'],
   7:['realni-brojevi','pitagora','stepeni','mnogougao','polinomi','krug-podaci'],
-  8:['slicnost','linearne-funkcije','sistemi','prizma-piramida','obrtna-tela']
+  8:['slicnost','linearne-funkcije','sistemi','prizma-piramida','obrtna-tela','mala-matura']
 };
 let statusBanner=null;
 
@@ -305,7 +307,7 @@ function render(){
   const rep6Url=G?G.buildUrl('/izvestaj.html',{},6):'/izvestaj.html?razred=6';
   const rep7Url=G?G.buildUrl('/izvestaj.html',{},7):'/izvestaj.html?razred=7';
   const rep8Url=G?G.buildUrl('/izvestaj.html',{},8):'/izvestaj.html?razred=8';
-  const hasOlymp=grade!==8;
+  const hasOlymp=true;
 
   document.title=tx(`Moj izveštaj napretka (${grade}. razred) — MatematikOS`,`Мој извештај напретка (${grade}. разред) — МатематикОШ`);
 
