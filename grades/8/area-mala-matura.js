@@ -18,14 +18,14 @@ const SVGS={
     <text x="129" y="138" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="700" fill="#0d6e7a">${s==='latn'?'Sniženje p%: × (1 − p/100)':'Снижење p%: × (1 − p/100)'}</text>
     <text x="129" y="164" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="700" fill="#059669">${s==='latn'?'Poskupljenje p%: × (1 + p/100)':'Поскупљење p%: × (1 + p/100)'}</text>
     <text x="129" y="196" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="#e11d48">${s==='latn'?'Razmera: a : b = c : d ⇒ ad = bc':'Размера: a : b = c : d ⇒ ad = bc'}</text>
-    <text x="129" y="226" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" font-weight="700" fill="var(--ppt-svg-muted)">−20% pa −10% ⇒ × 0,72 (NE −30%!)</text>
+    <text x="129" y="226" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" font-weight="700" fill="var(--ppt-svg-muted)">−20% ${s==='latn'?'pa':'па'} −10% ⇒ × 0,72 (${s==='latn'?'NE':'НЕ'} −30%!)</text>
     <rect x="248" y="54" width="206" height="190" rx="14" fill="rgba(13,110,122,0.09)" stroke="#0d6e7a" stroke-width="1.8"/>
     <text x="351" y="80" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#0d6e7a">${s==='latn'?'STEPENI I KORENI':'СТЕПЕНИ И КОРЕНИ'}</text>
     <text x="351" y="108" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="var(--ppt-svg-ink)">aᵐ · aⁿ = aᵐ⁺ⁿ   |   a⁻ⁿ = 1/aⁿ</text>
     <text x="351" y="138" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#5528c9">a · 10ⁿ   (1 ≤ a &lt; 10)</text>
     <text x="351" y="168" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#059669">√(a²) = |a|   |   √(ab) = √a·√b</text>
     <text x="351" y="198" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#e11d48">√(a² + b²) ≠ a + b !</text>
-    <text x="351" y="226" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" font-weight="700" fill="var(--ppt-svg-muted)">a⁰ = 1 (za a ≠ 0)</text>
+    <text x="351" y="226" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" font-weight="700" fill="var(--ppt-svg-muted)">a⁰ = 1 (${s==='latn'?'za':'за'} a ≠ 0)</text>
     <text x="240" y="274" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="var(--ppt-svg-muted)">${s==='latn'?'Domen Brojevi nosi 4–5 lakih i srednjih bodova — čista preciznost!':'Домен Бројеви носи 4–5 лаких и средњих бодова — чиста прецизност!'}</text>
   `,'Mala matura — Brojevi i operacije'),
 
@@ -54,19 +54,19 @@ const SVGS={
     <text x="94" y="78" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#5528c9">${s==='latn'?'UGLOVI I △':'УГЛОВИ И △'}</text>
     <text x="94" y="108" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="var(--ppt-svg-ink)">α + β + γ = 180°</text>
     <text x="94" y="136" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="#e11d48">a² + b² = c²</text>
-    <text x="94" y="164" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="700" fill="#0d6e7a">h_c = ab / c</text>
-    <text x="94" y="192" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="700" fill="#059669">S_n = (n−2)·180°</text>
-    <text x="94" y="220" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" font-weight="700" fill="var(--ppt-svg-muted)">D_n = n(n−3)/2</text>
+    <text x="94" y="164" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="700" fill="#0d6e7a">h<tspan dy="3" font-size="8.5">c</tspan><tspan dy="-3"> = ab / c</tspan></text>
+    <text x="94" y="192" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="700" fill="#059669">S<tspan dy="3" font-size="8.5">n</tspan><tspan dy="-3"> = (n−2)·180°</tspan></text>
+    <text x="94" y="220" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" font-weight="700" fill="var(--ppt-svg-muted)">D<tspan dy="3" font-size="8">n</tspan><tspan dy="-3"> = n(n−3)/2</tspan></text>
     <rect x="172" y="54" width="136" height="190" rx="14" fill="rgba(13,110,122,0.09)" stroke="#0d6e7a" stroke-width="1.8"/>
     <text x="240" y="78" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#0d6e7a">${s==='latn'?'POVRŠINE I KRUG':'ПОВРШИНЕ И КРУГ'}</text>
-    <text x="240" y="108" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="var(--ppt-svg-ink)">P_△ = ah/2</text>
-    <text x="240" y="136" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="var(--ppt-svg-ink)">P_tr = (a+b)h/2</text>
-    <text x="240" y="164" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="#5528c9">P_romb = d₁d₂/2</text>
+    <text x="240" y="108" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="var(--ppt-svg-ink)">P<tspan dy="3" font-size="8">△</tspan><tspan dy="-3"> = ah/2</tspan></text>
+    <text x="240" y="136" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="var(--ppt-svg-ink)">P<tspan dy="3" font-size="8">${s==='latn'?'tr':'тр'}</tspan><tspan dy="-3"> = (a+b)h/2</tspan></text>
+    <text x="240" y="164" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="#5528c9">P<tspan dy="3" font-size="8">${s==='latn'?'romb':'ромб'}</tspan><tspan dy="-3"> = d₁d₂/2</tspan></text>
     <text x="240" y="192" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="#059669">O=2rπ | P=r²π</text>
-    <text x="240" y="220" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" font-weight="700" fill="#e11d48">α_cent = 2·β_per</text>
+    <text x="240" y="220" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" font-weight="700" fill="#e11d48">α<tspan dy="3" font-size="7.5">${s==='latn'?'c':'ц'}</tspan><tspan dy="-3"> = 2·β</tspan><tspan dy="3" font-size="7.5">${s==='latn'?'p':'п'}</tspan></text>
     <rect x="318" y="54" width="136" height="190" rx="14" fill="rgba(225,29,72,0.08)" stroke="#e11d48" stroke-width="1.8"/>
     <text x="386" y="78" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#e11d48">${s==='latn'?'SLIČNOST':'СЛИЧНОСТ'}</text>
-    <text x="386" y="108" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="var(--ppt-svg-ink)">UU | SUS | SSS</text>
+    <text x="386" y="108" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="var(--ppt-svg-ink)">${s==='latn'?'UU | SUS | SSS':'УУ | СУС | ССС'}</text>
     <text x="386" y="136" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="#0d6e7a">O₁ / O₂ = k</text>
     <text x="386" y="164" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#e11d48">P₁ / P₂ = k²</text>
     <text x="386" y="192" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="700" fill="#5528c9">h² = p · q</text>
@@ -78,11 +78,11 @@ const SVGS={
     <text x="240" y="32" text-anchor="middle" font-family="Manrope,sans-serif" font-size="15.5" font-weight="800" fill="var(--ppt-svg-ink)">${s==='latn'?'Mala matura — 3D tela i pretvaranje jedinica':'Мала матура — 3D тела и претварање јединица'}</text>
     <rect x="26" y="54" width="210" height="190" rx="14" fill="rgba(5,150,105,0.08)" stroke="#059669" stroke-width="1.8"/>
     <text x="131" y="80" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#059669">${s==='latn'?'3D TELA (SAŽETAK)':'3D ТЕЛА (САЖЕТАК)'}</text>
-    <text x="131" y="108" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="var(--ppt-svg-ink)">Prizma: 2B+M | B·H</text>
-    <text x="131" y="136" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#e11d48">Piramida: B+M | B·H/3</text>
-    <text x="131" y="164" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#5528c9">Valjak: 2rπ(r+H) | r²πH</text>
-    <text x="131" y="192" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#0d6e7a">Kupa: rπ(r+s) | r²πH/3</text>
-    <text x="131" y="220" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#059669">Lopta: 4R²π | (4/3)R³π</text>
+    <text x="131" y="108" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="var(--ppt-svg-ink)">${s==='latn'?'Prizma':'Призма'}: 2B+M | B·H</text>
+    <text x="131" y="136" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#e11d48">${s==='latn'?'Piramida':'Пирамида'}: B+M | B·H/3</text>
+    <text x="131" y="164" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#5528c9">${s==='latn'?'Valjak':'Ваљак'}: 2rπ(r+H) | r²πH</text>
+    <text x="131" y="192" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#0d6e7a">${s==='latn'?'Kupa':'Купа'}: rπ(r+s) | r²πH/3</text>
+    <text x="131" y="220" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#059669">${s==='latn'?'Lopta':'Лопта'}: 4R²π | (4/3)R³π</text>
     <rect x="248" y="54" width="206" height="190" rx="14" fill="rgba(85,40,201,0.09)" stroke="#5528c9" stroke-width="1.8"/>
     <text x="351" y="80" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#5528c9">${s==='latn'?'PRETVARANJE JEDINICA':'ПРЕТВАРАЊЕ ЈЕДИНИЦА'}</text>
     <text x="351" y="108" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="var(--ppt-svg-ink)">1 m = 10 dm = 100 cm</text>
@@ -125,17 +125,17 @@ const SVGS={
     <rect x="26" y="54" width="136" height="190" rx="14" fill="rgba(5,150,105,0.10)" stroke="#059669" stroke-width="1.8"/>
     <text x="94" y="80" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#059669">${s==='latn'?'1. PROLAZ (35 min)':'1. ПРОЛАЗ (35 мин)'}</text>
     <text x="94" y="110" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="var(--ppt-svg-ink)">${s==='latn'?'Osnovni nivo':'Основни ниво'}</text>
-    <text x="94" y="136" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="700" fill="#059669">8–9 zadataka</text>
+    <text x="94" y="136" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="700" fill="#059669">${s==='latn'?'8–9 zadataka':'8–9 задатака'}</text>
     <text x="94" y="168" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" font-weight="700" fill="var(--ppt-svg-muted)">${s==='latn'?'Sigurni bodovi':'Сигурни бодови'}</text>
     <text x="94" y="192" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" font-weight="700" fill="var(--ppt-svg-muted)">${s==='latn'?'Bez žurbe!':'Без журбе!'}</text>
-    <text x="94" y="220" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="#059669">✓ 45% testa!</text>
+    <text x="94" y="220" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="#059669">${s==='latn'?'✓ 45% testa!':'✓ 45% теста!'}</text>
     <rect x="172" y="54" width="136" height="190" rx="14" fill="rgba(85,40,201,0.09)" stroke="#5528c9" stroke-width="1.8"/>
     <text x="240" y="80" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#5528c9">${s==='latn'?'2. PROLAZ (50 min)':'2. ПРОЛАЗ (50 мин)'}</text>
     <text x="240" y="110" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="var(--ppt-svg-ink)">${s==='latn'?'Srednji nivo':'Средњи ниво'}</text>
-    <text x="240" y="136" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="700" fill="#5528c9">7–8 zadataka</text>
+    <text x="240" y="136" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="700" fill="#5528c9">${s==='latn'?'7–8 zadataka':'7–8 задатака'}</text>
     <text x="240" y="168" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" font-weight="700" fill="var(--ppt-svg-muted)">${s==='latn'?'Piši postupak':'Пиши поступак'}</text>
     <text x="240" y="192" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" font-weight="700" fill="var(--ppt-svg-muted)">${s==='latn'?'Crtaj skice!':'Цртај скице!'}</text>
-    <text x="240" y="220" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="#5528c9">✓ do 80%!</text>
+    <text x="240" y="220" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="#5528c9">${s==='latn'?'✓ do 80%!':'✓ до 80%!'}</text>
     <rect x="318" y="54" width="136" height="190" rx="14" fill="rgba(225,29,72,0.08)" stroke="#e11d48" stroke-width="1.8"/>
     <text x="386" y="80" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#e11d48">${s==='latn'?'3. PROLAZ (35 min)':'3. ПРОЛАЗ (35 мин)'}</text>
     <text x="386" y="110" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="var(--ppt-svg-ink)">${s==='latn'?'Napredni + Provera':'Напредни + Провера'}</text>
@@ -423,7 +423,7 @@ R({
     visualLead:'Prvo uskladi jedinice, pa tek onda računaj P ili V:',
     cases:[
       {label:'Pretvaranje u litre',rule:'Pretvori mere u dm ⇒ V u dm³ je ODMAH u litrima!',example:'Akvarijum 80×50×40 cm = 8×5×4 dm = 160 dm³ = 160 l'},
-      {label:'Prizma vs Piramida',rule:'Prizma: 2B + M, B·H;  Piramida: B + M, B·H/3!',example:'Kocka a = 6 ⇒ V = 216; piramida iste B i H ⇒ V = 72'},
+      {label:'Prizma i piramida',rule:'Prizma: 2B + M, B·H;  Piramida: B + M, B·H/3!',example:'Kocka a = 6 ⇒ V = 216; piramida iste B i H ⇒ V = 72'},
       {label:'Valjak, Kupa, Lopta',rule:'Valjak r²πH, Kupa r²πH/3, Lopta (4/3)R³π!',example:'r = 3, H = 4 ⇒ V_valj = 36π, V_kup = 12π, V_lop(R=3) = 36π'},
       {label:'Vreme i brzina',rule:'s = v · t;  15 min = 0,25 h;  30 min = 0,5 h;  45 min = 0,75 h!',example:'72 km/h za 20 min (1/3 h) ⇒ s = 72 · (1/3) = 24 km'}
     ],
@@ -505,7 +505,7 @@ R({
     visualTitle:'Četiri tipična maturska zadatka iz Podataka',
     visualLead:'Pažljivo pročitaj skalu na osama i naslov svake kolone:',
     cases:[
-      {label:'Prosek iz tabele frekvencija',rule:'Saberi (ocena · broj učenika) i podeli UKUPNIM brojem učenika!',example:'2×4 + 3×8 + 4×10 + 5×6 = 102; ukupno 28 ⇒ 3,64'},
+      {label:'Prosek iz tabele frekvencija',rule:'Saberi (ocena · broj učenika) i podeli UKUPNIM brojem učenika!',example:'2×4 + 3×8 + 4×10 + 5×6 = 102; ukupno 28 ⇒ ≈ 3,64'},
       {label:'„Koliko fali za prosek?“',rule:'Ukupan zbir = (novi broj ocena) · (ciljani prosek)!',example:'Iz 4 kontrolna prosek 4,25 (zbir 17) ⇒ za 4,4 iz 5 (zbir 22) treba 5!'},
       {label:'Medijana i mod',rule:'Sortiraj rastuće! Za paran broj uzmi prosek 2 srednja!',example:'3, 5, 5, 7, 8, 12 ⇒ Medijana = (5+7)/2 = 6, Mod = 5'},
       {label:'Kružni dijagram',rule:'1% = 3,6°;  ako je dat ugao α ⇒ procenat = α / 3,6!',example:'Ugao 108° ⇒ 108 / 3,6 = 30% učenika!'}

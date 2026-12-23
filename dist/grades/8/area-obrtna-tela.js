@@ -127,12 +127,12 @@ const SVGS={
     <text x="116" y="238" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#0d6e7a">1 · B</text>
     <rect x="230" y="56" width="228" height="190" rx="14" fill="rgba(5,150,105,0.08)" stroke="#059669" stroke-width="1.8"/>
     <text x="344" y="82" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#059669">${s==='latn'?'ZLATNO PRAVILO SLOŽENIH TELA':'ЗЛАТНО ПРАВИЛО СЛОЖЕНИХ ТЕЛА'}</text>
-    <text x="344" y="110" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="var(--ppt-svg-ink)">V = V₁ + V₂   (ili V₁ − V₂)</text>
+    <text x="344" y="110" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="var(--ppt-svg-ink)">V = V₁ + V₂   (${s==='latn'?'ili':'или'} V₁ − V₂)</text>
     <text x="344" y="138" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#e11d48">P = B + M_valj + M_kup</text>
     <line x1="250" y1="154" x2="438" y2="154" stroke="var(--ppt-svg-border)" stroke-width="1.3"/>
     <text x="344" y="178" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#5528c9">${s==='latn'?'PRELIVANJE / PRETAPANJE':'ПРЕЛИВАЊЕ / ПРЕТАПАЊЕ'}</text>
-    <text x="344" y="204" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="var(--ppt-svg-ink)">V_ukupno = const!</text>
-    <text x="344" y="230" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="700" fill="#0d6e7a">n = V_veliko / V_malo</text>
+    <text x="344" y="204" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="var(--ppt-svg-ink)">V = const!</text>
+    <text x="344" y="230" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="700" fill="#0d6e7a">n = V₁ / V₂</text>
     <text x="240" y="274" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="var(--ppt-svg-muted)">${s==='latn'?'Kod površine P sabiraš SAMO spoljašnje zidove — nikad spoj!':'Код површине P сабираш САМО спољашње зидове — никад спој!'}</text>
   `,'Složena obrtna tela'),
 
@@ -159,7 +159,7 @@ const SVGS={
     <text x="386" y="166" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="700" fill="#e11d48">R² = d² + r_p²</text>
     <text x="386" y="196" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="700" fill="#5528c9">${s==='latn'?'Ostavi tačno π!':'Остави тачно π!'}</text>
     <text x="386" y="216" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" font-weight="700" fill="var(--ppt-svg-muted)">V_valj = 3·V_kup</text>
-    <text x="240" y="274" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="var(--ppt-svg-muted)">${s==='latn'?'Uvek proveri r vs 2r, Pitagoru za s i /3 kod kupe i lopte!':'Увек провери r и 2r, Питагору за s и /3 код купе и лопте!'}</text>
+    <text x="240" y="274" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="var(--ppt-svg-muted)">${s==='latn'?'Uvek proveri r i 2r, Pitagoru za s i /3 kod kupe i lopte!':'Увек провери r и 2r, Питагору за s и /3 код купе и лопте!'}</text>
   `,'Priprema za 4. pismeni zadatak')
 };
 
@@ -455,7 +455,7 @@ R({
     pitfall:'Najčešća greška: učenici pomešaju poluprečnik kružnog isečka sa poluprečnikom osnove r (zapamti: poluprečnik isečka je IZVODNICA s, a r je MANJI od s!).',
     wrongRight:[
       {wrong:'Kružni isečak poluprečnika 10 cm i ugla 180° savijen je u kupu ⇒ r = 10 cm.',right:'Poluprečnik isečka je IZVODNICA s = 10 cm ⇒ r = 10 · (180°/360°) = 5 cm!',why:'Kada saviješ polukrug u fišek, obim donjeg kruga je upola manji od celog kruga!'},
-      {wrong:'Ravnostrana kupa ima H = 2r.',right:'Ravnostrana kupa ima S = 2r (kraci = osnovica = 2r), dok je visina H = r√3!',why:'Kod jednakostraničnog trougla visina je (stranica · √3)/2 = r√3!'}
+      {wrong:'Ravnostrana kupa ima H = 2r.',right:'Ravnostrana kupa ima s = 2r (kraci = osnovica = 2r), dok je visina H = r√3!',why:'Kod jednakostraničnog trougla visina je (stranica · √3)/2 = r√3!'}
     ],
     quickChecks:[
       {q:'Kupa ima poluprečnik r = 3 cm i izvodnicu s = 12 cm. Koliki je centralni ugao α razvijenog omotača?',a:'α = (3 / 12) · 360° = (1/4) · 360° = 90°!'},
@@ -473,7 +473,7 @@ R({
         answer:'H = 12 cm,  s = 13 cm,  P = 90π cm²,  V = 100π cm³.'
       },
       {
-        title:'Ravnostrana kupa iz visine (Srednji)',
+        title:'Ravnostrana kupa iz poluprečnika (Srednji)',
         statement:'Ravnostrana kupa ima osnovni poluprečnik r = 6 cm. Izračunaj s, H, P i V kupe.',
         steps:[
           's = 2r = 12 cm;  H = r√3 = 6√3 cm.',
@@ -567,7 +567,7 @@ R({
       },
       {
         title:'Iz preseka do površine i zapremine lopte (Napredni)',
-        statement:'Površina preseka lopte ravni udaljenom 8 cm od centra iznosi 225π cm². Izračunaj P i V cele lopte.',
+        statement:'Površina preseka lopte ravni udaljenoj 8 cm od centra iznosi 225π cm². Izračunaj P i V cele lopte.',
         steps:[
           'r_p²π = 225π ⇒ r_p = 15 cm.',
           'R = √(d² + r_p²) = √(8² + 15²) = √(64 + 225) = √289 = 17 cm.',
@@ -601,7 +601,7 @@ R({
     formula:'Silos: P = B + M_valj + M_kup   |   Kapsula: P = M_valj + 4r²π   |   Pretapanje: V₁ = V₂',
     keyFacts:[
       'Silos / olovka (valjak + kupa istog r): P = r²π + 2rπH₁ + rπs  (samo 1 baza!);  V = r²πH₁ + (r²πH₂)/3.',
-      'Kapsula (valjak + po jedna polulopta na OBA kraja): dve polulopte zajedno čine CELU LOPTU ⇒ P = 2rπH + 4r²π, V = r²πH + (4/3)r³π!',
+      'Kapsula (valjak + po jedna polulopta na oba kraja): dve polulopte zajedno čine celu loptu ⇒ P = 2rπH + 4r²π, V = r²πH + (4/3)r³π!',
       'Valjak sa JEDNOM poluloptom na vrhu: P = r²π + 2rπH + 2r²π = 3r²π + 2rπH;  V = r²πH + (2/3)r³π.',
       'Ako pravougli trapez (osnovice a > b, visina h) rotira oko veće osnovice a, dobija se VALJAK (r = h, H = b) + KUPA (r = h, H = a − b)!'
     ],

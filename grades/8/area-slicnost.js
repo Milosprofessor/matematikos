@@ -18,9 +18,9 @@ const SVGS={
     <line x1="48" y1="130" x2="168" y2="130" stroke="#0d6e7a" stroke-width="5" stroke-linecap="round"/>
     <circle cx="48" cy="130" r="4" fill="#0d6e7a"/><circle cx="168" cy="130" r="4" fill="#0d6e7a"/>
     <text x="108" y="118" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#0d6e7a">b = 6 cm</text>
-    <line x1="48" y1="184" x2="148" y2="184" stroke="#e11d48" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="48" cy="184" r="4" fill="#e11d48"/><circle cx="148" cy="184" r="4" fill="#e11d48"/>
-    <text x="98" y="172" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#e11d48">c = 6 cm</text>
+    <line x1="48" y1="184" x2="168" y2="184" stroke="#e11d48" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="48" cy="184" r="4" fill="#e11d48"/><circle cx="168" cy="184" r="4" fill="#e11d48"/>
+    <text x="108" y="172" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#e11d48">c = 6 cm</text>
     <line x1="48" y1="230" x2="198" y2="230" stroke="#059669" stroke-width="5" stroke-linecap="round"/>
     <circle cx="48" cy="230" r="4" fill="#059669"/><circle cx="198" cy="230" r="4" fill="#059669"/>
     <text x="123" y="218" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#059669">d = 9 cm</text>
@@ -252,13 +252,13 @@ R({
       'Da primeniš obrnutu Talesovu teoremu za proveru da li su dve prave paralelne',
       'Da konstruišeš podelu duži na n jednakih delova ili u zadatoj razmeri m : n'
     ],
-    keyIdea:'Kada je AA₁ ∥ BB₁ na kracima ugla sa vrhom O, važe DVA pravila: 1) odsečci na kracima su proporcionalni (|OA| : |AB| = |OA₁| : |A₁B₁|); 2) paralelni odsečci idu preko dužina OD VRHA O (|OA| : |OB| = |AA₁| : |BB₁|)!',
+    keyIdea:'Kada je AA₁ ∥ BB₁ na kracima ugla sa vrhom O, važe DVA pravila: 1) odsečci na kracima su proporcionalni (|OA| : |AB| = |OA₁| : |A₁B₁|); 2) paralelni odsečci idu preko dužina od vrha O (|OA| : |OB| = |AA₁| : |BB₁|)!',
     formula:'|OA| : |AB| = |OA₁| : |A₁B₁|   |   |OA| : |OB| = |OA₁| : |OB₁| = |AA₁| : |BB₁|',
     keyFacts:[
       'Teorema važi i u „leptir” položaju (kada paralelne prave leže sa SUPROTNIH strana temena O): |OA| : |OB| = |OA₁| : |OB₁| = |AA₁| : |BB₁|.',
       'U trouglu ABC: ako je MN ∥ BC (M ∈ AB, N ∈ AC), tada je |AM| : |MB| = |AN| : |NC| i |AM| : |AB| = |MN| : |BC|.',
       'Obrnuta Talesova teorema: ako je |AM| : |MB| = |AN| : |NC| (u istom rasporedu tačaka), onda je MN ∥ BC!',
-      'Konstrukcija podele duži AB u razmeri m : n: povuci pomoćni poluprave iz A, nanesi m + n jednakih odsečaka, spoji poslednju tačku sa B i povuci paralelu kroz m-tu tačku.'
+      'Konstrukcija podele duži AB u razmeri m : n: povuci pomoćnu polupravu iz A, nanesi m + n jednakih odsečaka, spoji poslednju tačku sa B i povuci paralelu kroz m-tu tačku.'
     ],
     visualTitle:'Tri oblika Talesove teoreme',
     visualLead:'Pazi koje odsečke stavljaš u proporciju:',
@@ -270,7 +270,7 @@ R({
     ],
     strategy:[
       'Prvo obeleži teme ugla O (ili teme A trougla) i proveri da li zadatak traži odsečak na KRAKU ili PARALELNI odsečak!',
-      'Ako zadatak uključuje paralelne duži (|AA₁| i |BB₁| ili |MN| i |BC|), odmah izračunaj CELU stranicu |OB| = |OA| + |AB|!',
+      'Ako zadatak uključuje paralelne duži (|AA₁| i |BB₁| ili |MN| i |BC|), odmah izračunaj celu stranicu |OB| = |OA| + |AB|!',
       'Uvek uparuj odgovarajuće delove u istom smeru: (mali : veliki) = (mali : veliki).',
       'Za proveru paralelnosti (obrnuta teorema) skrati oba razlomka do kraja — ako su jednaki, prave su paralelne!'
     ],
@@ -339,7 +339,7 @@ R({
       'Da izračunaš koeficijent sličnosti k i nepoznate stranice trouglova u trapezu i složenim figurama'
     ],
     keyIdea:'Ne moramo proveravati svih 6 elemenata (3 ugla + 3 stranice)! Dovoljan je JEDAN od tri stava: UU (dva jednaka ugla — treći je automatski jednak!), SUS (dve proporcionalne stranice + jednak ugao IZMEĐU njih) ili SSS (sve tri stranice proporcionalne).',
-    formula:'△ABC ∼ △A₁B₁C₁ ⇔ α=α₁, β=β₁, γ=γ₁   |   a₁/a = b₁/b = c₁/c = k   |   Stavovi: UU, SUS, SSS',
+    formula:L('△ABC ∼ △A₁B₁C₁ ⇔ α=α₁, β=β₁, γ=γ₁   |   a₁/a = b₁/b = c₁/c = k   |   Stavovi: UU, SUS, SSS','△ABC ∼ △A₁B₁C₁ ⇔ α=α₁, β=β₁, γ=γ₁   |   a₁/a = b₁/b = c₁/c = k   |   Ставови: УУ, СУС, ССС'),
     keyFacts:[
       'Zapis △ABC ∼ △DEF ZNAČI tačan redosled temena: ∠A = ∠D, ∠B = ∠E, ∠C = ∠F i AB/DE = BC/EF = CA/FD!',
       'Stav UU je ubedljivo najčešći u zadacima — posebno kod pravouglih trouglova (dovoljan je JEDAN jednak oštar ugao!) i paralelnih pravih (saglasni/naizmenični uglovi).',

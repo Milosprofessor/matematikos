@@ -115,10 +115,10 @@ const SVGS={
     <rect x="30" y="58" width="200" height="84" rx="14" fill="rgba(85,40,201,0.09)" stroke="#5528c9" stroke-width="1.8"/>
     <text x="130" y="82" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#5528c9">${s==='latn'?'KUPOVINA / ULAZNICE':'КУПОВИНА / УЛАЗНИЦЕ'}</text>
     <text x="130" y="108" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="700" fill="var(--ppt-svg-ink)">3x + 2y = 410 | 2x + 5y = 420</text>
-    <text x="130" y="130" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="#059669">⇒ x = 110, y = 40 din</text>
+    <text x="130" y="130" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="#059669">⇒ x = 110, y = 40 ${s==='latn'?'din':'дин'}</text>
     <rect x="250" y="58" width="200" height="84" rx="14" fill="rgba(13,110,122,0.09)" stroke="#0d6e7a" stroke-width="1.8"/>
     <text x="350" y="82" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#0d6e7a">${s==='latn'?'DVOCIFRENI BROJEVI':'ДВОЦИФРЕНИ БРОЈЕВИ'}</text>
-    <text x="350" y="108" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="700" fill="var(--ppt-svg-ink)">ab = 10x + y  |  ba = 10y + x</text>
+    <text x="350" y="108" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="700" fill="var(--ppt-svg-ink)">x̄ȳ = 10x + y  |  ȳx̄ = 10y + x</text>
     <text x="350" y="130" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="#059669">x+y=11, y−x=3 ⇒ 47</text>
     <rect x="30" y="160" width="200" height="84" rx="14" fill="rgba(5,150,105,0.09)" stroke="#059669" stroke-width="1.8"/>
     <text x="130" y="184" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#059669">${s==='latn'?'ČAMAC I REKA':'ЧАМАЦ И РЕКА'}</text>
@@ -143,7 +143,7 @@ const SVGS={
     <text x="350" y="84" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#0d6e7a">${s==='latn'?'2. SISTEMI JEDNAČINA':'2. СИСТЕМИ ЈЕДНАЧИНА'}</text>
     <text x="350" y="114" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="700" fill="var(--ppt-svg-ink)">${s==='latn'?'Zamena &amp; Suprotni':'Замена &amp; Супротни'}</text>
     <text x="350" y="144" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="700" fill="#5528c9">${s==='latn'?'Zagrade i razlomci':'Заграде и разломци'}</text>
-    <text x="350" y="174" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="700" fill="#e11d48">a₁/a₂ vs b₁/b₂ vs c₁/c₂</text>
+    <text x="350" y="174" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="700" fill="#e11d48">a₁/a₂ , b₁/b₂ , c₁/c₂</text>
     <text x="350" y="206" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="700" fill="#059669">${s==='latn'?'Tekstualni problemi':'Текстуални проблеми'}</text>
     <text x="240" y="274" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="var(--ppt-svg-muted)">${s==='latn'?'Reši 3 primera + 6 zadataka i proveri rešenje u OBE jednačine!':'Реши 3 примера + 6 задатака и провери решење у ОБЕ једначине!'}</text>
   `,'Priprema za 2. pismeni zadatak')
@@ -488,8 +488,8 @@ R({
       {level:'basic',prompt:'Reši sistem: 2(x − 1) + y = 7 i x + 3(y − 1) = 9.',hint:'I: 2x + y = 9;  II: x + 3y = 12.',steps:['I: y = 9 − 2x ⇒ x + 3(9 − 2x) = 12 ⇒ −5x = −15 ⇒ x = 3, y = 3.'],answer:'(3, 3).'},
       {level:'basic',prompt:'Reši sistem: x/2 + y/2 = 4 i x/2 − y/4 = 1.',hint:'I (·2): x + y = 8;  II (·4): 2x − y = 4.',steps:['Sabiranjem: 3x = 12 ⇒ x = 4, y = 4.'],answer:'(4, 4).'},
       {level:'medium',prompt:'Reši sistem: 3(x + 1) − 2(y − 2) = 12 i 2(x − 1) + (y + 3) = 9.',hint:'I: 3x − 2y = 5;  II: 2x + y = 8!',steps:['II·2: 4x + 2y = 16; sabiranjem sa I: 7x = 21 ⇒ x = 3, y = 2.'],answer:'(3, 2).'},
-      {level:'medium',prompt:'Reši sistem: x/3 + y/2 = 4 i x/6 − y/4 = −1/2.',hint:'I (·6): 2x + 3y = 24;  II (·12): 2x − 3y = −6!',steps:['Sabiranjem: 4x = 18 ⇒ x = 4,5;  9 + 3y = 24 ⇒ y = 5.'],answer:'(4,5, 5).'},
-      {level:'advanced',prompt:'Reši sistem: (x + 2)/3 + (y − 1)/2 = 3 i (x − 1)/2 − (y + 1)/4 = 0.',hint:'I (·6): 2x + 3y = 17;  II (·4): 2x − y = 3!',steps:['I − II: 4y = 14 ⇒ y = 3,5;  2x = 6,5 ⇒ x = 3,25.'],answer:'(3,25, 3,5).'},
+      {level:'medium',prompt:'Reši sistem: x/3 + y/2 = 4 i x/6 − y/4 = −1/2.',hint:'I (·6): 2x + 3y = 24;  II (·12): 2x − 3y = −6!',steps:['Sabiranjem: 4x = 18 ⇒ x = 4,5;  9 + 3y = 24 ⇒ y = 5.'],answer:'(4,5; 5).'},
+      {level:'advanced',prompt:'Reši sistem: (x + 2)/3 + (y − 1)/2 = 3 i (x − 1)/2 − (y + 1)/4 = 0.',hint:'I (·6): 2x + 3y = 17;  II (·4): 2x − y = 3!',steps:['I − II: 4y = 14 ⇒ y = 3,5;  2x = 6,5 ⇒ x = 3,25.'],answer:'(3,25; 3,5).'},
       {level:'advanced',prompt:'Reši sistem: (2x − 1)/3 + (y + 1)/2 = 3 i (x + 2)/4 − (y − 1)/2 = 0.',hint:'I (·6): 4x + 3y = 17;  II (·4): x − 2y = −4!',steps:['Iz II: x = 2y − 4 ⇒ 4(2y − 4) + 3y = 17 ⇒ 11y = 33 ⇒ y = 3, x = 2.'],answer:'(2, 3).'}
     ]
   },
@@ -592,7 +592,7 @@ R({
       'Da rešiš zadatke o kretanju čamca niz reku (v + r) i uz reku (v − r) i geometrijske probleme'
     ],
     keyIdea:'Svaki tekstualni zadatak sa dve nepoznate krije TAČNO DVE nezavisne informacije (npr. ukupan broj predmeta + ukupna cena; ili vožnja niz reku + vožnja uz reku). Napiši jasnu legendu za x i y, postavi obe jednačine i reši!',
-    formula:'ab = 10x + y   |   ba = 10y + x   |   Niz reku: v + r   |   Uz reku: v − r',
+    formula:'x̄ȳ = 10x + y   |   ȳx̄ = 10y + x   |   Niz reku: v + r   |   Uz reku: v − r',
     keyFacts:[
       'Kod dvocifrenog broja: cifra desetica x i cifra jedinica y daju vrednost 10x + y (NIKADA x + y ili xy)!',
       'Kada se cifre zamene, novi broj je 10y + x, a razlika (10y + x) − (10x + y) = 9(y − x) je uvek deljiva sa 9!',
@@ -678,7 +678,7 @@ R({
       'Da uradiš diskusiju broja rešenja sistema sa parametrom i rešiš tekstualni zadatak (kupovina/cifre/reka)'
     ],
     keyIdea:'Na 2. pismenom zadatku obično dolaze: 1) analiza linearne funkcije + paralelna prava; 2) grafičko rešavanje sistema; 3) složen sistem sa razlomcima; 4) diskusija sistema sa parametrom; 5) tekstualni zadatak sistemom!',
-    formula:'y = kx + n   |   p₁ ∥ p₂ ⇔ k₁ = k₂   |   ax + by = c   |   a₁/a₂ vs b₁/b₂ vs c₁/c₂',
+    formula:'y = kx + n   |   p₁ ∥ p₂ ⇔ k₁ = k₂   |   ax + by = c   |   a₁/a₂, b₁/b₂ i c₁/c₂',
     keyFacts:[
       'Grafički presek dve prave i algebarsko rešenje njihovog sistema su UVEK ISTI uređeni par (x, y)!',
       'Kod složenog sistema uvek prvo sredi OBE jednačine u oblik ax + by = c, pa tek onda biraj Zamenu ili Suprotne.',

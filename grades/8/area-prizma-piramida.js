@@ -933,7 +933,7 @@ R({
       {q:'Kolika je prostorna dijagonala kvadra ivica 3, 4 i 12 cm?',a:'D = √(9 + 16 + 144) = 13 cm.'},
       {q:'Osnovna ivica četvorostrane piramide je 12 cm, a apotema 10 cm. Kolika je visina H?',a:'a/2 = 6 ⇒ H = √(100 − 36) = 8 cm.'}
     ],
-    remember:'Prizma (2B, B·H) vs Piramida (1B, B·H/3)! Karakteristični trouglovi: h²=H²+r², s²=H²+R², s²=h²+(a/2)²!',
+    remember:'Prizma (2B, B·H) naspram piramide (1B, B·H/3)! Karakteristični trouglovi: h²=H²+r², s²=H²+R², s²=h²+(a/2)²!',
     examples:[
       {
         title:'Kvadar i prava prizma za 3. pismeni (Osnovni/Srednji)',

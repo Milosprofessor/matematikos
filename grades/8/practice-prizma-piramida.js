@@ -33,7 +33,7 @@ const templates=[
     ['AD i B₁C₁','Paralelne','AD ∥ BC i BC ∥ B₁C₁ ⇒ paralelne prave.','AD ∥ BC и BC ∥ B₁C₁ ⇒ паралелне праве.']
   ],v=>({
     prompt:L(`Na kocki ABCDA₁B₁C₁D₁ kakav je međusobni položaj pravih <b>${v[0]}</b>?`,
-             `На коцки ABCDA₁B₁C₁D₁ какав је међусобни положај правих <b>${v[0]}</b>?`),
+             `На коцки ABCDA₁B₁C₁D₁ какав је међусобни положај правих <b>${v[0].replace(' i ',' и ')}</b>?`),
     answer:v[1],
     choices:REL_CHOICES,
     hint:L('Zamisli kocku (učionicu): proveri da li imaju zajedničko teme, da li su istog pravca ili su u različitim ravnima!','Замисли коцку (учионицу): провери да ли имају заједничко теме, да ли су истог правца или су у различитим равнима!'),

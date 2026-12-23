@@ -263,7 +263,7 @@ registerExams({
       {
         level:'basic',points:12,topic:'Linearna jednačina sa razlomcima',
         prompt:'Reši jednačinu i uradi proveru: (x + 1)/3 − (x − 2)/4 = 1.',
-        hint:'Pomnoži CELU jednačinu sa NZS(3, 4) = 12 (i broj 1 na desnoj strani!) i pazi na minus ispred druge zagrade.',
+        hint:'Pomnoži celu jednačinu sa NZS(3, 4) = 12 (i broj 1 na desnoj strani!) i pazi na minus ispred druge zagrade.',
         steps:['4(x + 1) − 3(x − 2) = 12 ⇒ 4x + 4 − 3x + 6 = 12.','x + 10 = 12 ⇒ x = 2. Provera: 3/3 − 0/4 = 1 ✓.'],
         rubric:'6 poena množenje sa 12 i zagrade + 6 poena rešenje i provera.',
         answer:'x = 2.'
@@ -298,7 +298,7 @@ registerExams({
         hint:'y = −2x + 6 ⇒ k = −2 < 0 (opadajuća!); pazi na znak kod −2x + 6 > 0!',
         steps:['y = −2x + 6 ⇒ k = −2 (opadajuća), n = 6, Oy: (0, 6).','Nula: −2x + 6 = 0 ⇒ x₀ = 3, Ox: (3, 0).','Znak: y > 0 za x < 3; y < 0 za x > 3.','Površina: P = (|3| · |6|) / 2 = 9.'],
         rubric:'4 poena oblik i tok + 6 poena preseci i nula + 5 poena znak + 5 poena površina.',
-        answer:'y = −2x + 6, opadajuća, x₀ = 3, (0, 6), y > 0 za x < 3, P = 9.'
+        answer:'y = −2x + 6, opadajuća, x₀ = 3, (0, 6), y > 0 za x < 3, y < 0 za x > 3, P = 9.'
       },
       {
         level:'advanced',points:20,topic:'Paralelna prava i poređenje tarifa',
@@ -348,7 +348,7 @@ registerExams({
         hint:'y = 3x − 6 ⇒ k = 3 > 0 (rastuća), n = −6!',
         steps:['y = 3x − 6 ⇒ k = 3 (rastuća), n = −6, Oy: (0, −6).','Nula: 3x − 6 = 0 ⇒ x₀ = 2, Ox: (2, 0).','Znak: y > 0 za x > 2; y < 0 za x < 2.','Površina: P = (|2| · |−6|) / 2 = 6.'],
         rubric:'4 poena oblik i tok + 6 poena preseci i nula + 5 poena znak + 5 poena površina.',
-        answer:'y = 3x − 6, rastuća, x₀ = 2, (0, −6), y > 0 za x > 2, P = 6.'
+        answer:'y = 3x − 6, rastuća, x₀ = 2, (0, −6), y > 0 za x > 2, y < 0 za x < 2, P = 6.'
       },
       {
         level:'advanced',points:20,topic:'Paralelna prava i primena (rezervoar)',

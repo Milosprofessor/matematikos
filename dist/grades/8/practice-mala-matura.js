@@ -24,7 +24,7 @@ const templates=[
     [25,2400,3200]
   ],v=>({
     prompt:L(`Posle sniženja od <b>${v[0]}%</b> jakna košta <b>${v[1]} din</b>. Koliko je koštala pre sniženja (u din)?`,
-             `После снижења од <b>${v[0]}%</b> јакна кошта <b>${v[1]} din</b>. Колико је коштала пре снижења (у din)?`),
+             `После снижења од <b>${v[0]}%</b> јакна кошта <b>${v[1]} дин</b>. Колико је коштала пре снижења (у дин)?`),
     answer:v[2],
     unit:L('din','дин'),
     hint:L(`Nova cena je ${100-v[0]}% stare cene ⇒ x = ${v[1]} / ${(100-v[0])/100}!`,`Нова цена је ${100-v[0]}% старе цене ⇒ x = ${v[1]} / ${(100-v[0])/100}!`),
@@ -222,14 +222,18 @@ const templates=[
     [5,10,3,18,13],
     [4,20,4,26,23],
     [3,14,3,22,18]
-  ],v=>({
-    prompt:L(`Aritmetička sredina <b>${v[0]} broja</b> iznosi <b>${v[1]}</b>, a aritmetička sredina druga <b>${v[2]} broja</b> iznosi <b>${v[3]}</b>. Koliki je prosek svih <b>${v[0]+v[2]} brojeva</b> zajedno?`,
-             `Аритметичка средина <b>${v[0]} броја</b> износи <b>${v[1]}</b>, а аритметичка средина друга <b>${v[2]} броја</b> износи <b>${v[3]}</b>. Колики је просек свих <b>${v[0]+v[2]} бројева</b> заједно?`),
-    answer:v[4],
-    hint:L('Nađi oba zbira (n₁·p₁ + n₂·p₂), pa podeli ukupnim brojem (n₁ + n₂)!','Нађи оба збира (n₁·p₁ + n₂·p₂), па подели укупним бројем (n₁ + n₂)!'),
-    steps:[L(`(${v[0]}·${v[1]} + ${v[2]}·${v[3]}) / ${v[0]+v[2]} = ${v[0]*v[1]+v[2]*v[3]} / ${v[0]+v[2]} = ${v[4]}.`,
-             `(${v[0]}·${v[1]} + ${v[2]}·${v[3]}) / ${v[0]+v[2]} = ${v[0]*v[1]+v[2]*v[3]} / ${v[0]+v[2]} = ${v[4]}.`)]
-  })),
+  ],v=>{
+    const b1Lat=v[0]>=5?'brojeva':'broja', b1Cyr=v[0]>=5?'бројева':'броја';
+    const b2Lat=v[2]>=5?'brojeva':'broja', b2Cyr=v[2]>=5?'бројева':'броја';
+    return {
+      prompt:L(`Aritmetička sredina <b>${v[0]} ${b1Lat}</b> iznosi <b>${v[1]}</b>, a aritmetička sredina druga <b>${v[2]} ${b2Lat}</b> iznosi <b>${v[3]}</b>. Koliki je prosek svih <b>${v[0]+v[2]} brojeva</b> zajedno?`,
+               `Аритметичка средина <b>${v[0]} ${b1Cyr}</b> износи <b>${v[1]}</b>, а аритметичка средина друга <b>${v[2]} ${b2Cyr}</b> износи <b>${v[3]}</b>. Колики је просек свих <b>${v[0]+v[2]} бројева</b> заједно?`),
+      answer:v[4],
+      hint:L('Nađi oba zbira (n₁·p₁ + n₂·p₂), pa podeli ukupnim brojem (n₁ + n₂)!','Нађи оба збира (n₁·p₁ + n₂·p₂), па подели укупним бројем (n₁ + n₂)!'),
+      steps:[L(`(${v[0]}·${v[1]} + ${v[2]}·${v[3]}) / ${v[0]+v[2]} = ${v[0]*v[1]+v[2]*v[3]} / ${v[0]+v[2]} = ${v[4]}.`,
+               `(${v[0]}·${v[1]} + ${v[2]}·${v[3]}) / ${v[0]+v[2]} = ${v[0]*v[1]+v[2]*v[3]} / ${v[0]+v[2]} = ${v[4]}.`)]
+    };
+  }),
 
   /* 6. Strategija i maturske zamke (15 varijanti) */
   N('mm6-b-time','basic','g8-mm-strategija',[
@@ -267,8 +271,8 @@ const templates=[
     [25,14,11,5,5],
     [35,22,18,10,5]
   ],v=>({
-    prompt:L(`U odeljenju od <b>${v[0]} učenika</b> njih <b>${v[1]}</b> ide na engleski, <b>${v[2]}</b> na nemački, a <b>${v[3]}</b> na oba jezika. Koliko učenika ne ide <b>nijedan</b> od ta dva jezika?`,
-             `У одељењу од <b>${v[0]} ученика</b> њих <b>${v[1]}</b> иде на енглески, <b>${v[2]}</b> на немачки, а <b>${v[3]}</b> на оба језика. Колико ученика не иде <b>ниједан</b> од та два језика?`),
+    prompt:L(`U odeljenju od <b>${v[0]} učenika</b> njih <b>${v[1]}</b> ide na engleski, <b>${v[2]}</b> na nemački, a <b>${v[3]}</b> na oba jezika. Koliko učenika ne ide <b>ni na jedan</b> od ta dva jezika?`,
+             `У одељењу од <b>${v[0]} ученика</b> њих <b>${v[1]}</b> иде на енглески, <b>${v[2]}</b> на немачки, а <b>${v[3]}</b> на оба језика. Колико ученика не иде <b>ни на један</b> од та два језика?`),
     answer:v[4],
     hint:L('Broj učenika u bar jednoj sekciji je |E ∪ N| = E + N − (E ∩ N)!','Број ученика у бар једној секцији је |E ∪ N| = E + N − (E ∩ N)!'),
     steps:[L(`|E ∪ N| = ${v[1]} + ${v[2]} − ${v[3]} = ${v[1]+v[2]-v[3]} ⇒ nijedan: ${v[0]} − ${v[1]+v[2]-v[3]} = ${v[4]}.`,

@@ -69,18 +69,18 @@ const templates=[
     };
   }),
   C('lf1-a-disc','advanced','g8-linearne-jednacine',[
-    ['2(x + 3) − 5 = 2x + 1','Beskonačno mnogo rešenja','2x + 1 = 2x + 1 ⇒ 0 · x = 0 ⇒ beskonačno mnogo rešenja (x ∈ R).'],
-    ['3(x − 1) = 3x + 4','Nema rešenja (S = ∅)','3x − 3 = 3x + 4 ⇒ 0 · x = 7 ⇒ nema rešenja (S = ∅).'],
-    ['5(x − 2) + 10 = 5x','Beskonačno mnogo rešenja','5x − 10 + 10 = 5x ⇒ 0 · x = 0 ⇒ beskonačno mnogo rešenja.'],
-    ['4x − 7 = 2x + 9','Jedinstveno rešenje','2x = 16 ⇒ x = 8 (jedinstveno rešenje).'],
-    ['2(3x + 1) − 6x = 5','Nema rešenja (S = ∅)','6x + 2 − 6x = 5 ⇒ 0 · x = 3 ⇒ nema rešenja (S = ∅).']
+    ['2(x + 3) − 5 = 2x + 1','Beskonačno mnogo rešenja','2x + 1 = 2x + 1 ⇒ 0 · x = 0 ⇒ beskonačno mnogo rešenja (x ∈ R).','2x + 1 = 2x + 1 ⇒ 0 · x = 0 ⇒ бесконачно много решења (x ∈ R).'],
+    ['3(x − 1) = 3x + 4','Nema rešenja (S = ∅)','3x − 3 = 3x + 4 ⇒ 0 · x = 7 ⇒ nema rešenja (S = ∅).','3x − 3 = 3x + 4 ⇒ 0 · x = 7 ⇒ нема решења (S = ∅).'],
+    ['5(x − 2) + 10 = 5x','Beskonačno mnogo rešenja','5x − 10 + 10 = 5x ⇒ 0 · x = 0 ⇒ beskonačno mnogo rešenja.','5x − 10 + 10 = 5x ⇒ 0 · x = 0 ⇒ бесконачно много решења.'],
+    ['4x − 7 = 2x + 9','Jedinstveno rešenje','2x = 16 ⇒ x = 8 (jedinstveno rešenje).','2x = 16 ⇒ x = 8 (јединствено решење).'],
+    ['2(3x + 1) − 6x = 5','Nema rešenja (S = ∅)','6x + 2 − 6x = 5 ⇒ 0 · x = 3 ⇒ nema rešenja (S = ∅).','6x + 2 − 6x = 5 ⇒ 0 · x = 3 ⇒ нема решења (S = ∅).']
   ],v=>({
     prompt:L(`Odredi broj rešenja jednačine: <b>${v[0]}</b>.`,
              `Одреди број решења једначине: <b>${v[0]}</b>.`),
     answer:v[1],
     choices:DISC_CHOICES,
     hint:L('Svedi jednačinu na oblik a · x = b i primeni pravilo diskusije!','Сведи једначину на облик a · x = b и примени правило дискусије!'),
-    steps:[L(v[2],v[2])]
+    steps:[L(v[2],v[3])]
   })),
 
   /* 2. Linearne nejednačine i intervali (15 varijanti) */
@@ -111,22 +111,25 @@ const templates=[
     steps:[L(`−${v[1]}x ≥ ${v[2]-v[0]} ⇒ x ≤ ${fmt(v[3])} ⇒ najveći ceo broj je ${fmt(v[3])}.`,`−${v[1]}x ≥ ${v[2]-v[0]} ⇒ x ≤ ${fmt(v[3])} ⇒ највећи цео број је ${fmt(v[3])}.`)]
   })),
   N('lf2-a-dbl','advanced','g8-linearne-nejednacine',[
-    [-3,2,1,5,4],
-    [-1,2,3,5,3],
-    [-5,3,1,10,5],
-    [-2,2,2,8,5],
-    [-4,3,2,11,5]
-  ].map(([l,a,b,r])=>{
-    const lo=(l+b)/a, hi=(r+b)/a;
-    // l < ax - b <= r (all variants structured consistently below)
-    return [l,a,b,r];
-  }),v=>({
-    prompt:L(`Koliko <b>celih brojeva</b> pripada skupu rešenja dvojne nejednačine <b>${fmt(v[0])} &lt; ${v[1]}x − ${v[2]} ≤ ${v[3]}</b>?`,
-             `Колико <b>целих бројева</b> припада скупу решења двојне неједначине <b>${fmt(v[0])} &lt; ${v[1]}x − ${v[2]} ≤ ${v[3]}</b>?`),
-    answer:Math.floor((v[3]+v[2])/v[1]) - Math.floor((v[0]+v[2])/v[1]),
-    hint:L(`Dodaj +${v[2]} na sve tri strane, zatim podeli sa ${v[1]}, pa prebroj cele brojeve (leva granica ne ulazi, desna ulazi)!`,`Додај +${v[2]} на све три стране, затим подели са ${v[1]}, па преброј целе бројеве (лева граница не улази, десна улази)!`),
-    steps:[L(`${fmt(v[0]+v[2])} < ${v[1]}x ≤ ${v[3]+v[2]} ⇒ ${fmt((v[0]+v[2])/v[1])} < x ≤ ${(v[3]+v[2])/v[1]} ⇒ ukupno ${Math.floor((v[3]+v[2])/v[1]) - Math.floor((v[0]+v[2])/v[1])} cela broja.`,`${fmt(v[0]+v[2])} < ${v[1]}x ≤ ${v[3]+v[2]} ⇒ ${fmt((v[0]+v[2])/v[1])} < x ≤ ${(v[3]+v[2])/v[1]} ⇒ укупно ${Math.floor((v[3]+v[2])/v[1]) - Math.floor((v[0]+v[2])/v[1])} цела броја.`)]
-  })),
+    [-3,2,1,5],
+    [-1,2,3,5],
+    [-5,3,1,10],
+    [-2,2,2,8],
+    [-4,3,2,11]
+  ],v=>{
+    const lNum=v[0]+v[2], rNum=v[3]+v[2], a=v[1];
+    const cnt=Math.floor(rNum/a) - Math.floor(lNum/a);
+    const fmtFracNum=(n,d)=>n%d===0?fmt(n/d):`${fmt(n)}/${d}`;
+    const plLat=cnt>=5?'celih brojeva':'cela broja';
+    const plCyr=cnt>=5?'целих бројева':'цела броја';
+    return {
+      prompt:L(`Koliko <b>celih brojeva</b> pripada skupu rešenja dvojne nejednačine <b>${fmt(v[0])} &lt; ${v[1]}x − ${v[2]} ≤ ${v[3]}</b>?`,
+               `Колико <b>целих бројева</b> припада скупу решења двојне неједначине <b>${fmt(v[0])} &lt; ${v[1]}x − ${v[2]} ≤ ${v[3]}</b>?`),
+      answer:cnt,
+      hint:L(`Dodaj +${v[2]} na sve tri strane, zatim podeli sa ${v[1]}, pa prebroj cele brojeve (leva granica ne ulazi, desna ulazi)!`,`Додај +${v[2]} на све три стране, затим подели са ${v[1]}, па преброј целе бројеве (лева граница не улази, десна улази)!`),
+      steps:[L(`${fmt(lNum)} < ${a}x ≤ ${rNum} ⇒ ${fmtFracNum(lNum,a)} < x ≤ ${fmtFracNum(rNum,a)} ⇒ ukupno ${cnt} ${plLat}.`,`${fmt(lNum)} < ${a}x ≤ ${rNum} ⇒ ${fmtFracNum(lNum,a)} < x ≤ ${fmtFracNum(rNum,a)} ⇒ укупно ${cnt} ${plCyr}.`)]
+    };
+  }),
 
   /* 3. Tekstualni zadaci (15 varijanti) */
   N('lf3-b-age','basic','g8-tekstualni-zadaci-jednacine',[
@@ -140,7 +143,7 @@ const templates=[
              `Родитељ има <b>${v[0]}</b> година, а дете <b>${v[1]}</b> година. За колико година ће родитељ бити тачно <b>${v[2]} пута</b> старији од детета?`),
     answer:v[3],
     hint:L(`Za x godina oboje su stariji za x: ${v[0]} + x = ${v[2]}(${v[1]} + x)!`,`За x година обоје су старији за x: ${v[0]} + x = ${v[2]}(${v[1]} + x)!`),
-    steps:[L(`${v[0]} + x = ${v[2]*v[1]} + ${v[2]}x ⇒ ${v[2]-1}x = ${v[0]-v[2]*v[1]} ⇒ x = ${v[3]} god.`,`${v[0]} + x = ${v[2]*v[1]} + ${v[2]}x ⇒ ${v[2]-1}x = ${v[0]-v[2]*v[1]} ⇒ x = ${v[3]} год.`)]
+    steps:[L(`${v[0]} + x = ${v[2]*v[1]} + ${v[2]}x ⇒ ${v[2]-1===1?'':v[2]-1}x = ${v[0]-v[2]*v[1]} ⇒ x = ${v[3]} god.`,`${v[0]} + x = ${v[2]*v[1]} + ${v[2]}x ⇒ ${v[2]-1===1?'':v[2]-1}x = ${v[0]-v[2]*v[1]} ⇒ x = ${v[3]} год.`)]
   })),
   N('lf3-m-meet','medium','g8-tekstualni-zadaci-jednacine',[
     [360,70,50,3],
@@ -166,7 +169,7 @@ const templates=[
              `Цена производа је прво увећана за <b>${v[0]}%</b>, а затим снижена за <b>${v[1]}%</b> и сада износи <b>${v[2]} динара</b>. Колика је била почетна цена (у динарима)?`),
     answer:v[3],
     hint:L(`Pomnoži početnu cenu x sa (1 + ${v[0]}/100) · (1 − ${v[1]}/100) = ${v[2]}!`,`Помножи почетну цену x са (1 + ${v[0]}/100) · (1 − ${v[1]}/100) = ${v[2]}!`),
-    steps:[L(`${String((1+v[0]/100)*(1-v[1]/100)).replace('.',',')} · x = ${v[2]} ⇒ x = ${v[3]} din.`,`${String((1+v[0]/100)*(1-v[1]/100)).replace('.',',')} · x = ${v[2]} ⇒ x = ${v[3]} дин.`)]
+    steps:[L(`${String(Math.round((100+v[0])*(100-v[1]))/10000).replace('.',',')} · x = ${v[2]} ⇒ x = ${v[3]} din.`,`${String(Math.round((100+v[0])*(100-v[1]))/10000).replace('.',',')} · x = ${v[2]} ⇒ x = ${v[3]} дин.`)]
   })),
 
   /* 4. Pojam funkcije (15 varijanti) */
@@ -294,32 +297,32 @@ const templates=[
 
   /* 7. Tok funkcije i paralelne prave (15 varijanti) */
   C('lf7-b-tok','basic','g8-tok-paralelne-prave',[
-    ['y = 5x − 9','Rastuća','k = 5 > 0 ⇒ funkcija je rastuća.'],
-    ['y = 8 − 3x','Opadajuća','k = −3 < 0 ⇒ funkcija je opadajuća.'],
-    ['y = −4','Konstantna','k = 0 ⇒ funkcija je konstantna.'],
-    ['2x + y − 7 = 0','Opadajuća','y = −2x + 7 ⇒ k = −2 < 0 ⇒ opadajuća.'],
-    ['3x − y + 2 = 0','Rastuća','y = 3x + 2 ⇒ k = 3 > 0 ⇒ rastuća.']
+    ['y = 5x − 9','Rastuća','k = 5 > 0 ⇒ funkcija je rastuća.','k = 5 > 0 ⇒ функција је растућа.'],
+    ['y = 8 − 3x','Opadajuća','k = −3 < 0 ⇒ funkcija je opadajuća.','k = −3 < 0 ⇒ функција је опадајућа.'],
+    ['y = −4','Konstantna','k = 0 ⇒ funkcija je konstantna.','k = 0 ⇒ функција је константна.'],
+    ['2x + y − 7 = 0','Opadajuća','y = −2x + 7 ⇒ k = −2 < 0 ⇒ opadajuća.','y = −2x + 7 ⇒ k = −2 < 0 ⇒ опадајућа.'],
+    ['3x − y + 2 = 0','Rastuća','y = 3x + 2 ⇒ k = 3 > 0 ⇒ rastuća.','y = 3x + 2 ⇒ k = 3 > 0 ⇒ растућа.']
   ],v=>({
     prompt:L(`Kakav je tok linearne funkcije <b>${v[0]}</b>?`,
              `Какав је ток линеарне функције <b>${v[0]}</b>?`),
     answer:v[1],
     choices:TOK_CHOICES,
     hint:L('Prevedi u oblik y = kx + n i proveri znak koeficijenta k!','Преведи у облик y = kx + n и провери знак коефицијента k!'),
-    steps:[L(v[2],v[2])]
+    steps:[L(v[2],v[3])]
   })),
   C('lf7-m-pos','medium','g8-tok-paralelne-prave',[
-    ['y = 2x − 4','4x − 2y = 10','Paralelne','Druga je y = 2x − 5 ⇒ k₁ = k₂ = 2, n₁ ≠ n₂ ⇒ paralelne!'],
-    ['y = 3x + 1','y = −3x + 1','Seku se u jednoj tački','k₁ = 3 ≠ −3 = k₂ ⇒ prave se seku u tački (0, 1)!'],
-    ['y = −2x + 5','4x + 2y = 10','Poklapaju se','Druga je y = −2x + 5 ⇒ jednaki i k i n ⇒ poklapaju se!'],
-    ['y = 4x − 1','8x − 2y = 6','Paralelne','Druga je y = 4x − 3 ⇒ k₁ = k₂ = 4, n₁ ≠ n₂ ⇒ paralelne!'],
-    ['y = x + 3','y = 2x + 3','Seku se u jednoj tački','k₁ = 1 ≠ 2 = k₂ ⇒ seku se u jednoj tački!']
+    ['y = 2x − 4','4x − 2y = 10','Paralelne','Druga je y = 2x − 5 ⇒ k₁ = k₂ = 2, n₁ ≠ n₂ ⇒ paralelne!','Друга је y = 2x − 5 ⇒ k₁ = k₂ = 2, n₁ ≠ n₂ ⇒ паралелне!'],
+    ['y = 3x + 1','y = −3x + 1','Seku se u jednoj tački','k₁ = 3 ≠ −3 = k₂ ⇒ prave se seku u tački (0, 1)!','k₁ = 3 ≠ −3 = k₂ ⇒ праве се секу у тачки (0, 1)!'],
+    ['y = −2x + 5','4x + 2y = 10','Poklapaju se','Druga je y = −2x + 5 ⇒ jednaki i k i n ⇒ poklapaju se!','Друга је y = −2x + 5 ⇒ једнаки и k и n ⇒ поклапају се!'],
+    ['y = 4x − 1','8x − 2y = 6','Paralelne','Druga je y = 4x − 3 ⇒ k₁ = k₂ = 4, n₁ ≠ n₂ ⇒ paralelne!','Друга је y = 4x − 3 ⇒ k₁ = k₂ = 4, n₁ ≠ n₂ ⇒ паралелне!'],
+    ['y = x + 3','y = 2x + 3','Seku se u jednoj tački','k₁ = 1 ≠ 2 = k₂ ⇒ seku se u jednoj tački!','k₁ = 1 ≠ 2 = k₂ ⇒ секу се у једној тачки!']
   ],v=>({
     prompt:L(`Kakav je uzajamni položaj pravih <b>${v[0]}</b> i <b>${v[1]}</b>?`,
              `Какав је узајамни положај правих <b>${v[0]}</b> и <b>${v[1]}</b>?`),
     answer:v[2],
     choices:POS_CHOICES,
     hint:L('Prevedi obe u eksplicitni oblik y = kx + n pa uporedi k₁ i k₂ (i n₁, n₂)!','Преведи обе у експлицитни облик y = kx + n па упореди k₁ и k₂ (и n₁, n₂)!'),
-    steps:[L(v[3],v[3])]
+    steps:[L(v[3],v[4])]
   })),
   N('lf7-a-par','advanced','g8-tok-paralelne-prave',[
     [1,2,1],
@@ -328,8 +331,8 @@ const templates=[
     [-5,2,7],
     [4,1,-3]
   ],v=>({
-    prompt:L(`Odredi parametar <b>m</b> tako da prava <b>y = (m ${v[0]>=0?'+ '+v[0]:'− '+Math.abs(v[0])})x − 3</b> bude paralelna pravoj <b>y = ${fmt(v[1])}x + 5</b>.`,
-             `Одреди параметар <b>m</b> тако да права <b>y = (m ${v[0]>=0?'+ '+v[0]:'− '+Math.abs(v[0])})x − 3</b> буде паралелна правој <b>y = ${fmt(v[1])}x + 5</b>.`),
+    prompt:L(`Odredi parametar <b>m</b> tako da prava <b>y = (m ${v[0]>=0?'+ '+v[0]:'− '+Math.abs(v[0])})x − 3</b> bude paralelna pravoj <b>y = ${v[1]===1?'':v[1]===-1?'−':fmt(v[1])}x + 5</b>.`,
+             `Одреди параметар <b>m</b> тако да права <b>y = (m ${v[0]>=0?'+ '+v[0]:'− '+Math.abs(v[0])})x − 3</b> буде паралелна правој <b>y = ${v[1]===1?'':v[1]===-1?'−':fmt(v[1])}x + 5</b>.`),
     answer:v[2],
     hint:L('Paralelne prave imaju JEDNAKE koeficijente pravca: k₁ = k₂!','Паралелне праве имају ЈЕДНАКЕ коефицијенте правца: k₁ = k₂!'),
     steps:[L(`m ${v[0]>=0?'+ '+v[0]:'− '+Math.abs(v[0])} = ${fmt(v[1])} ⇒ m = ${fmt(v[2])}.`,`m ${v[0]>=0?'+ '+v[0]:'− '+Math.abs(v[0])} = ${fmt(v[1])} ⇒ m = ${fmt(v[2])}.`)]

@@ -63,7 +63,7 @@ const SVGS={
     <rect x="34" y="160" width="196" height="84" rx="14" fill="rgba(5,150,105,0.10)" stroke="#059669" stroke-width="1.8"/>
     <text x="132" y="186" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#059669">${s==='latn'?'3. PROCENTI I CENE':'3. ПРОЦЕНТИ И ЦЕНЕ'}</text>
     <text x="132" y="214" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="700" fill="var(--ppt-svg-ink)">1,2 · 0,9 · x = 5 400</text>
-    <text x="132" y="234" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="700" fill="#059669">⇒ x = 5 000 din</text>
+    <text x="132" y="234" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="700" fill="#059669">⇒ x = 5 000 ${s==='latn'?'din':'дин'}</text>
     <rect x="250" y="160" width="196" height="84" rx="14" fill="rgba(225,29,72,0.10)" stroke="#e11d48" stroke-width="1.8"/>
     <text x="348" y="186" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#e11d48">${s==='latn'?'4. GEOMETRIJA':'4. ГЕОМЕТРИЈА'}</text>
     <text x="348" y="214" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="700" fill="var(--ppt-svg-ink)">2·(a + a + 4) = 44</text>
@@ -128,8 +128,8 @@ const SVGS={
     <rect x="260" y="58" width="198" height="184" rx="14" fill="rgba(225,29,72,0.08)" stroke="#e11d48" stroke-width="1.8"/>
     <text x="359" y="86" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#e11d48">${s==='latn'?'NULA FUNKCIJE':'НУЛА ФУНКЦИЈЕ'}</text>
     <text x="359" y="114" text-anchor="middle" font-family="Manrope,sans-serif" font-size="16" font-weight="800" fill="var(--ppt-svg-ink)">x₀ = −n / k = 3</text>
-    <text x="359" y="148" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#059669">y &gt; 0  za  x &gt; 3</text>
-    <text x="359" y="174" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#e11d48">y &lt; 0  za  x &lt; 3</text>
+    <text x="359" y="148" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#059669">y &gt; 0  ${s==='latn'?'za':'за'}  x &gt; 3</text>
+    <text x="359" y="174" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#e11d48">y &lt; 0  ${s==='latn'?'za':'за'}  x &lt; 3</text>
     <text x="359" y="210" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#0d6e7a">P = |x₀|·|n| / 2 = 9</text>
     <text x="240" y="276" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="var(--ppt-svg-muted)">${s==='latn'?'Dve tačke (0, n) i (x₀, 0) crtaju pravu i daju trougao sa osama!':'Две тачке (0, n) и (x₀, 0) цртају праву и дају троугао са осама!'}</text>
   `,'Grafik, nula i znak linearne funkcije'),
@@ -159,7 +159,7 @@ const SVGS={
     <text x="130" y="118" text-anchor="middle" font-family="Manrope,sans-serif" font-size="15" font-weight="800" fill="var(--ppt-svg-ink)">y = 90x + 250</text>
     <text x="130" y="150" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="700" fill="#e11d48">n = 250 (${s==='latn'?'start':'старт'})</text>
     <text x="130" y="176" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="700" fill="#059669">k = 90 (${s==='latn'?'din/km':'дин/km'})</text>
-    <text x="130" y="210" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="var(--ppt-svg-muted)">x = 8 km ⇒ 970 din</text>
+    <text x="130" y="210" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="var(--ppt-svg-muted)">x = 8 km ⇒ 970 ${s==='latn'?'din':'дин'}</text>
     <rect x="248" y="58" width="204" height="176" rx="14" fill="rgba(13,110,122,0.09)" stroke="#0d6e7a" stroke-width="1.8"/>
     <text x="350" y="86" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#0d6e7a">${s==='latn'?'PRAŽNJENJE (k &lt; 0)':'ПРАЖЊЕЊЕ (k &lt; 0)'}</text>
     <text x="350" y="118" text-anchor="middle" font-family="Manrope,sans-serif" font-size="15" font-weight="800" fill="var(--ppt-svg-ink)">V(t) = −15t + 120</text>
@@ -199,7 +199,7 @@ R({
       'Da uradiš kompletnu diskusiju oblika a · x = b (jedinstveno, beskonačno mnogo, prazno rešenje)',
       'Da rešiš jednostavnu jednačinu sa parametrom m (za koje m nema rešenja ili ima beskonačno rešenja)'
     ],
-    keyIdea:'Koraci bez greške: 1) pomnoži CELU jednačinu sa NZS imenilaca (uključujući i cele brojeve!); 2) oslobodi se zagrada (pazi na minus ispred razlomačke crte!); 3) prebaci x levo, brojeve desno do a · x = b; 4) analiziraj a i b!',
+    keyIdea:'Koraci bez greške: 1) pomnoži celu jednačinu sa NZS imenilaca (uključujući i cele brojeve!); 2) oslobodi se zagrada (pazi na minus ispred razlomačke crte!); 3) prebaci x levo, brojeve desno do a · x = b; 4) analiziraj a i b!',
     formula:'a · x = b   |   a ≠ 0 ⇒ x = b / a   |   0 · x = 0 ⇒ x ∈ R   |   0 · x = b (b ≠ 0) ⇒ S = ∅',
     keyFacts:[
       'Minus ispred razlomačke crte −(x − 2)/4 deluje kao ZAGRADA na ceo brojilac: −3(x − 2) = −3x + 6!',
@@ -247,7 +247,7 @@ R({
         title:'Jednačina sa razlomačkim crtama i minusom (Srednji)',
         statement:'Reši jednačinu: (x + 1)/3 − (x − 2)/4 = 1.',
         steps:[
-          'NZS(3, 4) = 12. Pomnožimo CELU jednačinu sa 12: 4(x + 1) − 3(x − 2) = 12.',
+          'NZS(3, 4) = 12. Pomnožimo celu jednačinu sa 12: 4(x + 1) − 3(x − 2) = 12.',
           'Oslobodimo se zagrada (pazi: −3 · (−2) = +6!): 4x + 4 − 3x + 6 = 12.',
           'x + 10 = 12 ⇒ x = 2. Provera: 3/3 − 0/4 = 1 ✓.'
         ],
@@ -282,7 +282,7 @@ R({
     realLife:'Ograničenje brzine (v ≤ 50 km/h), minimalan broj poena za odličan uspeh (p ≥ 85), budžet za kupovinu i dozvoljena nosivost lifta (m ≤ 600 kg) su upravo linearne nejednačine i intervali!',
     goals:[
       'Da rešiš linearne nejednačine sa zagradama i razlomcima uz sigurno pravilo obrtanja znaka',
-      'Da skup rešenja tačno zapišeš kao interval i prikažeš na brojevnoj pravoj (prazan vs pun kružić)',
+      'Da skup rešenja tačno zapišeš kao interval i prikažeš na brojevnoj pravoj (prazan ili pun kružić)',
       'Da rešiš dvojnu nejednačinu (a < mx + n ≤ b) i izdvojiš sve cele brojeve u rešenju'
     ],
     keyIdea:'Kod nejednačina sve operacije sabiranja/oduzimanja i množenja/deljenja POZITIVNIM brojem čuvaju znak. Samo množenje/deljenje NEGATIVNIM brojem okreće < u > i ≤ u ≥! Kod ±∞ zagrada je UVEK okrugla ( ).',
@@ -619,7 +619,7 @@ R({
     richMode:true,
     svg:SVGS['g8-grafik-nula-znak'],
     summary:'Nula linearne funkcije y = kx + n (k ≠ 0) je broj x₀ = −n / k gde grafik seče x-osu; levo i desno od x₀ funkcija menja znak, a sa osama gradi pravougli trougao površine P = |x₀| · |n| / 2!',
-    realLife:'Tačka preloma (break-even point) u biznisu — broj prodatih proizvoda od kog firma prelazi iz gubitka (y < 0) u dobit (y > 0) — jeste upravo nula i znak linearne funkcije!',
+    realLife:'Tačka pokrića (preloma) u poslovanju — broj prodatih proizvoda od kog firma prelazi iz gubitka (y < 0) u dobit (y > 0) — jeste upravo nula i znak linearne funkcije!',
     goals:[
       'Da nacrtaš grafik linearne funkcije pomoću dve tačke (najčešće preseka sa osama)',
       'Da tačno izračunaš nulu funkcije x₀ = −n / k i odrediš za koje x je funkcija pozitivna (y > 0) i negativna (y < 0)',
@@ -888,7 +888,7 @@ R({
     keyIdea:'Na 1. pismenom zadatku uvek te čekaju 2–3 zadatka iz Sličnosti (Tales/trapez/Euklid/k²) i 2–3 zadatka iz Linearnih jednačina, nejednačina i funkcije (grafik, nula, znak, paralelne prave, trougao sa osama)!',
     formula:'h² = p·q   |   P₁:P = k²   |   y = kx + n   |   x₀ = −n/k   |   p₁ ∥ p₂ ⇔ k₁ = k₂',
     keyFacts:[
-      'Kod Talesa za paralelne odsečke UVEK uzmi CELU stranicu |AB| = |AM| + |MB|!',
+      'Kod Talesa za paralelne odsečke uvek uzmi celu stranicu |AB| = |AM| + |MB|!',
       'Kod sličnosti: obim i stranice idu sa k, ali površina UVEK ide sa k² (i na planu 1 : R površina ide sa R²)!',
       'Kod nejednačina: deljenje negativnim OKREĆE znak; strogo = ( ), nestrogo = [ ]!',
       'Za linearnu funkciju: k > 0 raste, k < 0 opada, p₁ ∥ p₂ ⇔ k₁ = k₂, površina trougla sa osama P = |x₀|·|n|/2!'
@@ -905,7 +905,7 @@ R({
       'Prvo reši zadatke u kojima si najsigurniji (npr. jednačina + analiza funkcije) da odmah osvojiš sigurne bodove.',
       'Kod svakog geometrijskog zadatka nacrtaj čistu skicu i upiši poznate brojeve pre pisanja proporcije.',
       'Uvek na kraju uradi brzu proveru: u jednačini zameni x; u Euklidu proveri p + q = c; kod prave proveri da obe tačke leže na y = kx + n!',
-      'Obratiti pažnju na merne jedinice (cm, m², ari) i na apsolutne vrednosti kod površine trougla sa osama!'
+      'Obrati pažnju na merne jedinice (cm, m², ari) i na apsolutne vrednosti kod površine trougla sa osama!'
     ],
     checkTip:'Poslednjih 5 minuta časa obavezno proveri: znak minusa ispred razlomka, obrtanje znaka kod nejednačine i da li si za površinu kvadrirao k u k²!',
     pitfall:'Tri klasične zamke na 1. pismenom: 1) |AM|:|MB| umesto |AM|:|AB| za |MN|:|BC|; 2) zaboravljeno k² kod površine; 3) zaboravljeno obrtanje znaka u nejednačini!',

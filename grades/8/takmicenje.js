@@ -20,7 +20,7 @@ const RAW_TASKS=[
     title:'Duž kroz presek dijagonala trapeza',
     prompt:'Osnovice trapeza ABCD su a = 12 cm i b = 4 cm. Kroz presek dijagonala O povučena je prava paralelna osnovicama koja seče krake u tačkama M i N. Izračunaj dužinu duži MN.',
     hint1:'Uoči sličnost trouglova △AOB ∼ △COD (stav UU) — u kom odnosu tačka O deli dijagonalu AC?',
-    hint2:'Zatim primeni Talesovu teoremu u trouglu △ACD na duž MO (MO / a = CO / CA) i isto za ON u △BCD!',
+    hint2:'Zatim primeni Talesovu teoremu u trouglu △CAB na duž ON (ON / a = CO / CA) i u trouglu △DAB na duž MO (MO / a = DO / DB)!',
     steps:[
       'Pošto je AB ∥ CD, trouglovi △AOB i △COD su slični (UU), pa je AO : OC = a : b = 12 : 4 = 3 : 1.',
       'U trouglu △CAB je ON ∥ AB ⇒ ON / AB = CO / CA = b / (a + b) = 4 / 16 = 1/4 ⇒ ON = 12/4 = 3 cm.',
@@ -36,8 +36,8 @@ const RAW_TASKS=[
     hint1:'Obeleži stranicu kvadrata sa x. Gornji mali pravougli trougao iznad kvadrata ima katete (b − x) i x!',
     hint2:'Gornji mali trougao je sličan celom pravouglom trouglu (stav UU) ⇒ (b − x) / b = x / a!',
     steps:[
-      'Neka kvadrat CDEF (C je teme pravog ugla, D na kateti a = 12, F na kateti b = 6, E na hipotenuzi AB) ima stranicu x.',
-      'Trougao △FBE (ili gornji trougao uz katetu b) ima katete (6 − x) i x i sličan je celom △ABC (stav UU, jer je FE ∥ CA).',
+      'U pravouglom △ABC sa pravim uglom kod C (katete CA = a = 12, CB = b = 6) neka kvadrat CDEF (D ∈ CA, F ∈ CB, E ∈ AB) ima stranicu x.',
+      'Gornji trougao △FBE ima katete |FB| = 6 − x i |FE| = x i sličan je celom △ABC (stav UU, jer je FE ∥ CA).',
       'Postavimo proporciju: (6 − x) / 6 = x / 12 ⇒ 12(6 − x) = 6x ⇒ 72 − 12x = 6x ⇒ 18x = 72 ⇒ x = 4 cm.',
       'Provera: opšta formula je x = (a · b) / (a + b) = (12 · 6) / 18 = 4 cm ✓.'
     ],
@@ -103,13 +103,13 @@ const RAW_TASKS=[
     id:'g8-ol-07',area:'sistemi',rank:'okruzno',
     title:'Sistem sa recipročnim nepoznatama (uvedena smena)',
     prompt:'Reši sistem jednačina (za x ≠ 0, y ≠ 0):<br>3/x + 2/y = 13   i   5/x − 2/y = 11.',
-    hint1:'Uvedi smenu u = 1/x i v = 1/y — sistem postaje običan linearni sistem za u i v!',
-    hint2:'Sabiranjem jednačina 3u + 2v = 13 i 5u − 2v = 11 odmah nestaje v ⇒ 8u = 24!',
+    hint1:['Uvedi smenu u = 1/x i v = 1/y — sistem postaje običan linearni sistem za u i v!','Уведи смену u = 1/x и v = 1/y — систем постаје обичан линеарни систем за u и v!'],
+    hint2:['Sabiranjem jednačina 3u + 2v = 13 i 5u − 2v = 11 odmah nestaje v ⇒ 8u = 24!','Сабирањем једначина 3u + 2v = 13 и 5u − 2v = 11 одмах нестаје v ⇒ 8u = 24!'],
     steps:[
-      'Uvedimo smene u = 1/x i v = 1/y. Sistem postaje: 3u + 2v = 13  i  5u − 2v = 11.',
-      'Sabiranjem dobijamo 8u = 24 ⇒ u = 3 ⇒ 1/x = 3 ⇒ x = 1/3.',
-      'Uvrstimo u = 3 u prvu: 9 + 2v = 13 ⇒ 2v = 4 ⇒ v = 2 ⇒ 1/y = 2 ⇒ y = 1/2.',
-      'Provera: 3/(1/3) + 2/(1/2) = 9 + 4 = 13 ✓;  5/(1/3) − 2/(1/2) = 15 − 4 = 11 ✓.'
+      ['Uvedimo smene u = 1/x i v = 1/y. Sistem postaje: 3u + 2v = 13  i  5u − 2v = 11.','Уведимо смене u = 1/x и v = 1/y. Систем постаје: 3u + 2v = 13  и  5u − 2v = 11.'],
+      ['Sabiranjem dobijamo 8u = 24 ⇒ u = 3 ⇒ 1/x = 3 ⇒ x = 1/3.','Сабирањем добијамо 8u = 24 ⇒ u = 3 ⇒ 1/x = 3 ⇒ x = 1/3.'],
+      ['Uvrstimo u = 3 u prvu: 9 + 2v = 13 ⇒ 2v = 4 ⇒ v = 2 ⇒ 1/y = 2 ⇒ y = 1/2.','Уврстимо u = 3 у прву: 9 + 2v = 13 ⇒ 2v = 4 ⇒ v = 2 ⇒ 1/y = 2 ⇒ y = 1/2.'],
+      ['Provera: 3/(1/3) + 2/(1/2) = 9 + 4 = 13 ✓;  5/(1/3) − 2/(1/2) = 15 − 4 = 11 ✓.','Провера: 3/(1/3) + 2/(1/2) = 9 + 4 = 13 ✓;  5/(1/3) − 2/(1/2) = 15 − 4 = 11 ✓.']
     ],
     answer:'x = 1/3,  y = 1/2.'
   },
@@ -199,15 +199,15 @@ const RAW_TASKS=[
   },
   {
     id:'g8-ol-14',area:'mala-matura',rank:'opstinsko',
-    title:'Olimpijska algebra: iz x + 1/x do x² + 1/x² i x⁴ + 1/x⁴',
-    prompt:'Ako za realan broj x ≠ 0 važi x + 1/x = 4, izračunaj bez rešavanja po x tačnu vrednost:<br>a) x² + 1/x²;   b) x⁴ + 1/x⁴.',
+    title:'Olimpijska algebra: iz x + 1/x do x² + 1/(x²) i x⁴ + 1/(x⁴)',
+    prompt:'Ako za realan broj x ≠ 0 važi x + 1/x = 4, izračunaj bez rešavanja po x tačnu vrednost:<br>a) x² + 1/(x²);   b) x⁴ + 1/(x⁴).',
     hint1:'Kvadriraj obe strane jednakosti x + 1/x = 4 pomoću kvadrata binoma — srednji član 2 · x · (1/x) je samo broj 2!',
-    hint2:'Zatim isti trik ponovi još jednom na dobijenoj vrednosti za x² + 1/x²!',
+    hint2:'Zatim isti trik ponovi još jednom na dobijenoj vrednosti za x² + 1/(x²)!',
     steps:[
-      'Kvadriramo x + 1/x = 4: (x + 1/x)² = 16 ⇒ x² + 2 · x · (1/x) + 1/x² = 16.',
-      'Pošto je x · (1/x) = 1, dobijamo x² + 2 + 1/x² = 16 ⇒ x² + 1/x² = 14.',
-      'Ponovimo kvadriranje: (x² + 1/x²)² = 14² = 196 ⇒ x⁴ + 2 + 1/x⁴ = 196.',
-      'Odatle dobijamo x⁴ + 1/x⁴ = 194.'
+      'Kvadriramo x + 1/x = 4: (x + 1/x)² = 16 ⇒ x² + 2 · x · (1/x) + 1/(x²) = 16.',
+      'Pošto je x · (1/x) = 1, dobijamo x² + 2 + 1/(x²) = 16 ⇒ x² + 1/(x²) = 14.',
+      'Ponovimo kvadriranje: (x² + 1/(x²))² = 14² = 196 ⇒ x⁴ + 2 + 1/(x⁴) = 196.',
+      'Odatle dobijamo x⁴ + 1/(x⁴) = 194.'
     ],
     answer:'a) 14;  b) 194.'
   },

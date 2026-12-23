@@ -44,13 +44,18 @@ const templates=[
     [2,-2,-1,4,2,2],
     [3,-7,-2,8,3,2],
     [2,-4,-1,5,3,2]
-  ],v=>({
-    prompt:L(`Odredi tačku preseka <b>(x, y)</b> pravih <b>y = ${fmt(v[0])}x ${v[1]>=0?'+ '+v[1]:'− '+Math.abs(v[1])}</b> i <b>y = ${fmt(v[2])}x + ${v[3]}</b>.`,
-             `Одреди тачку пресека <b>(x, y)</b> правих <b>y = ${fmt(v[0])}x ${v[1]>=0?'+ '+v[1]:'− '+Math.abs(v[1])}</b> и <b>y = ${fmt(v[2])}x + ${v[3]}</b>.`),
-    answer:[v[4],v[5]],
-    hint:L('Izjednači desne strane jednačina da nađeš x, pa vrati u jednu pravu za y!','Изједначи десне стране једначина да нађеш x, па врати у једну праву за y!'),
-    steps:[L(`${fmt(v[0])}x ${v[1]>=0?'+ '+v[1]:'− '+Math.abs(v[1])} = ${fmt(v[2])}x + ${v[3]} ⇒ x = ${v[4]}, y = ${v[5]} ⇒ (${v[4]}, ${v[5]}).`,`${fmt(v[0])}x ${v[1]>=0?'+ '+v[1]:'− '+Math.abs(v[1])} = ${fmt(v[2])}x + ${v[3]} ⇒ x = ${v[4]}, y = ${v[5]} ⇒ (${v[4]}, ${v[5]}).`)]
-  })),
+  ],v=>{
+    const kx=k=>k===1?'x':k===-1?'−x':`${fmt(k)}x`;
+    const eq1=`${kx(v[0])} ${v[1]>=0?'+ '+v[1]:'− '+Math.abs(v[1])}`;
+    const eq2=`${kx(v[2])} + ${v[3]}`;
+    return {
+      prompt:L(`Odredi tačku preseka <b>(x, y)</b> pravih <b>y = ${eq1}</b> i <b>y = ${eq2}</b>.`,
+               `Одреди тачку пресека <b>(x, y)</b> правих <b>y = ${eq1}</b> и <b>y = ${eq2}</b>.`),
+      answer:[v[4],v[5]],
+      hint:L('Izjednači desne strane jednačina da nađeš x, pa vrati u jednu pravu za y!','Изједначи десне стране једначина да нађеш x, па врати у једну праву за y!'),
+      steps:[L(`${eq1} = ${eq2} ⇒ x = ${v[4]}, y = ${v[5]} ⇒ (${v[4]}, ${v[5]}).`,`${eq1} = ${eq2} ⇒ x = ${v[4]}, y = ${v[5]} ⇒ (${v[4]}, ${v[5]}).`)]
+    };
+  }),
   N('si1-a-param','advanced','g8-jednacina-dve-nepoznate',[
     [3,-2,5,2,4],
     [2,3,4,20,4],
@@ -85,13 +90,16 @@ const templates=[
     [4,-11,5,3,14,1,3],
     [-2,7,3,-1,7,3,2],
     [3,-2,2,5,18,4,2]
-  ],v=>({
-    prompt:L(`Reši sistem metodom zamene (unesi <b>(x, y)</b>): <b>x ${v[0]>0?'− '+v[0]:'+ '+Math.abs(v[0])}y = ${fmt(v[1])}</b> i <b>${v[2]}x ${v[3]>0?'+ '+v[3]:'− '+Math.abs(v[3])}y = ${v[4]}</b>.`,
-             `Реши систем методом замене (унеси <b>(x, y)</b>): <b>x ${v[0]>0?'− '+v[0]:'+ '+Math.abs(v[0])}y = ${fmt(v[1])}</b> и <b>${v[2]}x ${v[3]>0?'+ '+v[3]:'− '+Math.abs(v[3])}y = ${v[4]}</b>.`),
-    answer:[v[5],v[6]],
-    hint:L('Iz prve jednačine izrazi x preko y, pa u zagradama zameni u drugu!','Из прве једначине изрази x преко y, па у заградама замени у другу!'),
-    steps:[L(`Rešenje sistema je x = ${v[5]}, y = ${v[6]} ⇒ (${v[5]}, ${v[6]}).`,`Решење система је x = ${v[5]}, y = ${v[6]} ⇒ (${v[5]}, ${v[6]}).`)]
-  })),
+  ],v=>{
+    const sgnY=k=>k===1?'+ y':k===-1?'− y':(k>0?`+ ${k}y`:`− ${Math.abs(k)}y`);
+    return {
+      prompt:L(`Reši sistem metodom zamene (unesi <b>(x, y)</b>): <b>x ${v[0]>0?'− '+v[0]:'+ '+Math.abs(v[0])}y = ${fmt(v[1])}</b> i <b>${v[2]}x ${sgnY(v[3])} = ${v[4]}</b>.`,
+               `Реши систем методом замене (унеси <b>(x, y)</b>): <b>x ${v[0]>0?'− '+v[0]:'+ '+Math.abs(v[0])}y = ${fmt(v[1])}</b> и <b>${v[2]}x ${sgnY(v[3])} = ${v[4]}</b>.`),
+      answer:[v[5],v[6]],
+      hint:L('Iz prve jednačine izrazi x preko y, pa u zagradama zameni u drugu!','Из прве једначине изрази x преко y, па у заградама замени у другу!'),
+      steps:[L(`Rešenje sistema je x = ${v[5]}, y = ${v[6]} ⇒ (${v[5]}, ${v[6]}).`,`Решење система је x = ${v[5]}, y = ${v[6]} ⇒ (${v[5]}, ${v[6]}).`)]
+    };
+  }),
   N('si2-a-sum','advanced','g8-metoda-zamene',[
     [2,5,5,3,18,4],
     [3,7,4,2,16,5],
@@ -111,9 +119,9 @@ const templates=[
     [3,2,13,5,11,3,2],
     [2,3,12,5,9,3,2],
     [4,1,13,3,8,3,1],
-    [3,2,17,4,11,4,2.5],
-    [5,2,19,2,9,4,-0.5]
-  ].slice(0,3).concat([[3,2,18,5,14,4,3],[4,3,23,2,1,4,2.333]]).slice(0,4).concat([[2,1,9,3,11,4,1]]),v=>({
+    [3,2,18,5,14,4,3],
+    [2,1,9,3,11,4,1]
+  ],v=>({
     prompt:L(`Reši metodom suprotnih koeficijenata (unesi <b>(x, y)</b>): <b>${v[0]}x + ${v[1]===1?'':v[1]}y = ${v[2]}</b> i <b>${v[3]}x − ${v[1]===1?'':v[1]}y = ${v[4]}</b>.`,
              `Реши методом супротних коефицијената (унеси <b>(x, y)</b>): <b>${v[0]}x + ${v[1]===1?'':v[1]}y = ${v[2]}</b> и <b>${v[3]}x − ${v[1]===1?'':v[1]}y = ${v[4]}</b>.`),
     answer:[v[5],v[6]],
@@ -190,18 +198,18 @@ const templates=[
 
   /* 5. Diskusija sistema (15 varijanti) */
   C('si5-b-disc','basic','g8-diskusija-sistema',[
-    ['2x + 3y = 5','4x + 6y = 10','Beskonačno mnogo rešenja','2/4 = 3/6 = 5/10 = 1/2 ⇒ beskonačno mnogo rešenja.'],
-    ['2x + 3y = 5','4x + 6y = 7','Nema rešenja (S = ∅)','2/4 = 3/6 ≠ 5/7 ⇒ nema rešenja (paralelne prave).'],
-    ['2x + 3y = 5','4x − 6y = 10','Jedinstveno rešenje','2/4 ≠ 3/(−6) ⇒ jedinstveno rešenje (prave se seku).'],
-    ['x − 3y = 4','2x − 6y = 8','Beskonačno mnogo rešenja','1/2 = (−3)/(−6) = 4/8 ⇒ beskonačno mnogo rešenja.'],
-    ['3x + y = 5','6x + 2y = 9','Nema rešenja (S = ∅)','3/6 = 1/2 ≠ 5/9 ⇒ nema rešenja (S = ∅).']
+    ['2x + 3y = 5','4x + 6y = 10','Beskonačno mnogo rešenja','2/4 = 3/6 = 5/10 = 1/2 ⇒ beskonačno mnogo rešenja.','2/4 = 3/6 = 5/10 = 1/2 ⇒ бесконачно много решења.'],
+    ['2x + 3y = 5','4x + 6y = 7','Nema rešenja (S = ∅)','2/4 = 3/6 ≠ 5/7 ⇒ nema rešenja (paralelne prave).','2/4 = 3/6 ≠ 5/7 ⇒ нема решења (паралелне праве).'],
+    ['2x + 3y = 5','4x − 6y = 10','Jedinstveno rešenje','2/4 ≠ 3/(−6) ⇒ jedinstveno rešenje (prave se seku).','2/4 ≠ 3/(−6) ⇒ јединствено решење (праве се секу).'],
+    ['x − 3y = 4','2x − 6y = 8','Beskonačno mnogo rešenja','1/2 = (−3)/(−6) = 4/8 ⇒ beskonačno mnogo rešenja.','1/2 = (−3)/(−6) = 4/8 ⇒ бесконачно много решења.'],
+    ['3x + y = 5','6x + 2y = 9','Nema rešenja (S = ∅)','3/6 = 1/2 ≠ 5/9 ⇒ nema rešenja (S = ∅).','3/6 = 1/2 ≠ 5/9 ⇒ нема решења (S = ∅).']
   ],v=>({
     prompt:L(`Odredi broj rešenja sistema bez rešavanja: <b>${v[0]}</b> i <b>${v[1]}</b>.`,
              `Одреди број решења система без решавања: <b>${v[0]}</b> и <b>${v[1]}</b>.`),
     answer:v[2],
     choices:SOL_CHOICES,
     hint:L('Uporedi razmere a₁/a₂, b₁/b₂ i c₁/c₂!','Упореди размере a₁/a₂, b₁/b₂ и c₁/c₂!'),
-    steps:[L(v[3],v[3])]
+    steps:[L(v[3],v[4])]
   })),
   N('si5-m-none','medium','g8-diskusija-sistema',[
     [3,2,7,6,10,4],
@@ -209,26 +217,33 @@ const templates=[
     [4,-2,6,2,5,-1],
     [3,-1,4,6,10,-2],
     [2,5,8,6,11,15]
-  ],v=>({
-    prompt:L(`Odredi parametar <b>m</b> tako da sistem <b>${v[0]}x ${v[1]>0?'+ '+v[1]:'− '+Math.abs(v[1])}y = ${v[2]}</b> i <b>${v[3]}x + m·y = ${v[4]}</b> <b>NEMA REŠENJA</b>.`,
-             `Одреди параметар <b>m</b> тако да систем <b>${v[0]}x ${v[1]>0?'+ '+v[1]:'− '+Math.abs(v[1])}y = ${v[2]}</b> и <b>${v[3]}x + m·y = ${v[4]}</b> <b>НЕМА РЕШЕЊА</b>.`),
-    answer:v[5],
-    hint:L('Za nemoguć sistem mora važiti a₁/a₂ = b₁/b₂ (a c₁/c₂ je različito)!','За немогућ систем мора важити a₁/a₂ = b₁/b₂ (а c₁/c₂ је различито)!'),
-    steps:[L(`${v[0]}/${v[3]} = ${fmt(v[1])}/m ⇒ m = ${fmt(v[5])}.`,`${v[0]}/${v[3]} = ${fmt(v[1])}/m ⇒ m = ${fmt(v[5])}.`)]
-  })),
+  ],v=>{
+    const sgnY=k=>k===1?'+ y':k===-1?'− y':(k>0?`+ ${k}y`:`− ${Math.abs(k)}y`);
+    return {
+      prompt:L(`Odredi parametar <b>m</b> tako da sistem <b>${v[0]}x ${sgnY(v[1])} = ${v[2]}</b> i <b>${v[3]}x + m·y = ${v[4]}</b> <b>NEMA REŠENJA</b>.`,
+               `Одреди параметар <b>m</b> тако да систем <b>${v[0]}x ${sgnY(v[1])} = ${v[2]}</b> и <b>${v[3]}x + m·y = ${v[4]}</b> <b>НЕМА РЕШЕЊА</b>.`),
+      answer:v[5],
+      hint:L('Za nemoguć sistem mora važiti a₁/a₂ = b₁/b₂ (a c₁/c₂ je različito)!','За немогућ систем мора важити a₁/a₂ = b₁/b₂ (а c₁/c₂ је различито)!'),
+      steps:[L(`${v[0]}/${v[3]} = ${fmt(v[1])}/m ⇒ m = ${fmt(v[5])}.`,`${v[0]}/${v[3]} = ${fmt(v[1])}/m ⇒ m = ${fmt(v[5])}.`)]
+    };
+  }),
   N('si5-a-inf','advanced','g8-diskusija-sistema',[
     [2,-3,5,9,-6],
     [3,-1,4,3,-9],
     [4,2,6,-6,-12],
     [2,5,7,10,4],
     [3,4,5,12,9]
-  ],v=>({
-    prompt:L(`Odredi parametar <b>m</b> tako da sistem <b>${v[0]}x ${v[1]>0?'+ '+v[1]:'− '+Math.abs(v[1])}y = ${v[2]}</b> i <b>m·x + ${v[3]}y = ${fmt((v[2]*v[3])/v[1])}</b> ima <b>BESKONAČNO MNOGO REŠENJA</b>.`,
-             `Одреди параметар <b>m</b> тако да систем <b>${v[0]}x ${v[1]>0?'+ '+v[1]:'− '+Math.abs(v[1])}y = ${v[2]}</b> и <b>m·x + ${v[3]}y = ${fmt((v[2]*v[3])/v[1])}</b> има <b>БЕСКОНАЧНО МНОГО РЕШЕЊА</b>.`),
-    answer:v[4],
-    hint:L('Postavi a₁/m = b₁/b₂ = c₁/c₂ i reši po m!','Постави a₁/m = b₁/b₂ = c₁/c₂ и реши по m!'),
-    steps:[L(`${v[0]}/m = ${fmt(v[1])}/${v[3]} ⇒ m = ${fmt(v[4])}.`,`${v[0]}/m = ${fmt(v[1])}/${v[3]} ⇒ m = ${fmt(v[4])}.`)]
-  })),
+  ],v=>{
+    const sgnY=k=>k===1?'+ y':k===-1?'− y':(k>0?`+ ${k}y`:`− ${Math.abs(k)}y`);
+    const denStr=v[3]<0?`(${fmt(v[3])})`:String(v[3]);
+    return {
+      prompt:L(`Odredi parametar <b>m</b> tako da sistem <b>${v[0]}x ${sgnY(v[1])} = ${v[2]}</b> i <b>m·x ${sgnY(v[3])} = ${fmt((v[2]*v[3])/v[1])}</b> ima <b>BESKONAČNO MNOGO REŠENJA</b>.`,
+               `Одреди параметар <b>m</b> тако да систем <b>${v[0]}x ${sgnY(v[1])} = ${v[2]}</b> и <b>m·x ${sgnY(v[3])} = ${fmt((v[2]*v[3])/v[1])}</b> има <b>БЕСКОНАЧНО МНОГО РЕШЕЊА</b>.`),
+      answer:v[4],
+      hint:L('Postavi a₁/m = b₁/b₂ = c₁/c₂ i reši po m!','Постави a₁/m = b₁/b₂ = c₁/c₂ и реши по m!'),
+      steps:[L(`${v[0]}/m = ${fmt(v[1])}/${denStr} ⇒ m = ${fmt(v[4])}.`,`${v[0]}/m = ${fmt(v[1])}/${denStr} ⇒ m = ${fmt(v[4])}.`)]
+    };
+  }),
 
   /* 6. Primena sistema u tekstualnim zadacima (15 varijanti) */
   N('si6-b-nums','basic','g8-primena-sistema',[

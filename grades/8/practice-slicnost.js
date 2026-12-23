@@ -114,18 +114,18 @@ const templates=[
 
   /* 3. Sličnost trouglova (15 varijanti) */
   C('sl3-b-stav','basic','g8-slicnost-trouglova',[
-    ['△ABC ima uglove 50° i 65°, a △DEF ima uglove 65° i 65°','△ABC има углове 50° и 65°, а △DEF има углове 65° и 65°','UU','Treći ugao u △ABC je 180° − 115° = 65° ⇒ dva para jednakih uglova (UU).'],
-    ['Stranice △ABC su (6, 9, 12), a stranice △DEF su (10, 15, 20)','Странице △ABC су (6, 9, 12), а странице △DEF су (10, 15, 20)','SSS','6/10 = 9/15 = 12/20 = 3/5 ⇒ sve tri stranice proporcionalne (SSS).'],
-    ['Kod △ABC je a = 6, b = 8, γ = 50°, a kod △DEF je d = 9, e = 12, φ = 50°','Код △ABC је a = 6, b = 8, γ = 50°, а код △DEF је d = 9, e = 12, φ = 50°','SUS','6/9 = 8/12 = 2/3 i zahvaćeni ugao 50° = 50° ⇒ stav SUS.'],
-    ['Stranice △ABC su (6, 8, 10), a stranice △DEF su (9, 12, 16)','Странице △ABC су (6, 8, 10), а странице △DEF су (9, 12, 16)','Nisu slični','6/9 = 8/12 = 2/3, ali 10/16 = 5/8 ≠ 2/3 ⇒ nisu slični.'],
-    ['Pravougli △ABC ima oštar ugao 38°, a pravougli △DEF ima oštar ugao 52°','Правоугли △ABC има оштар угао 38°, а правоугли △DEF има оштар угао 52°','UU','Drugi oštar ugao u △ABC je 90° − 38° = 52° ⇒ jednaki uglovi (UU).']
+    ['△ABC ima uglove 50° i 65°, a △DEF ima uglove 65° i 65°','△ABC има углове 50° и 65°, а △DEF има углове 65° и 65°','UU','Treći ugao u △ABC je 180° − 115° = 65° ⇒ dva para jednakih uglova (UU).','Трећи угао у △ABC је 180° − 115° = 65° ⇒ два пара једнаких углова (УУ).'],
+    ['Stranice △ABC su (6, 9, 12), a stranice △DEF su (10, 15, 20)','Странице △ABC су (6, 9, 12), а странице △DEF су (10, 15, 20)','SSS','6/10 = 9/15 = 12/20 = 3/5 ⇒ sve tri stranice proporcionalne (SSS).','6/10 = 9/15 = 12/20 = 3/5 ⇒ све три странице пропорционалне (ССС).'],
+    ['Kod △ABC je a = 6, b = 8, γ = 50°, a kod △DEF je d = 9, e = 12, φ = 50°','Код △ABC је a = 6, b = 8, γ = 50°, а код △DEF је d = 9, e = 12, φ = 50°','SUS','6/9 = 8/12 = 2/3 i zahvaćeni ugao 50° = 50° ⇒ stav SUS.','6/9 = 8/12 = 2/3 и захваћени угао 50° = 50° ⇒ став СУС.'],
+    ['Stranice △ABC su (6, 8, 10), a stranice △DEF su (9, 12, 16)','Странице △ABC су (6, 8, 10), а странице △DEF су (9, 12, 16)','Nisu slični','6/9 = 8/12 = 2/3, ali 10/16 = 5/8 ≠ 2/3 ⇒ nisu slični.','6/9 = 8/12 = 2/3, али 10/16 = 5/8 ≠ 2/3 ⇒ нису слични.'],
+    ['Pravougli △ABC ima oštar ugao 38°, a pravougli △DEF ima oštar ugao 52°','Правоугли △ABC има оштар угао 38°, а правоугли △DEF има оштар угао 52°','UU','Drugi oštar ugao u △ABC je 90° − 38° = 52° ⇒ jednaki uglovi (UU).','Други оштар угао у △ABC је 90° − 38° = 52° ⇒ једнаки углови (УУ).']
   ],v=>({
     prompt:L(`Po kom stavu sličnosti su sledeći trouglovi slični? <b>${v[0]}</b>.`,
              `По ком ставу сличности су следећи троуглови слични? <b>${v[1]}</b>.`),
     answer:v[2],
     choices:STAV_CHOICES,
     hint:L('Proveri treći ugao (180° − zbir) za UU, zahvaćeni ugao za SUS i sva tri količnika stranica za SSS!','Провери трећи угао (180° − збир) за УУ, захваћени угао за СУС и сва три количника страница за ССС!'),
-    steps:[L(v[3],v[3])]
+    steps:[L(v[3],v[4])]
   })),
   N('sl3-m-side','medium','g8-slicnost-trouglova',[
     [6,8,10,9,15],

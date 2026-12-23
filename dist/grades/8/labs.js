@@ -79,11 +79,11 @@ function mountSimilarityLab(lessonId,slot){
       <text x="${x2+w2/2}" y="${yBase+18}" text-anchor="middle" font-size="12" font-weight="800" fill="#0d6e7a">b′ = ${fmtDec(bs.b*k)}</text>
       <text x="${x2-6}" y="${yBase-h2-8}" font-size="12" font-weight="800" fill="#0d6e7a">a′ = ${fmtDec(bs.a*k)} | c′ = ${fmtDec(bs.c*k)}</text>
       <rect x="380" y="18" width="242" height="192" rx="14" fill="rgba(85,40,201,0.08)" stroke="#5528c9" stroke-width="1.6"/>
-      <text x="501" y="46" text-anchor="middle" font-size="14" font-weight="800" fill="#5528c9">k = ${fmtDec(k)}   |   k² = ${fmtDec(k*k)}</text>
+      <text x="501" y="46" text-anchor="middle" font-size="14" font-weight="800" fill="#5528c9">k = ${fmtDec(k)}   |   k² = ${fmtDec(k*k,4)}</text>
       <text x="501" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">O = ${O}  →  O′ = ${fmtDec(O1)}</text>
-      <text x="501" y="108" text-anchor="middle" font-size="13" font-weight="800" fill="#e11d48">P = ${bs.P}  →  P′ = ${fmtDec(P1)}</text>
+      <text x="501" y="108" text-anchor="middle" font-size="13" font-weight="800" fill="#e11d48">P = ${bs.P}  →  P′ = ${fmtDec(P1,3)}</text>
       <text x="501" y="142" text-anchor="middle" font-size="12" font-weight="700" fill="#0d6e7a">O′ / O = ${fmtDec(k)}</text>
-      <text x="501" y="168" text-anchor="middle" font-size="12" font-weight="800" fill="#059669">P′ / P = ${fmtDec(k*k)}</text>
+      <text x="501" y="168" text-anchor="middle" font-size="12" font-weight="800" fill="#059669">P′ / P = ${fmtDec(k*k,4)}</text>
       <text x="501" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">${tx('Obim × k, površina × k²!','Обим × k, површина × k²!')}</text>
     </svg>`;
   }
@@ -279,6 +279,8 @@ function mountLinearFuncLab(lessonId,slot){
     const signTxt=!hasZero
       ? (n>0?tx('y > 0 (svaki x)','y > 0 (сваки x)'):n<0?tx('y < 0 (svaki x)','y < 0 (сваки x)'):tx('y = 0 (svaki x)','y = 0 (сваки x)'))
       : (k>0?`y > 0 ${tx('za','за')} x > ${fmtS(x0)}`:`y > 0 ${tx('za','за')} x < ${fmtS(x0)}`);
+    const x0Exact=!hasZero||Math.abs(x0*100-Math.round(x0*100))<1e-9;
+    const areaExact=Math.abs(triArea*100-Math.round(triArea*100))<1e-9;
     return `<svg class="g6-lab-svg" viewBox="0 0 640 228" role="img" aria-label="${tx('Interaktivni grafik linearne funkcije','Интерактивни график линеарне функције')}">
       <defs><clipPath id="lin8-clip"><rect x="${toX(-6)}" y="${toY(6)}" width="${12*unit}" height="${12*unit}"/></clipPath></defs>
       ${grid}
@@ -295,10 +297,10 @@ function mountLinearFuncLab(lessonId,slot){
       <rect x="318" y="16" width="304" height="196" rx="14" fill="rgba(85,40,201,0.08)" stroke="#5528c9" stroke-width="1.6"/>
       <text x="470" y="44" text-anchor="middle" font-size="15.5" font-weight="800" fill="#5528c9">${eqLabel(k,n)}</text>
       <text x="470" y="72" text-anchor="middle" font-size="12.5" font-weight="800" fill="${tokCol}">${tokTxt}</text>
-      <text x="470" y="100" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0d6e7a">Oy: (0, ${fmtS(n)})   |   Ox: ${hasZero?`(${fmtS(x0)}, 0)`:'—'}</text>
-      <text x="470" y="128" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">${tx('Nula','Нула')}: ${hasZero?`x₀ = ${fmtS(x0)}`:tx('nema (k = 0)','нема (k = 0)')}</text>
-      <text x="470" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">${signTxt.replace('>','&gt;').replace('<','&lt;')}</text>
-      <text x="470" y="186" text-anchor="middle" font-size="13" font-weight="800" fill="#e11d48">${tx('Trougao sa osama','Троугао са осама')}: P = ${fmtDec(triArea,2)}</text>
+      <text x="470" y="100" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0d6e7a">Oy: (0, ${fmtS(n)})   |   Ox: ${hasZero?`(${x0Exact?'':'≈'}${fmtS(x0)}, 0)`:'—'}</text>
+      <text x="470" y="128" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">${tx('Nula','Нула')}: ${hasZero?`x₀ ${x0Exact?'=':'≈'} ${fmtS(x0)}`:tx('nema (k = 0)','нема (k = 0)')}</text>
+      <text x="470" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">${signTxt.replace(/>/g,'&gt;').replace(/</g,'&lt;')}</text>
+      <text x="470" y="186" text-anchor="middle" font-size="13" font-weight="800" fill="#e11d48">${tx('Trougao sa osama','Троугао са осама')}: P ${areaExact?'=':'≈'} ${fmtDec(triArea,2)}</text>
     </svg>`;
   }
 
@@ -375,7 +377,7 @@ function mountLinearFuncLab(lessonId,slot){
               <div class="g6-lab-challenge">
                 <p class="g6-lab-ch-q"><strong>${tx('Zadatak:','Задатак:')}</strong> ${ch.q}</p>
                 <form class="g6-lab-ch-form" data-l8-form>
-                  <input type="text" class="g6-lab-input" inputmode="decimal" autocomplete="off" placeholder="${tx('Unesi broj (npr. 3 ili -5)','Унеси број (нпр. 3 или -5)')}" data-l8-input>
+                  <input type="text" class="g6-lab-input" inputmode="decimal" autocomplete="off" placeholder="${tx('Unesi broj (npr. 3)','Унеси број (нпр. 3)')}" data-l8-input>
                   <button type="submit" class="g6-lab-btn active">${tx('Proveri','Провери')}</button>
                   <button type="button" class="g6-lab-btn" data-l8-next>↻ ${tx('Sledeći zadatak','Следећи задатак')}</button>
                 </form>
@@ -446,9 +448,9 @@ function mountSystemsLab(lessonId,slot){
       eq1:'x − 2y = 1', eq2:'3x + 4y = 13',
       method:tx('Metoda zamene','Метода замене'),
       lines:[
-        tx('1. Iz prve izrazimo x: x = 2y + 1','1. Из прве изразимо x: x = 2y + 1'),
-        tx('2. Zamenimo u drugu: 3(2y + 1) + 4y = 13 ⇒ 10y = 10 ⇒ y = 1','2. Заменимо у другу: 3(2y + 1) + 4y = 13 ⇒ 10y = 10 ⇒ y = 1'),
-        tx('3. Vratimo: x = 2·1 + 1 = 3 ⇒ Rešenje (3, 1) ✓','3. Вратимо: x = 2·1 + 1 = 3 ⇒ Решење (3, 1) ✓')
+        tx('Iz prve izrazimo x: x = 2y + 1','Из прве изразимо x: x = 2y + 1'),
+        tx('Zamenimo u drugu: 3(2y + 1) + 4y = 13 ⇒ 10y = 10 ⇒ y = 1','Заменимо у другу: 3(2y + 1) + 4y = 13 ⇒ 10y = 10 ⇒ y = 1'),
+        tx('Vratimo: x = 2·1 + 1 = 3 ⇒ Rešenje (3, 1) ✓','Вратимо: x = 2·1 + 1 = 3 ⇒ Решење (3, 1) ✓')
       ]
     },
     {
@@ -456,9 +458,9 @@ function mountSystemsLab(lessonId,slot){
       eq1:'3x + 2y = 13', eq2:'5x − 2y = 11',
       method:tx('Metoda suprotnih koeficijenata','Метода супротних коефицијената'),
       lines:[
-        tx('1. Sabiramo direktno (+2y − 2y = 0): 8x = 24 ⇒ x = 3','1. Сабирамо директно (+2y − 2y = 0): 8x = 24 ⇒ x = 3'),
-        tx('2. Vratimo u prvu: 3·3 + 2y = 13 ⇒ 2y = 4 ⇒ y = 2','2. Вратимо у прву: 3·3 + 2y = 13 ⇒ 2y = 4 ⇒ y = 2'),
-        tx('3. Provera: 5·3 − 2·2 = 11 ✓ ⇒ Rešenje (3, 2)','3. Провера: 5·3 − 2·2 = 11 ✓ ⇒ Решење (3, 2)')
+        tx('Sabiramo direktno (+2y − 2y = 0): 8x = 24 ⇒ x = 3','Сабирамо директно (+2y − 2y = 0): 8x = 24 ⇒ x = 3'),
+        tx('Vratimo u prvu: 3·3 + 2y = 13 ⇒ 2y = 4 ⇒ y = 2','Вратимо у прву: 3·3 + 2y = 13 ⇒ 2y = 4 ⇒ y = 2'),
+        tx('Provera: 5·3 − 2·2 = 11 ✓ ⇒ Rešenje (3, 2)','Провера: 5·3 − 2·2 = 11 ✓ ⇒ Решење (3, 2)')
       ]
     },
     {
@@ -466,9 +468,9 @@ function mountSystemsLab(lessonId,slot){
       eq1:'x/2 + y/3 = 5', eq2:'x/4 − y/6 = 1/2',
       method:tx('Oslobađanje od razlomaka','Ослобађање од разломака'),
       lines:[
-        tx('1. I (·6) ⇒ 3x + 2y = 30;   II (·12) ⇒ 3x − 2y = 6','1. I (·6) ⇒ 3x + 2y = 30;   II (·12) ⇒ 3x − 2y = 6'),
-        tx('2. Sabiranjem: 6x = 36 ⇒ x = 6;   18 + 2y = 30 ⇒ y = 6','2. Сабирањем: 6x = 36 ⇒ x = 6;   18 + 2y = 30 ⇒ y = 6'),
-        tx('3. Provera: 6/2 + 6/3 = 5 ✓  i  6/4 − 6/6 = 0,5 ✓','3. Провера: 6/2 + 6/3 = 5 ✓  и  6/4 − 6/6 = 0,5 ✓')
+        tx('I (·6) ⇒ 3x + 2y = 30;   II (·12) ⇒ 3x − 2y = 6','I (·6) ⇒ 3x + 2y = 30;   II (·12) ⇒ 3x − 2y = 6'),
+        tx('Sabiranjem: 6x = 36 ⇒ x = 6;   18 + 2y = 30 ⇒ y = 6','Сабирањем: 6x = 36 ⇒ x = 6;   18 + 2y = 30 ⇒ y = 6'),
+        tx('Provera: 6/2 + 6/3 = 5 ✓  i  6/4 − 6/6 = 0,5 ✓','Провера: 6/2 + 6/3 = 5 ✓  и  6/4 − 6/6 = 0,5 ✓')
       ]
     },
     {
@@ -476,9 +478,9 @@ function mountSystemsLab(lessonId,slot){
       eq1:'2x + 3y = 5', eq2:'4x + 6y = 7',
       method:tx('Diskusija koeficijenata','Дискусија коефицијената'),
       lines:[
-        tx('1. Uporedimo: a₁/a₂ = 2/4 = 1/2  i  b₁/b₂ = 3/6 = 1/2','1. Упоредимо: a₁/a₂ = 2/4 = 1/2  и  b₁/b₂ = 3/6 = 1/2'),
-        tx('2. Slobodni članovi: c₁/c₂ = 5/7 ≠ 1/2','2. Слободни чланови: c₁/c₂ = 5/7 ≠ 1/2'),
-        tx('3. Prave su PARALELNE ⇒ sistem NEMA REŠENJA (S = ∅)!','3. Праве су ПАРАЛЕЛНЕ ⇒ систем НЕМА РЕШЕЊА (S = ∅)!')
+        tx('Uporedimo: a₁/a₂ = 2/4 = 1/2  i  b₁/b₂ = 3/6 = 1/2','Упоредимо: a₁/a₂ = 2/4 = 1/2  и  b₁/b₂ = 3/6 = 1/2'),
+        tx('Slobodni članovi: c₁/c₂ = 5/7 ≠ 1/2','Слободни чланови: c₁/c₂ = 5/7 ≠ 1/2'),
+        tx('Prave su PARALELNE ⇒ sistem NEMA REŠENJA (S = ∅)!','Праве су ПАРАЛЕЛНЕ ⇒ систем НЕМА РЕШЕЊА (S = ∅)!')
       ]
     }
   ];
@@ -516,9 +518,12 @@ function mountSystemsLab(lessonId,slot){
     let statusTitle,statusCol,solText,dotSvg='';
     if(!sameK){
       const sx=(n2-n1)/(k1-k2), sy=k1*sx+n1;
+      const sxEx=Math.abs(sx*100-Math.round(sx*100))<1e-9;
+      const syEx=Math.abs(sy*100-Math.round(sy*100))<1e-9;
+      const sep=(!Number.isInteger(sx)||!Number.isInteger(sy))?'; ':', ';
       statusTitle=tx('1 JEDINSTVENO REŠENJE','1 ЈЕДИНСТВЕНО РЕШЕЊЕ');
       statusCol='#059669';
-      solText=`S(${fmtS(sx)}, ${fmtS(sy)})`;
+      solText=`S${sxEx&&syEx?'':' ≈ '}(${fmtS(sx)}${sep}${fmtS(sy)})`;
       if(Math.abs(sx)<=6&&Math.abs(sy)<=6){
         dotSvg=`<circle cx="${toX(sx).toFixed(1)}" cy="${toY(sy).toFixed(1)}" r="5.5" fill="#e11d48"/>`;
       }
@@ -739,7 +744,7 @@ function mountPrismPyramidLab(lessonId,slot){
       <line x1="153" y1="42" x2="110" y2="148" stroke="#5528c9" stroke-width="1.4" stroke-dasharray="4 3"/>
       <text x="126" y="214" text-anchor="middle" font-size="12" font-weight="800" fill="#0d6e7a">a = ${pa}</text>
       <text x="146" y="122" text-anchor="end" font-size="12.5" font-weight="800" fill="#e11d48">H=${pH}</text>
-      <text x="188" y="186" text-anchor="middle" font-size="11.5" font-weight="800" fill="#059669">a/2=${fmtDec(r)}</text>
+      <text x="188" y="191" text-anchor="middle" font-size="11.5" font-weight="800" fill="#059669">a/2 = ${fmtDec(r)}</text>
       <text x="198" y="110" font-size="12.5" font-weight="800" fill="#e11d48">h</text>
       <rect x="318" y="16" width="304" height="196" rx="14" fill="rgba(225,29,72,0.08)" stroke="#e11d48" stroke-width="1.6"/>
       <text x="470" y="42" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5528c9">${tx('Četvorostrana piramida','Четворострана пирамида')} (a=${pa}, H=${pH})</text>
@@ -904,8 +909,8 @@ function mountRotationalLab(lessonId,slot){
       <text x="465" y="102" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">P = 2rπ(r + H) = ${P}π</text>
       <text x="465" y="134" text-anchor="middle" font-size="14" font-weight="800" fill="#059669">V = r²πH = ${V}π</text>
       <line x1="330" y1="150" x2="600" y2="150" stroke="currentColor" stroke-width="1" opacity="0.22"/>
-      <text x="465" y="176" text-anchor="middle" font-size="12.5" font-weight="800" fill="#e11d48">${tx('Osni presek','Осни пресек')}: P_op = ${Pop}   |   d = ${fmtSqrt(dSq)}</text>
-      <text x="465" y="200" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">M = P_op · π = ${Pop}π ✓</text>
+      <text x="465" y="176" text-anchor="middle" font-size="12.5" font-weight="800" fill="#e11d48">${tx('Osni presek','Осни пресек')}: P<tspan dy="3" font-size="9">op</tspan><tspan dy="-3"> = ${Pop}   |   d = ${fmtSqrt(dSq)}</tspan></text>
+      <text x="465" y="200" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">M = P<tspan dy="3" font-size="8.5">op</tspan><tspan dy="-3"> · π = ${Pop}π ✓</tspan></text>
     </svg>`;
   }
 
@@ -931,7 +936,7 @@ function mountRotationalLab(lessonId,slot){
       <text x="465" y="96" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0d6e7a">B = ${B}π   |   M = rπs ${sExact?'=':'≈'} ${fmtDec(Mval,2)}π</text>
       <text x="465" y="126" text-anchor="middle" font-size="13.5" font-weight="800" fill="currentColor">P = rπ(r + s) ${sExact?'=':'≈'} ${fmtDec(Pval,2)}π</text>
       <text x="465" y="156" text-anchor="middle" font-size="13.5" font-weight="800" fill="#059669">V = r²πH / 3 = ${vStr}</text>
-      <text x="465" y="188" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">P_op = rH = ${kr*kH}   |   α ${aExact?'=':'≈'} ${fmtDec(alpha,1)}°</text>
+      <text x="465" y="188" text-anchor="middle" font-size="12" font-weight="800" fill="currentColor">P<tspan dy="3" font-size="9">op</tspan><tspan dy="-3"> = rH = ${kr*kH}   |   α ${aExact?'=':'≈'} ${fmtDec(alpha,1)}°</tspan></text>
     </svg>`;
   }
 
@@ -948,17 +953,17 @@ function mountRotationalLab(lessonId,slot){
       <ellipse cx="144" cy="${cutY.toFixed(1)}" rx="${cutRx.toFixed(1)}" ry="${Math.max(6,cutRx*0.22).toFixed(1)}" fill="rgba(13,110,122,0.24)" stroke="#0d6e7a" stroke-width="2"/>
       ${dUse>0?`<polygon points="144,114 144,${cutY.toFixed(1)} ${(144+cutRx).toFixed(1)},${cutY.toFixed(1)}" fill="rgba(225,29,72,0.22)" stroke="#e11d48" stroke-width="2.2"/>`:`<line x1="144" y1="114" x2="226" y2="114" stroke="#e11d48" stroke-width="2.4"/>`}
       <circle cx="144" cy="114" r="3.5" fill="#e11d48"/>
-      <text x="136" y="${((114+cutY)/2+4).toFixed(1)}" text-anchor="end" font-size="12" font-weight="800" fill="#e11d48">${dUse>0?`d=${dUse}`:'O'}</text>
-      <text x="${(144+cutRx/2).toFixed(1)}" y="${(cutY-6).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0d6e7a">r_p${rpExact?'=':'≈'}${fmtDec(rpVal,2)}</text>
+      <text x="134" y="${(dUse>0?(cutY+114)/2-2:110).toFixed(1)}" text-anchor="end" font-size="12" font-weight="800" fill="#e11d48">${dUse>0?`d=${dUse}`:'O'}</text>
+      <text x="${(144+cutRx/2).toFixed(1)}" y="${(cutY-Math.max(12,cutRx*0.24+5)).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0d6e7a">r<tspan dy="2.5" font-size="8.5">p</tspan><tspan dy="-2.5">${rpExact?'=':'≈'}${fmtDec(rpVal,2)}</tspan></text>
       <text x="144" y="214" text-anchor="middle" font-size="12" font-weight="800" fill="#5528c9">R = ${sR}</text>
       <rect x="306" y="14" width="318" height="200" rx="14" fill="rgba(5,150,105,0.08)" stroke="#059669" stroke-width="1.6"/>
       <text x="465" y="40" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5528c9">${tx('Lopta i presek ravni','Лопта и пресек равни')} (R=${sR}, d=${dUse})</text>
       <text x="465" y="72" text-anchor="middle" font-size="14" font-weight="800" fill="currentColor">P = 4R²π = ${P}π</text>
       <text x="465" y="104" text-anchor="middle" font-size="13.5" font-weight="800" fill="#059669">V = (4/3)R³π = ${vStr}</text>
       <line x1="330" y1="122" x2="600" y2="122" stroke="currentColor" stroke-width="1" opacity="0.22"/>
-      <text x="465" y="150" text-anchor="middle" font-size="13" font-weight="800" fill="#e11d48">r_p = √(${sR}² − ${dUse}²) ${rpExact?'=':'≈'} ${fmtDec(rpVal,2)}</text>
-      <text x="465" y="180" text-anchor="middle" font-size="13" font-weight="800" fill="#0d6e7a">${dUse===0?tx('VELIKI KRUG','ВЕЛИКИ КРУГ'):tx('Presek','Пресек')}: P_p = r_p²π = ${rpSq}π</text>
-      <text x="465" y="202" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">P_sfera = 4 · P_veliki_krug = 4 · ${sR*sR}π ✓</text>
+      <text x="465" y="150" text-anchor="middle" font-size="13" font-weight="800" fill="#e11d48">r<tspan dy="3" font-size="9">p</tspan><tspan dy="-3"> = √(${sR}² − ${dUse}²) ${rpExact?'=':'≈'} ${fmtDec(rpVal,2)}</tspan></text>
+      <text x="465" y="180" text-anchor="middle" font-size="13" font-weight="800" fill="#0d6e7a">${dUse===0?tx('VELIKI KRUG','ВЕЛИКИ КРУГ'):tx('Presek','Пресек')}: P<tspan dy="3" font-size="9">p</tspan><tspan dy="-3"> = r</tspan><tspan dy="3" font-size="9">p</tspan><tspan dy="-3">²π = ${rpSq}π</tspan></text>
+      <text x="465" y="202" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor">${tx('Sfera = 4 · veliki krug','Сфера = 4 · велики круг')} = 4 · ${sR*sR}π ✓</text>
     </svg>`;
   }
 
@@ -1103,7 +1108,7 @@ function mountMalaMaturaLab(lessonId,slot){
   ];
 
   const CHECKLIST=[
-    tx('Pročitao sam POSLEDNJU rečenicu svakog zadatka (r vs 2r, popust vs cena, x vs y)','Прочитао сам ПОСЛЕДЊУ реченицу сваког задатка (r vs 2r, попуст vs цена, x vs y)'),
+    tx('Pročitao sam POSLEDNJU rečenicu svakog zadatka (r ili 2r, popust ili cena, x ili y)','Прочитао сам ПОСЛЕДЊУ реченицу сваког задатка (r или 2r, попуст или цена, x или y)'),
     tx('Proverio sam sve merne jedinice (cm/dm/m, litri, sati u minute ×60)','Проверио сам све мерне јединице (cm/dm/m, литри, сати у минуте ×60)'),
     tx('Proverio sam znakove (− ispred zagrade, obrtanje znaka kod nejednačine)','Проверио сам знакове (− испред заграде, обртање знака код неједначине)'),
     tx('Uvrstio sam rešenja jednačina i sistema nazad u početni tekst','Уврстио сам решења једначина и система назад у почетни текст'),
