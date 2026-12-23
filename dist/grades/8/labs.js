@@ -102,11 +102,11 @@ function mountSimilarityLab(lessonId,slot){
       <polygon points="${xA},${yBase} ${xB},${yBase} ${xD.toFixed(1)},${yC.toFixed(1)}" fill="rgba(13,110,122,0.12)" stroke="#0d6e7a" stroke-width="2.4"/>
       <line x1="${xD.toFixed(1)}" y1="${yC.toFixed(1)}" x2="${xD.toFixed(1)}" y2="${yBase}" stroke="#e11d48" stroke-width="2.6"/>
       <rect x="${xD.toFixed(1)}" y="${yBase-11}" width="11" height="11" fill="none" stroke="#e11d48" stroke-width="1.6"/>
-      <text x="${xA-12}" y="${yBase+16}" font-size="12" font-weight="800" fill="#0d6e7a">A</text>
-      <text x="${xB+6}" y="${yBase+16}" font-size="12" font-weight="800" fill="#0d6e7a">B</text>
+      <text x="${xA-14}" y="${yBase+4}" text-anchor="end" font-size="12" font-weight="800" fill="#0d6e7a">A</text>
+      <text x="${xB+8}" y="${yBase+4}" font-size="12" font-weight="800" fill="#0d6e7a">B</text>
       <text x="${xD.toFixed(1)}" y="${(yC-10).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="800" fill="#5528c9">C (90°)</text>
-      <text x="${((xA+xD)/2).toFixed(1)}" y="${yBase+18}" text-anchor="middle" font-size="12" font-weight="800" fill="#0d6e7a">q = ${q}</text>
-      <text x="${((xD+xB)/2).toFixed(1)}" y="${yBase+18}" text-anchor="middle" font-size="12" font-weight="800" fill="#059669">p = ${p}</text>
+      <text x="${Math.max(xA+18,(xA+xD)/2).toFixed(1)}" y="${yBase+18}" text-anchor="middle" font-size="12" font-weight="800" fill="#0d6e7a">q = ${q}</text>
+      <text x="${Math.min(xB-18,(xD+xB)/2).toFixed(1)}" y="${yBase+18}" text-anchor="middle" font-size="12" font-weight="800" fill="#059669">p = ${p}</text>
       <text x="${(xD+10).toFixed(1)}" y="${((yC+yBase)/2).toFixed(1)}" font-size="12.5" font-weight="800" fill="#e11d48">h</text>
       <rect x="372" y="18" width="250" height="192" rx="14" fill="rgba(225,29,72,0.08)" stroke="#e11d48" stroke-width="1.6"/>
       <text x="497" y="44" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5528c9">c = p + q = ${c}</text>
@@ -121,16 +121,17 @@ function mountSimilarityLab(lessonId,slot){
   function paint(){
     slot.innerHTML=`
       <section id="lekcija-lab" class="studio-section" aria-label="${tx('Interaktivna laboratorija — Sličnost i Euklid','Интерактивна лабораторија — Сличност и Еуклид')}">
+        <div class="wrap">
         <div class="g6-lab-card">
           <div class="g6-lab-head">
             <div>
-              <span class="g6-lab-badge">🧪 ${tx('INTERAKTIVNA LABORATORIJA · 8. RAZRED','ИНТЕРАКТИВНА ЛАБОРАТОРИЈА · 8. РАЗРЕД')}</span>
+              <p class="eyebrow">🧪 ${tx('INTERAKTIVNA LABORATORIJA · 8. RAZRED','ИНТЕРАКТИВНА ЛАБОРАТОРИЈА · 8. РАЗРЕД')}</p>
               <h2>${tx('Slični trouglovi, koeficijent k i Euklidove teoreme','Слични троуглови, коефицијент k и Еуклидове теореме')}</h2>
             </div>
             <div class="g6-lab-tabs" role="tablist">
-              <button type="button" class="g6-lab-btn ${mode==='sim'?'active':''}" data-s8-mode="sim">${tx('Sličnost (k i k²)','Сличност (k и k²)')}</button>
-              <button type="button" class="g6-lab-btn ${mode==='euclid'?'active':''}" data-s8-mode="euclid">${tx('Euklidove teoreme','Еуклидове теореме')}</button>
-              <button type="button" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-s8-mode="challenge">🎯 ${tx('Mini-izazov','Мини-изазов')}</button>
+              <button type="button" role="tab" aria-selected="${mode==='sim'}" class="g6-lab-btn ${mode==='sim'?'active':''}" data-s8-mode="sim">${tx('Sličnost (k i k²)','Сличност (k и k²)')}</button>
+              <button type="button" role="tab" aria-selected="${mode==='euclid'}" class="g6-lab-btn ${mode==='euclid'?'active':''}" data-s8-mode="euclid">${tx('Euklidove teoreme','Еуклидове теореме')}</button>
+              <button type="button" role="tab" aria-selected="${mode==='challenge'}" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-s8-mode="challenge">🎯 ${tx('Mini-izazov','Мини-изазов')}</button>
             </div>
           </div>
           <div class="g6-lab-body">
@@ -177,6 +178,7 @@ function mountSimilarityLab(lessonId,slot){
               </div>
             `}
           </div>
+        </div>
         </div>
       </section>
     `;
@@ -296,7 +298,7 @@ function mountLinearFuncLab(lessonId,slot){
       ${hasZero&&Math.abs(x0)<=6?`<circle cx="${toX(x0).toFixed(1)}" cy="${oy}" r="4.5" fill="#e11d48"/>`:''}
       <rect x="318" y="16" width="304" height="196" rx="14" fill="rgba(85,40,201,0.08)" stroke="#5528c9" stroke-width="1.6"/>
       <text x="470" y="44" text-anchor="middle" font-size="15.5" font-weight="800" fill="#5528c9">${eqLabel(k,n)}</text>
-      <text x="470" y="72" text-anchor="middle" font-size="12.5" font-weight="800" fill="${tokCol}">${tokTxt}</text>
+      <text x="470" y="72" text-anchor="middle" font-size="12.5" font-weight="800" fill="${tokCol}">${tokTxt.replace(/>/g,'&gt;').replace(/</g,'&lt;')}</text>
       <text x="470" y="100" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0d6e7a">Oy: (0, ${fmtS(n)})   |   Ox: ${hasZero?`(${x0Exact?'':'≈'}${fmtS(x0)}, 0)`:'—'}</text>
       <text x="470" y="128" text-anchor="middle" font-size="12.5" font-weight="700" fill="currentColor">${tx('Nula','Нула')}: ${hasZero?`x₀ ${x0Exact?'=':'≈'} ${fmtS(x0)}`:tx('nema (k = 0)','нема (k = 0)')}</text>
       <text x="470" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#059669">${signTxt.replace(/>/g,'&gt;').replace(/</g,'&lt;')}</text>
@@ -323,7 +325,7 @@ function mountLinearFuncLab(lessonId,slot){
       <text x="320" y="60" text-anchor="middle" font-size="13" font-weight="800" fill="${flip?'#e11d48':'#059669'}">${flip?tx('⚠️ Deljenje NEGATIVNIM brojem OKRENULO je znak nejednakosti!','⚠️ Дељење НЕГАТИВНИМ бројем ОКРЕНУЛО је знак неједнакости!'):tx('✓ Deljenje pozitivnim brojem — znak ostaje ISTI!','✓ Дељење позитивним бројем — знак остаје ИСТИ!')}</text>
       <line x1="44" y1="124" x2="596" y2="124" stroke="currentColor" stroke-width="2.2" opacity="0.7"/>
       <line x1="${shadeX1.toFixed(1)}" y1="124" x2="${shadeX2.toFixed(1)}" y2="124" stroke="${flip?'#e11d48':'#059669'}" stroke-width="7" opacity="0.75"/>
-      <circle cx="${bx.toFixed(1)}" cy="124" r="7" fill="${isClosed?(flip?'#e11d48':'#059669'):'var(--ppt-svg-bg,#121826)'}" stroke="${flip?'#e11d48':'#059669'}" stroke-width="3"/>
+      <circle cx="${bx.toFixed(1)}" cy="124" r="7" fill="${isClosed?(flip?'#e11d48':'#059669'):'var(--paper,#faf9fe)'}" stroke="${flip?'#e11d48':'#059669'}" stroke-width="3"/>
       <text x="${bx.toFixed(1)}" y="154" text-anchor="middle" font-size="13.5" font-weight="800" fill="${flip?'#e11d48':'#059669'}">${fmtS(bound)}</text>
       <text x="320" y="192" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor">${tx('Interval rešenja','Интервал решења')}:  x ∈ ${intervalStr}</text>
     </svg>`;
@@ -332,16 +334,17 @@ function mountLinearFuncLab(lessonId,slot){
   function paint(){
     slot.innerHTML=`
       <section id="lekcija-lab" class="studio-section" aria-label="${tx('Interaktivna laboratorija — Linearna funkcija i nejednačine','Интерактивна лабораторија — Линеарна функција и неједначине')}">
+        <div class="wrap">
         <div class="g6-lab-card">
           <div class="g6-lab-head">
             <div>
-              <span class="g6-lab-badge">🧪 ${tx('INTERAKTIVNA LABORATORIJA · 8. RAZRED','ИНТЕРАКТИВНА ЛАБОРАТОРИЈА · 8. РАЗРЕД')}</span>
+              <p class="eyebrow">🧪 ${tx('INTERAKTIVNA LABORATORIJA · 8. RAZRED','ИНТЕРАКТИВНА ЛАБОРАТОРИЈА · 8. РАЗРЕД')}</p>
               <h2>${tx('Grafik funkcije y = kx + n, nula, znak i intervali','График функције y = kx + n, нула, знак и интервали')}</h2>
             </div>
             <div class="g6-lab-tabs" role="tablist">
-              <button type="button" class="g6-lab-btn ${mode==='graph'?'active':''}" data-l8-mode="graph">${tx('Grafik y = kx + n','График y = kx + n')}</button>
-              <button type="button" class="g6-lab-btn ${mode==='ineq'?'active':''}" data-l8-mode="ineq">${tx('Nejednačine i intervali','Неједначине и интервали')}</button>
-              <button type="button" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-l8-mode="challenge">🎯 ${tx('Mini-izazov','Мини-изазов')}</button>
+              <button type="button" role="tab" aria-selected="${mode==='graph'}" class="g6-lab-btn ${mode==='graph'?'active':''}" data-l8-mode="graph">${tx('Grafik y = kx + n','График y = kx + n')}</button>
+              <button type="button" role="tab" aria-selected="${mode==='ineq'}" class="g6-lab-btn ${mode==='ineq'?'active':''}" data-l8-mode="ineq">${tx('Nejednačine i intervali','Неједначине и интервали')}</button>
+              <button type="button" role="tab" aria-selected="${mode==='challenge'}" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-l8-mode="challenge">🎯 ${tx('Mini-izazov','Мини-изазов')}</button>
             </div>
           </div>
           <div class="g6-lab-body">
@@ -385,6 +388,7 @@ function mountLinearFuncLab(lessonId,slot){
               </div>
             `}
           </div>
+        </div>
         </div>
       </section>
     `;
@@ -562,16 +566,17 @@ function mountSystemsLab(lessonId,slot){
     const demo=STEP_DEMOS[stepIdx];
     slot.innerHTML=`
       <section id="lekcija-lab" class="studio-section" aria-label="${tx('Interaktivna laboratorija — Sistemi linearnih jednačina','Интерактивна лабораторија — Системи линеарних једначина')}">
+        <div class="wrap">
         <div class="g6-lab-card">
           <div class="g6-lab-head">
             <div>
-              <span class="g6-lab-badge">🧪 ${tx('INTERAKTIVNA LABORATORIJA · 8. RAZRED','ИНТЕРАКТИВНА ЛАБОРАТОРИЈА · 8. РАЗРЕД')}</span>
+              <p class="eyebrow">🧪 ${tx('INTERAKTIVNA LABORATORIJA · 8. RAZRED','ИНТЕРАКТИВНА ЛАБОРАТОРИЈА · 8. РАЗРЕД')}</p>
               <h2>${tx('Presek dve prave, metode rešavanja i diskusija sistema','Пресек две праве, методе решавања и дискусија система')}</h2>
             </div>
             <div class="g6-lab-tabs" role="tablist">
-              <button type="button" class="g6-lab-btn ${mode==='intersect'?'active':''}" data-sy8-mode="intersect">${tx('Presek 2 prave','Пресек 2 праве')}</button>
-              <button type="button" class="g6-lab-btn ${mode==='steps'?'active':''}" data-sy8-mode="steps">${tx('Korak po korak','Корак по корак')}</button>
-              <button type="button" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-sy8-mode="challenge">🎯 ${tx('Mini-izazov','Мини-изазов')}</button>
+              <button type="button" role="tab" aria-selected="${mode==='intersect'}" class="g6-lab-btn ${mode==='intersect'?'active':''}" data-sy8-mode="intersect">${tx('Presek 2 prave','Пресек 2 праве')}</button>
+              <button type="button" role="tab" aria-selected="${mode==='steps'}" class="g6-lab-btn ${mode==='steps'?'active':''}" data-sy8-mode="steps">${tx('Korak po korak','Корак по корак')}</button>
+              <button type="button" role="tab" aria-selected="${mode==='challenge'}" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-sy8-mode="challenge">🎯 ${tx('Mini-izazov','Мини-изазов')}</button>
             </div>
           </div>
           <div class="g6-lab-body">
@@ -619,6 +624,7 @@ function mountSystemsLab(lessonId,slot){
               </div>
             `}
           </div>
+        </div>
         </div>
       </section>
     `;
@@ -677,7 +683,7 @@ function mountPrismPyramidLab(lessonId,slot){
     {q:tx('Prostorna dijagonala kocke je 5√3 cm. Kolika je njena površina P (u cm²)?','Просторна дијагонала коцке је 5√3 cm. Колика је њена површина P (у cm²)?'),ans:150},
     {q:tx('Pravilna četvorostrana piramida ima a = 6 cm i H = 4 cm. Kolika je njena površina P (u cm²)?','Правилна четворострана пирамида има a = 6 cm и H = 4 cm. Колика је њена површина P (у cm²)?'),ans:96},
     {q:tx('Kolika je zapremina V te piramide (a = 6 cm, H = 4 cm) u cm³?','Колика је запремина V те пирамиде (a = 6 cm, H = 4 cm) у cm³?'),ans:48},
-    {q:tx('Prizma i piramida imaju istu osnovu i visinu. Ako je V_priz = 150 cm³, kolika je V_pir?','Призма и пирамида имају исту основу и висину. Ако је V_priz = 150 cm³, колика је V_pir?'),ans:50},
+    {q:tx('Prizma i piramida imaju istu osnovu i visinu. Ako je V<sub>priz</sub> = 150 cm³, kolika je V<sub>pir</sub>?','Призма и пирамида имају исту основу и висину. Ако је V<sub>приз</sub> = 150 cm³, колика је V<sub>пир</sub>?'),ans:50},
     {q:tx('Pravilna šestostrana piramida ima a = 6 cm i H = 8 cm. Kolika je bočna ivica s (u cm)?','Правилна шестострана пирамида има a = 6 cm и H = 8 cm. Колика је бочна ивица s (у cm)?'),ans:10},
     {q:tx('Duž AB = 13 cm (A ∈ α) ima kraj B na visini 5 cm od α. Kolika je projekcija AB na α?','Дуж AB = 13 cm (A ∈ α) има крај B на висини 5 cm од α. Колика је пројекција AB на α?'),ans:12},
     {q:tx('Na kocku ivice 6 cm postavljena je piramida iste baze i visine 4 cm. Kolika je površina P tela?','На коцку ивице 6 cm постављена је пирамида исте базе и висине 4 cm. Колика је површина P тела?'),ans:240}
@@ -704,11 +710,11 @@ function mountPrismPyramidLab(lessonId,slot){
     }else if(solid==='p3'){
       title=tx(`Pravilna trostrana (a = ${a}, H = ${H})`,`Правилна тространа (a = ${a}, H = ${H})`);
       const bCoef=a*a/4;
-      bStr=`B = ${fmtDec(bCoef)}√3`; mStr=`M = ${3*a*H}`; pStr=`P = ${fmtDec(2*bCoef)}√3 + ${3*a*H}`; vStr=`V = ${fmtDec(bCoef*H)}√3`; dStr=`O_B = ${3*a}`;
+      bStr=`B = ${fmtDec(bCoef)}√3`; mStr=`M = ${3*a*H}`; pStr=`P = ${fmtDec(2*bCoef)}√3 + ${3*a*H}`; vStr=`V = ${fmtDec(bCoef*H)}√3`; dStr=`O<tspan dy="3" font-size="9">B</tspan><tspan dy="-3"> = ${3*a}</tspan>`;
     }else{
       title=tx(`Pravilna šestostrana (a = ${a}, H = ${H})`,`Правилна шестострана (a = ${a}, H = ${H})`);
       const bCoef=(3*a*a)/2;
-      bStr=`B = ${fmtDec(bCoef)}√3`; mStr=`M = ${6*a*H}`; pStr=`P = ${fmtDec(2*bCoef)}√3 + ${6*a*H}`; vStr=`V = ${fmtDec(bCoef*H)}√3`; dStr=`D_d = ${fmtSqrt(4*a*a+H*H)}`;
+      bStr=`B = ${fmtDec(bCoef)}√3`; mStr=`M = ${6*a*H}`; pStr=`P = ${fmtDec(2*bCoef)}√3 + ${6*a*H}`; vStr=`V = ${fmtDec(bCoef*H)}√3`; dStr=`D<tspan dy="3" font-size="9">d</tspan><tspan dy="-3"> = ${fmtSqrt(4*a*a+H*H)}</tspan>`;
     }
     return `<svg class="g6-lab-svg" viewBox="0 0 640 228" role="img" aria-label="${tx('3D prizma','3D призма')}">
       <rect x="66" y="88" width="136" height="106" fill="rgba(85,40,201,0.10)" stroke="#5528c9" stroke-width="2.2"/>
@@ -759,16 +765,17 @@ function mountPrismPyramidLab(lessonId,slot){
   function paint(){
     slot.innerHTML=`
       <section id="lekcija-lab" class="studio-section" aria-label="${tx('Interaktivna 3D laboratorija — Prizma i piramida','Интерактивна 3D лабораторија — Призма и пирамида')}">
+        <div class="wrap">
         <div class="g6-lab-card">
           <div class="g6-lab-head">
             <div>
-              <span class="g6-lab-badge">🧪 ${tx('INTERAKTIVNA 3D LABORATORIJA · 8. RAZRED','ИНТЕРАКТИВНА 3D ЛАБОРАТОРИЈА · 8. РАЗРЕД')}</span>
+              <p class="eyebrow">🧪 ${tx('INTERAKTIVNA 3D LABORATORIJA · 8. RAZRED','ИНТЕРАКТИВНА 3D ЛАБОРАТОРИЈА · 8. РАЗРЕД')}</p>
               <h2>${tx('Kocka, kvadar, pravilna prizma i četvorostrana piramida','Коцка, квадар, правилна призма и четворострана пирамида')}</h2>
             </div>
             <div class="g6-lab-tabs" role="tablist">
-              <button type="button" class="g6-lab-btn ${mode==='prism'?'active':''}" data-pp8-mode="prism">${tx('Kocka, kvadar i prizma','Коцка, квадар и призма')}</button>
-              <button type="button" class="g6-lab-btn ${mode==='pyramid'?'active':''}" data-pp8-mode="pyramid">${tx('Četvorostrana piramida','Четворострана пирамида')}</button>
-              <button type="button" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-pp8-mode="challenge">🎯 ${tx('Mini-izazov','Мини-изазов')}</button>
+              <button type="button" role="tab" aria-selected="${mode==='prism'}" class="g6-lab-btn ${mode==='prism'?'active':''}" data-pp8-mode="prism">${tx('Kocka, kvadar i prizma','Коцка, квадар и призма')}</button>
+              <button type="button" role="tab" aria-selected="${mode==='pyramid'}" class="g6-lab-btn ${mode==='pyramid'?'active':''}" data-pp8-mode="pyramid">${tx('Četvorostrana piramida','Четворострана пирамида')}</button>
+              <button type="button" role="tab" aria-selected="${mode==='challenge'}" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-pp8-mode="challenge">🎯 ${tx('Mini-izazov','Мини-изазов')}</button>
             </div>
           </div>
           <div class="g6-lab-body">
@@ -817,6 +824,7 @@ function mountPrismPyramidLab(lessonId,slot){
               </div>
             `}
           </div>
+        </div>
         </div>
       </section>
     `;
@@ -876,7 +884,7 @@ function mountRotationalLab(lessonId,slot){
     {q:tx('Ravnostrani valjak ima r = 5 cm. Ako je zapremina V = k·π cm³, koliko je k?','Равнострани ваљак има r = 5 cm. Ако је запремина V = k·π cm³, колико је k?'),ans:250},
     {q:tx('Kupa ima r = 6 cm i H = 8 cm. Kolika je njena izvodnica s (u cm)?','Купа има r = 6 cm и H = 8 cm. Колика је њена изводница s (у cm)?'),ans:10},
     {q:tx('Kupa ima r = 3 cm i izvodnicu s = 12 cm. Koliki je centralni ugao α omotača (u °)?','Купа има r = 3 cm и изводницу s = 12 cm. Колики је централни угао α омотача (у °)?'),ans:90},
-    {q:tx('Lopta poluprečnika R = 10 cm presečena je ravni na rastojanju d = 6 cm. Koliki je r_p preseka?','Лопта полупречника R = 10 cm пресечена је равни на растојању d = 6 cm. Колики је r_p пресека?'),ans:8},
+    {q:tx('Lopta poluprečnika R = 10 cm presečena je ravni na rastojanju d = 6 cm. Koliki je r<sub>p</sub> preseka?','Лопта полупречника R = 10 cm пресечена је равни на растојању d = 6 cm. Колики је r<sub>p</sub> пресека?'),ans:8},
     {q:tx('Lopta ima R = 6 cm. Ako je njena zapremina V = k·π cm³, koliki je broj k?','Лопта има R = 6 cm. Ако је њена запремина V = k·π cm³, колики је број k?'),ans:288},
     {q:tx('Koliko olovnih kuglica r = 2 cm može da se izlije od jedne kugle R = 6 cm?','Колико оловних куглица r = 2 cm може да се излије од једне кугле R = 6 cm?'),ans:27}
   ];
@@ -971,17 +979,18 @@ function mountRotationalLab(lessonId,slot){
     const dUse=Math.min(sd,sR-1);
     slot.innerHTML=`
       <section id="lekcija-lab" class="studio-section" aria-label="${tx('Interaktivna 3D laboratorija — Obrtna tela','Интерактивна 3D лабораторија — Обртна тела')}">
+        <div class="wrap">
         <div class="g6-lab-card">
           <div class="g6-lab-head">
             <div>
-              <span class="g6-lab-badge">🧪 ${tx('INTERAKTIVNA 3D LABORATORIJA · 8. RAZRED','ИНТЕРАКТИВНА 3D ЛАБОРАТОРИЈА · 8. РАЗРЕД')}</span>
+              <p class="eyebrow">🧪 ${tx('INTERAKTIVNA 3D LABORATORIJA · 8. RAZRED','ИНТЕРАКТИВНА 3D ЛАБОРАТОРИЈА · 8. РАЗРЕД')}</p>
               <h2>${tx('Valjak, kupa i lopta — preseci, P i V preko π','Ваљак, купа и лопта — пресеци, P и V преко π')}</h2>
             </div>
             <div class="g6-lab-tabs" role="tablist">
-              <button type="button" class="g6-lab-btn ${mode==='cylinder'?'active':''}" data-ot8-mode="cylinder">${tx('Valjak','Ваљак')}</button>
-              <button type="button" class="g6-lab-btn ${mode==='cone'?'active':''}" data-ot8-mode="cone">${tx('Kupa','Купа')}</button>
-              <button type="button" class="g6-lab-btn ${mode==='sphere'?'active':''}" data-ot8-mode="sphere">${tx('Lopta','Лопта')}</button>
-              <button type="button" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-ot8-mode="challenge">🎯 ${tx('Mini-izazov','Мини-изазов')}</button>
+              <button type="button" role="tab" aria-selected="${mode==='cylinder'}" class="g6-lab-btn ${mode==='cylinder'?'active':''}" data-ot8-mode="cylinder">${tx('Valjak','Ваљак')}</button>
+              <button type="button" role="tab" aria-selected="${mode==='cone'}" class="g6-lab-btn ${mode==='cone'?'active':''}" data-ot8-mode="cone">${tx('Kupa','Купа')}</button>
+              <button type="button" role="tab" aria-selected="${mode==='sphere'}" class="g6-lab-btn ${mode==='sphere'?'active':''}" data-ot8-mode="sphere">${tx('Lopta','Лопта')}</button>
+              <button type="button" role="tab" aria-selected="${mode==='challenge'}" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-ot8-mode="challenge">🎯 ${tx('Mini-izazov','Мини-изазов')}</button>
             </div>
           </div>
           <div class="g6-lab-body">
@@ -994,7 +1003,7 @@ function mountRotationalLab(lessonId,slot){
                   ${[[5,10,tx('Ravnostrani (r=5, H=10)','Равнострани (r=5, H=10)')],[3,8,'(r=3, H=8) ⇒ d=10'],[4,6,'(r=4, H=6) ⇒ d=10'],[6,5,'(r=6, H=5) ⇒ d=13']].map(([xr,xh,lbl])=>`<button type="button" class="g6-lab-btn ${cr===xr&&cH===xh?'active':''}" data-ot8-cp="${xr},${xh}">${lbl}</button>`).join('')}
                 </div>
               </div>
-              <p class="g6-lab-readout">${tx('Primetite zlatnu prečicu: površina omotača valjka je UVEK M = P_op · π, a za H = 2r valjak je ravnostrani!','Приметите златну пречицу: површина омотача ваљка је УВЕК M = P_op · π, а за H = 2r ваљак је равнострани!')}</p>
+              <p class="g6-lab-readout">${tx('Primetite zlatnu prečicu: površina omotača valjka je UVEK M = P<sub>op</sub> · π, a za H = 2r valjak je ravnostrani!','Приметите златну пречицу: површина омотача ваљка је УВЕК M = P<sub>op</sub> · π, а за H = 2r ваљак је равнострани!')}</p>
             `:mode==='cone'?`
               ${buildConeSvg()}
               <div class="g6-lab-controls">
@@ -1011,10 +1020,10 @@ function mountRotationalLab(lessonId,slot){
                 <label class="g6-lab-slider"><span>R = <b>${sR}</b></span><input type="range" min="3" max="13" step="1" value="${sR}" data-ot8-sr></label>
                 <label class="g6-lab-slider"><span>d = <b>${dUse}</b></span><input type="range" min="0" max="${sR-1}" step="1" value="${dUse}" data-ot8-sd></label>
                 <div class="g6-lab-tabs" style="margin-top:6px">
-                  ${[[5,3,'(R=5, d=3) ⇒ r_p=4'],[10,6,'(R=10, d=6) ⇒ r_p=8'],[13,5,'(R=13, d=5) ⇒ r_p=12'],[6,0,tx('Veliki krug (R=6, d=0)','Велики круг (R=6, d=0)')]].map(([xr,xd,lbl])=>`<button type="button" class="g6-lab-btn ${sR===xr&&dUse===xd?'active':''}" data-ot8-sp="${xr},${xd}">${lbl}</button>`).join('')}
+                  ${[[5,3,'(R=5, d=3) ⇒ r<sub>p</sub>=4'],[10,6,'(R=10, d=6) ⇒ r<sub>p</sub>=8'],[13,5,'(R=13, d=5) ⇒ r<sub>p</sub>=12'],[6,0,tx('Veliki krug (R=6, d=0)','Велики круг (R=6, d=0)')]].map(([xr,xd,lbl])=>`<button type="button" class="g6-lab-btn ${sR===xr&&dUse===xd?'active':''}" data-ot8-sp="${xr},${xd}">${lbl}</button>`).join('')}
                 </div>
               </div>
-              <p class="g6-lab-readout">${tx('Presek lopte ravni na rastojanju d od centra uvek je krug poluprečnika r_p = √(R² − d²), a za d = 0 dobijaš veliki krug!','Пресек лопте равни на растојању d од центра увек је круг полупречника r_p = √(R² − d²), а за d = 0 добијаш велики круг!')}</p>
+              <p class="g6-lab-readout">${tx('Presek lopte ravni na rastojanju d od centra uvek je krug poluprečnika r<sub>p</sub> = √(R² − d²), a za d = 0 dobijaš veliki krug!','Пресек лопте равни на растојању d од центра увек је круг полупречника r<sub>p</sub> = √(R² − d²), а за d = 0 добијаш велики круг!')}</p>
             `:`
               <div class="g6-lab-challenge">
                 <p class="g6-lab-ch-q"><strong>${tx('Zadatak:','Задатак:')}</strong> ${ch.q}</p>
@@ -1027,6 +1036,7 @@ function mountRotationalLab(lessonId,slot){
               </div>
             `}
           </div>
+        </div>
         </div>
       </section>
     `;
@@ -1155,16 +1165,17 @@ function mountMalaMaturaLab(lessonId,slot){
     const checkedCnt=checks.filter(Boolean).length;
     slot.innerHTML=`
       <section id="lekcija-lab" class="studio-section" aria-label="${tx('Interaktivni trenažer za Malu maturu','Интерактивни тренажер за Малу матуру')}">
+        <div class="wrap">
         <div class="g6-lab-card">
           <div class="g6-lab-head">
             <div>
-              <span class="g6-lab-badge">🎓 ${tx('MATURSKI TRENAŽER · 8. RAZRED','МАТУРСКИ ТРЕНАЖЕР · 8. РАЗРЕД')}</span>
+              <p class="eyebrow">🎓 ${tx('MATURSKI TRENAŽER · 8. RAZRED','МАТУРСКИ ТРЕНАЖЕР · 8. РАЗРЕД')}</p>
               <h2>${tx('Završni ispit — brzi trenažer svih 5 oblasti i simulator bodova','Завршни испит — брзи тренажер свих 5 области и симулатор бодова')}</h2>
             </div>
             <div class="g6-lab-tabs" role="tablist">
-              <button type="button" class="g6-lab-btn ${mode==='trainer'?'active':''}" data-mm8-mode="trainer">🎯 ${tx('Brzi trenažer','Брзи тренажер')}</button>
-              <button type="button" class="g6-lab-btn ${mode==='sim'?'active':''}" data-mm8-mode="sim">📊 ${tx('Simulator bodova','Симулатор бодова')}</button>
-              <button type="button" class="g6-lab-btn ${mode==='check'?'active':''}" data-mm8-mode="check">✓ ${tx('Kontrolna lista','Контролна листа')}</button>
+              <button type="button" role="tab" aria-selected="${mode==='trainer'}" class="g6-lab-btn ${mode==='trainer'?'active':''}" data-mm8-mode="trainer">🎯 ${tx('Brzi trenažer','Брзи тренажер')}</button>
+              <button type="button" role="tab" aria-selected="${mode==='sim'}" class="g6-lab-btn ${mode==='sim'?'active':''}" data-mm8-mode="sim">📊 ${tx('Simulator bodova','Симулатор бодова')}</button>
+              <button type="button" role="tab" aria-selected="${mode==='check'}" class="g6-lab-btn ${mode==='check'?'active':''}" data-mm8-mode="check">✓ ${tx('Kontrolna lista','Контролна листа')}</button>
             </div>
           </div>
           <div class="g6-lab-body">
@@ -1198,6 +1209,7 @@ function mountMalaMaturaLab(lessonId,slot){
               </div>
             `}
           </div>
+        </div>
         </div>
       </section>
     `;

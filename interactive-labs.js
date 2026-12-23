@@ -258,11 +258,12 @@ function labTypeFor(id){return LAB_MAP[id]||null}
    LAB 1: Interaktivni uglomer (0°–180°)
    ========================================================================== */
 function angleType(deg){
-  if(deg===0)return{name:tx('Nulti ugao','Нулти угао'),color:'#64748b'};
-  if(deg<90)return{name:tx('Oštar ugao','Оштар угао'),color:'#16a34a'};
-  if(deg===90)return{name:tx('Prav ugao','Прав угао'),color:'#2563eb'};
-  if(deg<180)return{name:tx('Tup ugao','Туп угао'),color:'#ea580c'};
-  return{name:tx('Opružen ugao','Опружен угао'),color:'#7c3aed'};
+  const dark=isDark();
+  if(deg===0)return{name:tx('Nulti ugao','Нулти угао'),color:dark?'#94a3b8':'#64748b'};
+  if(deg<90)return{name:tx('Oštar ugao','Оштар угао'),color:dark?'#4ade80':'#16a34a'};
+  if(deg===90)return{name:tx('Prav ugao','Прав угао'),color:dark?'#60a5fa':'#2563eb'};
+  if(deg<180)return{name:tx('Tup ugao','Туп угао'),color:dark?'#fb923c':'#ea580c'};
+  return{name:tx('Opružen ugao','Опружен угао'),color:dark?'#c4b5fd':'#7c3aed'};
 }
 
 function buildProtractorSvg(deg){

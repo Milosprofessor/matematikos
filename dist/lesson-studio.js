@@ -6,7 +6,7 @@ const NOTEBOOK_KEY='matematikon-notebook-v1';
 const EXAM_KEY='matematikon-exams-v1';
 let activeEntry=null,activeStage=null,currentSlide=0,activeFilter='all',mountedId=null,fsBound=false,pseudoFullscreen=false;
 let openHints=new Set(),openSols=new Set(),openQuickChecks=new Set();
-let examSecondsLeft=45*60,examTimerId=null,examTimerRunning=false,examTimerForId=null,activeExamGroup='A',examTimerMode=45;
+let examSecondsLeft=45*60,examTimerId=null,examTimerRunning=false,examTimerForId=null,examTimerExamId=null,activeExamGroup='A',examTimerMode=45;
 
 function script(){return window.getSiteScript&&window.getSiteScript()==='latn'?'latn':'cyrl'}
 function tx(latn,cyrl){return script()==='latn'?latn:cyrl}
@@ -79,8 +79,8 @@ function formatMath(input,isFormula=false){
     s=s.replace(/\(([^()<>]{1,64})\)\s*\/\s*(~~?\d{1,4}[\^_]\d{1,4}|\d{1,4}°?[a-z]?|[a-zA-Zαβγ]|imenilac|именилац)(?![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])/g,(_,a,b)=>fracHtml(a,b));
     /* 3. atom/(izraz) */
     s=s.replace(/(?<![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/~])(\|[A-Z]{2}\||~~?\d{1,4}[\^_]\d{1,4}|\d{1,4}°?[a-z]?|[a-zA-Zαβγ])\s*\/\s*\(([^()<>]{1,64})\)/g,(_,a,b)=>fracHtml(a,b));
-    /* 4. atom/atom (npr. 3/4, 1/1000, a/c, ~15^1/~~4_1, 3k/5k, |AB|/2, α/2, 72°/360°) */
-    s=s.replace(/(?<![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/~])(\|[A-Z]{2}\||~~?\d{1,4}[\^_]\d{1,4}|\d{1,4}°?[a-z]?|[a-zαβγ])\/(~~?\d{1,4}[\^_]\d{1,4}|\d{1,4}°?[a-z]?|[a-zαβγ])(?![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])/g,(_,a,b)=>fracHtml(a,b));
+    /* 4. atom/atom (npr. 3/4, 1/1000, a/c, ~15^1/~~4_1, 3k/5k, |AB|/2, α/2, 72°/360°, d₁/2, O/2) */
+    s=s.replace(/(?<![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/~])(\|[A-Z]{2}\||~~?\d{1,4}[\^_]\d{1,4}|\d{1,4}°?[a-z]?|[a-zA-Zαβγ][₁₂₃₀ₐₙ]?)\/(~~?\d{1,4}[\^_]\d{1,4}|\d{1,4}°?[a-z]?|[a-zA-Zαβγ][₁₂₃₀ₐₙ]?)(?![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])/g,(m,a,b)=>(/^[A-Z]$/.test(a)&&/^[A-Z]$/.test(b))?m:fracHtml(a,b));
     /* 5. Spreči prelamanje mešovitog broja (npr. "1 7/8") i zaostale tačke/zareza iza razlomka */
     const FRAC_RE='<span class="math-fraction"><span>[^<]*<\\/span><span>[^<]*<\\/span><\\/span>';
     s=s.replace(new RegExp('(^|[\\s(„])(\\d{1,3})\\s+('+FRAC_RE+')([.,;:?!])?','g'),(_,pre,whole,fr,punct)=>`${pre}<span class="math-nowrap">${whole} ${fr}${punct||''}</span>`);
@@ -404,6 +404,18 @@ const AREA_PPT_COLORS={
   cetvorougao:{main:'0284C7',accent:'6366F1',soft:'F0F9FF'},
   povrsina:{main:'B45309',accent:'F59E0B',soft:'FFFBEB'},
   proporcionalnost:{main:'4F46E5',accent:'84CC16',soft:'EEF2FF'},
+  'realni-brojevi':{main:'4F46E5',accent:'0EA5E9',soft:'EEF2FF'},
+  pitagora:{main:'0D9488',accent:'10B981',soft:'ECFEFF'},
+  stepeni:{main:'6D28D9',accent:'F59E0B',soft:'F3EFFF'},
+  mnogougao:{main:'0284C7',accent:'6366F1',soft:'F0F9FF'},
+  polinomi:{main:'7C3AED',accent:'EC4899',soft:'F5F0FF'},
+  'krug-podaci':{main:'B45309',accent:'14B8A6',soft:'FFFBEB'},
+  slicnost:{main:'0D9488',accent:'6366F1',soft:'ECFEFF'},
+  'linearne-funkcije':{main:'4F46E5',accent:'0EA5E9',soft:'EEF2FF'},
+  sistemi:{main:'6D28D9',accent:'10B981',soft:'F3EFFF'},
+  'prizma-piramida':{main:'0284C7',accent:'F59E0B',soft:'F0F9FF'},
+  'obrtna-tela':{main:'7C3AED',accent:'14B8A6',soft:'F5F0FF'},
+  'mala-matura':{main:'B45309',accent:'E11D48',soft:'FFFBEB'},
   testovi:{main:'6D28D9',accent:'EAB308',soft:'F5F0FF'}
 };
 
@@ -1000,9 +1012,17 @@ function renderWrittenExam(id,exam,container){
   const storeKey=grp==='B'?`${id}:B`:id;
   const tasks=grp==='B'?exam.tasksB:(exam.tasks||[]);
   const totalPts=tasks.reduce((acc,t)=>acc+(Number(t.points)||0),0)||100;
-  if(examTimerForId!==storeKey){
+  const defMin=exam.durationMin||45;
+  const timerModes=defMin>60?[defMin,60,0]:[defMin,60,0];
+  if(examTimerExamId!==id){
     stopExamTimer();
-    examSecondsLeft=(examTimerMode||exam.durationMin||45)*60;
+    examTimerMode=defMin;
+    examSecondsLeft=defMin*60;
+    examTimerExamId=id;
+    examTimerForId=storeKey;
+  }else if(examTimerForId!==storeKey){
+    stopExamTimer();
+    examSecondsLeft=(examTimerMode||defMin)*60;
     examTimerForId=storeKey;
   }
   const exState=readExamState();
@@ -1037,8 +1057,9 @@ function renderWrittenExam(id,exam,container){
   const activeGrade=window.MatematikONGrades?.getActiveGrade?.()||5;
   const jumpBar=activeStage?.querySelector('#lesson-jump-bar');
   if(jumpBar){
+    jumpBar.setAttribute('aria-label',tx('Brza navigacija kroz delove testa','Брза навигација кроз делове теста'));
     jumpBar.innerHTML=`
-      <a href="#test-pismeni-sveska" class="jump-pill exam-pill">📝 ${tx('Pismeni test za svesku (45 min · 100p)','Писмени тест за свеску (45 мин · 100п)')}</a>
+      <a href="#test-pismeni-sveska" class="jump-pill exam-pill">📝 ${tx(`Pismeni test za svesku (${defMin} min · 100p)`,`Писмени тест за свеску (${defMin} мин · 100п)`)}</a>
       ${isModularExamHead?'':`<a href="#${id}" class="jump-pill">✓ ${tx('Brza provera (kviz)','Брза провера (квиз)')}</a>`}
     `;
   }
@@ -1056,7 +1077,7 @@ function renderWrittenExam(id,exam,container){
       ?s.grade.msg
       :(s.graded
         ?tx(`Do sada osvojeno ${s.earned} poena (${s.graded}/${tasks.length} zadataka). Oceni sve zadatke da dobiješ konačnu školsku ocenu 1–5.`,`До сада освојено ${s.earned} поена (${s.graded}/${tasks.length} задатака). Оцени све задатке да добијеш коначну школску оцену 1–5.`)
-        :tx('Reši svih 6 zadataka u svesci za 45 minuta bez gledanja rešenja, pa zatim otvori postupak i oceni svaki zadatak.','Реши свих 6 задатака у свесци за 45 минута без гледања решења, па затим отвори поступак и оцени сваки задатак.'));
+        :tx(`Reši svih ${tasks.length} zadataka u svesci za ${defMin} minuta bez gledanja rešenja, pa zatim otvori postupak i oceni svaki zadatak.`,`Реши свих ${tasks.length} задатака у свесци за ${defMin} минута без гледања решења, па затим отвори поступак и оцени сваки задатак.`));
     return `
       <div class="exam-score-top">
         <div>
@@ -1088,7 +1109,7 @@ function renderWrittenExam(id,exam,container){
         </div>
         <div class="studio-head exam-head">
           <div>
-            <p class="eyebrow">${tx('PRAVI ŠKOLSKI PISMENI TEST · 45 MINUTA · 100 POENA','ПРАВИ ШКОЛСКИ ПИСМЕНИ ТЕСТ · 45 МИНУТА · 100 ПОЕНА')}</p>
+            <p class="eyebrow">${tx(`PRAVI ŠKOLSKI PISMENI TEST · ${defMin} MINUTA · 100 POENA`,`ПРАВИ ШКОЛСКИ ПИСМЕНИ ТЕСТ · ${defMin} МИНУТА · 100 ПОЕНА`)}</p>
             <h1>${pick(exam.title)}</h1>
             <p class="studio-intro">${pick(exam.subtitle)}</p>
             <div class="exam-meta-chips">
@@ -1100,9 +1121,7 @@ function renderWrittenExam(id,exam,container){
           <aside class="exam-timer-box" aria-label="${tx('Tajmer za pismeni test','Тајмер за писмени тест')}">
             <span class="exam-timer-label">⏱ ${examTimerMode===0?tx('Slobodan tempo (bez tajmera)','Слободан темпо (без тајмера)'):tx(`Simulacija časa (${examTimerMode} min)`,`Симулација часа (${examTimerMode} мин)`)}</span>
             <div class="exam-timer-modes" role="group" aria-label="${tx('Izbor trajanja testa','Избор трајања теста')}">
-              <button type="button" class="exam-mode-chip ${examTimerMode===45?'active':''}" data-exam-timer-mode="45">45 ${tx('min','мин')}</button>
-              <button type="button" class="exam-mode-chip ${examTimerMode===60?'active':''}" data-exam-timer-mode="60">60 ${tx('min','мин')}</button>
-              <button type="button" class="exam-mode-chip ${examTimerMode===0?'active':''}" data-exam-timer-mode="0">${tx('Bez tajmera','Без тајмера')}</button>
+              ${timerModes.map(m=>`<button type="button" class="exam-mode-chip ${examTimerMode===m?'active':''}" data-exam-timer-mode="${m}">${m===0?tx('Bez tajmera','Без тајмера'):`${m} ${tx('min','мин')}`}</button>`).join('')}
             </div>
             <strong class="exam-timer-clock ${examTimerMode===0?'free':(examSecondsLeft===0?'expired':examSecondsLeft<=600?'warn':'')}" data-exam-clock>${examTimerMode===0?'∞':formatExamClock(examSecondsLeft)}</strong>
             ${examTimerMode>0?`
@@ -1197,7 +1216,7 @@ function renderWrittenExam(id,exam,container){
       updateClockUi();
       return;
     }
-    if(examSecondsLeft<=0)examSecondsLeft=(exam.durationMin||45)*60;
+    if(examSecondsLeft<=0)examSecondsLeft=(examTimerMode||defMin)*60;
     examTimerRunning=true;
     updateClockUi();
     examTimerId=setInterval(()=>{
@@ -1234,7 +1253,7 @@ function renderWrittenExam(id,exam,container){
     openHints=new Set();
     openSols=new Set();
     stopExamTimer();
-    examSecondsLeft=(exam.durationMin||45)*60;
+    examSecondsLeft=(examTimerMode||defMin)*60;
     examTimerForId=nextGrp==='B'?`${id}:B`:id;
     render();
   }));
@@ -1420,11 +1439,11 @@ function render(){
         <div class="worked-examples-block">
           <h3 class="studio-subheading">✍️ ${tx('Detaljno rešeni primeri (kako zapisati u svesci)','Детаљно решени примери (како записати у свесци)')}</h3>
           <div class="worked-grid">
-            ${(data.examples||[]).map((ex,i)=>`
-              <article class="worked-card ${i===1?'complex':''}">
+            ${(data.examples||[]).map((ex,i,arr)=>`
+              <article class="worked-card ${i===arr.length-1&&arr.length>1?'complex':''}">
                 <div class="worked-card-head">
                   <span class="worked-num">${tx('Primer','Пример')} ${i+1}</span>
-                  <span class="worked-tag">${i===0?tx('Standardni postupak','Стандардни поступак'):tx('Složeniji primer','Сложенији пример')}</span>
+                  <span class="worked-tag">${i===0?tx('Standardni postupak','Стандардни поступак'):(arr.length>=3&&i===1?tx('Srednji primer','Средњи пример'):tx('Složeniji primer','Сложенији пример'))}</span>
                 </div>
                 <h4>${formatMath(pick(ex.title))}</h4>
                 <p class="worked-statement">${formatMath(pick(ex.statement))}</p>
@@ -1697,7 +1716,7 @@ function mount(entry,stage){
     const navBar=document.createElement('nav');
     navBar.id='lesson-jump-bar';
     navBar.className='lesson-jump-bar wrap';
-    navBar.setAttribute('aria-label',isTest?'Брза навигација кроз делове теста':'Брза навигација кроз делове лекције');
+    navBar.setAttribute('aria-label',isTest?tx('Brza navigacija kroz delove testa','Брза навигација кроз делове теста'):tx('Brza navigacija kroz delove lekcije','Брза навигација кроз делове lekcije'));
     lessonEl.insertAdjacentElement('beforebegin',navBar);
   }
 

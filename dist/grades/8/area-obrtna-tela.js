@@ -44,13 +44,13 @@ const SVGS={
     <text x="134" y="142" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#059669">d</text>
     <rect x="224" y="56" width="234" height="190" rx="14" fill="rgba(225,29,72,0.08)" stroke="#e11d48" stroke-width="1.8"/>
     <text x="341" y="82" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#e11d48">${s==='latn'?'OSNI PRESEK (PRAVOUGAONIK)':'ОСНИ ПРЕСЕК (ПРАВОУГАОНИК)'}</text>
-    <text x="341" y="108" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="var(--ppt-svg-ink)">P_op = 2r · H</text>
-    <text x="341" y="132" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="700" fill="#059669">d² = (2r)² + H²   |   M = P_op · π</text>
+    <text x="341" y="108" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="var(--ppt-svg-ink)">P<tspan dy="3" font-size="9">op</tspan><tspan dy="-3"> = 2r · H</tspan></text>
+    <text x="341" y="132" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="700" fill="#059669">d² = (2r)² + H²   |   M = P<tspan dy="3" font-size="8.5">op</tspan><tspan dy="-3"> · π</tspan></text>
     <line x1="244" y1="148" x2="438" y2="148" stroke="var(--ppt-svg-border)" stroke-width="1.3"/>
     <text x="341" y="172" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#5528c9">${s==='latn'?'RAVNOSTRANI VALJAK (KVADRAT)':'РАВНОСТРАНИ ВАЉАК (КВАДРАТ)'}</text>
     <text x="341" y="198" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="var(--ppt-svg-ink)">H = 2r</text>
     <text x="341" y="226" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#0d6e7a">P = 6r²π   |   V = 2r³π</text>
-    <text x="240" y="274" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="var(--ppt-svg-muted)">${s==='latn'?'Zlatna prečica: omotač valjka je UVEK M = P_op · π!':'Златна пречица: омотач ваљка је УВЕК M = P_op · π!'}</text>
+    <text x="240" y="274" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="var(--ppt-svg-muted)">${s==='latn'?'Zlatna prečica: omotač valjka je UVEK M = P':'Златна пречица: омотач ваљка је УВЕК M = P'}<tspan dy="2.5" font-size="8.5">op</tspan><tspan dy="-2.5"> · π!</tspan></text>
   `,'Osni presek valjka i ravnostrani valjak'),
 
   'g8-kupa':s=>svgBase(`
@@ -71,7 +71,7 @@ const SVGS={
     <text x="341" y="180" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="var(--ppt-svg-ink)">P = B + M = rπ(r + s)</text>
     <text x="341" y="214" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14.5" font-weight="800" fill="#059669">V = (r²πH) / 3</text>
     <text x="341" y="236" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" font-weight="700" fill="var(--ppt-svg-muted)">r = 3, H = 4 ⇒ s = 5, P = 24π, V = 12π</text>
-    <text x="240" y="274" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="var(--ppt-svg-muted)">${s==='latn'?'Uvek važi s > H i s > r, a zapremina je 1/3 valjka iste baze!':'Увек важи s > H и s > r, а запремина је 1/3 ваљка исте базе!'}</text>
+    <text x="240" y="274" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="var(--ppt-svg-muted)">${s==='latn'?'Uvek važi s &gt; H i s &gt; r, a zapremina je 1/3 valjka iste baze!':'Увек важи s &gt; H и s &gt; r, а запремина је 1/3 ваљка исте базе!'}</text>
   `,'Kupa — izvodnica, površina i zapremina'),
 
   'g8-kupa-presek':s=>svgBase(`
@@ -84,13 +84,13 @@ const SVGS={
     <text x="108" y="220" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#5528c9">2r</text>
     <rect x="202" y="56" width="256" height="190" rx="14" fill="rgba(13,110,122,0.08)" stroke="#0d6e7a" stroke-width="1.8"/>
     <text x="330" y="80" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#e11d48">${s==='latn'?'OSNI PRESEK = JEDNAKOKRAKI △':'ОСНИ ПРЕСЕК = ЈЕДНАКОКРАКИ △'}</text>
-    <text x="330" y="104" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="var(--ppt-svg-ink)">P_op = (2r · H) / 2 = r · H</text>
+    <text x="330" y="104" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="var(--ppt-svg-ink)">P<tspan dy="3" font-size="9">op</tspan><tspan dy="-3"> = (2r · H) / 2 = r · H</tspan></text>
     <line x1="222" y1="118" x2="438" y2="118" stroke="var(--ppt-svg-border)" stroke-width="1.3"/>
     <text x="330" y="140" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#5528c9">${s==='latn'?'RAVNOSTRANA KUPA (s = 2r)':'РАВНОСТРАНА КУПА (s = 2r)'}</text>
     <text x="330" y="164" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="var(--ppt-svg-ink)">H = r√3   |   P = 3r²π</text>
     <line x1="222" y1="178" x2="438" y2="178" stroke="var(--ppt-svg-border)" stroke-width="1.3"/>
     <text x="330" y="200" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#0d6e7a">${s==='latn'?'RAZVIJENI OMOTAČ (ISEČAK)':'РАЗВИЈЕНИ ОМОТАЧ (ИСЕЧАК)'}</text>
-    <text x="330" y="226" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#059669">R_is = s   |   α = (r / s) · 360°</text>
+    <text x="330" y="226" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#059669">R<tspan dy="3" font-size="9">${s==='latn'?'is':'ис'}</tspan><tspan dy="-3"> = s   |   α = (r / s) · 360°</tspan></text>
     <text x="240" y="274" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="var(--ppt-svg-muted)">${s==='latn'?'Za ravnostranu kupu (s = 2r) omotač je tačno POLUKRUG (α = 180°)!':'За равнострану купу (s = 2r) омотач је тачно ПОЛУКРУГ (α = 180°)!'}</text>
   `,'Osni presek kupe i razvijeni omotač'),
 
@@ -102,7 +102,7 @@ const SVGS={
     <polygon points="122,150 122,108 185,108" fill="rgba(225,29,72,0.20)" stroke="#e11d48" stroke-width="2.2"/>
     <circle cx="122" cy="150" r="3.5" fill="#e11d48"/>
     <text x="114" y="132" text-anchor="end" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#e11d48">d</text>
-    <text x="154" y="102" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#0d6e7a">r_p</text>
+    <text x="154" y="102" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#0d6e7a">r<tspan dy="3" font-size="8.5">p</tspan></text>
     <text x="162" y="142" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#e11d48">R</text>
     <rect x="224" y="56" width="234" height="190" rx="14" fill="rgba(85,40,201,0.08)" stroke="#5528c9" stroke-width="1.8"/>
     <text x="341" y="82" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#5528c9">${s==='latn'?'POVRŠINA I ZAPREMINA LOPTE':'ПОВРШИНА И ЗАПРЕМИНА ЛОПТЕ'}</text>
@@ -110,8 +110,8 @@ const SVGS={
     <text x="341" y="148" text-anchor="middle" font-family="Manrope,sans-serif" font-size="15" font-weight="800" fill="#059669">V = (4/3)R³π</text>
     <line x1="244" y1="166" x2="438" y2="166" stroke="var(--ppt-svg-border)" stroke-width="1.3"/>
     <text x="341" y="190" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#e11d48">${s==='latn'?'PRESEK LOPTE RAVNI (KRUG)':'ПРЕСЕК ЛОПТЕ РАВНИ (КРУГ)'}</text>
-    <text x="341" y="216" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#0d6e7a">R² = d² + r_p²</text>
-    <text x="341" y="236" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" font-weight="700" fill="var(--ppt-svg-muted)">R = 5, d = 3 ⇒ r_p = 4, P_p = 16π</text>
+    <text x="341" y="216" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#0d6e7a">R² = d² + r<tspan dy="3" font-size="9">p</tspan><tspan dy="-3">²</tspan></text>
+    <text x="341" y="236" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" font-weight="700" fill="var(--ppt-svg-muted)">R = 5, d = 3 ⇒ r<tspan dy="2.5" font-size="8">p</tspan><tspan dy="-2.5"> = 4, P</tspan><tspan dy="2.5" font-size="8">p</tspan><tspan dy="-2.5"> = 16π</tspan></text>
     <text x="240" y="274" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="var(--ppt-svg-muted)">${s==='latn'?'Površina sfere je tačno 4 puta površina velikog kruga (4 · R²π)!':'Површина сфере је тачно 4 пута површина великог круга (4 · R²π)!'}</text>
   `,'Lopta i sfera — presek, površina i zapremina'),
 
@@ -122,13 +122,13 @@ const SVGS={
     <ellipse cx="116" cy="210" rx="48" ry="13" fill="rgba(13,110,122,0.20)" stroke="#0d6e7a" stroke-width="2"/>
     <ellipse cx="116" cy="118" rx="48" ry="12" fill="none" stroke="#e11d48" stroke-width="1.4" stroke-dasharray="4 3"/>
     <text x="116" y="112" text-anchor="middle" font-family="Manrope,sans-serif" font-size="10.5" font-weight="800" fill="#e11d48">${s==='latn'?'SPOJ (NE u P!)':'СПОЈ (НЕ у P!)'}</text>
-    <text x="174" y="92" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#e11d48">M_kup</text>
-    <text x="174" y="168" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#5528c9">M_valj</text>
+    <text x="174" y="92" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#e11d48">M<tspan dy="3" font-size="8.5">${s==='latn'?'kup':'куп'}</tspan></text>
+    <text x="174" y="168" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#5528c9">M<tspan dy="3" font-size="8.5">${s==='latn'?'valj':'ваљ'}</tspan></text>
     <text x="116" y="238" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#0d6e7a">1 · B</text>
     <rect x="230" y="56" width="228" height="190" rx="14" fill="rgba(5,150,105,0.08)" stroke="#059669" stroke-width="1.8"/>
     <text x="344" y="82" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#059669">${s==='latn'?'ZLATNO PRAVILO SLOŽENIH TELA':'ЗЛАТНО ПРАВИЛО СЛОЖЕНИХ ТЕЛА'}</text>
     <text x="344" y="110" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="var(--ppt-svg-ink)">V = V₁ + V₂   (${s==='latn'?'ili':'или'} V₁ − V₂)</text>
-    <text x="344" y="138" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#e11d48">P = B + M_valj + M_kup</text>
+    <text x="344" y="138" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#e11d48">P = B + M<tspan dy="3" font-size="8.5">${s==='latn'?'valj':'ваљ'}</tspan><tspan dy="-3"> + M</tspan><tspan dy="3" font-size="8.5">${s==='latn'?'kup':'куп'}</tspan></text>
     <line x1="250" y1="154" x2="438" y2="154" stroke="var(--ppt-svg-border)" stroke-width="1.3"/>
     <text x="344" y="178" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#5528c9">${s==='latn'?'PRELIVANJE / PRETAPANJE':'ПРЕЛИВАЊЕ / ПРЕТАПАЊЕ'}</text>
     <text x="344" y="204" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="var(--ppt-svg-ink)">V = const!</text>
@@ -142,7 +142,7 @@ const SVGS={
     <text x="94" y="78" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#5528c9">${s==='latn'?'1. VALJAK':'1. ВАЉАК'}</text>
     <text x="94" y="108" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="var(--ppt-svg-ink)">P = 2rπ(r + H)</text>
     <text x="94" y="136" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#059669">V = r²πH</text>
-    <text x="94" y="166" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="700" fill="#0d6e7a">P_op = 2rH</text>
+    <text x="94" y="166" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="700" fill="#0d6e7a">P<tspan dy="2.5" font-size="8">op</tspan><tspan dy="-2.5"> = 2rH</tspan></text>
     <text x="94" y="196" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="700" fill="#e11d48">H = 2r ⇒</text>
     <text x="94" y="216" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" font-weight="700" fill="var(--ppt-svg-muted)">P=6r²π, V=2r³π</text>
     <rect x="172" y="54" width="136" height="190" rx="14" fill="rgba(225,29,72,0.09)" stroke="#e11d48" stroke-width="1.8"/>
@@ -156,9 +156,9 @@ const SVGS={
     <text x="386" y="78" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#059669">${s==='latn'?'3. LOPTA':'3. ЛОПТА'}</text>
     <text x="386" y="108" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="var(--ppt-svg-ink)">P = 4R²π</text>
     <text x="386" y="136" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#059669">V = (4/3)R³π</text>
-    <text x="386" y="166" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="700" fill="#e11d48">R² = d² + r_p²</text>
+    <text x="386" y="166" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="700" fill="#e11d48">R² = d² + r<tspan dy="2.5" font-size="8">p</tspan><tspan dy="-2.5">²</tspan></text>
     <text x="386" y="196" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="700" fill="#5528c9">${s==='latn'?'Ostavi tačno π!':'Остави тачно π!'}</text>
-    <text x="386" y="216" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" font-weight="700" fill="var(--ppt-svg-muted)">V_valj = 3·V_kup</text>
+    <text x="386" y="216" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" font-weight="700" fill="var(--ppt-svg-muted)">V<tspan dy="2.5" font-size="8">${s==='latn'?'valj':'ваљ'}</tspan><tspan dy="-2.5"> = 3·V</tspan><tspan dy="2.5" font-size="8">${s==='latn'?'kup':'куп'}</tspan></text>
     <text x="240" y="274" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="var(--ppt-svg-muted)">${s==='latn'?'Uvek proveri r i 2r, Pitagoru za s i /3 kod kupe i lopte!':'Увек провери r и 2r, Питагору за s и /3 код купе и лопте!'}</text>
   `,'Priprema za 4. pismeni zadatak')
 };

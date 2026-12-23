@@ -143,7 +143,7 @@ function mountRealRootLab(lessonId,slot){
     return `<svg class="g6-lab-svg" viewBox="0 0 640 205" role="img" aria-label="${tx('Delimično korenovanje — izvlačenje ispred korena','Делимично кореновање — извлачење испред корена')}">
       <rect x="24" y="18" width="592" height="168" rx="16" fill="rgba(85,40,201,0.08)" stroke="#5528c9" stroke-width="1.6"/>
       <text x="320" y="46" text-anchor="middle" font-size="13" font-weight="800" fill="#5528c9">${tx('IZVLAČENJE NAJVEĆEG POTPUNOG KVADRATA ISPRED KORENA','ИЗВЛАЧЕЊЕ НАЈВЕЋЕГ ПОТПУНОГ КВАДРАТА ИСПРЕД КОРЕНА')}</text>
-      <text x="320" y="96" text-anchor="middle" font-size="27" font-weight="800" fill="currentColor">√${valN}  =  ${finalTxt}</text>
+      <text x="320" y="96" text-anchor="middle" font-size="27" font-weight="800" fill="currentColor">${exact||out>1?`√${valN}  =  ${finalTxt}`:`√${valN}`}</text>
       <text x="320" y="132" text-anchor="middle" font-size="15" font-weight="700" fill="#0d6e7a">${stepTxt}</text>
       <text x="320" y="164" text-anchor="middle" font-size="13" font-weight="800" fill="${exact?'#059669':out>1?'#059669':'#e11d48'}">${exact?tx('Potpun kvadrat — koren nestaje potpuno!','Потпун квадрат — корен нестаје потпуно!'):out>1?tx(`Ispred korena izlazi ${out}, ispod ostaje ${rem}!`,`Испред корена излази ${out}, испод остаје ${rem}!`):tx('Već u najjednostavnijem obliku!','Већ у најједноставнијем облику!')}</text>
     </svg>`;
@@ -167,9 +167,9 @@ function mountRealRootLab(lessonId,slot){
                 <h2>${tx('Kvadratni koren, brojevna prava i delimično korenovanje','Квадратни корен, бројевна права и делимично кореновање')}</h2>
               </div>
               <div class="g6-lab-tabs" role="tablist">
-                <button type="button" class="g6-lab-btn ${mode==='estimate'?'active':''}" data-r7-mode="estimate">${tx('Brojevna prava √n','Бројевна права √n')}</button>
-                <button type="button" class="g6-lab-btn ${mode==='simplify'?'active':''}" data-r7-mode="simplify">${tx('Izvlačenje ispred √','Извлачење испред √')}</button>
-                <button type="button" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-r7-mode="challenge">🎯 ${tx('Mini-izazov','Мини-изазов')}</button>
+                <button type="button" role="tab" aria-selected="${mode==='estimate'}" class="g6-lab-btn ${mode==='estimate'?'active':''}" data-r7-mode="estimate">${tx('Brojevna prava √n','Бројевна права √n')}</button>
+                <button type="button" role="tab" aria-selected="${mode==='simplify'}" class="g6-lab-btn ${mode==='simplify'?'active':''}" data-r7-mode="simplify">${tx('Izvlačenje ispred √','Извлачење испред √')}</button>
+                <button type="button" role="tab" aria-selected="${mode==='challenge'}" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-r7-mode="challenge">🎯 ${tx('Mini-izazov','Мини-изазов')}</button>
               </div>
             </div>
             ${mode==='challenge'?`
@@ -190,7 +190,7 @@ function mountRealRootLab(lessonId,slot){
               <div class="g6-lab-tabs" style="margin-top:8px">
                 ${[2,8,10,18,25,45,50,72,98].map(p=>`<button type="button" class="g6-lab-btn ${n===p?'active':''}" data-r7-preset="${p}">√${p}</button>`).join('')}
               </div>
-              <p class="g6-lab-readout"><strong>√${n} = ${simpText}</strong> &nbsp;|&nbsp; ${tx('Približno','Приближно')}: <strong>≈ ${fmtDec(r,3)}</strong> &nbsp;|&nbsp; ${ratText}<br>💡 ${factorDetail}</p>
+              <p class="g6-lab-readout"><strong>${exact||out>1?`√${n} = ${simpText}`:`√${n}`}</strong> &nbsp;|&nbsp; ${exact?`${tx('Tačna vrednost','Тачна вредност')}: <strong>${out}</strong>`:`${tx('Približno','Приближно')}: <strong>≈ ${fmtDec(r,3)}</strong>`} &nbsp;|&nbsp; ${ratText}<br>💡 ${factorDetail}</p>
             `}
           </div>
         </div>
@@ -261,7 +261,7 @@ function mountPythagorasLab(lessonId,slot){
       <rect x="358" y="34" width="256" height="152" rx="14" fill="rgba(13,110,122,0.09)" stroke="#0d6e7a" stroke-width="1.6"/>
       <text x="486" y="64" text-anchor="middle" font-size="14" font-weight="800" fill="#0d6e7a">c² = a² + b²</text>
       <text x="486" y="94" text-anchor="middle" font-size="15.5" font-weight="800" fill="currentColor">${ca}² + ${cb}² = ${ca*ca} + ${cb*cb} = ${c2}</text>
-      <text x="486" y="126" text-anchor="middle" font-size="16" font-weight="800" fill="#e11d48">c = √${c2} = ${cExact}</text>
+      <text x="486" y="126" text-anchor="middle" font-size="16" font-weight="800" fill="#e11d48">${rem===1||out>1?`c = √${c2} = ${cExact}`:`c = √${c2}`}</text>
       <text x="486" y="156" text-anchor="middle" font-size="13" font-weight="700" fill="${rem===1?'#059669':'currentColor'}">${rem===1?tx('★ Pitagorina trojka!','★ Питагорина тројка!'):`≈ ${fmtDec(Math.sqrt(c2),2)}`}</text>
     </svg>`;
   }
@@ -280,7 +280,7 @@ function mountPythagorasLab(lessonId,slot){
       <line x1="${px(bx)}" y1="${py(ay)}" x2="${px(bx)}" y2="${py(by)}" stroke="#059669" stroke-width="2.2" stroke-dasharray="5 3"/>
       <line x1="${px(ax)}" y1="${py(ay)}" x2="${px(bx)}" y2="${py(by)}" stroke="#e11d48" stroke-width="2.8"/>
       <circle cx="${px(ax)}" cy="${py(ay)}" r="5.5" fill="#5528c9"/><text x="${px(ax)-6}" y="${py(ay)-8}" text-anchor="end" font-size="12" font-weight="800" fill="#5528c9">A(${fmtInt(ax)},${fmtInt(ay)})</text>
-      <circle cx="${px(bx)}" cy="${py(by)}" r="5.5" fill="#e11d48"/><text x="${px(bx)+7}" y="${py(by)+4}" font-size="12" font-weight="800" fill="#e11d48">B(${fmtInt(bx)},${fmtInt(by)})</text>
+      <circle cx="${px(bx)}" cy="${py(by)}" r="5.5" fill="#e11d48"/><text x="${bx>=5?px(bx)-7:px(bx)+7}" y="${py(by)+4}" text-anchor="${bx>=5?'end':'start'}" font-size="12" font-weight="800" fill="#e11d48">B(${fmtInt(bx)},${fmtInt(by)})</text>
       <rect x="358" y="28" width="258" height="170" rx="14" fill="rgba(85,40,201,0.09)" stroke="#5528c9" stroke-width="1.6"/>
       <text x="487" y="58" text-anchor="middle" font-size="13.5" font-weight="800" fill="#5528c9">d(A, B) = √(Δx² + Δy²)</text>
       <text x="487" y="88" text-anchor="middle" font-size="13.5" font-weight="700" fill="currentColor">Δx = ${fmtInt(bx)} − (${fmtInt(ax)}) = ${fmtInt(dx)}</text>
@@ -304,9 +304,9 @@ function mountPythagorasLab(lessonId,slot){
                 <h2>${tx('Pitagorina teorema i rastojanje u koordinatama','Питагорина теорема и растојање у координатама')}</h2>
               </div>
               <div class="g6-lab-tabs" role="tablist">
-                <button type="button" class="g6-lab-btn ${mode==='tri'?'active':''}" data-p7-mode="tri">${tx('Pravougli trougao','Правоугли троугао')}</button>
-                <button type="button" class="g6-lab-btn ${mode==='coords'?'active':''}" data-p7-mode="coords">${tx('Rastojanje d(A, B)','Растојање d(A, B)')}</button>
-                <button type="button" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-p7-mode="challenge">🎯 ${tx('Mini-izazov','Мини-изазов')}</button>
+                <button type="button" role="tab" aria-selected="${mode==='tri'}" class="g6-lab-btn ${mode==='tri'?'active':''}" data-p7-mode="tri">${tx('Pravougli trougao','Правоугли троугао')}</button>
+                <button type="button" role="tab" aria-selected="${mode==='coords'}" class="g6-lab-btn ${mode==='coords'?'active':''}" data-p7-mode="coords">${tx('Rastojanje d(A, B)','Растојање d(A, B)')}</button>
+                <button type="button" role="tab" aria-selected="${mode==='challenge'}" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-p7-mode="challenge">🎯 ${tx('Mini-izazov','Мини-изазов')}</button>
               </div>
             </div>
             ${mode==='challenge'?`
@@ -328,7 +328,7 @@ function mountPythagorasLab(lessonId,slot){
               <div class="g6-lab-tabs" style="margin-top:8px">
                 ${[[3,4],[5,12],[6,8],[8,15],[5,5],[1,2]].map(([pa,pb])=>`<button type="button" class="g6-lab-btn ${a===pa&&b===pb?'active':''}" data-p7-pair="${pa},${pb}">${pa}, ${pb}</button>`).join('')}
               </div>
-              <p class="g6-lab-readout"><strong>c = √(${a}² + ${b}²) = ${cExact}</strong> &nbsp;|&nbsp; ${tx('Površina','Површина')}: <strong>P = ${fmtDec((a*b)/2,1)}</strong> &nbsp;|&nbsp; ${tx('Obim','Обим')}: <strong>O ≈ ${fmtDec(a+b+Math.sqrt(c2),2)}</strong></p>
+              <p class="g6-lab-readout"><strong>c = √(${a}² + ${b}²) = ${cExact}</strong> &nbsp;|&nbsp; ${tx('Površina','Површина')}: <strong>P = ${fmtDec((a*b)/2,1)}</strong> &nbsp;|&nbsp; ${tx('Obim','Обим')}: <strong>O ${rem===1?'=':'≈'} ${rem===1?(a+b+out):fmtDec(a+b+Math.sqrt(c2),2)}</strong></p>
             `:`
               ${buildCoordSvg(x1,y1,x2,y2)}
               <div class="g6-lab-controls">
@@ -472,9 +472,9 @@ function mountPowersLab(lessonId,slot){
                 <h2>${tx('Stepeni i standardni (naučni) zapis','Степени и стандардни (научни) запис')}</h2>
               </div>
               <div class="g6-lab-tabs" role="tablist">
-                <button type="button" class="g6-lab-btn ${mode==='rules'?'active':''}" data-s7-mode="rules">${tx('Pravila stepena','Правила степена')}</button>
-                <button type="button" class="g6-lab-btn ${mode==='sci'?'active':''}" data-s7-mode="sci">${tx('Standardni zapis','Стандардни запис')}</button>
-                <button type="button" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-s7-mode="challenge">🎯 ${tx('Mini-izazov','Мини-изазов')}</button>
+                <button type="button" role="tab" aria-selected="${mode==='rules'}" class="g6-lab-btn ${mode==='rules'?'active':''}" data-s7-mode="rules">${tx('Pravila stepena','Правила степена')}</button>
+                <button type="button" role="tab" aria-selected="${mode==='sci'}" class="g6-lab-btn ${mode==='sci'?'active':''}" data-s7-mode="sci">${tx('Standardni zapis','Стандардни запис')}</button>
+                <button type="button" role="tab" aria-selected="${mode==='challenge'}" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-s7-mode="challenge">🎯 ${tx('Mini-izazov','Мини-изазов')}</button>
               </div>
             </div>
             ${mode==='challenge'?`
@@ -675,9 +675,9 @@ function mountPolygonLab(lessonId,slot){
                 <h2>${tx('Generator pravilnih mnogouglova, kružnica i površine','Генератор правилних многоуглова, кружница и површине')}</h2>
               </div>
               <div class="g6-lab-tabs" role="tablist">
-                <button type="button" class="g6-lab-btn ${mode==='poly'?'active':''}" data-m7-mode="poly">${tx('Pravilni n-ugao','Правилни n-угао')}</button>
-                <button type="button" class="g6-lab-btn ${mode==='circles'?'active':''}" data-m7-mode="circles">${tx('Kružnice R, r i P','Кружнице R, r и P')}</button>
-                <button type="button" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-m7-mode="challenge">🎯 ${tx('Mini-izazov','Мини-изазов')}</button>
+                <button type="button" role="tab" aria-selected="${mode==='poly'}" class="g6-lab-btn ${mode==='poly'?'active':''}" data-m7-mode="poly">${tx('Pravilni n-ugao','Правилни n-угао')}</button>
+                <button type="button" role="tab" aria-selected="${mode==='circles'}" class="g6-lab-btn ${mode==='circles'?'active':''}" data-m7-mode="circles">${tx('Kružnice R, r i P','Кружнице R, r и P')}</button>
+                <button type="button" role="tab" aria-selected="${mode==='challenge'}" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-m7-mode="challenge">🎯 ${tx('Mini-izazov','Мини-изазов')}</button>
               </div>
             </div>
             ${mode==='challenge'?`
@@ -829,7 +829,7 @@ function mountPolynomialLab(lessonId,slot){
       <text x="${212+rectW/2}" y="${ry+rectH+18}" text-anchor="middle" font-size="12" font-weight="800" fill="#059669">a + b = ${apB}</text>
       <text x="396" y="${ry+rectH/2+4}" text-anchor="middle" font-size="11" font-weight="800" fill="#0d6e7a">${amB}</text>
 
-      <text x="210" y="206" text-anchor="middle" font-size="12" font-weight="800" fill="var(--ink)">${va}² − ${vb}² = ${a2} − ${b2} = ${diff}   |   (${va} − ${vb})(${va} + ${vb}) = ${amB} · ${apB} = ${diff}</text>
+      <text x="210" y="206" text-anchor="middle" font-size="10.2" font-weight="800" fill="var(--ink)">${va}²−${vb}² = ${a2}−${b2} = ${diff}  |  (${va}−${vb})(${va}+${vb}) = ${amB}·${apB} = ${diff}</text>
     </svg>`;
   }
 
@@ -838,16 +838,17 @@ function mountPolynomialLab(lessonId,slot){
     const ch=challenges[chIdx];
     slot.innerHTML=`
       <section id="lekcija-lab" class="studio-section" aria-label="${tx('Interaktivna laboratorija: Polinomi','Интерактивна лабораторија: Полиноми')}">
+      <div class="wrap">
       <div class="g6-lab-card">
         <div class="g6-lab-head">
           <div>
-            <span class="g6-lab-kicker">🧪 ${tx('INTERAKTIVNA LABORATORIJA · 7. RAZRED','ИНТЕРАКТИВНА ЛАБОРАТОРИЈА · 7. РАЗРЕД')}</span>
-            <h3>${tx('Polinomi: (a + b)² i razlika kvadrata a² − b²','Полиноми: (a + b)² и разлика квадрата a² − b²')}</h3>
+            <p class="eyebrow">🧪 ${tx('INTERAKTIVNA LABORATORIJA · 7. RAZRED','ИНТЕРАКТИВНА ЛАБОРАТОРИЈА · 7. РАЗРЕД')}</p>
+            <h2>${tx('Polinomi: (a + b)² i razlika kvadrata a² − b²','Полиноми: (a + b)² и разлика квадрата a² − b²')}</h2>
           </div>
-          <div class="g6-lab-tabs">
-            <button type="button" class="g6-lab-btn ${mode==='sq'?'active':''}" data-p7-mode="sq">${tx('Kvadrat binoma','Квадрат бинома')}</button>
-            <button type="button" class="g6-lab-btn ${mode==='diff'?'active':''}" data-p7-mode="diff">${tx('Razlika kvadrata','Разлика квадрата')}</button>
-            <button type="button" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-p7-mode="challenge">${tx('Mini-izazov','Мини-изазов')}</button>
+          <div class="g6-lab-tabs" role="tablist">
+            <button type="button" role="tab" aria-selected="${mode==='sq'}" class="g6-lab-btn ${mode==='sq'?'active':''}" data-p7-mode="sq">${tx('Kvadrat binoma','Квадрат бинома')}</button>
+            <button type="button" role="tab" aria-selected="${mode==='diff'}" class="g6-lab-btn ${mode==='diff'?'active':''}" data-p7-mode="diff">${tx('Razlika kvadrata','Разлика квадрата')}</button>
+            <button type="button" role="tab" aria-selected="${mode==='challenge'}" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-p7-mode="challenge">${tx('Mini-izazov','Мини-изазов')}</button>
           </div>
         </div>
         <div class="g6-lab-body">
@@ -882,6 +883,7 @@ function mountPolynomialLab(lessonId,slot){
             `}
           </div>
         </div>
+      </div>
       </div>
       </section>
     `;
@@ -988,7 +990,7 @@ function mountCircleDataLab(lessonId,slot){
       const h=Math.round((v/10)*122);
       const bx=30+i*34;
       const by=172-h;
-      return `<rect x="${bx}" y="${by}" width="24" height="${h}" rx="4" fill="${colors[i]}"/><text x="${bx+12}" y="${by-5}" text-anchor="middle" font-size="11" font-weight="800" fill="${colors[i]}">${v}</text><text x="${bx+12}" y="188" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">x${i+1}</text>`;
+      return `<rect x="${bx}" y="${by}" width="24" height="${h}" rx="4" fill="${colors[i]}"/><text x="${bx+12}" y="${by-5}" text-anchor="middle" font-size="11" font-weight="800" fill="${colors[i]}">${v}</text><text x="${bx+12}" y="188" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--muted)">x${'₁₂₃₄₅'[i]}</text>`;
     }).join('');
     return `<svg class="g6-lab-svg" viewBox="0 0 420 220" role="img" aria-label="${tx('Statistički stubičasti dijagram','Статистички стубичасти дијаграм')}">
       <line x1="22" y1="172" x2="202" y2="172" stroke="var(--ink)" stroke-width="1.8"/>
@@ -1009,16 +1011,17 @@ function mountCircleDataLab(lessonId,slot){
     const ch=challenges[chIdx];
     slot.innerHTML=`
       <section id="lekcija-lab" class="studio-section" aria-label="${tx('Interaktivna laboratorija: Krug i obrada podataka','Интерактивна лабораторија: Круг и обрада података')}">
+      <div class="wrap">
       <div class="g6-lab-card">
         <div class="g6-lab-head">
           <div>
-            <span class="g6-lab-kicker">🧪 ${tx('INTERAKTIVNA LABORATORIJA · 7. RAZRED','ИНТЕРАКТИВНА ЛАБОРАТОРИЈА · 7. РАЗРЕД')}</span>
-            <h3>${tx('Krug, luk, isečak i obrada podataka','Круг, лук, исечак и обрада података')}</h3>
+            <p class="eyebrow">🧪 ${tx('INTERAKTIVNA LABORATORIJA · 7. RAZRED','ИНТЕРАКТИВНА ЛАБОРАТОРИЈА · 7. РАЗРЕД')}</p>
+            <h2>${tx('Krug, luk, isečak i obrada podataka','Круг, лук, исечак и обрада података')}</h2>
           </div>
-          <div class="g6-lab-tabs">
-            <button type="button" class="g6-lab-btn ${mode==='circle'?'active':''}" data-cd7-mode="circle">${tx('Krug i isečak','Круг и исечак')}</button>
-            <button type="button" class="g6-lab-btn ${mode==='stats'?'active':''}" data-cd7-mode="stats">${tx('Prosek, medijana, mod','Просек, медијана, мод')}</button>
-            <button type="button" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-cd7-mode="challenge">${tx('Mini-izazov','Мини-изазов')}</button>
+          <div class="g6-lab-tabs" role="tablist">
+            <button type="button" role="tab" aria-selected="${mode==='circle'}" class="g6-lab-btn ${mode==='circle'?'active':''}" data-cd7-mode="circle">${tx('Krug i isečak','Круг и исечак')}</button>
+            <button type="button" role="tab" aria-selected="${mode==='stats'}" class="g6-lab-btn ${mode==='stats'?'active':''}" data-cd7-mode="stats">${tx('Prosek, medijana, mod','Просек, медијана, мод')}</button>
+            <button type="button" role="tab" aria-selected="${mode==='challenge'}" class="g6-lab-btn ${mode==='challenge'?'active':''}" data-cd7-mode="challenge">${tx('Mini-izazov','Мини-изазов')}</button>
           </div>
         </div>
         <div class="g6-lab-body">
@@ -1056,6 +1059,7 @@ function mountCircleDataLab(lessonId,slot){
             `}
           </div>
         </div>
+      </div>
       </div>
       </section>
     `;

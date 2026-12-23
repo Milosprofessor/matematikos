@@ -370,7 +370,7 @@ html[data-theme="dark"] .olymp-ans { background: rgba(22, 101, 52, 0.28); border
 }
 
 @media print {
-  .site-header, .site-footer, .breadcrumbs, .olymp-hero, .olymp-filters, .olymp-done-lbl, .olymp-actions, .olymp-panel, .site-search-backdrop {
+  .site-header, .site-footer, .breadcrumbs, .olymp-hero, .olymp-filters, .olymp-done-lbl, .olymp-actions, .olymp-panel, .search-modal-backdrop {
     display: none !important;
   }
   body, html[data-theme="dark"] body { background: #ffffff !important; color: #111111 !important; }

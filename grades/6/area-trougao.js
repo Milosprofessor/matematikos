@@ -587,7 +587,7 @@ R({
       'Da razumeš zašto UUU (tri ugla) nije stav podudarnosti'
     ],
     keyIdea:'Umesto da proveravaš svih 6 elemenata (3 stranice + 3 ugla), četiri stava podudarnosti garantuju da su trouglovi potpuno jednaki čim se poklope 3 dobro izabrana elementa (uz bar jednu stranicu!).',
-    formula:'△ABC ≅ △A₁B₁C₁  po  SSS  |  SUS  |  USU  |  SSU (ugao naspram VEĆE stranice)',
+    formula:L('△ABC ≅ △A₁B₁C₁  po  SSS  |  SUS  |  USU  |  SSU (ugao naspram VEĆE stranice)','△ABC ≅ △A₁B₁C₁  по  ССС  |  СУС  |  УСУ  |  ССУ (угао наспрам ВЕЋЕ странице)'),
     keyFacts:[
       'SSS: sve tri odgovarajuće stranice su jednake.',
       'SUS: dve stranice i ugao ZAHVAĆEN između njih su jednaki.',

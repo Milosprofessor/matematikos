@@ -597,7 +597,7 @@ html[data-theme="dark"] .ilab-range {
   cursor: default;
 }
 
-.sieve-grid {
+.ilab-stage .sieve-grid {
   width: 100%;
   max-width: 600px;
   display: grid;
@@ -679,8 +679,8 @@ html[data-theme="dark"] .sieve-cell.selected { outline-color: #c7ff55; }
 html[data-theme="dark"] .sieve-info-bar { background: #1b213c; border-color: rgba(167, 139, 250, 0.28); color: #e2e7ff; }
 
 @media (max-width: 520px) {
-  .sieve-grid { gap: 4px; }
-  .sieve-cell { font-size: 12px; border-radius: 7px; }
+  .ilab-stage .sieve-grid { gap: 4px; }
+  .ilab-stage .sieve-cell { font-size: 12px; border-radius: 7px; }
 }
 
 @media print {
@@ -861,6 +861,9 @@ html[data-theme="dark"] .dec-cell.on.alt-col {
 .g6-lab-controls input[type="range"] {
   width: 100%;
   accent-color: #5528c9;
+}
+html[data-theme="dark"] .g6-lab-controls input[type="range"] {
+  accent-color: #a78bfa;
 }
 .g6-lab-readout {
   margin: 14px 0 0;

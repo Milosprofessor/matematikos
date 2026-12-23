@@ -113,7 +113,15 @@ const ITEMS=[
   {id:'test-razlomci',url:'/lekcija.html?id=test-razlomci',area:'testovi',kind:'test',t:L('Završni test — Razlomci i decimalni brojevi','Завршни тест — Разломци и децимални бројеви'),k:'pismeni kontrolni 45 min 100 poena ocena skracivanje izrazi'},
   {id:'test-geometrija',url:'/lekcija.html?id=test-geometrija',area:'testovi',kind:'test',t:L('Završni test — Geometrija','Завршни тест — Геометрија'),k:'pismeni kontrolni 45 min 100 poena ocena uglovi konstrukcije paralelogram'},
 
+  /* Pregledi oblasti 5. razreda */
+  {id:'area-g5-prirodni',url:'/oblast.html?oblast=prirodni',area:'prirodni',kind:'area',t:L('Oblast 01: Prirodni brojevi (5. razred)','Област 01: Природни бројеви (5. разред)'),k:'prirodni brojevi oblast deljenje ostatak jednacine nejednacine pridruzivanje 5 razred'},
+  {id:'area-g5-deljivost',url:'/oblast.html?oblast=deljivost',area:'deljivost',kind:'area',t:L('Oblast 02: Deljivost (5. razred)','Област 02: Дељивост (5. разред)'),k:'deljivost oblast prosti brojevi nzd nzs euklid sito 5 razred'},
+  {id:'area-g5-skupovi',url:'/oblast.html?oblast=skupovi',area:'skupovi',kind:'area',t:L('Oblast 03: Skupovi (5. razred)','Област 03: Скупови (5. разред)'),k:'skupovi oblast unija presek razlika podskup venov dijagram 5 razred'},
+  {id:'area-g5-razlomci',url:'/oblast.html?oblast=razlomci',area:'razlomci',kind:'area',t:L('Oblast 04: Razlomci i decimalni brojevi (5. razred)','Област 04: Разломци и децимални бројеви (5. разред)'),k:'razlomci oblast decimalni mesoviti skracivanje prosirivanje izrazi 5 razred'},
+  {id:'area-g5-geometrija',url:'/oblast.html?oblast=geometrija',area:'geometrija',kind:'area',t:L('Oblast 05: Geometrija (5. razred)','Област 05: Геометрија (5. разред)'),k:'geometrija oblast uglovi kruznica simetrija vektori translacija paralelogram 5 razred'},
+
   /* Pametno vežbanje */
+  {id:'sp-prirodni',url:'/pametno-vezbanje.html?oblast=prirodni',area:'vezbanje',kind:'smart',t:L('Pametno vežbanje — Prirodni brojevi','Паметно вежбање — Природни бројеви'),k:'interaktivno vezbanje nivoi prirodni ostatak jednacine pridruzivanje zadaci'},
   {id:'sp-deljivost',url:'/pametno-vezbanje.html?oblast=deljivost',area:'vezbanje',kind:'smart',t:L('Pametno vežbanje — Prirodni brojevi i deljivost','Паметно вежбање — Природни бројеви и дељивост'),k:'interaktivno vezbanje nivoi slabe tacke zadaci'},
   {id:'sp-skupovi',url:'/pametno-vezbanje.html?oblast=skupovi',area:'vezbanje',kind:'smart',t:L('Pametno vežbanje — Skupovi','Паметно вежбање — Скупови'),k:'interaktivno vezbanje nivoi venov dijagram zadaci'},
   {id:'sp-razlomci',url:'/pametno-vezbanje.html?oblast=razlomci',area:'vezbanje',kind:'smart',t:L('Pametno vežbanje — Razlomci i decimalni','Паметно вежбање — Разломци и децимални'),k:'interaktivno vezbanje nivoi slabe tacke zadaci'},
@@ -310,6 +318,7 @@ function searchItems(rawQuery){
 let modalBackdrop=null,inputEl=null,listEl=null,metaEl=null,chipsEl=null,activeIdx=0,lastResults=[],lastFocus=null;
 
 function kindIcon(kind){
+  if(kind==='area')return '📚';
   if(kind==='tool')return '📐';
   if(kind==='test')return '📝';
   if(kind==='smart')return '✦';
@@ -317,6 +326,7 @@ function kindIcon(kind){
   return '📘';
 }
 function kindLabel(kind){
+  if(kind==='area')return tx('OBLAST','ОБЛАСТ');
   if(kind==='tool')return tx('ALAT / KUTAK','АЛАТ / КУТАК');
   if(kind==='test')return tx('PISMENI TEST','ПИСМЕНИ ТЕСТ');
   if(kind==='smart')return tx('VEŽBANJE','ВЕЖБАЊЕ');
@@ -464,6 +474,14 @@ function mountUi(){
 }
 
 function renderLabels(){
+  const areaSection=document.querySelector('#oblasti .area-card-grid');
+  if(areaSection&&(!homeBar||!homeBar.isConnected)){
+    homeBar=document.createElement('button');
+    homeBar.type='button';
+    homeBar.className='home-search-bar';
+    homeBar.addEventListener('click',()=>openSearch());
+    areaSection.parentNode.insertBefore(homeBar,areaSection);
+  }
   if(headerBtn){
     const lbl=tx('Pretraga','Претрага');
     headerBtn.innerHTML=`<span aria-hidden="true">🔍</span><em>${lbl}</em><kbd>Ctrl K</kbd>`;

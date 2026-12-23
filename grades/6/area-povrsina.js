@@ -276,7 +276,7 @@ R({
       {label:'Ista osnovica i visina',rule:'Svi trouglovi sa istom osnovicom i trećim temenom na paraleli imaju ISTU površinu!',example:'Težišna duž deli trougao na dva po P/2.'}
     ],
     tricks:[
-      'Da izbegneš velike brojeve u P = (a · hₐ) / 2, prvo PODELI SA 2 onaj činilac koji je paran (npr. (14 · 9) / 2 = 7 · 9 = 63)!',
+      'Da izbegneš velike brojeve u P = (a · hₐ) / 2, prvo podeli sa 2 onaj činilac koji je paran (npr. (14 · 9) / 2 = 7 · 9 = 63)!',
       'Formula h_c = (a · b) / c za visinu na hipotenuzu pravouglog trougla je jedan od najčešćih zadataka na pismenim testovima — zapamti je preko jednakosti 2P = a·b = c·h_c!',
       'Kad je zadata površina P i jedna stranica a, odmah napiši 2P = a · hₐ da ne zaboraviš dvojku!'
     ],

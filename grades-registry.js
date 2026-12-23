@@ -81,7 +81,7 @@ const registry={
     heroLead:L('Sličnost i Talesova teorema, linearne jednačine i funkcije, sistemi, prizma, piramida, obrtna tela i kompletna priprema za Završni ispit — po standardu platforme MatematikOS.','Сличност и Талесова теорема, линеарне једначине и функције, системи, призма, пирамида, обртна тела и комплетна припрема за Завршни испит — по стандарду платформе МатематикОШ.'),
     heroCta:L('Pregledaj oblasti 8. razreda <span>↓</span>','Прегледај области 8. разреда <span>↓</span>'),
     heroCtaHref:'#oblasti',
-    symbols:['∼','y=kx','V','8.'],
+    symbols:['∼','f(x)','V','8.'],
     navAreas:[
       {key:'slicnost',shell:'g8-slicnost',label:L('Sličnost','Сличност')},
       {key:'linearne-funkcije',shell:'g8-linearne',label:L('Funkcije','Функције')},
@@ -111,6 +111,8 @@ function getActiveGrade(){
     if(page==='home'){
       const stored=parseGrade(localStorage.getItem(ACTIVE_GRADE_KEY));
       if(stored)return stored;
+    }else if(page){
+      try{localStorage.setItem(ACTIVE_GRADE_KEY,'5')}catch(e){}
     }
   }catch(e){}
   return 5;

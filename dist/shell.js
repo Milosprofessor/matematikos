@@ -48,9 +48,9 @@ function renderGradeBar(){
   if(!gradeBar||!G)return;
   const grades=[
     {id:5,tag:null},
-    {id:6,tag:tx('u izradi','у изради')},
-    {id:7,tag:tx('uskoro','ускоро')},
-    {id:8,tag:tx('uskoro','ускоро')}
+    {id:6,tag:null},
+    {id:7,tag:null},
+    {id:8,tag:null}
   ];
   const g6Cat=G.getCatalogFor(6);
   const g6Ready=g6Cat&&g6Cat.areaOrder&&g6Cat.areaOrder.some(k=>g6Cat.areas[k]?.status==='ready');
@@ -82,6 +82,7 @@ function pageUrlForGrade(grade){
   if(pageKind==='podsetnik')return G.buildUrl('/podsetnik.html',{},grade);
   if(pageKind==='takmicenje')return G.buildUrl('/takmicenje.html',{},grade);
   if(pageKind==='izvestaj')return G.buildUrl('/izvestaj.html',{},grade);
+  if(pageKind==='smart-practice')return G.buildUrl('/pametno-vezbanje.html',{},grade);
   return grade===5?'/index.html':G.buildUrl('/index.html',{},grade);
 }
 
@@ -167,6 +168,7 @@ function renderSymbolTile(sym){
     return `<span class="fraction-symbol"><b>${a}</b><i></i><b>${b}</b></span>`;
   }
   if(/^\d+\.$/.test(sym))return `<strong>${sym}</strong>`;
+  if(String(sym).length>=3)return `<span class="sym-compact">${sym}</span>`;
   return `<span>${sym}</span>`;
 }
 

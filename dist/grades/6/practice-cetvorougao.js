@@ -172,17 +172,17 @@ const templates=[
 
   /* 6. Osna i centralna simetrija */
   C('c6-b-axes','basic','g6-osna-centralna-simetrija',[
-    ['kvadrat','4','Kvadrat ima 4 ose simetrije (dve dijagonale i dve simetrale stranica).','Квадрат има 4 осе симетрије (две дијагонале и две симетрале страница).'],
-    ['pravougaonik (koji nije kvadrat)','2','Pravougaonik ima 2 ose simetrije (simetrale naspramnih stranica).','Правоугаоник има 2 осе симетрије (симетрале наспрамних страница).'],
-    ['romb (koji nije kvadrat)','2','Romb ima 2 ose simetrije (svoje dve dijagonale).','Ромб има 2 осе симетрије (своје две дијагонале).'],
-    ['jednakokraki trapez','1','Jednakokraki trapez ima 1 osu simetrije (simetralu osnovica).','Једнакокраки трапез има 1 осу симетрије (симетралу основица).'],
-    ['opšti paralelogram','0','Opšti paralelogram nema nijednu osu simetrije (ali ima centar simetrije!).','Општи паралелограм нема ниједну осу симетрије (али има центар симетрије!).']
+    ['kvadrat','квадрат','4','Kvadrat ima 4 ose simetrije (dve dijagonale i dve simetrale stranica).','Квадрат има 4 осе симетрије (две дијагонале и две симетрале страница).'],
+    ['pravougaonik (koji nije kvadrat)','правоугаоник (који није квадрат)','2','Pravougaonik ima 2 ose simetrije (simetrale naspramnih stranica).','Правоугаоник има 2 осе симетрије (симетрале наспрамних страница).'],
+    ['romb (koji nije kvadrat)','ромб (који није квадрат)','2','Romb ima 2 ose simetrije (svoje dve dijagonale).','Ромб има 2 осе симетрије (своје две дијагонале).'],
+    ['jednakokraki trapez','једнакокраки трапез','1','Jednakokraki trapez ima 1 osu simetrije (simetralu osnovica).','Једнакокраки трапез има 1 осу симетрије (симетралу основица).'],
+    ['opšti paralelogram','општи паралелограм','0','Opšti paralelogram nema nijednu osu simetrije (ali ima centar simetrije!).','Општи паралелограм нема ниједну осу симетрије (али има центар симетрије!).']
   ],v=>({
-    prompt:L(`Koliko osa simetrije ima <b>${v[0]}</b>?`,`Колико оса симетрије има <b>${v[0]}</b>?`),
-    answer:v[1],
+    prompt:L(`Koliko osa simetrije ima <b>${v[0]}</b>?`,`Колико оса симетрије има <b>${v[1]}</b>?`),
+    answer:v[2],
     choices:[ch('0','0','0'),ch('1','1','1'),ch('2','2','2'),ch('4','4','4')],
     hint:L('Zamisli na koliko različitih načina možeš da presaviješ figuru tako da se dve polovine potpuno poklope.','Замисли на колико различитих начина можеш да пресавијеш фигуру тако да се две половине потпуно поклопе.'),
-    steps:[L(v[2],v[3])]
+    steps:[L(v[3],v[4])]
   })),
   P('c6-m-sym','medium','g6-osna-centralna-simetrija',[
     [3,-5,'x',[3,5]],[-4,2,'y',[4,2]],[-3,-6,'O',[3,6]],[5,4,'x',[5,-4]],[-2,7,'O',[2,-7]]

@@ -77,10 +77,10 @@ const SVGS={
     <rect x="246" y="58" width="212" height="184" rx="14" fill="rgba(13,110,122,0.09)" stroke="#0d6e7a" stroke-width="1.8"/>
     <text x="352" y="86" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#0d6e7a">${s==='latn'?'OPŠTE FORMULE PRIZME':'ОПШТЕ ФОРМУЛЕ ПРИЗМЕ'}</text>
     <text x="352" y="118" text-anchor="middle" font-family="Manrope,sans-serif" font-size="16" font-weight="800" fill="var(--ppt-svg-ink)">P = 2 · B + M</text>
-    <text x="352" y="150" text-anchor="middle" font-family="Manrope,sans-serif" font-size="15.5" font-weight="800" fill="#5528c9">M = O_B · H</text>
+    <text x="352" y="150" text-anchor="middle" font-family="Manrope,sans-serif" font-size="15.5" font-weight="800" fill="#5528c9">M = O<tspan dy="3" font-size="10">B</tspan><tspan dy="-3"> · H</tspan></text>
     <text x="352" y="184" text-anchor="middle" font-family="Manrope,sans-serif" font-size="16" font-weight="800" fill="#059669">V = B · H</text>
     <text x="352" y="218" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="700" fill="var(--ppt-svg-muted)">${s==='latn'?'n-tostrana: 2n tem., 3n ivica':'n-тострана: 2n тем., 3n ивица'}</text>
-    <text x="240" y="276" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="var(--ppt-svg-muted)">${s==='latn'?'Razvijeni omotač prave prizme je pravougaonik stranica O_B i H!':'Развијени омотач праве призме је правоугаоник страница O_B и H!'}</text>
+    <text x="240" y="276" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="var(--ppt-svg-muted)">${s==='latn'?'Razvijeni omotač prave prizme je pravougaonik stranica O':'Развијени омотач праве призме је правоугаоник страница O'}<tspan dy="2.5" font-size="8.5">B</tspan><tspan dy="-2.5"> ${s==='latn'?'i':'и'} H!</tspan></text>
   `,'Prava prizma'),
 
   'g8-pravilna-prizma':s=>svgBase(`
@@ -102,7 +102,7 @@ const SVGS={
     <polygon points="376,102 400,102 412,123 400,144 376,144 364,123" fill="rgba(5,150,105,0.18)" stroke="#059669" stroke-width="2"/>
     <text x="388" y="174" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="var(--ppt-svg-ink)">B = 3a²√3 / 2</text>
     <text x="388" y="200" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="#059669">M = 6 · a · H</text>
-    <text x="388" y="222" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="700" fill="#e11d48">d_k=a√3 | d_d=2a</text>
+    <text x="388" y="222" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="700" fill="#e11d48">d<tspan dy="2.5" font-size="8">k</tspan><tspan dy="-2.5">=a√3 | d</tspan><tspan dy="2.5" font-size="8">d</tspan><tspan dy="-2.5">=2a</tspan></text>
     <text x="240" y="274" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="var(--ppt-svg-muted)">${s==='latn'?'Za svaku pravilnu prizmu važi P = 2B + n·a·H i V = B·H!':'За сваку правилну призму важи P = 2B + n·a·H и V = B·H!'}</text>
   `,'Pravilne prizme'),
 
@@ -173,16 +173,16 @@ const SVGS={
     <rect x="64" y="146" width="112" height="78" fill="rgba(85,40,201,0.12)" stroke="#5528c9" stroke-width="2.2"/>
     <polygon points="64,146 176,146 120,76" fill="rgba(225,29,72,0.14)" stroke="#e11d48" stroke-width="2.4"/>
     <line x1="64" y1="146" x2="176" y2="146" stroke="#0d6e7a" stroke-width="2" stroke-dasharray="4 3"/>
-    <text x="120" y="128" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="#e11d48">M_pir</text>
-    <text x="120" y="190" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="#5528c9">M_priz</text>
+    <text x="120" y="128" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="#e11d48">M<tspan dy="2.5" font-size="8">${s==='latn'?'pir':'пир'}</tspan></text>
+    <text x="120" y="190" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="#5528c9">M<tspan dy="2.5" font-size="8">${s==='latn'?'priz':'приз'}</tspan></text>
     <text x="120" y="238" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="800" fill="#059669">B (${s==='latn'?'dno':'дно'})</text>
     <rect x="218" y="58" width="240" height="184" rx="14" fill="rgba(13,110,122,0.09)" stroke="#0d6e7a" stroke-width="1.8"/>
     <text x="338" y="84" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#e11d48">${s==='latn'?'POVRŠINA SLOŽENOG TELA':'ПОВРШИНА СЛОЖЕНОГ ТЕЛА'}</text>
-    <text x="338" y="112" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="var(--ppt-svg-ink)">P = B + M_priz + M_pir</text>
+    <text x="338" y="112" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13" font-weight="800" fill="var(--ppt-svg-ink)">P = B + M<tspan dy="3" font-size="8.5">${s==='latn'?'priz':'приз'}</tspan><tspan dy="-3"> + M</tspan><tspan dy="3" font-size="8.5">${s==='latn'?'pir':'пир'}</tspan></text>
     <text x="338" y="136" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11" font-weight="700" fill="#e11d48">${s==='latn'?'(spojena baza se NE računa!)':'(спојена база се НЕ рачуна!)'}</text>
     <line x1="238" y1="152" x2="438" y2="152" stroke="var(--ppt-svg-border)" stroke-width="1.4"/>
-    <text x="338" y="180" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#059669">V = V_priz + V_pir</text>
-    <text x="338" y="212" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#5528c9">V_priz = 3 · V_pir  |  1 dm³ = 1 l</text>
+    <text x="338" y="180" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.5" font-weight="800" fill="#059669">V = V<tspan dy="3" font-size="9">${s==='latn'?'priz':'приз'}</tspan><tspan dy="-3"> + V</tspan><tspan dy="3" font-size="9">${s==='latn'?'pir':'пир'}</tspan></text>
+    <text x="338" y="212" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#5528c9">V<tspan dy="2.5" font-size="8.5">${s==='latn'?'priz':'приз'}</tspan><tspan dy="-2.5"> = 3 · V</tspan><tspan dy="2.5" font-size="8.5">${s==='latn'?'pir':'пир'}</tspan><tspan dy="-2.5">  |  1 dm³ = 1 l</tspan></text>
     <text x="240" y="276" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="var(--ppt-svg-muted)">${s==='latn'?'Zapremine se sabiraju, a kod površine oduzmi 2× spojenu stranu!':'Запремине се сабирају, а код површине одузми 2× спојену страну!'}</text>
   `,'Složena tela od prizme i piramide'),
 

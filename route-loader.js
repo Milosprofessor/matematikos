@@ -26,7 +26,7 @@ function t(pair,script=currentScript()){return Array.isArray(pair)?pair[script==
 function tx(lat,cyrl,script=currentScript()){return script==='latn'?lat:cyrl}
 function areaUrl(area,g=grade){return G?G.areaUrl(area,g):`/oblast.html?oblast=${encodeURIComponent(area)}`}
 function lessonUrl(id,g=grade){return G?G.lessonUrl(id,g):`/lekcija.html?id=${encodeURIComponent(id)}`}
-function homeUrl(g=grade){return g===5?'/':(G?G.buildUrl('/index.html',{},g):'/index.html')}
+function homeUrl(g=grade){return g===5?'/index.html':(G?G.buildUrl('/index.html',{},g):'/index.html')}
 
 function activeHeader(area){
   document.querySelectorAll('.site-menu a').forEach(a=>a.classList.remove('active'));
@@ -44,7 +44,7 @@ async function ensureGradeAreaLoaded(g,areaKey){
   const areaObj=cat?.areas?.[areaKey];
   if(areaObj?.script&&!areaObj.loaded){
     if(window.MatematikONWorkbookHelpers===undefined){
-      try{await G.loadModuleScript('/workbook-helpers.js?v=20261222b')}catch(e){}
+      try{await G.loadModuleScript('/workbook-helpers.js?v=20261223b')}catch(e){}
     }
     try{await G.loadModuleScript(areaObj.script)}catch(e){}
   }

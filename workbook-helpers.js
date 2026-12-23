@@ -15,10 +15,10 @@ const HTML_TAG_RE=/(<\/?(?:span|b|strong|i|em|sup|sub|br|code|small)\b[^>]*>)/gi
 /* Srpske reči koje se ponekad pišu VELIKIM SLOVIMA radi isticanja — uvek idu u ćirilicu.
    PAŽNJA: dvoslovne kombinacije koje su geometrijske duži/vektori (OD, PA, DA, DO, PO, SA, KO...)
    NAMERNO nisu ovde kako bi |OD|, |PA|, DA, PO itd. uvek ostali na latinici! */
-const SERBIAN_ALL_CAPS=/^(?:NE|NI|NA|SVI|SVIH|ZNAK|ALI|IMA|LEVO|CEO|CELU|CELA|CELO|KOJI|PLUS|SAT|MORA|NIJE|NISU|SAMO|NEMA|UVEK|OBIM|TEME|SMER|KRAJ|KOJU|KOJA|ISTI|ISTE|ISTU|ISTA|BILO|ROMB|SAME|SATU|ZBIR|NOVU|SUVA|KOG|KROZ|PRVI|PRVU|DVE|OBE|OBA|SVA|PRE|BEZ|TEK|DOK|JESU|ILI|OKO|SVE|OVO|ONA|ONI|STO|DVA|TRI|PET|BROJ|SKUP|UGAO|KRUG|NULA|PAZI|UVOD|RAD|DOM|SEČE|MOŽE|VIŠE|ISTO|PRVO|ČAK|IPAK|KADA|AKO|ONDA|ZATO|VEĆ|PUTA|UU|SUS|SSS|USU|SSU)$/;
+const SERBIAN_ALL_CAPS=/^(?:NE|NI|NA|SVI|SVIH|SVIM|ZNAK|ALI|IMA|LEVO|CEO|CELU|CELA|CELO|KOJI|PLUS|SAT|MORA|NIJE|NISU|NISI|SAMO|SAMA|NEMA|UVEK|OBIM|TEME|SMER|KRAJ|KRAK|KOJU|KOJA|ISTI|ISTE|ISTU|ISTA|BILO|ROMB|SAME|SATU|ZBIR|NOVU|SUVA|KOG|KROZ|PRVI|PRVU|PRVA|DVE|OBE|OBA|SVA|PRE|POD|BEZ|TEK|DOK|JESU|ILI|OKO|SVE|OVO|ONA|ONI|ONU|STO|DVA|TRI|PET|OSAM|BROJ|SKUP|UGAO|UGLA|KRUG|KUPA|NULA|PAZI|UVOD|RAD|DOM|SEČE|SEKU|MOŽE|VIŠE|ISTO|PRVO|ČAK|IPAK|KADA|AKO|ONDA|ZATO|VEĆ|PUTA|PRAV|SME|STOP|VAN|DELI|DEO|DOLE|GORE|MALI|PDV|POLA|UU|SUS|SSS|USU|SSU)$/;
 
 /* Jedinice mere, nazivi i česte matematičke oznake koje ostaju na latinici */
-const KEEP_TOKEN=/^(?:mm|cm|dm|km|ha|m|kg|g|l|dl|ml|min|sec|din|rsd|const|max|Quotient|Sx|Sy|Ox|Oy|Oz|cm²|m²|dm²|mm²|PowerPoint|MatematikOS|MatematikON|pptx|PDF|vx|vy|vz|ax|ay|bx|by|ab|ac|ad|bc|bd|ma|mb|mc|xy|xz|yz|abc|xyz|Me|Mo|x|y|z|n|k|a|b|c|d|e|f|g|h|p|q|r|s|t|v|w|A|B|C|D|E|F|G|H|K|L|M|N|O|P|Q|R|S|T|V|X|Y|Z|N₀|OTp|ABCDE|ABCDEF)$/;
+const KEEP_TOKEN=/^(?:mm|cm|dm|km|ha|m|kg|g|l|dl|ml|min|sec|din|rsd|const|max|Quotient|Sx|Sy|Ox|Oy|Oz|cm²|m²|dm²|mm²|PowerPoint|MatematikOS|MatematikON|pptx|PDF|vx|vy|vz|ax|ay|bx|by|ab|ac|ad|bc|bd|ma|mb|mc|xy|xz|yz|abc|xyz|kx|mx|nx|px|qx|rx|sx|tx|ky|my|ny|ah|bh|ch|rh|aH|bH|cH|rH|sH|Me|Mo|x|y|z|n|k|a|b|c|d|e|f|g|h|p|q|r|s|t|v|w|A|B|C|D|E|F|G|H|K|L|M|N|O|P|Q|R|S|T|V|X|Y|Z|N₀|OTp|ABCDE|ABCDEF)$/;
 
 function convertWord(word,isGeomContext){
   if(word==='NZD')return 'НЗД';
@@ -35,8 +35,8 @@ function convertWord(word,isGeomContext){
   if(/^(?:[A-Za-z]|Mo|Me)[′'₁₂₃]$/.test(word))return word;
   if(/^(?:[a-z][₁₂₃₀ₖₙ]){2,}$/.test(word))return word;
   if(/^(?:[A-Z][′'₁₂₃]?){2,4}$/.test(word)&&!SERBIAN_ALL_CAPS.test(word))return word;
-  /* Reči sa promenljivom tipa 3x, 2a, 4n, 2r */
-  if(/^\d+[a-z]$/.test(word))return word;
+  /* Reči sa promenljivom tipa 3x, 2a, 4n, 2r, 2ah, 3aH, 2rH */
+  if(/^\d+[a-zA-Z]{1,2}$/.test(word))return word;
   let out=word;
   for(const [lat,cyr] of DIGRAPHS)out=out.split(lat).join(cyr);
   let res='';
@@ -56,8 +56,8 @@ function toCyrl(text){
       const tok=orig[i];
       if(!tok||!/^[A-Za-zČĆŽŠĐčćžšđ′'₁₂₃]+$/.test(tok))continue;
       const prev=orig[i-1]||'';
-      /* Nepoznata cifra/promenljiva direktno uz cifru (npr. 5a2b, 3a5b, 2a, 4x) uvek ostaje latinica */
-      if(/\d$/.test(prev)&&/^[a-z]$/.test(tok)){tokens[i]=tok;continue;}
+      /* Nepoznata cifra/promenljiva direktno uz cifru ili π (npr. 5a2b, 3a5b, 2a, 4x, 2ah, 3aH, 2rH, rπs) uvek ostaje latinica */
+      if(/[\dπ]$/.test(prev)&&/^[a-zA-Z]{1,2}$/.test(tok)){tokens[i]=tok;continue;}
       const prev2=orig[i-2]||'';
       const prev4=(orig[i-4]||'')+(orig[i-3]||'')+prev2+prev;
       const prevWord=prev2+prev;
@@ -65,8 +65,8 @@ function toCyrl(text){
       const nextWord=next+(orig[i+2]||'');
       const nextFull=nextWord+(orig[i+3]||'');
       const isGeomContext=/[|∠\[∥⊥]\s*$/.test(prev)||/^\s*[|\]∥⊥]/.test(next);
-      /* Srpsko „DA“ (potvrdan odgovor, npr. (DA), ✓ DA, ⇒ DA, a) DA;) — ali ne vektor/duž DA! */
-      if(tok==='DA'&&!isGeomContext&&!/[+−\-=]\s*$/.test(prev)&&!/^\s*[+−\-=]/.test(next)&&!/(?:vektor[au]?|duž[ie]?|stranic[aeu]|ili|b\))\s*$/i.test(prev4)){
+      /* Srpsko „DA“ (potvrdan odgovor, npr. (DA), ✓ DA, ⇒ DA, a) DA;, b) DA, postoji) — ali ne vektor/duž DA! */
+      if(tok==='DA'&&!isGeomContext&&!/[+−\-=]\s*$/.test(prev)&&!/^\s*[+−\-=]/.test(next)&&(!/(?:vektor[au]?|duž[ie]?|stranic[aeu]|ili|b\))\s*$/i.test(prev4)||/^\s*,/.test(next))){
         tokens[i]='ДА';
         continue;
       }

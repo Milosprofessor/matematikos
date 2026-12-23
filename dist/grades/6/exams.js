@@ -1063,7 +1063,7 @@ H.register({
     title:'Priprema za 4. pismeni zadatak',
     summary:'Kompletna priprema za četvrti školski pismeni zadatak: površina trougla i četvorouglova, koordinatni sistem, direktna/obrnuta proporcionalnost, procenti i dijagrami!',
     analogy:'Četvrti pismeni je „veliko finale“ 6. razreda — spaja geometriju površine sa matematikom svakodnevnog života (karte, popusti, brzine, recepti i dijagrami)!',
-    formula:'P_tr = a·h/2   |   P_trap = m·h   |   P_romb = d₁·d₂/2   |   Direktna: y/x = k   |   Obrnuta: x·y = k   |   1% = 1/100 (3,6°)',
+    formula:'P_tr = (a·h)/2   |   P_trap = m·h   |   P_romb = (d₁·d₂)/2   |   Direktna: y/x = k   |   Obrnuta: x·y = k   |   1% = 1/100 (3,6°)',
     keyPoints:[
       'Zadatak 1 (Površina): paralelogram (dve visine a·hₐ = b·h_b), pravougli trougao (h_c = a·b/c), trapez (P = m·h) ili romb (P = a·h = d₁·d₂/2).',
       'Zadatak 2 (Složena figura / Koordinate): staza oko pravougaonika (+2d na obe dimenzije!) ili površina trougla u koordinatama.',

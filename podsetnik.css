@@ -681,7 +681,7 @@ html[data-theme="dark"] .podsetnik-empty {
   .podsetnik-controls,
   .podsetnik-area-link,
   .formula-card-open,
-  .site-search-backdrop {
+  .search-modal-backdrop {
     display: none !important;
   }
 

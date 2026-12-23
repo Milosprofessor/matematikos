@@ -3139,7 +3139,7 @@ html[data-theme="dark"] .nb-print-opt input {
   .worksheet-print-bar,
   .level-filters,
   .nb-done-toggle,
-  .site-search-backdrop {
+  .search-modal-backdrop {
     display: none !important;
   }
 

@@ -24,7 +24,7 @@ const SVGS={
     <text x="350" y="142" text-anchor="middle" font-family="Manrope,sans-serif" font-size="16" font-weight="800" fill="#e11d48">−2⁴ = −16</text>
     <text x="350" y="166" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="700" fill="var(--ppt-svg-muted)">${s==='latn'?'Bez zagrade minus ostaje!':'Без заграде минус остаје!'}</text>
     <rect x="28" y="224" width="424" height="52" rx="12" fill="rgba(5,150,105,0.10)" stroke="#059669" stroke-width="1.5"/>
-    <text x="240" y="246" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#059669">${s==='latn'?'Za a > 0: (−a)²ᵏ > 0 (paran);  (−a)²ᵏ⁺¹ &lt; 0 (neparan)':'За a > 0: (−a)²ᵏ > 0 (паран);  (−a)²ᵏ⁺¹ &lt; 0 (непаран)'}</text>
+    <text x="240" y="246" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#059669">${s==='latn'?'Za a &gt; 0: (−a)²ᵏ &gt; 0 (paran);  (−a)²ᵏ⁺¹ &lt; 0 (neparan)':'За a &gt; 0: (−a)²ᵏ &gt; 0 (паран);  (−a)²ᵏ⁺¹ &lt; 0 (непаран)'}</text>
     <text x="240" y="266" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="700" fill="var(--ppt-svg-muted)">(−3)² = 9;  (−3)³ = −27;  (−1)¹⁰⁰ = 1;  (−1)⁹⁹ = −1</text>
   `,'Stepen čiji je izložilac prirodan broj'),
 
@@ -89,7 +89,7 @@ const SVGS={
     <text x="240" y="84" text-anchor="middle" font-family="Manrope,sans-serif" font-size="22" font-weight="800" fill="var(--ppt-svg-ink)">x = a · 10ⁿ</text>
     <text x="240" y="104" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12" font-weight="800" fill="#5528c9">${s==='latn'?'OBAVEZNO: 1 ≤ a &lt; 10  i  n ∈ Z':'ОБАВЕЗНО: 1 ≤ a &lt; 10  и  n ∈ Z'}</text>
     <rect x="26" y="132" width="206" height="106" rx="14" fill="rgba(5,150,105,0.10)" stroke="#059669" stroke-width="1.8"/>
-    <text x="129" y="158" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#059669">${s==='latn'?'VELIKI BROJ (n > 0)':'ВЕЛИКИ БРОЈ (n > 0)'}</text>
+    <text x="129" y="158" text-anchor="middle" font-family="Manrope,sans-serif" font-size="12.5" font-weight="800" fill="#059669">${s==='latn'?'VELIKI BROJ (n &gt; 0)':'ВЕЛИКИ БРОЈ (n &gt; 0)'}</text>
     <text x="129" y="186" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="var(--ppt-svg-ink)">450 000 = 4,5 · 10⁵</text>
     <text x="129" y="214" text-anchor="middle" font-family="Manrope,sans-serif" font-size="11.5" font-weight="700" fill="var(--ppt-svg-muted)">${s==='latn'?'Zarez ide 5 mesta ULEVO':'Зарез иде 5 места УЛЕВО'}</text>
     <rect x="248" y="132" width="206" height="106" rx="14" fill="rgba(225,29,72,0.09)" stroke="#e11d48" stroke-width="1.8"/>

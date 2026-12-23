@@ -61,7 +61,7 @@ const SVGS={
   'g6-sabiranje-oduzimanje-q':s=>svgBase(`
     <text x="240" y="48" text-anchor="middle" font-family="Manrope,sans-serif" font-size="16" font-weight="800" fill="var(--ppt-svg-ink)">${s==='latn'?'Sabiranje i oduzimanje u skupu Q':'Сабирање и одузимање у скупу Q'}</text>
     <rect x="26" y="72" width="428" height="62" rx="13" fill="rgba(13,110,122,0.12)" stroke="#0d6e7a"/>
-    <text x="240" y="109" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.8" font-weight="800" fill="var(--ppt-svg-ink)">1. NZS(4, 6) = 12  →  −3/4 + 5/6 = −9/12 + 10/12</text>
+    <text x="240" y="109" text-anchor="middle" font-family="Manrope,sans-serif" font-size="13.8" font-weight="800" fill="var(--ppt-svg-ink)">1. ${s==='latn'?'NZS':'НЗС'}(4, 6) = 12  →  −3/4 + 5/6 = −9/12 + 10/12</text>
     <rect x="26" y="148" width="428" height="54" rx="13" fill="rgba(5,150,105,0.12)" stroke="#059669"/>
     <text x="240" y="181" text-anchor="middle" font-family="Manrope,sans-serif" font-size="17" font-weight="800" fill="#059669">2. (−9 + 10) / 12  =  +1/12</text>
     <rect x="26" y="216" width="428" height="44" rx="12" fill="rgba(225,29,72,0.11)" stroke="#e11d48"/>
@@ -99,7 +99,7 @@ const SVGS={
   'g6-jednacine-q':s=>svgBase(`
     <text x="240" y="48" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14.5" font-weight="800" fill="var(--ppt-svg-ink)">${s==='latn'?'Trik za jednačine sa razlomcima: množenje sa NZS!':'Трик за једначине са разломцима: множење са НЗС!'}</text>
     <rect x="38" y="72" width="404" height="54" rx="12" fill="rgba(85,40,201,0.12)" stroke="#5528c9"/>
-    <text x="240" y="105" text-anchor="middle" font-family="Manrope,sans-serif" font-size="17" font-weight="800" fill="var(--ppt-svg-ink)">x/2 − 1/3 = 5/6    |  · 6  (NZS = 6)</text>
+    <text x="240" y="105" text-anchor="middle" font-family="Manrope,sans-serif" font-size="17" font-weight="800" fill="var(--ppt-svg-ink)">x/2 − 1/3 = 5/6    |  · 6  (${s==='latn'?'NZS':'НЗС'} = 6)</text>
     <rect x="38" y="140" width="404" height="54" rx="12" fill="rgba(13,110,122,0.12)" stroke="#0d6e7a"/>
     <text x="240" y="173" text-anchor="middle" font-family="Manrope,sans-serif" font-size="17" font-weight="800" fill="#0d6e7a">3x − 2 = 5   ⇒   3x = 7</text>
     <rect x="38" y="208" width="404" height="52" rx="12" fill="rgba(5,150,105,0.14)" stroke="#059669"/>

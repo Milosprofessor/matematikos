@@ -215,6 +215,33 @@ html[data-theme="dark"] .next:hover {
   background: linear-gradient(135deg, #8b61ff, #7143f2);
 }
 
+/* Tamni tekst na lime (#d7ff64) pozadini u tamnoj temi (sprečava belo-na-lime ~1.06:1) */
+html[data-theme="dark"] .topic > a,
+html[data-theme="dark"] .rules b,
+html[data-theme="dark"] .number-row b,
+html[data-theme="dark"] .factor-tree em,
+html[data-theme="dark"] .gcd-example strong,
+html[data-theme="dark"] .lcm-example strong,
+html[data-theme="dark"] .sieve-grid .prime,
+html[data-theme="dark"] .denominator-steps article > b,
+html[data-theme="dark"] .decimal-rule-grid b,
+html[data-theme="dark"] .order-steps b,
+html[data-theme="dark"] .mapping-box > span,
+html[data-theme="dark"] .geometry-concepts b,
+html[data-theme="dark"] .geometry-step-grid b {
+  color: #17142e;
+}
+
+html[data-theme="dark"] .pismeni-num {
+  background: #7c4dff;
+  color: #ffffff;
+}
+
+.home-symbols .sym-compact {
+  font-size: clamp(1.35rem, 2.4vw, 1.95rem);
+  letter-spacing: -0.04em;
+}
+
 /* Početna stranica (/) */
 html[data-theme="dark"] .home-hero {
   background: linear-gradient(150deg, #121629 20%, #1c183c 100%);
@@ -892,7 +919,9 @@ html[data-theme="dark"] .topic-result a {
 html[data-theme="dark"] a:focus-visible,
 html[data-theme="dark"] button:focus-visible,
 html[data-theme="dark"] input:focus-visible,
-html[data-theme="dark"] summary:focus-visible {
+html[data-theme="dark"] select:focus-visible,
+html[data-theme="dark"] summary:focus-visible,
+html[data-theme="dark"] [tabindex]:focus-visible {
   outline-color: #c4b0ff;
 }
 
@@ -1685,10 +1714,6 @@ html[data-theme="dark"] .mod-caution {
   background: rgba(217, 155, 30, 0.16);
   border-left-color: #f0b849;
   color: #ffe7b3;
-}
-html[data-theme="dark"] .site-menu {
-  background: #171c33;
-  border-color: rgba(186, 198, 240, 0.22);
 }
 
 /* Opširne 9-slajdne prezentacije u Tamnoj temi */

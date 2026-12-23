@@ -115,7 +115,7 @@ R({
     formula:'A(x, y)   |   I(+, +), II(−, +), III(−, −), IV(+, −)   |   na x-osi: (x, 0)   |   na y-osi: (0, y)',
     keyPoints:[
       'Koordinatni sistem čine dve normalne brojevne prave: horizontalna x-osa (apscisna) i vertikalna y-osa (ordinatna) koje se seku u koordinatnom početku O(0, 0).',
-      'Ose dele ravan na 4 kvadranta koji se broje SUPROTNO OD KAZALJKE NA SATU: I (+, +), II (−, +), III (−, −), IV (+, −).',
+      'Ose dele ravan na 4 kvadranta koji se broje suprotno od kazaljke na satu: I (+, +), II (−, +), III (−, −), IV (+, −).',
       'Tačke na osama NE pripadaju nijednom kvadrantu: na x-osi je uvek y = 0, a na y-osi je uvek x = 0!',
       'Rastojanje tačke A(x, y) od x-ose je |y|, a od y-ose je |x|! Rastojanje dve tačke na istoj horizontali je |x₂ − x₁|, a na istoj vertikali |y₂ − y₁|.'
     ],

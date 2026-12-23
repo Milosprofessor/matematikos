@@ -203,14 +203,14 @@ const templates=[
 
   /* 7. Značajne tačke i kružnice trougla */
   C('t7-b-match','basic','g6-znacajne-tacke-trougla',[
-    ['simetrala stranica','O','Presek simetrala stranica je centar opisane kružnice O.','Пресек симетрала страница је центар описане кружнице O.'],
-    ['simetrala unutrašnjih uglova','S','Presek simetrala uglova je centar upisane kružnice S.','Пресек симетрала углова је центар уписане кружнице S.'],
-    ['težišnih duži','T','Presek težišnih duži je težište trougla T.','Пресек тежишних дужи је тежиште троугла T.'],
-    ['visina trougla','H','Presek pravih koje sadrže visine je ortocentar H.','Пресек правих које садрже висине је ортоцентар H.'],
-    ['središte hipotenuze pravouglog trougla','O','Kod pravouglog trougla centar opisane kružnice O je tačno na središtu hipotenuze!','Код правоуглог троугла центар описане кружнице O је тачно на средишту хипотенузе!']
+    ['simetrala stranica','симетрала страница','O','Presek simetrala stranica je centar opisane kružnice O.','Пресек симетрала страница је центар описане кружнице O.'],
+    ['simetrala unutrašnjih uglova','симетрала унутрашњих углова','S','Presek simetrala uglova je centar upisane kružnice S.','Пресек симетрала углова је центар уписане кружнице S.'],
+    ['težišnih duži','тежишних дужи','T','Presek težišnih duži je težište trougla T.','Пресек тежишних дужи је тежиште троугла T.'],
+    ['visina trougla','висина троугла','H','Presek pravih koje sadrže visine je ortocentar H.','Пресек правих које садрже висине је ортоцентар H.'],
+    ['središte hipotenuze pravouglog trougla','средиште хипотенузе правоуглог троугла','O','Kod pravouglog trougla centar opisane kružnice O je tačno na središtu hipotenuze!','Код правоуглог троугла центар описане кружнице O је тачно на средишту хипотенузе!']
   ],v=>({
-    prompt:L(`Koja značajna tačka trougla predstavlja presek/položaj: <b>${v[0]}</b>?`,`Која значајна тачка троугла представља пресек/положај: <b>${v[0]}</b>?`),
-    answer:v[1],
+    prompt:L(`Koja značajna tačka trougla predstavlja presek/položaj: <b>${v[0]}</b>?`,`Која значајна тачка троугла представља пресек/положај: <b>${v[1]}</b>?`),
+    answer:v[2],
     choices:[
       ch('O','O (centar opisane)','O (центар описане)'),
       ch('S','S (centar upisane)','S (центар уписане)'),
@@ -218,7 +218,7 @@ const templates=[
       ch('H','H (ortocentar)','H (ортоцентар)')
     ],
     hint:L('Podseti se: O = opisana (sim. stranica), S = upisana (sim. uglova), T = težište (težišne), H = ortocentar (visine).','Подсети се: O = описана (сим. страница), S = уписана (сим. углова), T = тежиште (тежишне), H = ортоцентар (висине).'),
-    steps:[L(v[2],v[3])]
+    steps:[L(v[3],v[4])]
   })),
   N('t7-m-teziste','medium','g6-znacajne-tacke-trougla',[12,15,18,21,27],t=>({
     prompt:L(`Težišna duž AA₁ trougla ima dužinu <b>${t} cm</b>. Koliko je rastojanje od temena A do težišta T (duž AT, u cm)?`,`Тежишна дуж AA₁ троугла има дужину <b>${t} cm</b>. Колико је растојање од темена A до тежишта T (дуж AT, у cm)?`),
@@ -241,16 +241,16 @@ const templates=[
 
   /* 8. Konstrukcije trouglova */
   C('t8-b-disk','basic','g6-konstrukcije-trouglova',[
-    ['USU: c = 6 cm, α = 70°, β = 85°','yes','70° + 85° = 155° < 180° ⇒ konstrukcija ima jedinstveno rešenje.','70° + 85° = 155° < 180° ⇒ конструкција има јединствено решење.'],
-    ['USU: c = 5 cm, α = 105°, β = 80°','no','105° + 80° = 185° > 180° ⇒ kraci se ne seku, NEMA rešenje.','105° + 80° = 185° > 180° ⇒ краци се не секу, НЕМА решење.'],
-    ['Pravougli: hipotenuza c = 8 cm, kateta a = 8 cm','no','Kateta mora biti strogo kraća od hipotenuze (a < c) ⇒ NEMA rešenje.','Катета мора бити строго краћа од хипотенузе (a < c) ⇒ НЕМА решење.'],
-    ['Pravougli: hipotenuza c = 10 cm, kateta a = 6 cm','yes','a = 6 cm < 10 cm = c ⇒ postoji jedinstveno rešenje.','a = 6 cm < 10 cm = c ⇒ постоји јединствено решење.'],
-    ['SSS: a = 4 cm, b = 5 cm, c = 10 cm','no','4 + 5 = 9 < 10 ⇒ kružnice se ne seku, NEMA rešenje.','4 + 5 = 9 < 10 ⇒ кружнице се не секу, НЕМА решење.']
+    ['USU: c = 6 cm, α = 70°, β = 85°','УСУ: c = 6 cm, α = 70°, β = 85°','yes','70° + 85° = 155° < 180° ⇒ konstrukcija ima jedinstveno rešenje.','70° + 85° = 155° < 180° ⇒ конструкција има јединствено решење.'],
+    ['USU: c = 5 cm, α = 105°, β = 80°','УСУ: c = 5 cm, α = 105°, β = 80°','no','105° + 80° = 185° > 180° ⇒ kraci se ne seku, NEMA rešenje.','105° + 80° = 185° > 180° ⇒ краци се не секу, НЕМА решење.'],
+    ['Pravougli: hipotenuza c = 8 cm, kateta a = 8 cm','Правоугли: хипотенуза c = 8 cm, катета a = 8 cm','no','Kateta mora biti strogo kraća od hipotenuze (a < c) ⇒ NEMA rešenje.','Катета мора бити строго краћа од хипотенузе (a < c) ⇒ НЕМА решење.'],
+    ['Pravougli: hipotenuza c = 10 cm, kateta a = 6 cm','Правоугли: хипотенуза c = 10 cm, катета a = 6 cm','yes','a = 6 cm < 10 cm = c ⇒ postoji jedinstveno rešenje.','a = 6 cm < 10 cm = c ⇒ постоји јединствено решење.'],
+    ['SSS: a = 4 cm, b = 5 cm, c = 10 cm','ССС: a = 4 cm, b = 5 cm, c = 10 cm','no','4 + 5 = 9 < 10 ⇒ kružnice se ne seku, NEMA rešenje.','4 + 5 = 9 < 10 ⇒ кружнице се не секу, НЕМА решење.']
   ],v=>({
-    prompt:L(`Da li sledeća konstrukcija trougla ima rešenje: <b>${v[0]}</b>?`,`Да ли следећа конструкција троугла има решење: <b>${v[0]}</b>?`),
-    answer:v[1],choices:yesNo,
-    hint:L('Proveri uslov diskusije: za USU je α + β < 180°, za pravougli a < c, za SSS zbir dve kraće > najduže.','Провери услов дискусије: за USU је α + β < 180°, за правоугли a < c, за SSS збир две краће > најдуже.'),
-    steps:[L(v[2],v[3])]
+    prompt:L(`Da li sledeća konstrukcija trougla ima rešenje: <b>${v[0]}</b>?`,`Да ли следећа конструкција троугла има решење: <b>${v[1]}</b>?`),
+    answer:v[2],choices:yesNo,
+    hint:L('Proveri uslov diskusije: za USU je α + β < 180°, za pravougli a < c, za SSS zbir dve kraće > najduže.','Провери услов дискусије: за УСУ је α + β < 180°, за правоугли a < c, за ССС збир две краће > најдуже.'),
+    steps:[L(v[3],v[4])]
   })),
   N('t8-m-ang','medium','g6-konstrukcije-trouglova',[[60,15],[90,30],[60,45],[90,15],[60,30]],v=>({
     prompt:L(`Šestarom smo konstruisali ugao od <b>${v[0]}°</b> i na njega nadovezali konstruisani ugao od <b>${v[1]}°</b>. Koliki ugao smo dobili (u stepenima)?`,`Шестаром смо конструисали угао од <b>${v[0]}°</b> и на њега надовезали конструисани угао од <b>${v[1]}°</b>. Колики угао смо добили (у степенима)?`),
