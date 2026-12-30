@@ -226,9 +226,17 @@ def check_html_and_css_standards() -> None:
         ".math-cancel",
         ".math-cancel-old::after",
         ".math-cancel-new",
+        ".math-sqrt",
+        ".math-sqrt-radicand",
+        ".math-sqrt-svg",
+        "p:has(.math-sqrt)",
     ]:
         if token not in notation_css:
-            fail(f"smart-notation.css: nedostaje tipografska zastita za razlomke ({token})")
+            fail(f"smart-notation.css: nedostaje tipografska zastita za razlomke/korene ({token})")
+    if "formatRootsHtml" not in studio_js:
+        fail("lesson-studio.js: nedostaje formatRootsHtml za potkorene veličine")
+    if "spFormatRootsHtml" not in (ROOT / "smart-practice-core.js").read_text(encoding="utf-8"):
+        fail("smart-practice-core.js: nedostaje spFormatRootsHtml za potkorene veličine")
     if not (ROOT / "favicon.svg").is_file() or not (ROOT / "manifest.webmanifest").is_file() or not (ROOT / "sw.js").is_file() or not (ROOT / "og-card.png").is_file():
         fail("Nedostaje favicon.svg, manifest.webmanifest, sw.js ili og-card.png")
     else:

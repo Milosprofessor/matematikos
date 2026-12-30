@@ -156,3 +156,66 @@ li:has(.math-cancel){
 .math-nowrap{
   white-space:nowrap;
 }
+
+/* Kvadratni koreni sa pravim SVG znakom i neprekidnom gornjom crtom nad potkorenom veličinom */
+.math-sr-only{
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
+.math-sqrt{
+  display:inline-flex;
+  align-items:stretch;
+  vertical-align:middle;
+  margin-inline:.06em;
+  white-space:nowrap;
+}
+.math-sqrt-term{
+  display:inline-flex;
+  align-items:center;
+  vertical-align:middle;
+  white-space:nowrap;
+}
+.math-sqrt-term>.math-sqrt{
+  margin-left:.03em;
+}
+.math-sqrt-svg{
+  width:.68em;
+  height:auto;
+  align-self:stretch;
+  flex-shrink:0;
+  display:block;
+  overflow:visible;
+}
+.math-sqrt--tall .math-sqrt-svg{
+  width:.84em;
+}
+.math-sqrt-radicand{
+  display:inline-flex;
+  align-items:center;
+  gap:.08em;
+  border-top:1.65px solid currentColor;
+  padding:.14em .18em .02em .08em;
+  line-height:1.1;
+}
+.math-sqrt--tall .math-sqrt-radicand{
+  padding:.18em .22em .05em .14em;
+}
+.math-sqrt-radicand:has(.math-sqrt){
+  padding-top:.22em;
+}
+.math-fraction .math-sqrt-radicand{
+  border-top-width:1.45px;
+  padding:.12em .14em .02em .06em;
+}
+p:has(.math-sqrt),
+li:has(.math-sqrt),
+.remember p:has(.math-sqrt){
+  line-height:2.05;
+}

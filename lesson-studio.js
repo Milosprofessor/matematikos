@@ -66,6 +66,74 @@ function formatCancelTokens(s){
     return `<span class="${cls}" title="${oldV} → ${newV}"><span class="math-cancel-old">${oldV}</span><${tag} class="math-cancel-new">${newV}</${tag}></span>`;
   });
 }
+function findClosingParenHtml(s,openIdx){
+  let depth=0;
+  for(let i=openIdx;i<s.length;i++){
+    if(s[i]==='<'){const end=s.indexOf('>',i);if(end!==-1){i=end;continue;}}
+    if(s[i]==='(')depth++;
+    else if(s[i]===')'){depth--;if(depth===0)return i;}
+  }
+  return -1;
+}
+function sqrtMarkup(innerHtml,atomic,coeff){
+  const isTall=innerHtml.includes('math-fraction')||innerHtml.includes('math-sqrt');
+  const vb=isTall?'0 0 14 36':'0 0 13 24';
+  const pts=isTall?'0.7,21.5 3.4,19.8 6.8,34.4 13.3,0.75 14.5,0.75':'0.6,13.5 3.1,12.0 6.2,22.5 12.2,0.9 13.5,0.9';
+  const cls=isTall?'math-sqrt math-sqrt--tall':'math-sqrt';
+  const svg=`<svg class="math-sqrt-svg" viewBox="${vb}" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>`;
+  const srOpen=`<span class="math-sr-only">${atomic?'√':'√('}</span>`;
+  const srClose=atomic?'':'<span class="math-sr-only">)</span>';
+  const core=`<span class="${cls}">${svg}${srOpen}<span class="math-sqrt-radicand">${innerHtml}</span>${srClose}</span>`;
+  return coeff?`<span class="math-sqrt-term">${coeff}${core}</span>`:core;
+}
+const SQRT_COEFF_TAIL_RE=/(?:^|[\s(>=\+\-−·:,;„])((?:[−-])?(?:[0-9]+(?:,[0-9]+)?|[A-Za-zα-ωΑ-Ωπ](?:<sub>[^<]+<\/sub>|[₀₁₂₃₄₅₆₇₈₉ₙ])*(?:<sup>[^<]+<\/sup>|[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ])*|[0-9]+[A-Za-zα-ωΑ-Ωπ](?:<sub>[^<]+<\/sub>|[₀₁₂₃₄₅₆₇₈₉ₙ])*(?:<sup>[^<]+<\/sup>|[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ])*)|[−-])$/;
+function formatRootsHtml(str){
+  if(!str||!str.includes('√'))return str;
+  let out='';
+  let i=0;
+  while(i<str.length){
+    if(str[i]==='<'){
+      const end=str.indexOf('>',i);
+      if(end!==-1){out+=str.slice(i,end+1);i=end+1;continue;}
+    }
+    if(str[i]==='√'){
+      let inner=null,atomic=false,endIdx=-1;
+      if(str[i+1]==='('){
+        const closeIdx=findClosingParenHtml(str,i+1);
+        if(closeIdx!==-1){
+          inner=formatRootsHtml(str.slice(i+2,closeIdx));
+          atomic=false;
+          endIdx=closeIdx+1;
+        }
+      }else{
+        const rest=str.slice(i+1);
+        const fracM=/^<span class="math-fraction"><span>[^<]*<\/span><span>[^<]*<\/span><\/span>/.exec(rest);
+        const numM=!fracM&&/^[0-9]+(?:,[0-9]+)?(?:<sup>[^<]+<\/sup>|[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ])*/.exec(rest);
+        const varM=!fracM&&!numM&&/^[A-Za-zα-ωΑ-Ωπ](?:<sub>[^<]+<\/sub>|[₀₁₂₃₄₅₆₇₈₉ₙ])*(?:<sup>[^<]+<\/sup>|[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ])*/.exec(rest);
+        const m=fracM||numM||varM;
+        if(m){
+          inner=m[0];
+          atomic=true;
+          endIdx=i+1+m[0].length;
+        }
+      }
+      if(inner!==null){
+        let coeff='';
+        const cm=SQRT_COEFF_TAIL_RE.exec(out);
+        if(cm&&cm[1]){
+          coeff=cm[1];
+          out=out.slice(0,out.length-coeff.length);
+        }
+        out+=sqrtMarkup(inner,atomic,coeff);
+        i=endIdx;
+        continue;
+      }
+    }
+    out+=str[i];
+    i++;
+  }
+  return out;
+}
 function formatMath(input,isFormula=false){
   const str=String(input||'');
   const parts=str.split(SAFE_TAG_RE);
@@ -79,8 +147,10 @@ function formatMath(input,isFormula=false){
     s=s.replace(/\(([^()<>]{1,64})\)\s*\/\s*(~~?\d{1,4}[\^_]\d{1,4}|\d{1,4}°?[a-z]?|[a-zA-Zαβγ]|imenilac|именилац)(?![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])/g,(_,a,b)=>fracHtml(a,b));
     /* 3. atom/(izraz) */
     s=s.replace(/(?<![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/~])(\|[A-Z]{2}\||~~?\d{1,4}[\^_]\d{1,4}|\d{1,4}°?[a-z]?|[a-zA-Zαβγ])\s*\/\s*\(([^()<>]{1,64})\)/g,(_,a,b)=>fracHtml(a,b));
+    /* 3b. koren u brojiocu bez zagrade: a√2/2, a√3/3, a²√3/4, √3/2 -> (a√2)/2 (ne a√(2/2)!) */
+    s=s.replace(/(?<![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/~])((?:[0-9a-zA-Z][⁰¹²³⁴⁵⁶⁷⁸⁹]*)?√(?:[0-9]+(?:,[0-9]+)?|[a-zA-Z]))\s*\/\s*(~~?\d{1,4}[\^_]\d{1,4}|\d{1,4}°?[a-z]?|[a-zA-Zαβγ][₁₂₃₀ₐₙ]?)(?![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])/g,(_,a,b)=>fracHtml(a,b));
     /* 4. atom/atom (npr. 3/4, 1/1000, a/c, ~15^1/~~4_1, 3k/5k, |AB|/2, α/2, 72°/360°, d₁/2, O/2) */
-    s=s.replace(/(?<![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/~])(\|[A-Z]{2}\||~~?\d{1,4}[\^_]\d{1,4}|\d{1,4}°?[a-z]?|[a-zA-Zαβγ][₁₂₃₀ₐₙ]?)\/(~~?\d{1,4}[\^_]\d{1,4}|\d{1,4}°?[a-z]?|[a-zA-Zαβγ][₁₂₃₀ₐₙ]?)(?![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])/g,(m,a,b)=>(/^[A-Z]$/.test(a)&&/^[A-Z]$/.test(b))?m:fracHtml(a,b));
+    s=s.replace(/(?<![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/~√])(\|[A-Z]{2}\||~~?\d{1,4}[\^_]\d{1,4}|\d{1,4}°?[a-z]?|[a-zA-Zαβγ][₁₂₃₀ₐₙ]?)\/(~~?\d{1,4}[\^_]\d{1,4}|\d{1,4}°?[a-z]?|[a-zA-Zαβγ][₁₂₃₀ₐₙ]?)(?![A-Za-zČĆŽŠĐčćžšđА-Яа-я0-9_/])/g,(m,a,b)=>(/^[A-Z]$/.test(a)&&/^[A-Z]$/.test(b))?m:fracHtml(a,b));
     /* 5. Spreči prelamanje mešovitog broja (npr. "1 7/8") i zaostale tačke/zareza iza razlomka */
     const FRAC_RE='<span class="math-fraction"><span>[^<]*<\\/span><span>[^<]*<\\/span><\\/span>';
     s=s.replace(new RegExp('(^|[\\s(„])(\\d{1,3})\\s+('+FRAC_RE+')([.,;:?!])?','g'),(_,pre,whole,fr,punct)=>`${pre}<span class="math-nowrap">${whole} ${fr}${punct||''}</span>`);
@@ -89,6 +159,8 @@ function formatMath(input,isFormula=false){
     s=formatCancelTokens(s);
     s=s.replace(/(?<![A-Za-z0-9_-])([A-Za-z])_([A-Za-zČĆŽŠĐčćžšđА-Яа-яЂђЈјЉљЊњЋћЏџ0-9]{1,10})(?![A-Za-z0-9_])/g,'$1<sub>$2</sub>');
     s=s.replace(/(?<![A-Za-zА-Яа-яЂђЈјЉљЊњЋћЏџ])((?:НЗС|НЗД|NZS|NZD)\([^()]{1,24}\))/g,'<span class="math-nowrap">$1</span>');
+    /* 7. Kvadratni koreni sa pravom koren-crtom iznad cele potkorene veličine */
+    s=formatRootsHtml(s);
     if(isFormula){
       s=s.replace(/\s{2,}\|\s{2,}/g,'<span class="formula-sep" aria-hidden="true"></span>');
       s=s.replace(/\(([a-z]\s*≠\s*0(?:,\s*[a-z]\s*≠\s*0)*)\)/g,'<span class="formula-cond">($1)</span>');
@@ -100,6 +172,7 @@ function formatMath(input,isFormula=false){
 
 function stripHtml(html){
   return String(html||'')
+    .replace(/<svg\b[^>]*>[\s\S]*?<\/svg>/gi,'')
     .replace(/<span class="math-cancel[^>]*><span class="math-cancel-old">([^<]+)<\/span><(?:sup|sub) class="math-cancel-new">([^<]+)<\/(?:sup|sub)><\/span>/g,'$1→$2')
     .replace(/~~?(\d{1,4})[\^_](\d{1,4})/g,'$1→$2')
     .replace(/<span class="math-fraction"><span>(.*?)<\/span><span>(.*?)<\/span><\/span>/g,'$1/$2')
